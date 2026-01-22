@@ -1,3 +1,10 @@
+const BgaAnimations = await globalThis.importEsmLib("bga-animations", "1.x");
+const BgaCards = await globalThis.importEsmLib("bga-cards", "1.x");
+const [BgaHelp, BgaZoom] = await globalThis.importDojoLibs([
+    g_gamethemeurl + "modules/js/bga-help.js",
+    g_gamethemeurl + "modules/js/bga-zoom.js",
+]);
+
 class Game {
     constructor(bga) {
         this.bga = bga;
@@ -17,6 +24,13 @@ class Game {
           </div>
           <div id="pac_mat" class="pac_mat"></div>
       </div>`);
+        const gameArea = document.getElementById("pac_gameArea");
+        this.zoomManager = new BgaZoom.ZoomManager({
+            element: gameArea,
+            localStorageZoomKey: "bga-zoom_pacts",
+            zoomLevels: [0.3, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.5],
+            defaultZoom: window.innerWidth <= 400 ? 0.3 : 1,
+        });
         this.setupNotifications();
     }
     setupNotifications() {

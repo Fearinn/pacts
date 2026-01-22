@@ -1,0 +1,12 @@
+:root {
+  --matWidth: 1000px;
+}
+
+.pac_mat {
+  position: relative;
+  background-image: url("img/mat.jpg");
+  background-size: cover;
+  width: var(--matWidth);
+  aspect-ratio: 1;
+  box-shadow: 0 0 16px black;
+}

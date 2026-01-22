@@ -1,8 +1,11 @@
-import { PactsGamedatas } from "./pacts.d";
+import { BgaZoom } from "./libs";
+import type { PactsGamedatas } from "./pacts.d";
+import type { ZoomManager } from "../bga-zoom";
 
 export class Game {
   public bga: Bga;
   private gamedatas: PactsGamedatas;
+  private zoomManager: ZoomManager;
 
   constructor(bga: Bga<PactsGamedatas>) {
     this.bga = bga;
@@ -26,6 +29,15 @@ export class Game {
           <div id="pac_mat" class="pac_mat"></div>
       </div>`,
     );
+
+    const gameArea = document.getElementById("pac_gameArea");
+
+    this.zoomManager = new BgaZoom.ZoomManager({
+      element: gameArea,
+      localStorageZoomKey: "bga-zoom_pacts",
+      zoomLevels: [0.3, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.5],
+      defaultZoom: window.innerWidth <= 400 ? 0.3 : 1,
+    });
 
     this.setupNotifications();
   }
