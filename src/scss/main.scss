@@ -1,0 +1,24 @@
+:root {
+  --matWidth: 700px;
+}
+
+.pac_main {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap-reverse;
+}
+
+.pac_decks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pac_mat {
+  position: relative;
+  background-image: url("img/mat.jpg");
+  background-size: cover;
+  width: var(--matWidth);
+  aspect-ratio: 1;
+  box-shadow: 0 0 16px black;
+}
