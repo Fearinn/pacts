@@ -1,22 +1,23 @@
 {
-  "name": "screampark",
+  "name": "pacts",
   "version": "1.0.0",
   "description": "",
-  "main": "screampark.js",
+  "main": "pacts.js",
   "scripts": {
-    "build:ts": "tsc",
-    "build:scss": "sass --no-source-map src/screampark.scss screampark.css",
-    "watch:ts": "tsc --watch",
-    "watch:scss": "sass --watch --no-source-map src/screampark.scss screampark.css",
+    "build:ts": "rollup -c",
+    "build:scss": "sass --no-source-map src/pacts.scss pacts.css",
+    "watch:ts": "rollup -c --watch",
+    "watch:scss": "sass --watch --no-source-map src/pacts.scss pacts.css",
     "watch": "pnpm run /^watch:.*/",
     "build": "pnpm run build:ts && pnpm run build:scss"
   },
   "author": "Matheus Gomes",
   "license": "MIT",
   "devDependencies": {
-    "sass": "^1",
-    "typescript": "^5",
-    "bga-help": "thoun/bga-help#1.0.0",
-    "bga-zoom": "thoun/bga-zoom#1.0.4"
+    "@rollup/plugin-typescript": "^12.3.0",
+    "rollup": "^4.53.3",
+    "sass": "^1.71.0",
+    "tslib": "^2.8.1",
+    "typescript": "^5.3.3"
   }
 }
