@@ -20,19 +20,23 @@ declare(strict_types=1);
 
 namespace Bga\Games\Pacts;
 
+use Bga\GameFramework\Components\Deck;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\States\PlayerTurn;
 
 class Game extends \Bga\GameFramework\Table
 {
-    readonly public array $PACTS;
-
+    public readonly array $PACTS;
+    public readonly Deck $pact_cards;
+    
     public function __construct()
     {
         require "_material/material.inc.php";
 
         parent::__construct();
         $this->initGameStateLabels([]);
+
+        $this->pact_cards = $this->bga->deckFactory->createDeck("pact");
     }
 
     public function getGameProgression(): int

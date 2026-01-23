@@ -2,28 +2,59 @@
 
 namespace Bga\Games\Pacts\components\pacts;
 
+use Bga\Games\Pacts\components\Cards;
 use Bga\Games\Pacts\Game;
 
-class Pacts
+class Pacts extends Cards
 {
     protected readonly Game $game;
     protected readonly array $PACTS;
 
     public function __construct(Game $game)
     {
-        $this->game = $game;
+        parent::__construct($game, $game->pact_cards, "pact");
         $this->PACTS = $game->PACTS;
     }
 
     public function setup(): void
     {
-        $pactCards = [];
+        $courtCards = [];
+        $regularCards = [];
+        $specialCards = [];
+
         foreach ($this->PACTS as $pactId => $pact) {
-            $pactCards[] = [
+            $type = (string) $pact["type"];
+
+            $card = [
                 "type" => $pact["type"],
                 "type_arg" => $pactId,
-                "nbr" => $pact["nbr"]
+                "nbr" => $type === "court" ? 1 : $pact["nbr"],
             ];
+
+            switch ($type) {
+                case "court":
+                    $courtCards[] = $card;
+                    break;
+
+                case "regular":
+                    $regularCards[] = $card;
+                    break;
+
+                case "special":
+                    $specialCards[] = $card;
+                    break;
+            }
         }
+
+        $players = $this->game->loadPlayersBasicInfos();
+        foreach ($players as $playerId => $player) {
+            $this->deck->createCards($courtCards, "hand", $playerId);
+        }
+
+        $this->deck->createCards($regularCards, "regularDeck");
+        $this->deck->shuffle("regularDeck");
+
+        $this->deck->createCards($specialCards, "specialDeck");
+        $this->deck->shuffle("specialDeck");
     }
 }
