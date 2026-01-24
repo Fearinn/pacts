@@ -27,7 +27,10 @@ use Bga\Games\Pacts\States\PlayerTurn;
 class Game extends \Bga\GameFramework\Table
 {
     public readonly array $PACTS;
+    public readonly array $COLORS;
+    public readonly array $REGIONS;
     public readonly Deck $pact_cards;
+    public readonly Deck $cube_cards;
     
     public function __construct()
     {
@@ -37,6 +40,7 @@ class Game extends \Bga\GameFramework\Table
         $this->initGameStateLabels([]);
 
         $this->pact_cards = $this->bga->deckFactory->createDeck("pact");
+        $this->cube_cards = $this->bga->deckFactory->createDeck("cube");
     }
 
     public function getGameProgression(): int
