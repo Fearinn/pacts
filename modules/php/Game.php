@@ -30,9 +30,11 @@ class Game extends \Bga\GameFramework\Table
     public readonly array $COLORS;
     public readonly array $REGIONS;
     public readonly array $TILES;
+    public readonly array $FACTIONS;
     public readonly Deck $pact_cards;
     public readonly Deck $cube_cards;
     public readonly Deck $tile_cards;
+    public readonly Deck $faction_cards;
 
     public function __construct()
     {
@@ -44,6 +46,7 @@ class Game extends \Bga\GameFramework\Table
         $this->pact_cards = $this->bga->deckFactory->createDeck("pact");
         $this->cube_cards = $this->bga->deckFactory->createDeck("cube");
         $this->tile_cards = $this->bga->deckFactory->createDeck("tile");
+        $this->faction_cards = $this->bga->deckFactory->createDeck("faction");
     }
 
     public function getGameProgression(): int
