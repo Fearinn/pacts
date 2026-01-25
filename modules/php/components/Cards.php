@@ -20,5 +20,7 @@ class Cards
         $this->bga = $game->bga;
         $this->deck = $deck;
         $this->dbTable = $dbTable;
+        $this->cardFields = "card_id id, card_type type, card_type_arg type_arg, 
+        card_location location, card_location_arg location_arg";
     }
 }

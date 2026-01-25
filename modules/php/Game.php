@@ -21,7 +21,10 @@ declare(strict_types=1);
 namespace Bga\Games\Pacts;
 
 use Bga\GameFramework\Components\Deck;
+use Bga\Games\Pacts\components\cubes\Cubes;
+use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\components\pacts\Pacts;
+use Bga\Games\Pacts\components\tiles\Tiles;
 use Bga\Games\Pacts\States\PlayerTurn;
 
 class Game extends \Bga\GameFramework\Table
@@ -58,9 +61,15 @@ class Game extends \Bga\GameFramework\Table
     {
         $gamedatas = [];
 
-        $gamedatas["players"] = $this->getCollectionFromDb(
-            "SELECT `player_id` `id`, `player_score` `score` FROM `player`"
-        );
+        $Tiles = new Tiles($this);
+
+        $gamedatas = [
+            "players" => $this->getCollectionFromDb(
+                "SELECT `player_id` `id`, `player_score` `score` FROM `player`"
+            ),
+            "TILES" => $this->TILES,
+            "tileCards" => $Tiles->getPublic(),
+        ];
 
         return $gamedatas;
     }
@@ -93,6 +102,15 @@ class Game extends \Bga\GameFramework\Table
 
         $Pacts = new Pacts($this);
         $Pacts->setup();
+
+        $Cubes = new Cubes($this);
+        $Cubes->setup();
+
+        $Tiles = new Tiles($this);
+        $Tiles->setup();
+
+        $Factions = new Factions($this);
+        $Factions->setup();
 
         $this->activeNextPlayer();
 

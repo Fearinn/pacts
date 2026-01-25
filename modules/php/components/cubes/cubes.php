@@ -1,6 +1,6 @@
 <?php
 
-namespace Bga\Games\Pacts\components\pacts;
+namespace Bga\Games\Pacts\components\cubes;
 
 use Bga\Games\Pacts\components\Cards;
 use Bga\Games\Pacts\Game;
@@ -22,11 +22,11 @@ class Cubes extends Cards
     {
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
-            $cubeCards = [
+            $cubeCards = [[
                 "type" => $player["player_color"],
                 "type_arg" => $playerId,
                 "nbr" => 34
-            ];
+            ]];
             $this->deck->createCards($cubeCards, "hand", $playerId);
         }
     }

@@ -1,6 +1,6 @@
 <?php
 
-namespace Bga\Games\Pacts\components\pacts;
+namespace Bga\Games\Pacts\components\tiles;
 
 use Bga\Games\Pacts\components\Cards;
 use Bga\Games\Pacts\Game;
@@ -22,12 +22,27 @@ class Tiles extends Cards
     {
         foreach ($this->REGIONS as $regionId => $region) {
             $card = [
-                "type" => "tile",
+                "type" => "front",
                 "type_arg" => $regionId,
                 "nbr" => 1,
             ];
 
             $this->deck->createCards([$card], "region", $regionId);
         }
+    }
+
+    public function getPublic(): array
+    {
+        $sql = "SELECT {$this->cardFields} FROM {$this->dbTable} WHERE card_location='region'";
+        $cards = $this->game->getObjectListFromDB($sql);
+
+        $cards = array_map(function ($card) {
+            $tileId = (int) $card["type_arg"];
+            $side = $card["type"] === "front" ? 0 : 1;
+            $card["value"] = $this->TILES[$tileId][$side];
+            return $card;
+        }, $cards);
+
+        return $cards;
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace Bga\Games\Pacts\components\pacts;
+namespace Bga\Games\Pacts\components\factions;
 
 use Bga\Games\Pacts\components\Cards;
 use Bga\Games\Pacts\Game;
