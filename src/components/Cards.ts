@@ -1,0 +1,22 @@
+import { PactsGamedatas } from "../pacts.d";
+import { Game } from "../pacts";
+
+export class Cards {
+  protected readonly game: Game;
+  protected readonly bga: Bga<PactsGamedatas>;
+  protected readonly gamedatas: PactsGamedatas;
+
+  constructor(game: Game) {
+    this.game = game;
+    this.bga = game.bga;
+    this.gamedatas = game.gamedatas;
+  }
+}
+
+export interface Card {
+  id: number;
+  type?: string;
+  type_arg?: number;
+  location?: string;
+  location_arg?: number;
+}
