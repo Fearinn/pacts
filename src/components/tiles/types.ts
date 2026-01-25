@@ -6,6 +6,9 @@ export interface ITiles {
   stocks: { regions: SlotStock<TileCard> };
 }
 
-export interface TileCard extends Required<Card> {
-  location: "regions" | "box";
+export interface TileCard extends Card {
+  id: number;
+  type: "front" | "back";
+  location: "region" | "box";
+  value: number;
 }

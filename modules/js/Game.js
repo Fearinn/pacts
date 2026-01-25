@@ -12,25 +12,55 @@ class Cards {
         this.gamedatas = game.gamedatas;
     }
 }
+function formatCard$1(card) {
+    const numericFields = ["id", "type_arg", "location_arg"];
+    Object.keys(card).forEach((key) => {
+        if (numericFields.includes(key)) {
+            card[key] = Number(card[key]);
+        }
+    });
+}
 
 class Tiles extends Cards {
     constructor(game) {
         super(game);
+        this.TILES = this.gamedatas.TILES;
     }
     build() {
         const manager = new BgaCards.Manager({
-            cardHeight: 80,
-            cardWidth: 50,
             animationManager: this.game.animations,
+            type: "pac_tile",
+            cardHeight: 50,
+            cardWidth: 50,
+            isCardVisible: (card) => {
+                return card.type === "front";
+            },
+            setupDiv: (card, element) => {
+                element.classList.add("pac_card");
+            },
+            setupFrontDiv: (card, element) => {
+                const { type, value } = card;
+                if (type !== "front") {
+                    return;
+                }
+                element.style.backgroundImage = `url(${g_gamethemeurl}img/tiles/tileFront-${value}.jpg)`;
+            },
+            setupBackDiv: (card, element) => {
+                const { type, value } = card;
+                if (type !== "back") {
+                    return;
+                }
+                element.style.backgroundImage = `url(${g_gamethemeurl}img/tiles/tileBack-${value}.jpg)`;
+            },
         });
         const stocks = {
             regions: new BgaCards.SlotStock(manager, document.getElementById("pac_tiles"), {
-                slotsIds: [1, 2, 3, 4, 5, 6, 7],
+                slotsIds: [1, 2, 3, 4, 5, 6],
                 mapCardToSlot: (card) => {
                     return card.location_arg;
                 },
                 autoPlace: (card) => {
-                    return card.location === "regions";
+                    return card.location === "region";
                 },
             }),
         };
@@ -43,6 +73,7 @@ class Tiles extends Cards {
         this.build();
         const { manager } = this.game.tiles;
         const { tileCards } = this.gamedatas;
+        console.log(tileCards);
         manager.placeCards(tileCards);
     }
 }

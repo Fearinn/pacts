@@ -1,0 +1,10 @@
+@use "tiles/style";
+
+.pac_card {
+  background-size: cover;
+
+  .bga-cards_card-side {
+    background-size: cover;
+    box-shadow: none !important;
+  }
+}

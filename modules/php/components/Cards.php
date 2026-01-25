@@ -23,4 +23,24 @@ class Cards
         $this->cardFields = "card_id id, card_type type, card_type_arg type_arg, 
         card_location location, card_location_arg location_arg";
     }
+
+    protected function castCard(&$card): void
+    {
+        $card["id"] = $card["id"] ? (int) $card["id"] : null;
+        $card["type_arg"] = $card["type_arg"] ? (int) $card["type_arg"] : null;
+        $card["location_arg"] = $card["location_arg"] ? (int) $card["location_arg"] : null;
+    }
+
+    protected function castCards(array $cards): array
+    {
+        $cards = array_map(
+            function ($card) {
+                $this->castCard($card);
+                return $card;
+            },
+            $cards,
+        );
+
+        return $cards;
+    }
 }

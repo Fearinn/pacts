@@ -1,0 +1,43 @@
+:root {
+  --tileWidth: 50px;
+}
+
+.pac_tiles {
+  height: 100%;
+  width: 100%;
+
+  .slot {
+    position: absolute;
+
+    &[data-slot-id="1"] {
+      left: 42.3%;
+      top: 50%;
+    }
+    &[data-slot-id="2"] {
+      left: 55.4%;
+      top: 40.6%;
+    }
+    &[data-slot-id="3"] {
+      left: 77.4%;
+      top: 17.9%;
+    }
+    &[data-slot-id="4"] {
+      left: 70.45%;
+      top: 32.5%;
+    }
+    &[data-slot-id="5"] {
+      left: 41%;
+      top: 71%;
+    }
+    &[data-slot-id="6"] {
+      left: 61.3%;
+      top: 62.8%;
+    }
+  }
+}
+
+.pac_tile {
+  width: var(--tileWidth);
+  aspect-ratio: 1;
+  box-shadow: 0 0 4px black;
+}

@@ -37,9 +37,12 @@ class Tiles extends Cards
         $cards = $this->game->getObjectListFromDB($sql);
 
         $cards = array_map(function ($card) {
-            $tileId = (int) $card["type_arg"];
-            $side = $card["type"] === "front" ? 0 : 1;
-            $card["value"] = $this->TILES[$tileId][$side];
+            $this->castCard($card);
+            $side = $card["type"];
+            $tileId = $card["type_arg"];
+            $tile = $this->TILES[$tileId];
+            $card["value"] = $tile[$side];
+
             return $card;
         }, $cards);
 

@@ -13,6 +13,15 @@ export class Cards {
   }
 }
 
+export function formatCard(card: Card) {
+  const numericFields = ["id", "type_arg", "location_arg"];
+  Object.keys(card).forEach((key) => {
+    if (numericFields.includes(key)) {
+      card[key] = Number(card[key]);
+    }
+  });
+}
+
 export interface Card {
   id: number;
   type?: string;
