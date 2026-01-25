@@ -3,12 +3,15 @@ import type { PactsGamedatas } from "./pacts.d";
 import type { ITiles } from "./components/tiles/types";
 import { Manager as AnimationManager } from "../bga-animations";
 import { Tiles } from "./components/tiles/Tiles";
+import { ITimeMarker } from "./components/timeMarker/types";
+import { TimeMarker } from "./components/timeMarker/timeMarker";
 
 export class Game {
   public bga: Bga<PactsGamedatas>;
   public gamedatas: PactsGamedatas;
   public animations: AnimationManager;
   public tiles: ITiles;
+  public timeMarker: ITimeMarker;
 
   constructor(bga: Bga<PactsGamedatas>) {
     this.bga = bga;
@@ -46,6 +49,7 @@ export class Game {
           <div id="pac_mat" class="pac_mat">
             <div id="pac_regions" class="pac_regions"></div>
             <div id="pac_tiles" class="pac_tiles"></div>
+            <div id="pac_timeTrack" class="pac_timeTrack"></div>
           </div>
       </div>`,
     );
@@ -63,5 +67,8 @@ export class Game {
   private setupStocks() {
     const TileManager = new Tiles(this);
     TileManager.setup();
+
+    const TimeMarkerManager = new TimeMarker(this);
+    TimeMarkerManager.setup();
   }
 }

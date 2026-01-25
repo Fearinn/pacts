@@ -5,6 +5,7 @@ import type { Tiles } from "./components/tiles/types";
 export interface PactsGamedatas extends Gamedatas<PactsPlayer> {
   TILES: Record<number, Tile>;
   tileCards: TileCard[];
+  time: number;
 }
 
 interface PactsPlayer extends Player {}

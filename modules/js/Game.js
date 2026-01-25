@@ -12,7 +12,7 @@ class Cards {
         this.gamedatas = game.gamedatas;
     }
 }
-function formatCard$1(card) {
+function formatCard(card) {
     const numericFields = ["id", "type_arg", "location_arg"];
     Object.keys(card).forEach((key) => {
         if (numericFields.includes(key)) {
@@ -78,6 +78,45 @@ class Tiles extends Cards {
     }
 }
 
+class TimeMarker extends Cards {
+    constructor(game) {
+        super(game);
+    }
+    build() {
+        const manager = new BgaCards.Manager({
+            animationManager: this.game.animations,
+            type: "pac_timeMarker",
+            cardHeight: 50,
+            cardWidth: 50,
+            cardBorderRadius: "50%",
+            isCardVisible: () => true,
+            setupDiv: (card, element) => {
+                element.classList.add("pac_card");
+            },
+        });
+        const stocks = {
+            board: new BgaCards.SlotStock(manager, document.getElementById("pac_timeTrack"), {
+                gap: "4px",
+                slotsIds: [1, 2, 3, 4, 5, 6],
+                mapCardToSlot: (card) => {
+                    return card.location_arg;
+                },
+                autoPlace: () => true,
+            }),
+        };
+        this.game.timeMarker = {
+            manager,
+            stocks,
+        };
+    }
+    setup() {
+        this.build();
+        const { manager } = this.game.timeMarker;
+        const { time } = this.gamedatas;
+        manager.placeCard({ id: 1, location_arg: time });
+    }
+}
+
 class Game {
     constructor(bga) {
         this.bga = bga;
@@ -109,6 +148,7 @@ class Game {
           <div id="pac_mat" class="pac_mat">
             <div id="pac_regions" class="pac_regions"></div>
             <div id="pac_tiles" class="pac_tiles"></div>
+            <div id="pac_timeTrack" class="pac_timeTrack"></div>
           </div>
       </div>`);
         const gameArea = document.getElementById("pac_gameArea");
@@ -122,6 +162,8 @@ class Game {
     setupStocks() {
         const TileManager = new Tiles(this);
         TileManager.setup();
+        const TimeMarkerManager = new TimeMarker(this);
+        TimeMarkerManager.setup();
     }
 }
 
