@@ -46,7 +46,7 @@ $this->COURTS = [
         "type" => "court",
     ],
     7 => [
-        "colorId" => 1,
+        "colorId" => 0,
         "effectId" => 4,
         "value" => 0,
         "nbr" => 2,

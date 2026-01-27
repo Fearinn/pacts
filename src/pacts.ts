@@ -1,10 +1,11 @@
-import { BgaZoom, BgaAnimations } from "./libs";
-import type { PactsGamedatas } from "./pacts.d";
-import type { ITiles } from "./components/tiles/types";
 import { Manager as AnimationManager } from "../bga-animations";
+import type { IPacts } from "./components/pacts/types";
 import { Tiles } from "./components/tiles/Tiles";
-import { ITimeMarker } from "./components/timeMarker/types";
+import type { ITiles } from "./components/tiles/types";
 import { TimeMarker } from "./components/timeMarker/timeMarker";
+import type { ITimeMarker } from "./components/timeMarker/types";
+import { BgaAnimations, BgaZoom } from "./libs";
+import type { PactsGamedatas } from "./pacts.d";
 
 export class Game {
   public bga: Bga<PactsGamedatas>;
@@ -12,6 +13,7 @@ export class Game {
   public animations: AnimationManager;
   public tiles: ITiles;
   public timeMarker: ITimeMarker;
+  public pacts: IPacts;
 
   constructor(bga: Bga<PactsGamedatas>) {
     this.bga = bga;

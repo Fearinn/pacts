@@ -1,10 +1,3 @@
-const BgaAnimations = await globalThis.importEsmLib("bga-animations", "1.x");
-const BgaCards = await globalThis.importEsmLib("bga-cards", "1.x");
-const [BgaHelp, BgaZoom] = await globalThis.importDojoLibs([
-    g_gamethemeurl + "modules/js/bga-help.js",
-    g_gamethemeurl + "modules/js/bga-zoom.js",
-]);
-
 class Cards {
     constructor(game) {
         this.game = game;
@@ -20,6 +13,13 @@ function formatCard(card) {
         }
     });
 }
+
+const BgaAnimations = await globalThis.importEsmLib("bga-animations", "1.x");
+const BgaCards = await globalThis.importEsmLib("bga-cards", "1.x");
+const [BgaHelp, BgaZoom] = await globalThis.importDojoLibs([
+    g_gamethemeurl + "modules/js/bga-help.js",
+    g_gamethemeurl + "modules/js/bga-zoom.js",
+]);
 
 class Tiles extends Cards {
     constructor(game) {
@@ -73,7 +73,6 @@ class Tiles extends Cards {
         this.build();
         const { manager } = this.game.tiles;
         const { tileCards } = this.gamedatas;
-        console.log(tileCards);
         manager.placeCards(tileCards);
     }
 }

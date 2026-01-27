@@ -70,7 +70,6 @@ export class Tiles extends Cards {
     this.build();
     const { manager } = this.game.tiles;
     const { tileCards } = this.gamedatas;
-    console.log(tileCards);
     manager.placeCards(tileCards);
   }
 }
