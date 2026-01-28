@@ -1,3 +1,10 @@
+const BgaAnimations = await globalThis.importEsmLib("bga-animations", "1.x");
+const BgaCards = await globalThis.importEsmLib("bga-cards", "1.x");
+const [BgaHelp, BgaZoom] = await globalThis.importDojoLibs([
+    g_gamethemeurl + "modules/js/bga-help.js",
+    g_gamethemeurl + "modules/js/bga-zoom.js",
+]);
+
 class Cards {
     constructor(game) {
         this.game = game;
@@ -14,12 +21,72 @@ function formatCard(card) {
     });
 }
 
-const BgaAnimations = await globalThis.importEsmLib("bga-animations", "1.x");
-const BgaCards = await globalThis.importEsmLib("bga-cards", "1.x");
-const [BgaHelp, BgaZoom] = await globalThis.importDojoLibs([
-    g_gamethemeurl + "modules/js/bga-help.js",
-    g_gamethemeurl + "modules/js/bga-zoom.js",
-]);
+class Pacts extends Cards {
+    constructor(game) {
+        super(game);
+    }
+    build() {
+        const manager = new BgaCards.Manager({
+            animationManager: this.game.animations,
+            type: "pac_pact",
+            cardHeight: 278,
+            cardWidth: 204,
+            isCardVisible: (card) => {
+                return !!card.type_arg;
+            },
+            setupDiv: (card, element) => {
+                element.classList.add("pac_card");
+            },
+            setupFrontDiv: ({ type, type_arg }, element) => {
+                if (!type_arg) {
+                    return;
+                }
+                element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${type}Pact_${type_arg}.jpg)`;
+            },
+            setupBackDiv: ({ type }, element) => {
+                element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${type}Pact_0.jpg)`;
+            },
+        });
+        const { regularDeckCount, specialDeckCount } = this.gamedatas;
+        const stocks = {
+            regularDeck: new BgaCards.Deck(manager, document.getElementById("pac_regularDeck"), {
+                autoPlace: (card) => {
+                    return card.location === "regularDeck";
+                },
+                cardNumber: regularDeckCount,
+                fakeCardGenerator: (deckId) => {
+                    return {
+                        id: -1,
+                        type: "regular",
+                        location: "regularDeck",
+                    };
+                },
+            }),
+            specialDeck: new BgaCards.Deck(manager, document.getElementById("pac_specialDeck"), {
+                autoPlace: (card) => {
+                    return card.location === "specialDeck";
+                },
+                fakeCardGenerator: (deckId) => {
+                    return {
+                        id: -2,
+                        type: "special",
+                        location: "specialDeck",
+                    };
+                },
+                cardNumber: specialDeckCount,
+            }),
+        };
+        this.game.pacts = {
+            manager,
+            stocks,
+        };
+        this.bga.gameui.addTooltip("pac_regularDeck", _("regular Pacts"), "");
+        this.bga.gameui.addTooltip("pac_specialDeck", _("special Pacts"), "");
+    }
+    setup() {
+        this.build();
+    }
+}
 
 class Tiles extends Cards {
     constructor(game) {
@@ -141,8 +208,8 @@ class Game {
           <div id="pac_pactHand" class="pac_pactHand"></div>
           <div id="pac_main" class="pac_main">
                 <div id="pac_decks" class="pac_decks">
-                <div id="pac_deck-common" class="pac_deck"></div>
-                <div id="pac_deck-special" class="pac_deck"></div>
+                <div id="pac_regularDeck" class="pac_deck"></div>
+                <div id="pac_specialDeck" class="pac_deck"></div>
           </div>
           <div id="pac_mat" class="pac_mat">
             <div id="pac_regions" class="pac_regions"></div>
@@ -163,6 +230,8 @@ class Game {
         TileManager.setup();
         const TimeMarkerManager = new TimeMarker(this);
         TimeMarkerManager.setup();
+        const PactManager = new Pacts(this);
+        PactManager.setup();
     }
 }
 

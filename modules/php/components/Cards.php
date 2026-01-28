@@ -10,7 +10,7 @@ class Cards
 {
     protected readonly Game $game;
     protected readonly Bga $bga;
-    protected readonly Deck $deck;
+    public readonly Deck $deck;
     protected readonly string $dbTable;
     protected readonly string $cardFields;
 
@@ -22,6 +22,10 @@ class Cards
         $this->dbTable = $dbTable;
         $this->cardFields = "card_id id, card_type type, card_type_arg type_arg, 
         card_location location, card_location_arg location_arg";
+    }
+
+    public function countCardsInLocation(string $location, ?int $location_arg = null): int {
+        return (int) $this->deck->countCardsInLocation($location, $location_arg);
     }
 
     protected function castCard(&$card): void

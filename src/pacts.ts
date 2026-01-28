@@ -1,4 +1,5 @@
 import { Manager as AnimationManager } from "../bga-animations";
+import { Pacts } from "./components/pacts/Pacts";
 import type { IPacts } from "./components/pacts/types";
 import { Tiles } from "./components/tiles/Tiles";
 import type { ITiles } from "./components/tiles/types";
@@ -45,8 +46,8 @@ export class Game {
           <div id="pac_pactHand" class="pac_pactHand"></div>
           <div id="pac_main" class="pac_main">
                 <div id="pac_decks" class="pac_decks">
-                <div id="pac_deck-common" class="pac_deck"></div>
-                <div id="pac_deck-special" class="pac_deck"></div>
+                <div id="pac_regularDeck" class="pac_deck"></div>
+                <div id="pac_specialDeck" class="pac_deck"></div>
           </div>
           <div id="pac_mat" class="pac_mat">
             <div id="pac_regions" class="pac_regions"></div>
@@ -72,5 +73,8 @@ export class Game {
 
     const TimeMarkerManager = new TimeMarker(this);
     TimeMarkerManager.setup();
+
+    const PactManager = new Pacts(this);
+    PactManager.setup();
   }
 }

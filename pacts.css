@@ -65,11 +65,11 @@
   display: flex;
   gap: 16px;
   flex-wrap: wrap-reverse;
+  justify-content: center;
 }
 
 .pac_decks {
   display: flex;
-  flex-direction: column;
   gap: 8px;
 }
 

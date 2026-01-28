@@ -12,8 +12,8 @@ export class Pacts extends Cards {
     const manager = new BgaCards.Manager<PactCard>({
       animationManager: this.game.animations,
       type: "pac_pact",
-      cardHeight: 50,
-      cardWidth: 50,
+      cardHeight: 278,
+      cardWidth: 204,
       isCardVisible: (card): boolean => {
         return !!card.type_arg;
       },
@@ -32,6 +32,8 @@ export class Pacts extends Cards {
       },
     });
 
+    const { regularDeckCount, specialDeckCount } = this.gamedatas;
+
     const stocks = {
       regularDeck: new BgaCards.Deck(
         manager,
@@ -39,6 +41,14 @@ export class Pacts extends Cards {
         {
           autoPlace: (card) => {
             return card.location === "regularDeck";
+          },
+          cardNumber: regularDeckCount,
+          fakeCardGenerator: (deckId) => {
+            return {
+              id: -1,
+              type: "regular",
+              location: "regularDeck",
+            } as PactCard;
           },
         },
       ),
@@ -49,6 +59,14 @@ export class Pacts extends Cards {
           autoPlace: (card) => {
             return card.location === "specialDeck";
           },
+          fakeCardGenerator: (deckId) => {
+            return {
+              id: -2,
+              type: "special",
+              location: "specialDeck",
+            } as PactCard;
+          },
+          cardNumber: specialDeckCount,
         },
       ),
     };
@@ -57,6 +75,9 @@ export class Pacts extends Cards {
       manager,
       stocks,
     };
+
+    this.bga.gameui.addTooltip("pac_regularDeck", _("regular Pacts"), "");
+    this.bga.gameui.addTooltip("pac_specialDeck", _("special Pacts"), "");
   }
 
   public setup(): void {

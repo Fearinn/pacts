@@ -6,6 +6,8 @@ export interface PactsGamedatas extends Gamedatas<PactsPlayer> {
   TILES: Record<number, Tile>;
   tileCards: TileCard[];
   time: number;
+  regularDeckCount: number;
+  specialDeckCount: number;
 }
 
 interface PactsPlayer extends Player {}

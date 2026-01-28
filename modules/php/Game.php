@@ -66,6 +66,7 @@ class Game extends \Bga\GameFramework\Table
         $gamedatas = [];
 
         $Tiles = new Tiles($this);
+        $Pacts = new Pacts($this);
 
         $gamedatas = [
             "players" => $this->getCollectionFromDb(
@@ -74,6 +75,8 @@ class Game extends \Bga\GameFramework\Table
             "TILES" => $this->TILES,
             "tileCards" => $Tiles->getPublic(),
             "time" => $this->timeMarker->get(),
+            "regularDeckCount" => $Pacts->countCardsInLocation("regularDeck"),
+            "specialDeckCount" => $Pacts->countCardsInLocation("specialDeck"),
         ];
 
         return $gamedatas;
