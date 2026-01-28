@@ -77,6 +77,7 @@ class Game extends \Bga\GameFramework\Table
             "time" => $this->timeMarker->get(),
             "regularDeckCount" => $Pacts->countCardsInLocation("regularDeck"),
             "specialDeckCount" => $Pacts->countCardsInLocation("specialDeck"),
+            "courtHand" => $Pacts->getHand($currentPlayerId),
         ];
 
         return $gamedatas;

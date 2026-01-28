@@ -75,6 +75,12 @@ class Pacts extends Cards {
                 },
                 cardNumber: specialDeckCount,
             }),
+            hand: new BgaCards.LineStock(manager, document.getElementById("pac_courtHand"), {
+                autoPlace: (card) => {
+                    return card.location === "hand";
+                },
+                sort: BgaCards.sort("type_arg"),
+            }),
         };
         this.game.pacts = {
             manager,
@@ -85,6 +91,10 @@ class Pacts extends Cards {
     }
     setup() {
         this.build();
+        const { courtHand } = this.gamedatas;
+        const { manager } = this.game.pacts;
+        console.log(courtHand, "court");
+        manager.placeCards(courtHand);
     }
 }
 
