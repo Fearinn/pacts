@@ -1,0 +1,58 @@
+import { BgaCards } from "../../libs";
+import type { PactsPlayer } from "../../pacts.d";
+import { Game } from "../../pacts";
+import { Cards } from "../Cards";
+import type { FactionCard } from "./types";
+
+export class Pacts extends Cards {
+  constructor(game: Game) {
+    super(game);
+  }
+
+  private build(): void {
+    const manager = new BgaCards.Manager<FactionCard>({
+      animationManager: this.game.animations,
+      type: "pac_faction",
+      cardHeight: 278,
+      cardWidth: 204,
+      isCardVisible: (card): boolean => {
+        return !!card.type_arg;
+      },
+      setupDiv: (card, element): void => {
+        element.classList.add("pac_card");
+      },
+      setupFrontDiv: ({ type_arg, location_arg: playerId }, element): void => {
+        const { color } = this.bga.players.getPlayer(playerId) as PactsPlayer;
+        const court = color === "ffffff" ? "seelie" : "unseelie";
+        element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${court}Faction_${type_arg}.jpg)`;
+      },
+    });
+
+    const stocks = {
+      hand: new BgaCards.LineStock(
+        manager,
+        document.getElementById("pac_factions"),
+        {
+          autoPlace: (card) => {
+            return (
+              card.location === "hand" &&
+              card.location_arg === this.bga.players.getCurrentPlayerId()
+            );
+          },
+        },
+      ),
+    };
+
+    this.game.factions = {
+      manager,
+      stocks,
+    };
+  }
+
+  public setup(): void {
+    this.build();
+    const { courtHand } = this.gamedatas;
+    const { manager } = this.game.pacts;
+    manager.placeCards(courtHand);
+  }
+}

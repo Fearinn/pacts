@@ -94,8 +94,6 @@ export class Pacts extends Cards {
     this.build();
     const { courtHand } = this.gamedatas;
     const { manager } = this.game.pacts;
-
-    console.log(courtHand, "court");
     manager.placeCards(courtHand);
   }
 }

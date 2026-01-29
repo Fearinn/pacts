@@ -1,4 +1,5 @@
 import { Manager as AnimationManager } from "../bga-animations";
+import { IFactions } from "./components/factions/types";
 import { Pacts } from "./components/pacts/Pacts";
 import type { IPacts } from "./components/pacts/types";
 import { Tiles } from "./components/tiles/Tiles";
@@ -15,6 +16,7 @@ export class Game {
   public tiles: ITiles;
   public timeMarker: ITimeMarker;
   public pacts: IPacts;
+  public factions: IFactions;
 
   constructor(bga: Bga<PactsGamedatas>) {
     this.bga = bga;

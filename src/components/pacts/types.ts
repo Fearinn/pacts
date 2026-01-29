@@ -11,7 +11,6 @@ export interface IPacts {
 }
 
 export interface PactCard extends Card {
-  id: number;
   type: "court" | "regular" | "special";
   location:
     | "regularDeck"

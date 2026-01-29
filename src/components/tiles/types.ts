@@ -7,7 +7,6 @@ export interface ITiles {
 }
 
 export interface TileCard extends Card {
-  id: number;
   type: "front" | "back";
   location: "region" | "box";
   value: number;
