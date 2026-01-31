@@ -1,8 +1,8 @@
 @use "mat";
 
-.pac_main {
+.pac_board {
   display: flex;
-  gap: 16px;
+  gap: 8px;
   flex-wrap: wrap-reverse;
   justify-content: center;
 }

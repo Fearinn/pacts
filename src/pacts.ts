@@ -1,4 +1,5 @@
 import { Manager as AnimationManager } from "../bga-animations";
+import { Factions } from "./components/factions/Factions";
 import { IFactions } from "./components/factions/types";
 import { Pacts } from "./components/pacts/Pacts";
 import type { IPacts } from "./components/pacts/types";
@@ -49,15 +50,24 @@ export class Game {
           <div id="pac_courtHand" class="pac_courtHand"></div>
         </div>
         <div id="pac_pactHand" class="pac_pactHand"></div>
-        <div id="pac_main" class="pac_main">
-          <div id="pac_decks" class="pac_decks">
-          <div id="pac_regularDeck" class="pac_deck"></div>
-          <div id="pac_specialDeck" class="pac_deck"></div>
+        <div id="pac_battlegrounds" class="pac_battlegrounds">
+          <div id="pac_factions" class="pac_factions"></div>
+          <div id="pac_piles" class="pac_piles">
+            <div id="pac_pile-1" class="pac_pile" data-pile="1"></div>
+            <div id="pac_pile-2" class="pac_pile" data-pile="2"></div>
+          </div> 
         </div>
-        <div id="pac_mat" class="pac_mat">
-          <div id="pac_regions" class="pac_regions"></div>
-          <div id="pac_tiles" class="pac_tiles"></div>
-          <div id="pac_timeTrack" class="pac_timeTrack"></div>
+        <div id="pac_board" class="pac_board">
+          <div id="pac_decks" class="pac_decks">
+            <div id="pac_regularDeck" class="pac_deck"></div>
+            <div id="pac_specialDeck" class="pac_deck"></div>
+            <div id="pac_discard" class="pac_discard"></div> 
+          </div>
+          <div id="pac_mat" class="pac_mat">
+            <div id="pac_regions" class="pac_regions"></div>
+            <div id="pac_tiles" class="pac_tiles"></div>
+            <div id="pac_timeTrack" class="pac_timeTrack"></div>
+          </div>
         </div>
       </div>`,
     );
@@ -73,13 +83,16 @@ export class Game {
   }
 
   private setupStocks() {
-    const TileManager = new Tiles(this);
-    TileManager.setup();
+    const _Tiles = new Tiles(this);
+    _Tiles.setup();
 
-    const TimeMarkerManager = new TimeMarker(this);
-    TimeMarkerManager.setup();
+    const _TimeMarker = new TimeMarker(this);
+    _TimeMarker.setup();
 
-    const PactManager = new Pacts(this);
-    PactManager.setup();
+    const _Pacts = new Pacts(this);
+    _Pacts.setup();
+
+    const _Factions = new Factions(this);
+    _Factions.setup();
   }
 }

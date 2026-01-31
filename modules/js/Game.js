@@ -21,6 +21,49 @@ function formatCard(card) {
     });
 }
 
+class Factions extends Cards {
+    constructor(game) {
+        super(game);
+    }
+    build() {
+        const manager = new BgaCards.Manager({
+            animationManager: this.game.animations,
+            type: "pac_faction",
+            cardHeight: 278,
+            cardWidth: 407.7,
+            isCardVisible: (card) => {
+                return !!card.type_arg;
+            },
+            setupDiv: (card, element) => {
+                element.classList.add("pac_card");
+            },
+            setupFrontDiv: ({ type_arg, location_arg: playerId }, element) => {
+                const { color } = this.bga.players.getPlayer(playerId);
+                const court = color === "ffffff" ? "seelie" : "unseelie";
+                element.style.backgroundImage = `url(${g_gamethemeurl}img/factions/${court}Faction_${type_arg}.jpg)`;
+            },
+        });
+        const stocks = {
+            hand: new BgaCards.LineStock(manager, document.getElementById("pac_factions"), {
+                autoPlace: (card) => {
+                    return (card.location === "hand" &&
+                        card.location_arg === this.bga.players.getCurrentPlayerId());
+                },
+            }),
+        };
+        this.game.factions = {
+            manager,
+            stocks,
+        };
+    }
+    setup() {
+        this.build();
+        const { factionHand } = this.gamedatas;
+        const { manager } = this.game.factions;
+        manager.placeCards(factionHand);
+    }
+}
+
 class Pacts extends Cards {
     constructor(game) {
         super(game);
@@ -218,15 +261,24 @@ class Game {
           <div id="pac_courtHand" class="pac_courtHand"></div>
         </div>
         <div id="pac_pactHand" class="pac_pactHand"></div>
-        <div id="pac_main" class="pac_main">
-          <div id="pac_decks" class="pac_decks">
-          <div id="pac_regularDeck" class="pac_deck"></div>
-          <div id="pac_specialDeck" class="pac_deck"></div>
+        <div id="pac_battlegrounds" class="pac_battlegrounds">
+          <div id="pac_factions" class="pac_factions"></div>
+          <div id="pac_piles" class="pac_piles">
+            <div id="pac_pile-1" class="pac_pile" data-pile="1"></div>
+            <div id="pac_pile-2" class="pac_pile" data-pile="2"></div>
+          </div> 
         </div>
-        <div id="pac_mat" class="pac_mat">
-          <div id="pac_regions" class="pac_regions"></div>
-          <div id="pac_tiles" class="pac_tiles"></div>
-          <div id="pac_timeTrack" class="pac_timeTrack"></div>
+        <div id="pac_board" class="pac_board">
+          <div id="pac_decks" class="pac_decks">
+            <div id="pac_regularDeck" class="pac_deck"></div>
+            <div id="pac_specialDeck" class="pac_deck"></div>
+            <div id="pac_discard" class="pac_discard"></div> 
+          </div>
+          <div id="pac_mat" class="pac_mat">
+            <div id="pac_regions" class="pac_regions"></div>
+            <div id="pac_tiles" class="pac_tiles"></div>
+            <div id="pac_timeTrack" class="pac_timeTrack"></div>
+          </div>
         </div>
       </div>`);
         const gameArea = document.getElementById("pac_gameArea");
@@ -238,12 +290,14 @@ class Game {
         });
     }
     setupStocks() {
-        const TileManager = new Tiles(this);
-        TileManager.setup();
-        const TimeMarkerManager = new TimeMarker(this);
-        TimeMarkerManager.setup();
-        const PactManager = new Pacts(this);
-        PactManager.setup();
+        const _Tiles = new Tiles(this);
+        _Tiles.setup();
+        const _TimeMarker = new TimeMarker(this);
+        _TimeMarker.setup();
+        const _Pacts = new Pacts(this);
+        _Pacts.setup();
+        const _Factions = new Factions(this);
+        _Factions.setup();
     }
 }
 

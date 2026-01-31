@@ -4,7 +4,7 @@ import { Game } from "../../pacts";
 import { Cards } from "../Cards";
 import type { FactionCard } from "./types";
 
-export class Pacts extends Cards {
+export class Factions extends Cards {
   constructor(game: Game) {
     super(game);
   }
@@ -14,7 +14,7 @@ export class Pacts extends Cards {
       animationManager: this.game.animations,
       type: "pac_faction",
       cardHeight: 278,
-      cardWidth: 204,
+      cardWidth: 407.7,
       isCardVisible: (card): boolean => {
         return !!card.type_arg;
       },
@@ -24,7 +24,7 @@ export class Pacts extends Cards {
       setupFrontDiv: ({ type_arg, location_arg: playerId }, element): void => {
         const { color } = this.bga.players.getPlayer(playerId) as PactsPlayer;
         const court = color === "ffffff" ? "seelie" : "unseelie";
-        element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${court}Faction_${type_arg}.jpg)`;
+        element.style.backgroundImage = `url(${g_gamethemeurl}img/factions/${court}Faction_${type_arg}.jpg)`;
       },
     });
 
@@ -51,8 +51,8 @@ export class Pacts extends Cards {
 
   public setup(): void {
     this.build();
-    const { courtHand } = this.gamedatas;
-    const { manager } = this.game.pacts;
-    manager.placeCards(courtHand);
+    const { factionHand } = this.gamedatas;
+    const { manager } = this.game.factions;
+    manager.placeCards(factionHand);
   }
 }

@@ -1,0 +1,8 @@
+:root {
+  --factionHeight: var(--pactHeight);
+  --factionWidth: calc(var(--pactHeight) * 745 / 508);
+}
+
+.pac_faction {
+  box-shadow: 0 0 4px black;
+}
