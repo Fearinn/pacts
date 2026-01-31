@@ -1,4 +1,5 @@
 @use "scss/libs/libs";
+@use "scss/utils";
 @use "scss/main";
 @use "components/components";
 
@@ -6,5 +7,5 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
 }

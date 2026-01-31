@@ -2,7 +2,6 @@ import type { BgaAnimations as BgaAnimationsType } from "../bga-animations";
 import type { BgaCards as BgaCardsType } from "../bga-cards";
 import {
   BgaZoom as BgaZoomType,
-  ZoomManager as ZoomManagerType,
 } from "../bga-zoom";
 
 export const BgaAnimations: typeof BgaAnimationsType =

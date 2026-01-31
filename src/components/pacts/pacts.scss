@@ -3,9 +3,12 @@
   --pactWidth: 204px;
 }
 
-.pac_courtHand {
+.pac_courtHandWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   background-color: #ffffff80;
-  padding: 16px;
+  padding: 8px 16px 16px 16px;
 }
 
 .pac_pact {

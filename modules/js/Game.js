@@ -213,18 +213,21 @@ class Game {
         gameAreaContainer.insertAdjacentHTML("beforeend", 
         /* html */
         `<div id="pac_gameArea" class="pac_gameArea">
+        <div id="pac_courtHandWrapper" class="pac_courtHandWrapper">
+          <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Hand (Court cards)")}</h3>
           <div id="pac_courtHand" class="pac_courtHand"></div>
-          <div id="pac_pactHand" class="pac_pactHand"></div>
-          <div id="pac_main" class="pac_main">
-                <div id="pac_decks" class="pac_decks">
-                <div id="pac_regularDeck" class="pac_deck"></div>
-                <div id="pac_specialDeck" class="pac_deck"></div>
-          </div>
-          <div id="pac_mat" class="pac_mat">
-            <div id="pac_regions" class="pac_regions"></div>
-            <div id="pac_tiles" class="pac_tiles"></div>
-            <div id="pac_timeTrack" class="pac_timeTrack"></div>
-          </div>
+        </div>
+        <div id="pac_pactHand" class="pac_pactHand"></div>
+        <div id="pac_main" class="pac_main">
+          <div id="pac_decks" class="pac_decks">
+          <div id="pac_regularDeck" class="pac_deck"></div>
+          <div id="pac_specialDeck" class="pac_deck"></div>
+        </div>
+        <div id="pac_mat" class="pac_mat">
+          <div id="pac_regions" class="pac_regions"></div>
+          <div id="pac_tiles" class="pac_tiles"></div>
+          <div id="pac_timeTrack" class="pac_timeTrack"></div>
+        </div>
       </div>`);
         const gameArea = document.getElementById("pac_gameArea");
         new BgaZoom.ZoomManager({
