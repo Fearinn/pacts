@@ -24,19 +24,6 @@ class Cards
         card_location location, card_location_arg location_arg";
     }
 
-    public function countCardsInLocation(string $location, ?int $location_arg = null): int
-    {
-        return (int) $this->deck->countCardsInLocation($location, $location_arg);
-    }
-
-    public function getHand(int $playerId): array
-    {
-        $hand = $this->deck->getPlayerHand($playerId);
-        $hand = array_values($hand);
-        $this->castCards($hand);
-        return $hand;
-    }
-
     protected function castCard(&$card): void
     {
         $card["id"] = $card["id"] ? (int) $card["id"] : null;
@@ -55,5 +42,31 @@ class Cards
         );
 
         return $cards;
+    }
+
+    public function countCardsInLocation(string $location, ?int $location_arg = null): int
+    {
+        return (int) $this->deck->countCardsInLocation($location, $location_arg);
+    }
+
+    public function getHand(int $playerId, ?bool $includeKeys = false): array
+    {
+        $hand = $this->deck->getPlayerHand($playerId);
+
+        if (!$includeKeys) {
+            $hand = array_values($hand);
+        }
+
+        $this->castCards($hand);
+        return $hand;
+    }
+
+    public function moveCard(int $cardId, string $location, ?int $location_arg = 0): array
+    {
+        $this->deck->moveCard($cardId, $location, $location_arg);
+        $card = $this->deck->getCard($cardId);
+        $this->castCard($card);
+
+        return $card;
     }
 }

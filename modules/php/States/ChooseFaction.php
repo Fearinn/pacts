@@ -1,0 +1,90 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Bga\Games\Pacts\States;
+
+use Bga\GameFramework\StateType;
+use Bga\GameFramework\States\GameState;
+use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\VisibleSystemException;
+use Bga\Games\Pacts\components\factions\Factions;
+use Bga\Games\Pacts\Game;
+
+class ChooseFaction extends GameState
+{
+    protected readonly Factions $factions;
+    protected readonly array $FACTIONS;
+
+    function __construct(
+        protected Game $game,
+    ) {
+        parent::__construct(
+            $game,
+            id: 10,
+            type: StateType::MULTIPLE_ACTIVE_PLAYER,
+            description: clienttranslate("Your opponent must choose a Faction to keep"),
+            descriptionMyTurn: clienttranslate('${you} must choose a Faction to keep'),
+        );
+
+        $this->factions = new Factions($this->game);
+        $this->FACTIONS = $this->game->FACTIONS;
+    }
+
+    public function onEnteringState(): void
+    {
+        $this->gamestate->setAllPlayersMultiactive();
+    }
+
+    public function getArgs(): array
+    {
+        $args = [
+            "_private" => [],
+        ];
+
+        $players = $this->game->loadPlayersBasicInfos();
+        foreach ($players as $playerId => $player) {
+            $args["_private"][$playerId] = [
+                "factionHand" => $this->factions->getHand($playerId)
+            ];
+        }
+
+        return $args;
+    }
+
+    #[PossibleAction]
+    public function actChooseFaction(int $currentPlayerId, int $cardId): void
+    {
+        $hand = $this->factions->getHand($currentPlayerId, true);
+        $cardsIds = array_keys($hand);
+
+        if (!in_array($cardId, $cardsIds)) {
+            throw new VisibleSystemException('Unexpected error 1. Please open a bug report');
+        }
+
+        $card = $this->factions->moveCard($cardId, "board", $currentPlayerId);
+        $factionId = $card["type_arg"];
+        $FACTION = $this->FACTIONS[$factionId];
+
+        $this->notify->player(
+            $currentPlayerId,
+            "chooseFaction",
+            clienttranslate('You choose ${factionLabel} as your Faction'),
+            [
+                "factionLabel" => $FACTION["label"],
+                "card" => $card,
+                "i18n" => ["factionLabel"],
+            ]
+        );
+
+        $this->gamestate->setPlayerNonMultiactive($currentPlayerId, NextPlayer::class);
+    }
+
+    function zombie(int $playerId): void
+    {
+        $hand = $this->factions->getHand($playerId, true);
+        $cardsIds = array_keys($hand);
+        $cardId = $this->getRandomZombieChoice($cardsIds);
+        $this->actChooseFaction($playerId, $cardId);
+    }
+}

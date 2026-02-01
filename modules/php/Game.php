@@ -26,7 +26,7 @@ use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\components\tiles\Tiles;
-use Bga\Games\Pacts\States\PlayerTurn;
+use Bga\Games\Pacts\States\ChooseFaction;
 
 class Game extends \Bga\GameFramework\Table
 {
@@ -125,9 +125,7 @@ class Game extends \Bga\GameFramework\Table
         $Factions = new Factions($this);
         $Factions->setup();
 
-        $this->activeNextPlayer();
-
-        return PlayerTurn::class;
+        return ChooseFaction::class;
     }
 
     public function upgradeTableDb($from_version): void {}
