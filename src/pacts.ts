@@ -8,7 +8,10 @@ import type { ITiles } from "./components/tiles/types";
 import { TimeMarker } from "./components/timeMarker/timeMarker";
 import type { ITimeMarker } from "./components/timeMarker/types";
 import { BgaAnimations, BgaZoom } from "./libs";
+import { NotifCommon } from "./notifications/NotifCommon";
+import { NotifFactions } from "./notifications/NotifFactions";
 import type { PactsGamedatas } from "./pacts.d";
+import { ChooseFaction } from "./states/ChooseFaction";
 
 export class Game {
   public bga: Bga<PactsGamedatas>;
@@ -21,6 +24,7 @@ export class Game {
 
   constructor(bga: Bga<PactsGamedatas>) {
     this.bga = bga;
+    this.registerStates();
   }
 
   public setup(gamedatas: PactsGamedatas) {
@@ -36,7 +40,9 @@ export class Game {
   }
 
   public setupNotifications() {
-    this.bga.notifications.setupPromiseNotifications();
+    this.bga.notifications.setupPromiseNotifications({
+      handlers: [new NotifCommon(this), new NotifFactions(this)],
+    });
   }
 
   private setupTemplate() {
@@ -94,5 +100,34 @@ export class Game {
 
     const _Factions = new Factions(this);
     _Factions.setup();
+  }
+
+  private registerStates(): void {
+    const states = {
+      ChooseFaction: new ChooseFaction(this),
+    };
+
+    for (const stateName in states) {
+      const stateClass = states[stateName];
+      this.bga.states.register(stateName, stateClass);
+    }
+  }
+
+  public bgaFormatText(
+    log: string,
+    args: Record<string, any>,
+  ): { log: string; args: Record<string, any> } {
+    try {
+      const keys = Object.keys(args);
+      keys.forEach((key) => {
+        if (key.includes("Label")) {
+          args[key] = `<span class="pac_logHighlight">${_(args[key])}</span>`;
+        }
+      });
+    } catch (error) {
+      console.error(error);
+    }
+
+    return { log, args };
   }
 }

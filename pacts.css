@@ -53,6 +53,10 @@
   margin: 0;
 }
 
+.pac_logHighlight {
+  font-weight: bold;
+}
+
 :root {
   --matWidth: 1000px;
 }

@@ -29,6 +29,9 @@ class Factions extends Cards {
         const manager = new BgaCards.Manager({
             animationManager: this.game.animations,
             type: "pac_faction",
+            selectableCardStyle: {
+                outlineSize: 0,
+            },
             cardHeight: 278,
             cardWidth: 407.7,
             isCardVisible: (card) => {
@@ -45,6 +48,7 @@ class Factions extends Cards {
         });
         const stocks = {
             hand: new BgaCards.LineStock(manager, document.getElementById("pac_factions"), {
+                gap: "16px",
                 autoPlace: (card) => {
                     return (card.location === "hand" &&
                         card.location_arg === this.bga.players.getCurrentPlayerId());
@@ -235,9 +239,80 @@ class TimeMarker extends Cards {
     }
 }
 
+class NotifCommon {
+    constructor(game) {
+        this.game = game;
+        this.bga = game.bga;
+    }
+}
+
+class NotifFactions extends NotifCommon {
+    constructor(game) {
+        super(game);
+    }
+    async notif_chooseFaction(args) {
+        const { playerId, card } = args;
+        const { hand } = this.game.factions.stocks;
+        const cardToRemove = hand.getCards().find((filteredCard) => {
+            return card.id !== filteredCard.id;
+        });
+        await hand.removeCard(cardToRemove, {
+            slideTo: this.bga.playerPanels.getElement(playerId),
+        });
+    }
+}
+
+class State {
+    constructor(game) {
+        this.game = game;
+        this.bga = game.bga;
+    }
+    onEnteringState(args, isCurrentPlayerActive) { }
+    onPlayerActivationChange(args, isCurrentPlayerActive) { }
+    onLeavingState(args, isCurrentPlayerActive) { }
+}
+
+class ChooseFaction extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        this.onPlayerActivationChange(args, isCurrentPlayerActive);
+    }
+    onPlayerActivationChange(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            this.onPlayerInactivation(args);
+            return;
+        }
+        const { factionHand } = args._private;
+        const { hand } = this.game.factions.stocks;
+        hand.setSelectionMode("single");
+        hand.setSelectableCards(factionHand);
+        hand.onSelectionChange = (selection, card) => {
+            if (selection.length === 0) {
+                document.getElementById("pac_confirmFaction")?.remove();
+                return;
+            }
+            this.bga.statusBar.addActionButton(_("confirm"), () => {
+                this.bga.actions.performAction("actChooseFaction", {
+                    cardId: card.id,
+                });
+            }, { id: "pac_confirmFaction" });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        const { hand } = this.game.factions.stocks;
+        hand.setSelectionMode("none");
+    }
+    onPlayerInactivation(args) {
+        this.onLeavingState(args, false);
+    }
+}
+
 class Game {
     constructor(bga) {
         this.bga = bga;
+        this.registerStates();
     }
     setup(gamedatas) {
         this.gamedatas = gamedatas;
@@ -249,7 +324,9 @@ class Game {
         this.setupNotifications();
     }
     setupNotifications() {
-        this.bga.notifications.setupPromiseNotifications();
+        this.bga.notifications.setupPromiseNotifications({
+            handlers: [new NotifCommon(this), new NotifFactions(this)],
+        });
     }
     setupTemplate() {
         const gameAreaContainer = this.bga.gameArea.getElement();
@@ -298,6 +375,29 @@ class Game {
         _Pacts.setup();
         const _Factions = new Factions(this);
         _Factions.setup();
+    }
+    registerStates() {
+        const states = {
+            ChooseFaction: new ChooseFaction(this),
+        };
+        for (const stateName in states) {
+            const stateClass = states[stateName];
+            this.bga.states.register(stateName, stateClass);
+        }
+    }
+    bgaFormatText(log, args) {
+        try {
+            const keys = Object.keys(args);
+            keys.forEach((key) => {
+                if (key.includes("Label")) {
+                    args[key] = `<span class="pac_logHighlight">${_(args[key])}</span>`;
+                }
+            });
+        }
+        catch (error) {
+            console.error(error);
+        }
+        return { log, args };
     }
 }
 

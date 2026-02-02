@@ -54,6 +54,20 @@ class Game extends \Bga\GameFramework\Table
         $this->faction_cards = $this->bga->deckFactory->createDeck("faction");
 
         $this->timeMarker = $this->bga->counterFactory->createTableCounter("time", 1, 6);
+
+        $this->notify->addDecorator(function (string $message, array $args): array {
+            if (isset($args["playerId"])) {
+                $playerId = (int) $args["playerId"];
+                $args["player_name"] = $this->getPlayerNameById($playerId);
+            }
+
+            if (isset($args["playerId2"])) {
+                $playerId = (int) $args["playerId2"];
+                $args["player_name2"] = $this->getPlayerNameById($playerId);
+            }
+
+            return $args;
+        });
     }
 
     public function getGameProgression(): int

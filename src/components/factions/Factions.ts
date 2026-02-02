@@ -13,6 +13,9 @@ export class Factions extends Cards {
     const manager = new BgaCards.Manager<FactionCard>({
       animationManager: this.game.animations,
       type: "pac_faction",
+      selectableCardStyle: {
+        outlineSize: 0,
+      },
       cardHeight: 278,
       cardWidth: 407.7,
       isCardVisible: (card): boolean => {
@@ -33,6 +36,7 @@ export class Factions extends Cards {
         manager,
         document.getElementById("pac_factions"),
         {
+          gap: "16px",
           autoPlace: (card) => {
             return (
               card.location === "hand" &&

@@ -73,6 +73,7 @@ class ChooseFaction extends GameState
             [
                 "factionLabel" => $FACTION["label"],
                 "card" => $card,
+                "playerId" => $currentPlayerId,
                 "i18n" => ["factionLabel"],
             ]
         );
