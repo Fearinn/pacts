@@ -26,9 +26,9 @@ class Cards
 
     protected function castCard(&$card): void
     {
-        $card["id"] = $card["id"] ? (int) $card["id"] : null;
-        $card["type_arg"] = $card["type_arg"] ? (int) $card["type_arg"] : null;
-        $card["location_arg"] = $card["location_arg"] ? (int) $card["location_arg"] : null;
+        $card["id"] = isset($card["id"]) ? (int) $card["id"] : null;
+        $card["type_arg"] = isset($card["type_arg"]) ? (int) $card["type_arg"] : null;
+        $card["location_arg"] = isset($card["location_arg"]) ? (int) $card["location_arg"] : null;
     }
 
     protected function castCards(array &$cards): array
@@ -61,12 +61,53 @@ class Cards
         return $hand;
     }
 
+    public function getCard(int $cardId): array
+    {
+        $card = $this->deck->getCard($cardId);
+        $this->castCard($card);
+        return $card;
+    }
+
     public function moveCard(int $cardId, string $location, ?int $location_arg = 0): array
     {
         $this->deck->moveCard($cardId, $location, $location_arg);
         $card = $this->deck->getCard($cardId);
         $this->castCard($card);
 
+        return $card;
+    }
+
+    public function getAnyCard(string $location, ?int $location_arg = 0): array
+    {
+        $sql = "SELECT {$this->cardFields} FROM {$this->dbTable} WHERE card_location='{$location}' LIMIT 1";
+        if ($location_arg) {
+            $sql = str_replace("LIMIT 1", " AND card_location_arg={$location_arg} LIMIT 1", $sql);
+        }
+
+        $card = $this->game->getObjectFromDB($sql);
+        $this->castCard($card);
+        return $card;
+    }
+
+    public function getAnyCardId(string $location, ?int $location_arg = 0): int
+    {
+        $sql = "SELECT card_id FROM {$this->dbTable} WHERE card_location='{$location}' LIMIT 1";
+        if ($location_arg) {
+            $sql = str_replace("LIMIT 1", " AND card_location_arg={$location_arg} LIMIT 1", $sql);
+        }
+
+        $cardId = (int) $this->game->getUniqueValueFromDB($sql);
+        return $cardId;
+    }
+
+    public function moveAnyCard(
+        string $from_location,
+        string $to_location,
+        ?int $from_location_arg = 0,
+        ?int $to_location_arg = 0
+    ): array {
+        $cardId = $this->getAnyCardId($from_location, $from_location_arg);
+        $card = $this->moveCard($cardId, $to_location, $to_location_arg);
         return $card;
     }
 }

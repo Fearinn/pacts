@@ -23,13 +23,14 @@ export class ChooseFaction extends State<Args> {
     }
 
     const { factionHand } = args._private;
-    const { hand } = this.game.factions.stocks;
+    const { board } = this.game.factions.stocks;
 
-    hand.setSelectionMode("single");
-    hand.setSelectableCards(factionHand);
-    hand.onSelectionChange = (selection, card) => {
+    board.setSelectionMode("single");
+    board.setSelectableCards(factionHand);
+    board.onSelectionChange = (selection, card) => {
+      document.getElementById("pac_confirmFaction")?.remove();
+
       if (selection.length === 0) {
-        document.getElementById("pac_confirmFaction")?.remove();
         return;
       }
 
@@ -46,8 +47,8 @@ export class ChooseFaction extends State<Args> {
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
-    const { hand } = this.game.factions.stocks;
-    hand.setSelectionMode("none");
+    const { board } = this.game.factions.stocks;
+    board.setSelectionMode("none");
   }
 
   protected onPlayerInactivation(args: Args): void {

@@ -32,16 +32,17 @@ export class Factions extends Cards {
     });
 
     const stocks = {
-      hand: new BgaCards.LineStock(
+      board: new BgaCards.LineStock(
         manager,
         document.getElementById("pac_factions"),
         {
           gap: "16px",
-          autoPlace: (card) => {
-            return (
-              card.location === "hand" &&
-              card.location_arg === this.bga.players.getCurrentPlayerId()
-            );
+          autoPlace: ({ location, location_arg }) => {
+            const autoPlace =
+              (location === "hand" || location === "board") &&
+              location_arg === this.bga.players.getCurrentPlayerId();
+              
+            return autoPlace;
           },
         },
       ),

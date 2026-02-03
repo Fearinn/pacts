@@ -21,7 +21,7 @@ class ChooseFaction extends GameState
     ) {
         parent::__construct(
             $game,
-            id: 10,
+            id: 2,
             type: StateType::MULTIPLE_ACTIVE_PLAYER,
             description: clienttranslate("Your opponent must choose a Faction to keep"),
             descriptionMyTurn: clienttranslate('${you} must choose a Faction to keep'),
@@ -62,7 +62,12 @@ class ChooseFaction extends GameState
             throw new VisibleSystemException('Unexpected error 1. Please open a bug report');
         }
 
-        $card = $this->factions->moveCard($cardId, "board", $currentPlayerId);
+        $cardId2 = array_find($cardsIds, function ($id) use ($cardId) {
+            return $id !== $cardId;
+        });
+        $this->factions->moveCard($cardId2, "box", $currentPlayerId);
+
+        $card = $this->factions->getCard($cardId);
         $factionId = $card["type_arg"];
         $FACTION = $this->FACTIONS[$factionId];
 
@@ -78,7 +83,7 @@ class ChooseFaction extends GameState
             ]
         );
 
-        $this->gamestate->setPlayerNonMultiactive($currentPlayerId, NextPlayer::class);
+        $this->gamestate->setPlayerNonMultiactive($currentPlayerId, RevealFaction::class);
     }
 
     function zombie(int $playerId): void

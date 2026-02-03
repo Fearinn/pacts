@@ -47,11 +47,12 @@ class Factions extends Cards {
             },
         });
         const stocks = {
-            hand: new BgaCards.LineStock(manager, document.getElementById("pac_factions"), {
+            board: new BgaCards.LineStock(manager, document.getElementById("pac_factions"), {
                 gap: "16px",
-                autoPlace: (card) => {
-                    return (card.location === "hand" &&
-                        card.location_arg === this.bga.players.getCurrentPlayerId());
+                autoPlace: ({ location, location_arg }) => {
+                    const autoPlace = (location === "hand" || location === "board") &&
+                        location_arg === this.bga.players.getCurrentPlayerId();
+                    return autoPlace;
                 },
             }),
         };
@@ -252,12 +253,22 @@ class NotifFactions extends NotifCommon {
     }
     async notif_chooseFaction(args) {
         const { playerId, card } = args;
-        const { hand } = this.game.factions.stocks;
-        const cardToRemove = hand.getCards().find((filteredCard) => {
+        const { board } = this.game.factions.stocks;
+        const cardToRemove = board.getCards().find((filteredCard) => {
             return card.id !== filteredCard.id;
         });
-        await hand.removeCard(cardToRemove, {
+        await board.removeCard(cardToRemove, {
             slideTo: this.bga.playerPanels.getElement(playerId),
+        });
+    }
+    async notif_revealFaction(args) {
+        const { playerId, card } = args;
+        if (playerId === this.bga.players.getCurrentPlayerId()) {
+            return;
+        }
+        const { board } = this.game.factions.stocks;
+        await board.addCard(card, {
+            fromElement: this.bga.playerPanels.getElement(playerId),
         });
     }
 }
@@ -285,12 +296,12 @@ class ChooseFaction extends State {
             return;
         }
         const { factionHand } = args._private;
-        const { hand } = this.game.factions.stocks;
-        hand.setSelectionMode("single");
-        hand.setSelectableCards(factionHand);
-        hand.onSelectionChange = (selection, card) => {
+        const { board } = this.game.factions.stocks;
+        board.setSelectionMode("single");
+        board.setSelectableCards(factionHand);
+        board.onSelectionChange = (selection, card) => {
+            document.getElementById("pac_confirmFaction")?.remove();
             if (selection.length === 0) {
-                document.getElementById("pac_confirmFaction")?.remove();
                 return;
             }
             this.bga.statusBar.addActionButton(_("confirm"), () => {
@@ -301,8 +312,8 @@ class ChooseFaction extends State {
         };
     }
     onLeavingState(args, isCurrentPlayerActive) {
-        const { hand } = this.game.factions.stocks;
-        hand.setSelectionMode("none");
+        const { board } = this.game.factions.stocks;
+        board.setSelectionMode("none");
     }
     onPlayerInactivation(args) {
         this.onLeavingState(args, false);
