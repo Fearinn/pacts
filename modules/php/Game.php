@@ -94,6 +94,7 @@ class Game extends \Bga\GameFramework\Table
             "specialDeckCount" => $Pacts->countCardsInLocation("specialDeck"),
             "courtHand" => $Pacts->getHand($currentPlayerId),
             "factionHand" => $Factions->getHand($currentPlayerId),
+            "factionBoard" => $Factions->getCardsInLocation("board"),
         ];
 
         return $gamedatas;

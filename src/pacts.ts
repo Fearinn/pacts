@@ -1,5 +1,6 @@
 import { Manager as AnimationManager } from "../bga-animations";
 import { Factions } from "./components/factions/Factions";
+import { NotifFactions } from "./components/factions/NotifFactions";
 import { IFactions } from "./components/factions/types";
 import { Pacts } from "./components/pacts/Pacts";
 import type { IPacts } from "./components/pacts/types";
@@ -8,8 +9,7 @@ import type { ITiles } from "./components/tiles/types";
 import { TimeMarker } from "./components/timeMarker/timeMarker";
 import type { ITimeMarker } from "./components/timeMarker/types";
 import { BgaAnimations, BgaZoom } from "./libs";
-import { NotifCommon } from "./notifications/NotifCommon";
-import { NotifFactions } from "./notifications/NotifFactions";
+import { NotifCommon } from "./NotifCommon";
 import type { PactsGamedatas } from "./pacts.d";
 import { ChooseFaction } from "./states/ChooseFaction";
 

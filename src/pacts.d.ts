@@ -12,6 +12,7 @@ export interface PactsGamedatas extends Gamedatas<PactsPlayer> {
   specialDeckCount: number;
   courtHand: PactCard[];
   factionHand: FactionCard[];
+  factionBoard: FactionCard[];
 }
 
 interface PactsPlayer extends Player {}

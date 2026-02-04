@@ -39,9 +39,10 @@ export class Factions extends Cards {
           gap: "16px",
           autoPlace: ({ location, location_arg }) => {
             const autoPlace =
-              (location === "hand" || location === "board") &&
-              location_arg === this.bga.players.getCurrentPlayerId();
-              
+              location === "board" ||
+              (location === "hand" &&
+                location_arg === this.bga.players.getCurrentPlayerId());
+
             return autoPlace;
           },
         },
@@ -56,8 +57,8 @@ export class Factions extends Cards {
 
   public setup(): void {
     this.build();
-    const { factionHand } = this.gamedatas;
+    const { factionHand, factionBoard } = this.gamedatas;
     const { manager } = this.game.factions;
-    manager.placeCards(factionHand);
+    manager.placeCards([...factionHand, ...factionBoard]);
   }
 }

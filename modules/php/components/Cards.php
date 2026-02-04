@@ -44,26 +44,10 @@ class Cards
         return $cards;
     }
 
-    public function countCardsInLocation(string $location, ?int $location_arg = null): int
-    {
-        return (int) $this->deck->countCardsInLocation($location, $location_arg);
-    }
-
-    public function getHand(int $playerId, ?bool $includeKeys = false): array
-    {
-        $hand = $this->deck->getPlayerHand($playerId);
-
-        if (!$includeKeys) {
-            $hand = array_values($hand);
-        }
-
-        $this->castCards($hand);
-        return $hand;
-    }
-
     public function getCard(int $cardId): array
     {
-        $card = $this->deck->getCard($cardId);
+        $sql = "SELECT {$this->cardFields} FROM {$this->dbTable} WHERE card_id={$cardId}";
+        $card = $this->game->getObjectFromDB($sql);
         $this->castCard($card);
         return $card;
     }
@@ -109,5 +93,35 @@ class Cards
         $cardId = $this->getAnyCardId($from_location, $from_location_arg);
         $card = $this->moveCard($cardId, $to_location, $to_location_arg);
         return $card;
+    }
+
+    public function getCardsInLocation(
+        string $location,
+        ?int $location_arg = 0,
+        ?bool $includeKeys = false
+    ): array {
+        $sql = "SELECT {$this->cardFields} FROM {$this->dbTable} WHERE card_location='{$location}'";
+        if ($location_arg) {
+            $sql .= " AND card_location_arg={$location_arg}";
+        }
+
+        if ($includeKeys) {
+            $cards = $this->game->getCollectionFromDB($sql);
+        } else {
+            $cards = $this->game->getObjectListFromDB($sql);
+        }
+
+        $this->castCards($cards);
+        return $cards;
+    }
+
+    public function getHand(int $playerId, ?bool $includeKeys = false): array
+    {
+        return $this->getCardsInLocation("hand", $playerId, $includeKeys);
+    }
+
+    public function countCardsInLocation(string $location, ?int $location_arg = 0): int
+    {
+        return (int) $this->deck->countCardsInLocation($location, $location_arg);
     }
 }

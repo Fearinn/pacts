@@ -1,4 +1,4 @@
-import { Game } from "../pacts";
+import { Game } from "./pacts";
 
 export class NotifCommon {
   protected readonly game: Game;

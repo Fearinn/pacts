@@ -33,6 +33,7 @@ class RevealFaction extends GameState
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
             $card = $this->factions->moveAnyCard("hand", "board", $playerId, $playerId);
+
             $factionId = (int) $card["type_arg"];
             $FACTION = (array) $this->FACTIONS[$factionId];
 

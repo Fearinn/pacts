@@ -50,8 +50,9 @@ class Factions extends Cards {
             board: new BgaCards.LineStock(manager, document.getElementById("pac_factions"), {
                 gap: "16px",
                 autoPlace: ({ location, location_arg }) => {
-                    const autoPlace = (location === "hand" || location === "board") &&
-                        location_arg === this.bga.players.getCurrentPlayerId();
+                    const autoPlace = location === "board" ||
+                        (location === "hand" &&
+                            location_arg === this.bga.players.getCurrentPlayerId());
                     return autoPlace;
                 },
             }),
@@ -63,9 +64,42 @@ class Factions extends Cards {
     }
     setup() {
         this.build();
-        const { factionHand } = this.gamedatas;
+        const { factionHand, factionBoard } = this.gamedatas;
         const { manager } = this.game.factions;
-        manager.placeCards(factionHand);
+        manager.placeCards([...factionHand, ...factionBoard]);
+    }
+}
+
+class NotifCommon {
+    constructor(game) {
+        this.game = game;
+        this.bga = game.bga;
+    }
+}
+
+class NotifFactions extends NotifCommon {
+    constructor(game) {
+        super(game);
+    }
+    async notif_chooseFaction(args) {
+        const { playerId, card } = args;
+        const { board } = this.game.factions.stocks;
+        const cardToRemove = board.getCards().find((filteredCard) => {
+            return card.id !== filteredCard.id;
+        });
+        await board.removeCard(cardToRemove, {
+            slideTo: this.bga.playerPanels.getElement(playerId),
+        });
+    }
+    async notif_revealFaction(args) {
+        const { playerId, card } = args;
+        if (playerId === this.bga.players.getCurrentPlayerId()) {
+            return;
+        }
+        const { board } = this.game.factions.stocks;
+        await board.addCard(card, {
+            fromElement: this.bga.playerPanels.getElement(playerId),
+        });
     }
 }
 
@@ -237,39 +271,6 @@ class TimeMarker extends Cards {
         const { manager } = this.game.timeMarker;
         const { time } = this.gamedatas;
         manager.placeCard({ id: 1, location_arg: time });
-    }
-}
-
-class NotifCommon {
-    constructor(game) {
-        this.game = game;
-        this.bga = game.bga;
-    }
-}
-
-class NotifFactions extends NotifCommon {
-    constructor(game) {
-        super(game);
-    }
-    async notif_chooseFaction(args) {
-        const { playerId, card } = args;
-        const { board } = this.game.factions.stocks;
-        const cardToRemove = board.getCards().find((filteredCard) => {
-            return card.id !== filteredCard.id;
-        });
-        await board.removeCard(cardToRemove, {
-            slideTo: this.bga.playerPanels.getElement(playerId),
-        });
-    }
-    async notif_revealFaction(args) {
-        const { playerId, card } = args;
-        if (playerId === this.bga.players.getCurrentPlayerId()) {
-            return;
-        }
-        const { board } = this.game.factions.stocks;
-        await board.addCard(card, {
-            fromElement: this.bga.playerPanels.getElement(playerId),
-        });
     }
 }
 

@@ -1,6 +1,7 @@
-import { FactionCard } from "../components/factions/types";
-import { Game } from "../pacts";
-import { NotifCommon } from "./NotifCommon";
+import { Game } from "../../pacts";
+import { NotifCommon } from "../../NotifCommon";
+import { FactionCard } from "./types";
+
 
 export class NotifFactions extends NotifCommon {
   constructor(game: Game) {
