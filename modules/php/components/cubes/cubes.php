@@ -28,6 +28,12 @@ class Cubes extends Cards
                 "nbr" => 34
             ]];
             $this->deck->createCards($cubeCards, "hand", $playerId);
+
+            foreach ([2, 6] as $regionId) {
+                $sql = "UPDATE {$this->dbTable} SET card_location='board', card_location_arg={$regionId}
+                WHERE card_location='hand' AND card_type_arg={$playerId} LIMIT 3";
+                $this->game->DbQuery($sql);
+            }
         }
     }
 }

@@ -21,6 +21,54 @@ function formatCard(card) {
     });
 }
 
+class Cubes extends Cards {
+    constructor(game) {
+        super(game);
+    }
+    build() {
+        const manager = new BgaCards.Manager({
+            animationManager: this.game.animations,
+            type: "pac_cube",
+            cardHeight: 30,
+            cardWidth: 30,
+            isCardVisible: (card) => {
+                return true;
+            },
+            setupDiv: ({ type: color }, element) => {
+                element.classList.add("pac_card");
+                element.style.backgroundColor = `#${color}`;
+            },
+        });
+        const board = {};
+        const players = this.gamedatas.players;
+        this.game.keysToNumber(players).forEach((playerId) => {
+            board[playerId] = {};
+            [1, 2, 3, 4, 5, 6].forEach((regionId) => {
+                board[playerId][regionId] = new BgaCards.ManualPositionStock(manager, document.getElementById(`pac_cubeSlot-${regionId}-${playerId}`), {
+                    autoPlace: ({ type_arg, location, location_arg }) => {
+                        return (location === "board" &&
+                            type_arg === playerId &&
+                            location_arg === regionId);
+                    },
+                }, (element, cards, lastCard, stock) => { });
+            });
+        });
+        const stocks = {
+            board,
+        };
+        this.game.cubes = {
+            manager,
+            stocks,
+        };
+    }
+    setup() {
+        this.build();
+        const { cubeBoard } = this.gamedatas;
+        const { manager } = this.game.cubes;
+        manager.placeCards(cubeBoard);
+    }
+}
+
 class Factions extends Cards {
     constructor(game) {
         super(game);
@@ -168,8 +216,8 @@ class Pacts extends Cards {
             manager,
             stocks,
         };
-        this.bga.gameui.addTooltip("pac_regularDeck", _("regular Pacts"), "");
-        this.bga.gameui.addTooltip("pac_specialDeck", _("special Pacts"), "");
+        this.bga.gameui.addTooltip("pac_regularDeck", _("regular Pact cards"), "");
+        this.bga.gameui.addTooltip("pac_specialDeck", _("special Pact cards"), "");
     }
     setup() {
         this.build();
@@ -366,10 +414,20 @@ class Game {
           <div id="pac_mat" class="pac_mat">
             <div id="pac_regions" class="pac_regions"></div>
             <div id="pac_tiles" class="pac_tiles"></div>
+            <div id="pac_cubes" class="pac_cubes"></div>
             <div id="pac_timeTrack" class="pac_timeTrack"></div>
           </div>
         </div>
       </div>`);
+        const { players } = this.gamedatas;
+        this.keysToNumber(players).forEach((playerId) => {
+            [1, 2, 3, 4, 5, 6].forEach((regionId) => {
+                document.getElementById("pac_cubes").insertAdjacentHTML("beforeend", `<div id="pac_cubeWrapper-${regionId}-${regionId} class="pac_cubeWrapper">
+            <div id="pac_cubeCounter-${regionId}-${playerId}" class="pac_cubeCounter" data-region="${regionId}"></div>
+            <div id="pac_cubeSlot-${regionId}-${playerId}" class="pac_cubeSlot" data-region="${regionId}"></div>
+          </div>`);
+            });
+        });
         const gameArea = document.getElementById("pac_gameArea");
         new BgaZoom.ZoomManager({
             element: gameArea,
@@ -387,6 +445,8 @@ class Game {
         _Pacts.setup();
         const _Factions = new Factions(this);
         _Factions.setup();
+        const _Cubes = new Cubes(this);
+        _Cubes.setup();
     }
     registerStates() {
         const states = {
@@ -396,6 +456,11 @@ class Game {
             const stateClass = states[stateName];
             this.bga.states.register(stateName, stateClass);
         }
+    }
+    keysToNumber(object) {
+        return Object.keys(object).map((key) => {
+            return Number(key);
+        });
     }
     bgaFormatText(log, args) {
         try {

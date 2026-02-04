@@ -1,4 +1,4 @@
-import type { Deck, LineStock, Manager } from "../../../bga-cards";
+import type { LineStock, Manager } from "../../../bga-cards";
 import type { Card } from "../Cards";
 
 export interface IFactions {

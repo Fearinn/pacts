@@ -86,8 +86,8 @@ export class Pacts extends Cards {
       stocks,
     };
 
-    this.bga.gameui.addTooltip("pac_regularDeck", _("regular Pacts"), "");
-    this.bga.gameui.addTooltip("pac_specialDeck", _("special Pacts"), "");
+    this.bga.gameui.addTooltip("pac_regularDeck", _("regular Pact cards"), "");
+    this.bga.gameui.addTooltip("pac_specialDeck", _("special Pact cards"), "");
   }
 
   public setup(): void {

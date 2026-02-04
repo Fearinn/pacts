@@ -1,4 +1,6 @@
 import { Manager as AnimationManager } from "../bga-animations";
+import { Cubes } from "./components/cubes/Cubes";
+import { ICubes } from "./components/cubes/types";
 import { Factions } from "./components/factions/Factions";
 import { NotifFactions } from "./components/factions/NotifFactions";
 import { IFactions } from "./components/factions/types";
@@ -21,6 +23,7 @@ export class Game {
   public timeMarker: ITimeMarker;
   public pacts: IPacts;
   public factions: IFactions;
+  public cubes: ICubes;
 
   constructor(bga: Bga<PactsGamedatas>) {
     this.bga = bga;
@@ -72,11 +75,25 @@ export class Game {
           <div id="pac_mat" class="pac_mat">
             <div id="pac_regions" class="pac_regions"></div>
             <div id="pac_tiles" class="pac_tiles"></div>
+            <div id="pac_cubes" class="pac_cubes"></div>
             <div id="pac_timeTrack" class="pac_timeTrack"></div>
           </div>
         </div>
       </div>`,
     );
+
+    const { players } = this.gamedatas;
+    this.keysToNumber(players).forEach((playerId) => {
+      [1, 2, 3, 4, 5, 6].forEach((regionId) => {
+        document.getElementById("pac_cubes").insertAdjacentHTML(
+          "beforeend",
+          `<div id="pac_cubeWrapper-${regionId}-${regionId} class="pac_cubeWrapper">
+            <div id="pac_cubeCounter-${regionId}-${playerId}" class="pac_cubeCounter" data-region="${regionId}"></div>
+            <div id="pac_cubeSlot-${regionId}-${playerId}" class="pac_cubeSlot" data-region="${regionId}"></div>
+          </div>`,
+        );
+      });
+    });
 
     const gameArea = document.getElementById("pac_gameArea");
 
@@ -100,6 +117,9 @@ export class Game {
 
     const _Factions = new Factions(this);
     _Factions.setup();
+
+    const _Cubes = new Cubes(this);
+    _Cubes.setup();
   }
 
   private registerStates(): void {
@@ -111,6 +131,12 @@ export class Game {
       const stateClass = states[stateName];
       this.bga.states.register(stateName, stateClass);
     }
+  }
+
+  public keysToNumber(object: Record<string, any>): number[] {
+    return Object.keys(object).map((key) => {
+      return Number(key);
+    });
   }
 
   public bgaFormatText(

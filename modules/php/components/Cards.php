@@ -120,6 +120,11 @@ class Cards
         return $this->getCardsInLocation("hand", $playerId, $includeKeys);
     }
 
+    public function getBoard(?bool $includeKeys = false): array
+    {
+        return $this->getCardsInLocation("board", 0, $includeKeys);
+    }
+
     public function countCardsInLocation(string $location, ?int $location_arg = 0): int
     {
         return (int) $this->deck->countCardsInLocation($location, $location_arg);

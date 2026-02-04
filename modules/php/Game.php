@@ -82,6 +82,7 @@ class Game extends \Bga\GameFramework\Table
         $Tiles = new Tiles($this);
         $Pacts = new Pacts($this);
         $Factions = new Factions($this);
+        $Cubes = new Cubes($this);
 
         $gamedatas = [
             "players" => $this->getCollectionFromDb(
@@ -94,7 +95,8 @@ class Game extends \Bga\GameFramework\Table
             "specialDeckCount" => $Pacts->countCardsInLocation("specialDeck"),
             "courtHand" => $Pacts->getHand($currentPlayerId),
             "factionHand" => $Factions->getHand($currentPlayerId),
-            "factionBoard" => $Factions->getCardsInLocation("board"),
+            "factionBoard" => $Factions->getBoard(),
+            "cubeBoard" => $Cubes->getBoard(),
         ];
 
         return $gamedatas;
