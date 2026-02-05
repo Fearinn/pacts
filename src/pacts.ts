@@ -73,10 +73,10 @@ export class Game {
             <div id="pac_discard" class="pac_discard"></div> 
           </div>
           <div id="pac_mat" class="pac_mat">
+            <div id="pac_timeTrack" class="pac_timeTrack"></div>
             <div id="pac_regions" class="pac_regions"></div>
             <div id="pac_tiles" class="pac_tiles"></div>
             <div id="pac_cubes" class="pac_cubes"></div>
-            <div id="pac_timeTrack" class="pac_timeTrack"></div>
           </div>
         </div>
       </div>`,
@@ -87,7 +87,7 @@ export class Game {
       [1, 2, 3, 4, 5, 6].forEach((regionId) => {
         document.getElementById("pac_cubes").insertAdjacentHTML(
           "beforeend",
-          `<div id="pac_cubeWrapper-${regionId}-${regionId} class="pac_cubeWrapper">
+          `<div id="pac_cubeWrapper-${regionId}-${regionId}" class="pac_cubeWrapper" data-region="${regionId}">
             <div id="pac_cubeCounter-${regionId}-${playerId}" class="pac_cubeCounter" data-region="${regionId}"></div>
             <div id="pac_cubeSlot-${regionId}-${playerId}" class="pac_cubeSlot" data-region="${regionId}"></div>
           </div>`,

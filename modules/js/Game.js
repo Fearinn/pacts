@@ -36,7 +36,8 @@ class Cubes extends Cards {
             },
             setupDiv: ({ type: color }, element) => {
                 element.classList.add("pac_card");
-                element.style.backgroundColor = `#${color}`;
+                const court = color === "ffffff" ? "seelie" : "unseelie";
+                element.style.backgroundImage = `url(${g_gamethemeurl}img/cubes/${court}Cube.svg)`;
             },
         });
         const board = {};
@@ -50,7 +51,18 @@ class Cubes extends Cards {
                             type_arg === playerId &&
                             location_arg === regionId);
                     },
-                }, (element, cards, lastCard, stock) => { });
+                }, (container, cards, lastCard, stock) => {
+                    const cardElement = stock.getCardElement(lastCard);
+                    if (!cardElement) {
+                        return;
+                    }
+                    const containerRect = container.getBoundingClientRect();
+                    const cardRect = cardElement.getBoundingClientRect();
+                    const maxTop = 100 * (1 - cardRect.height / containerRect.height);
+                    const maxLeft = 100 * (1 - cardRect.width / containerRect.width);
+                    cardElement.style.left = `${Math.random() * maxLeft}%`;
+                    cardElement.style.top = `${Math.random() * maxTop}%`;
+                });
             });
         });
         const stocks = {
@@ -412,17 +424,17 @@ class Game {
             <div id="pac_discard" class="pac_discard"></div> 
           </div>
           <div id="pac_mat" class="pac_mat">
+            <div id="pac_timeTrack" class="pac_timeTrack"></div>
             <div id="pac_regions" class="pac_regions"></div>
             <div id="pac_tiles" class="pac_tiles"></div>
             <div id="pac_cubes" class="pac_cubes"></div>
-            <div id="pac_timeTrack" class="pac_timeTrack"></div>
           </div>
         </div>
       </div>`);
         const { players } = this.gamedatas;
         this.keysToNumber(players).forEach((playerId) => {
             [1, 2, 3, 4, 5, 6].forEach((regionId) => {
-                document.getElementById("pac_cubes").insertAdjacentHTML("beforeend", `<div id="pac_cubeWrapper-${regionId}-${regionId} class="pac_cubeWrapper">
+                document.getElementById("pac_cubes").insertAdjacentHTML("beforeend", `<div id="pac_cubeWrapper-${regionId}-${regionId}" class="pac_cubeWrapper" data-region="${regionId}">
             <div id="pac_cubeCounter-${regionId}-${playerId}" class="pac_cubeCounter" data-region="${regionId}"></div>
             <div id="pac_cubeSlot-${regionId}-${playerId}" class="pac_cubeSlot" data-region="${regionId}"></div>
           </div>`);

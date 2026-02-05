@@ -19,3 +19,4 @@ yarn.lock
 # Images
 *.png
 *.jpg
+*.svg

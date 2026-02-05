@@ -1,5 +1,4 @@
 import { BgaCards } from "../../libs";
-import type { PactsPlayer } from "../../pacts.d";
 import { Game } from "../../pacts";
 import { Cards } from "../Cards";
 import { CubeCard } from "./types";
@@ -20,7 +19,8 @@ export class Cubes extends Cards {
       },
       setupDiv: ({ type: color }, element): void => {
         element.classList.add("pac_card");
-        element.style.backgroundColor = `#${color}`;
+        const court = color === "ffffff" ? "seelie" : "unseelie";
+        element.style.backgroundImage = `url(${g_gamethemeurl}img/cubes/${court}Cube.svg)`;
       },
     });
 
@@ -42,7 +42,23 @@ export class Cubes extends Cards {
               );
             },
           },
-          (element, cards, lastCard, stock): void => {},
+          (container, cards, lastCard, stock): void => {
+            const cardElement = stock.getCardElement(lastCard);
+
+            if (!cardElement) {
+              return;
+            }
+
+            const containerRect = container.getBoundingClientRect();
+
+            const cardRect = cardElement.getBoundingClientRect();
+
+            const maxTop = 100 * (1 - cardRect.height / containerRect.height);
+            const maxLeft = 100 * (1 - cardRect.width / containerRect.width);
+
+            cardElement.style.left = `${Math.random() * maxLeft}%`;
+            cardElement.style.top = `${Math.random() * maxTop}%`;
+          },
         );
       });
     });

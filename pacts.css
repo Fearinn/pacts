@@ -190,7 +190,27 @@
 }
 
 .pac_cubes {
-  position: absolute !important;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+}
+
+.pac_cubeWrapper {
+  position: absolute;
+}
+.pac_cubeWrapper[data-region="2"][data-court=seelie] {
+  top: 25%;
+  left: 55%;
+  height: 5%;
+  width: 5%;
+}
+
+.pac_cubeSlot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
 }
 
 .pac_card {
