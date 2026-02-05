@@ -84,12 +84,16 @@ export class Game {
 
     const { players } = this.gamedatas;
     this.keysToNumber(players).forEach((playerId) => {
+      const { court } = players[playerId];
       [1, 2, 3, 4, 5, 6].forEach((regionId) => {
         document.getElementById("pac_cubes").insertAdjacentHTML(
           "beforeend",
-          `<div id="pac_cubeWrapper-${regionId}-${regionId}" class="pac_cubeWrapper" data-region="${regionId}">
-            <div id="pac_cubeCounter-${regionId}-${playerId}" class="pac_cubeCounter" data-region="${regionId}"></div>
-            <div id="pac_cubeSlot-${regionId}-${playerId}" class="pac_cubeSlot" data-region="${regionId}"></div>
+          `<div id="pac_cubeWrapper-${regionId}-${court}" class="pac_cubeWrapper"
+           data-region="${regionId}" data-court="${court}">
+            <div id="pac_cubeCounter-${regionId}-${court}" class="pac_cubeCounter" 
+            data-region="${regionId}" data-court="${court}"></div>
+            <div id="pac_cubeSlot-${regionId}-${court}" class="pac_cubeSlot"
+            data-region="${regionId}" data-court="${court}"></div>
           </div>`,
         );
       });

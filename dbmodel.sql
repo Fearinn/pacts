@@ -45,3 +45,5 @@ CREATE TABLE IF NOT EXISTS `faction` (
     `card_location_arg` int(11) NOT NULL,
     PRIMARY KEY (`card_id`)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8 AUTO_INCREMENT = 1;
+ALTER TABLE `player`
+ADD `court` VARCHAR(8) NOT NULL;

@@ -6,13 +6,20 @@
 
 .pac_cubeWrapper {
   position: absolute;
+  min-width: 35px;
 
   &[data-region="2"] {
+    height: 15%;
+    width: 4%;
+
     &[data-court="seelie"] {
-      top: 25%;
-      left: 55%;
-      height: 5%;
-      width: 5%;
+      top: 34%;
+      left: 50%;
+    }
+
+    &[data-court="unseelie"] {
+      top: 33%;
+      left: 61%;
     }
   }
 }

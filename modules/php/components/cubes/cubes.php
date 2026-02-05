@@ -23,7 +23,7 @@ class Cubes extends Cards
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
             $cubeCards = [[
-                "type" => $player["player_color"],
+                "type" => $this->game->getCourt($playerId),
                 "type_arg" => $playerId,
                 "nbr" => 34
             ]];

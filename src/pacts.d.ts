@@ -17,4 +17,6 @@ export interface PactsGamedatas extends Gamedatas<PactsPlayer> {
   cubeBoard: CubeCard[];
 }
 
-interface PactsPlayer extends Player {}
+interface PactsPlayer extends Player {
+  court: "seelie" | "unseelie";
+}

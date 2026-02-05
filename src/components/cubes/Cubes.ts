@@ -1,3 +1,4 @@
+import { ManualPositionStock } from "../../../bga-cards";
 import { BgaCards } from "../../libs";
 import { Game } from "../../pacts";
 import { Cards } from "../Cards";
@@ -17,10 +18,9 @@ export class Cubes extends Cards {
       isCardVisible: (card): boolean => {
         return true;
       },
-      setupDiv: ({ type: color }, element): void => {
+      setupDiv: ({ type: court }, element): void => {
         element.classList.add("pac_card");
-        const court = color === "ffffff" ? "seelie" : "unseelie";
-        element.style.backgroundImage = `url(${g_gamethemeurl}img/cubes/${court}Cube.svg)`;
+        element.style.backgroundImage = `url(${g_gamethemeurl}img/cubes/seelieCube.svg)`;
       },
     });
 
@@ -28,11 +28,12 @@ export class Cubes extends Cards {
 
     const players = this.gamedatas.players;
     this.game.keysToNumber(players).forEach((playerId) => {
+      const { court } = players[playerId];
       board[playerId] = {};
       [1, 2, 3, 4, 5, 6].forEach((regionId) => {
         board[playerId][regionId] = new BgaCards.ManualPositionStock(
           manager,
-          document.getElementById(`pac_cubeSlot-${regionId}-${playerId}`),
+          document.getElementById(`pac_cubeSlot-${regionId}-${court}`),
           {
             autoPlace: ({ type_arg, location, location_arg }) => {
               return (
@@ -42,23 +43,7 @@ export class Cubes extends Cards {
               );
             },
           },
-          (container, cards, lastCard, stock): void => {
-            const cardElement = stock.getCardElement(lastCard);
-
-            if (!cardElement) {
-              return;
-            }
-
-            const containerRect = container.getBoundingClientRect();
-
-            const cardRect = cardElement.getBoundingClientRect();
-
-            const maxTop = 100 * (1 - cardRect.height / containerRect.height);
-            const maxLeft = 100 * (1 - cardRect.width / containerRect.width);
-
-            cardElement.style.left = `${Math.random() * maxLeft}%`;
-            cardElement.style.top = `${Math.random() * maxTop}%`;
-          },
+          (container, cards, lastCard, stock): void => {},
         );
       });
     });

@@ -10,5 +10,5 @@ export interface ICubes {
 
 export interface CubeCard extends Card {
   location: "hand" | "board";
-  type: "ffffff" | "000000";
+  type: "seelie" | "unseelie";
 }

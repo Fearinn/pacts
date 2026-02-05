@@ -34,35 +34,24 @@ class Cubes extends Cards {
             isCardVisible: (card) => {
                 return true;
             },
-            setupDiv: ({ type: color }, element) => {
+            setupDiv: ({ type: court }, element) => {
                 element.classList.add("pac_card");
-                const court = color === "ffffff" ? "seelie" : "unseelie";
-                element.style.backgroundImage = `url(${g_gamethemeurl}img/cubes/${court}Cube.svg)`;
+                element.style.backgroundImage = `url(${g_gamethemeurl}img/cubes/seelieCube.svg)`;
             },
         });
         const board = {};
         const players = this.gamedatas.players;
         this.game.keysToNumber(players).forEach((playerId) => {
+            const { court } = players[playerId];
             board[playerId] = {};
             [1, 2, 3, 4, 5, 6].forEach((regionId) => {
-                board[playerId][regionId] = new BgaCards.ManualPositionStock(manager, document.getElementById(`pac_cubeSlot-${regionId}-${playerId}`), {
+                board[playerId][regionId] = new BgaCards.ManualPositionStock(manager, document.getElementById(`pac_cubeSlot-${regionId}-${court}`), {
                     autoPlace: ({ type_arg, location, location_arg }) => {
                         return (location === "board" &&
                             type_arg === playerId &&
                             location_arg === regionId);
                     },
-                }, (container, cards, lastCard, stock) => {
-                    const cardElement = stock.getCardElement(lastCard);
-                    if (!cardElement) {
-                        return;
-                    }
-                    const containerRect = container.getBoundingClientRect();
-                    const cardRect = cardElement.getBoundingClientRect();
-                    const maxTop = 100 * (1 - cardRect.height / containerRect.height);
-                    const maxLeft = 100 * (1 - cardRect.width / containerRect.width);
-                    cardElement.style.left = `${Math.random() * maxLeft}%`;
-                    cardElement.style.top = `${Math.random() * maxTop}%`;
-                });
+                }, (container, cards, lastCard, stock) => { });
             });
         });
         const stocks = {
@@ -433,10 +422,14 @@ class Game {
       </div>`);
         const { players } = this.gamedatas;
         this.keysToNumber(players).forEach((playerId) => {
+            const { court } = players[playerId];
             [1, 2, 3, 4, 5, 6].forEach((regionId) => {
-                document.getElementById("pac_cubes").insertAdjacentHTML("beforeend", `<div id="pac_cubeWrapper-${regionId}-${regionId}" class="pac_cubeWrapper" data-region="${regionId}">
-            <div id="pac_cubeCounter-${regionId}-${playerId}" class="pac_cubeCounter" data-region="${regionId}"></div>
-            <div id="pac_cubeSlot-${regionId}-${playerId}" class="pac_cubeSlot" data-region="${regionId}"></div>
+                document.getElementById("pac_cubes").insertAdjacentHTML("beforeend", `<div id="pac_cubeWrapper-${regionId}-${court}" class="pac_cubeWrapper"
+           data-region="${regionId}" data-court="${court}">
+            <div id="pac_cubeCounter-${regionId}-${court}" class="pac_cubeCounter" 
+            data-region="${regionId}" data-court="${court}"></div>
+            <div id="pac_cubeSlot-${regionId}-${court}" class="pac_cubeSlot"
+            data-region="${regionId}" data-court="${court}"></div>
           </div>`);
             });
         });

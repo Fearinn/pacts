@@ -86,7 +86,7 @@ class Game extends \Bga\GameFramework\Table
 
         $gamedatas = [
             "players" => $this->getCollectionFromDb(
-                "SELECT `player_id` `id`, `player_score` `score` FROM `player`"
+                "SELECT `player_id` `id`, `player_score` `score`, `court` FROM `player`"
             ),
             "TILES" => $this->TILES,
             "tileCards" => $Tiles->getPublic(),
@@ -108,19 +108,23 @@ class Game extends \Bga\GameFramework\Table
         $gameinfos = $this->getGameinfos();
         $default_colors = $gameinfos['player_colors'];
 
+        $courts = ["seelie", "unseelie"];
+        shuffle($courts);
+
         foreach ($players as $player_id => $player) {
-            $query_values[] = vsprintf("('%s', '%s', '%s', '%s', '%s')", [
+            $query_values[] = vsprintf("('%s', '%s', '%s', '%s', '%s', '%s')", [
                 $player_id,
                 array_shift($default_colors),
                 $player["player_canal"],
                 addslashes($player["player_name"]),
                 addslashes($player["player_avatar"]),
+                array_shift($courts),
             ]);
         }
 
         static::DbQuery(
             sprintf(
-                "INSERT INTO player (player_id, player_color, player_canal, player_name, player_avatar) VALUES %s",
+                "INSERT INTO player (player_id, player_color, player_canal, player_name, player_avatar, court) VALUES %s",
                 implode(",", $query_values)
             )
         );
@@ -147,11 +151,15 @@ class Game extends \Bga\GameFramework\Table
 
     public function upgradeTableDb($from_version): void {}
 
+    public function getCourt(int $playerId): string
+    {
+        return $this->getUniqueValueFromDB("SELECT court FROM player WHERE player_id={$playerId}");
+    }
+
     public function debug_goToState(int $state = 3)
     {
         $this->gamestate->jumpToState($state);
     }
-
 
     public function debug_playOneMove()
     {
