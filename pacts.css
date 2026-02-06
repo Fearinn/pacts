@@ -189,18 +189,17 @@
   box-shadow: 0 0 4px black;
 }
 
-:root {
-  --cubeWidth: 30px;
+.pac_cubeWrapper[data-region="1"][data-court=seelie] {
+  top: 30%;
+  left: 30%;
+  height: 8%;
+  width: 8%;
 }
-
-.pac_cubes {
-  position: absolute;
-  height: 100%;
-  width: 100%;
-}
-
-.pac_cubeWrapper {
-  position: absolute;
+.pac_cubeWrapper[data-region="1"][data-court=unseelie] {
+  top: 30%;
+  left: 41%;
+  height: 10%;
+  width: 6%;
 }
 .pac_cubeWrapper[data-region="2"][data-court=seelie] {
   top: 22%;
@@ -213,6 +212,68 @@
   left: 54%;
   height: 5%;
   width: 11%;
+}
+.pac_cubeWrapper[data-region="3"][data-court=seelie] {
+  top: 15%;
+  left: 53%;
+  height: 5%;
+  width: 10%;
+}
+.pac_cubeWrapper[data-region="3"][data-court=unseelie] {
+  top: 15%;
+  left: 64%;
+  height: 5%;
+  width: 10%;
+}
+.pac_cubeWrapper[data-region="4"][data-court=seelie] {
+  top: 40%;
+  left: 73%;
+  height: 10%;
+  width: 5%;
+}
+.pac_cubeWrapper[data-region="4"][data-court=unseelie] {
+  top: 50%;
+  left: 73%;
+  height: 10%;
+  width: 5%;
+}
+.pac_cubeWrapper[data-region="5"][data-court=seelie] {
+  top: 65%;
+  left: 31%;
+  height: 10%;
+  width: 6%;
+}
+.pac_cubeWrapper[data-region="5"][data-court=unseelie] {
+  top: 65%;
+  left: 48%;
+  height: 6%;
+  width: 6%;
+}
+.pac_cubeWrapper[data-region="6"][data-court=seelie] {
+  top: 60%;
+  left: 55%;
+  height: 10%;
+  width: 5%;
+}
+.pac_cubeWrapper[data-region="6"][data-court=unseelie] {
+  top: 60%;
+  left: 70%;
+  height: 10%;
+  width: 5%;
+}
+
+:root {
+  --cubeWidth: 30px;
+}
+
+.pac_cubes {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+}
+
+.pac_cubeWrapper {
+  position: absolute;
 }
 
 .pac_cubeSlot {

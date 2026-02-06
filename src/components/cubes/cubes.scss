@@ -1,3 +1,5 @@
+@use "./regions";
+
 :root {
   --cubeWidth: 30px;
 }
@@ -10,22 +12,6 @@
 
 .pac_cubeWrapper {
   position: absolute;
-
-  &[data-region="2"] {
-    &[data-court="seelie"] {
-      top: 22%;
-      left: 59%;
-      height: 5%;
-      width: 9%;
-    }
-
-    &[data-court="unseelie"] {
-      top: 28%;
-      left: 54%;
-      height: 5%;
-      width: 11%;
-    }
-  }
 }
 
 .pac_cubeSlot {
