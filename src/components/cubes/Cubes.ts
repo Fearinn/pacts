@@ -1,8 +1,7 @@
-import { ManualPositionStock } from "../../../bga-cards";
 import { BgaCards } from "../../libs";
-import { Game } from "../../pacts";
+import type { Game } from "../../pacts";
 import { Cards } from "../Cards";
-import { CubeCard } from "./types";
+import type { CubeCard } from "./types";
 
 export class Cubes extends Cards {
   constructor(game: Game) {
@@ -43,7 +42,32 @@ export class Cubes extends Cards {
               );
             },
           },
-          (container, cards, lastCard, stock): void => {},
+          (container, cards, lastCard, stock) => {
+            container.style.position = "relative";
+
+            const rect = container.getBoundingClientRect();
+            const safeW = rect.width - 30;
+            const safeH = rect.height - 30;
+
+            const centerX = rect.width / 2 - 15;
+            const centerY = rect.height / 2 - 15;
+
+            let x = centerX;
+            let y = centerY;
+            let zIndex = 1;
+
+            cards.forEach((card) => {
+              const cardElement = stock.getCardElement(card);
+
+              x = (x + 3) % safeW;
+              y = (y + 3) % safeH;
+
+              cardElement.style.left = `${Math.max(0, x)}px`;
+              cardElement.style.top = `${Math.max(0, y)}px`;
+              cardElement.style.position = "absolute";
+              cardElement.style.zIndex = `${zIndex++}`;
+            });
+          },
         );
       });
     });

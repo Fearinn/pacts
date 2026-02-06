@@ -51,7 +51,26 @@ class Cubes extends Cards {
                             type_arg === playerId &&
                             location_arg === regionId);
                     },
-                }, (container, cards, lastCard, stock) => { });
+                }, (container, cards, lastCard, stock) => {
+                    container.style.position = "relative";
+                    const rect = container.getBoundingClientRect();
+                    const safeW = rect.width - 30;
+                    const safeH = rect.height - 30;
+                    const centerX = rect.width / 2 - 15;
+                    const centerY = rect.height / 2 - 15;
+                    let x = centerX;
+                    let y = centerY;
+                    let zIndex = 1;
+                    cards.forEach((card) => {
+                        const cardElement = stock.getCardElement(card);
+                        x = (x + 3) % safeW;
+                        y = (y + 3) % safeH;
+                        cardElement.style.left = `${Math.max(0, x)}px`;
+                        cardElement.style.top = `${Math.max(0, y)}px`;
+                        cardElement.style.position = "absolute";
+                        cardElement.style.zIndex = `${zIndex++}`;
+                    });
+                });
             });
         });
         const stocks = {

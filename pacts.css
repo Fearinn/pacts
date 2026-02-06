@@ -189,6 +189,10 @@
   box-shadow: 0 0 4px black;
 }
 
+:root {
+  --cubeWidth: 30px;
+}
+
 .pac_cubes {
   position: absolute;
   height: 100%;
@@ -197,19 +201,18 @@
 
 .pac_cubeWrapper {
   position: absolute;
-  min-width: 35px;
-}
-.pac_cubeWrapper[data-region="2"] {
-  height: 15%;
-  width: 4%;
 }
 .pac_cubeWrapper[data-region="2"][data-court=seelie] {
-  top: 34%;
-  left: 50%;
+  top: 22%;
+  left: 59%;
+  height: 5%;
+  width: 9%;
 }
 .pac_cubeWrapper[data-region="2"][data-court=unseelie] {
-  top: 33%;
-  left: 61%;
+  top: 28%;
+  left: 54%;
+  height: 5%;
+  width: 11%;
 }
 
 .pac_cubeSlot {
@@ -218,6 +221,10 @@
   left: 0;
   height: 100%;
   width: 100%;
+}
+
+.pac_cube {
+  position: absolute !important;
 }
 
 .pac_card {
