@@ -1,0 +1,8 @@
+.pac_battleground {
+  display: flex;
+  gap: 16px;
+
+  &:has(.pac_pile:empty) {
+    display: none;
+  }
+}

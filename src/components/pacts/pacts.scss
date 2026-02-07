@@ -3,6 +3,11 @@
   --pactWidth: 204px;
 }
 
+.pac_decks {
+  display: flex;
+  gap: 16px;
+}
+
 .pac_courtHandWrapper {
   display: flex;
   flex-direction: column;

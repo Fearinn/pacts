@@ -1,0 +1,10 @@
+@use "./mat";
+@use "./utils";
+@use "./battleground";
+
+.pac_assets {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
