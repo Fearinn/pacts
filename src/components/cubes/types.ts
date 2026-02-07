@@ -6,6 +6,7 @@ export interface ICubes {
   stocks: {
     board: Record<number, Record<number, ManualPositionStock<CubeCard>>>;
   };
+  counters: Record<number, Counter>;
 }
 
 export interface CubeCard extends Card {

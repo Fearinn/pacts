@@ -40,6 +40,7 @@ class Cubes extends Cards {
             },
         });
         const board = {};
+        const counters = {};
         const players = this.gamedatas.players;
         this.game.keysToNumber(players).forEach((playerId) => {
             const { court } = players[playerId];
@@ -71,6 +72,12 @@ class Cubes extends Cards {
                         cardElement.style.zIndex = `${zIndex++}`;
                     });
                 });
+                const counter = new ebg.counter();
+                counter.create(`pac_cubeCounter-${regionId}-${court}`);
+                counters[regionId] = counter;
+                board[playerId][regionId].onCardCountChange = (cardCount) => {
+                    counter.toValue(cardCount);
+                };
             });
         });
         const stocks = {
@@ -79,6 +86,7 @@ class Cubes extends Cards {
         this.game.cubes = {
             manager,
             stocks,
+            counters,
         };
     }
     setup() {
@@ -444,10 +452,10 @@ class Game {
             const { court } = players[playerId];
             [1, 2, 3, 4, 5, 6].forEach((regionId) => {
                 document.getElementById("pac_cubes").insertAdjacentHTML("beforeend", `<div id="pac_cubeWrapper-${regionId}-${court}" class="pac_cubeWrapper"
-           data-region="${regionId}" data-court="${court}">
-            <div id="pac_cubeCounter-${regionId}-${court}" class="pac_cubeCounter" 
-            data-region="${regionId}" data-court="${court}"></div>
+          data-region="${regionId}" data-court="${court}">
             <div id="pac_cubeSlot-${regionId}-${court}" class="pac_cubeSlot"
+            data-region="${regionId}" data-court="${court}"></div>
+            <div id="pac_cubeCounter-${regionId}-${court}" class="pac_cubeCounter" 
             data-region="${regionId}" data-court="${court}"></div>
           </div>`);
             });

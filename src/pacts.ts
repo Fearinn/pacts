@@ -89,10 +89,10 @@ export class Game {
         document.getElementById("pac_cubes").insertAdjacentHTML(
           "beforeend",
           `<div id="pac_cubeWrapper-${regionId}-${court}" class="pac_cubeWrapper"
-           data-region="${regionId}" data-court="${court}">
-            <div id="pac_cubeCounter-${regionId}-${court}" class="pac_cubeCounter" 
-            data-region="${regionId}" data-court="${court}"></div>
+          data-region="${regionId}" data-court="${court}">
             <div id="pac_cubeSlot-${regionId}-${court}" class="pac_cubeSlot"
+            data-region="${regionId}" data-court="${court}"></div>
+            <div id="pac_cubeCounter-${regionId}-${court}" class="pac_cubeCounter" 
             data-region="${regionId}" data-court="${court}"></div>
           </div>`,
         );

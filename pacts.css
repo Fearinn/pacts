@@ -276,10 +276,28 @@
   position: absolute;
 }
 
+.pac_cubeCounter {
+  font-size: 32px;
+  font-weight: bold;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.pac_cubeCounter[data-court=seelie] {
+  color: white;
+  text-shadow: black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px;
+}
+.pac_cubeCounter[data-court=unseelie] {
+  color: black;
+  text-shadow: white 0 0 2px, white 0 0 2px, white 0 0 2px, white 0 0 2px, white 0 0 2px, white 0 0 2px;
+}
+
 .pac_cubeSlot {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   height: 100%;
   width: 100%;
 }

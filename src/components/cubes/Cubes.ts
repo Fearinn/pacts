@@ -1,7 +1,8 @@
+import { ManualPositionStock } from "../../../bga-cards";
 import { BgaCards } from "../../libs";
 import type { Game } from "../../pacts";
 import { Cards } from "../Cards";
-import type { CubeCard } from "./types";
+import type { CubeCard, ICubes } from "./types";
 
 export class Cubes extends Cards {
   constructor(game: Game) {
@@ -23,12 +24,14 @@ export class Cubes extends Cards {
       },
     });
 
-    const board = {};
+    const board: ICubes["stocks"]["board"] = {};
+    const counters: ICubes["counters"] = {};
 
     const players = this.gamedatas.players;
     this.game.keysToNumber(players).forEach((playerId) => {
       const { court } = players[playerId];
       board[playerId] = {};
+
       [1, 2, 3, 4, 5, 6].forEach((regionId) => {
         board[playerId][regionId] = new BgaCards.ManualPositionStock(
           manager,
@@ -69,6 +72,14 @@ export class Cubes extends Cards {
             });
           },
         );
+
+        const counter = new ebg.counter();
+        counter.create(`pac_cubeCounter-${regionId}-${court}`);
+        counters[regionId] = counter;
+
+        board[playerId][regionId].onCardCountChange = (cardCount) => {
+          counter.toValue(cardCount);
+        };
       });
     });
 
@@ -79,6 +90,7 @@ export class Cubes extends Cards {
     this.game.cubes = {
       manager,
       stocks,
+      counters,
     };
   }
 
