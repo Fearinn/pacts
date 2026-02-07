@@ -21,7 +21,7 @@ class RevealFaction extends GameState
             $game,
             id: 3,
             type: StateType::GAME,
-            description: clienttranslate("Revealing the choosen Factions..."),
+            description: clienttranslate("Revealing choosen Factions..."),
         );
 
         $this->factions = new Factions($this->game);
@@ -51,6 +51,6 @@ class RevealFaction extends GameState
             );
         }
 
-        return ChooseFaction::class;
+        return ChooseCourt::class;
     }
 }

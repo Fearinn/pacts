@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bga\Games\Pacts\States;
 
+use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
@@ -23,7 +24,7 @@ class ChooseFaction extends GameState
             $game,
             id: 2,
             type: StateType::MULTIPLE_ACTIVE_PLAYER,
-            description: clienttranslate("Your opponent must choose a Faction to keep"),
+            description: clienttranslate("Another player must choose a Faction to keep"),
             descriptionMyTurn: clienttranslate('${you} must choose a Faction to keep'),
         );
 
@@ -53,13 +54,13 @@ class ChooseFaction extends GameState
     }
 
     #[PossibleAction]
-    public function actChooseFaction(int $currentPlayerId, int $cardId): void
+    public function actChooseFaction(int $currentPlayerId, #[IntParam(min: 1, max: 10)] int $cardId): void
     {
         $hand = $this->factions->getHand($currentPlayerId, true);
         $cardsIds = array_keys($hand);
 
         if (!in_array($cardId, $cardsIds)) {
-            throw new VisibleSystemException('Unexpected error 1. Please open a bug report');
+            throw new VisibleSystemException('Unexpected error. Please open a bug report (code 1)');
         }
 
         $cardId2 = array_find($cardsIds, function ($id) use ($cardId) {
@@ -86,7 +87,7 @@ class ChooseFaction extends GameState
         $this->gamestate->setPlayerNonMultiactive($currentPlayerId, RevealFaction::class);
     }
 
-    function zombie(int $playerId): void
+    public function zombie(int $playerId): void
     {
         $hand = $this->factions->getHand($playerId, true);
         $cardsIds = array_keys($hand);

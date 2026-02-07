@@ -1,0 +1,95 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Bga\Games\Pacts\States;
+
+use Bga\GameFramework\Actions\Types\IntParam;
+use Bga\GameFramework\StateType;
+use Bga\GameFramework\States\GameState;
+use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\VisibleSystemException;
+use Bga\Games\Pacts\components\pacts\Pacts;
+use Bga\Games\Pacts\Game;
+
+class ChooseCourt extends GameState
+{
+    protected readonly Pacts $pacts;
+    protected readonly array $PACTS;
+
+    function __construct(
+        protected Game $game,
+    ) {
+        parent::__construct(
+            $game,
+            id: 4,
+            type: StateType::MULTIPLE_ACTIVE_PLAYER,
+            description: clienttranslate("Another player may choose a Court card"),
+            descriptionMyTurn: clienttranslate('${you} may choose a Court card'),
+        );
+
+        $this->pacts = new Pacts($this->game);
+        $this->PACTS = $this->game->PACTS;
+    }
+
+    public function onEnteringState(): void
+    {
+        $this->gamestate->setAllPlayersMultiactive();
+    }
+
+    public function getArgs(): array
+    {
+        $args = [
+            "_private" => [],
+        ];
+
+        $players = $this->game->loadPlayersBasicInfos();
+        foreach ($players as $playerId => $player) {
+            $args["_private"][$playerId] = [
+                "courtHand" => $this->pacts->getCardsInLocation("courtHand", $playerId),
+            ];
+        }
+
+        return $args;
+    }
+
+    #[PossibleAction]
+    public function actChooseCourt(int $currentPlayerId, #[IntParam(min: 1, max: 16)] int $cardId): void
+    {
+        $courtHand = $this->pacts->getCardsInLocation("courtHand", $currentPlayerId, true);
+
+        if (!array_key_exists($cardId, $courtHand)) {
+            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 2)");
+        }
+
+        $card = $this->pacts->moveCard($cardId, "choosenCourt", $currentPlayerId);
+
+        $this->notify->player(
+            $currentPlayerId,
+            "chooseCourt",
+            clienttranslate('You secretely choose a Court card'),
+            [
+                "playerId" => $currentPlayerId,
+                "card" => $card,
+            ]
+        );
+
+        $this->gamestate->setPlayerNonMultiactive($currentPlayerId, NextPlayer::class);
+    }
+
+    #[PossibleAction]
+    public function actSkip(int $currentPlayerId): void
+    {
+        $this->notify->player(
+            $currentPlayerId,
+            "message",
+            clienttranslate('You skip choosing a Court card'),
+        );
+
+        $this->gamestate->setPlayerNonMultiactive($currentPlayerId, NextPlayer::class);
+    }
+
+    public function zombie(): void {
+
+    }
+}
