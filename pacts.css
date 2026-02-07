@@ -52,6 +52,11 @@
   --matWidth: 1000px;
 }
 
+.pac_board {
+  display: flex;
+  justify-content: center;
+}
+
 .pac_mat {
   position: relative;
   background-image: url("img/mat.jpg");
@@ -62,7 +67,8 @@
 }
 
 .pac_title {
-  font-size: 32px;
+  font-size: 24px;
+  text-transform: uppercase;
   margin: 0;
 }
 
@@ -172,16 +178,18 @@
   gap: 16px;
 }
 
-.pac_courtHandWrapper {
+.pac_handWrapper {
   display: flex;
   flex-direction: column;
   gap: 8px;
   background-color: rgba(255, 255, 255, 0.5019607843);
   padding: 8px 16px 16px 16px;
+  width: calc(var(--matWidth) * 1.25);
+  max-width: 95%;
 }
 
-.pac_pactHand:empty {
-  display: none;
+.pac_courtHand .pac_pact:not(:first-child) {
+  margin-left: -5%;
 }
 
 .pac_pact {

@@ -48,7 +48,7 @@ class Pacts extends Cards
 
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
-            $this->deck->createCards($courtCards, "hand", $playerId);
+            $this->deck->createCards($courtCards, "courtHand", $playerId);
         }
 
         $this->deck->createCards($regularCards, "regularDeck");

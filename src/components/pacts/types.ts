@@ -6,7 +6,8 @@ export interface IPacts {
   stocks: {
     regularDeck: Deck<PactCard>;
     specialDeck: Deck<PactCard>;
-    hand: LineStock<PactCard>;
+    courtHand: LineStock<PactCard>;
+    pactHand: LineStock<PactCard>;
   };
 }
 
@@ -15,8 +16,8 @@ export interface PactCard extends Card {
   location:
     | "regularDeck"
     | "specialDeck"
-    | "hand"
-    | "board"
+    | "pactHand"
+    | "courtHand"
     | "pile1"
     | "pile2"
     | "discard";

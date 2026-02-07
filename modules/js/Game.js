@@ -233,11 +233,16 @@ class Pacts extends Cards {
                 },
                 cardNumber: specialDeckCount,
             }),
-            hand: new BgaCards.LineStock(manager, document.getElementById("pac_courtHand"), {
+            courtHand: new BgaCards.LineStock(manager, document.getElementById("pac_courtHand"), {
                 autoPlace: (card) => {
-                    return card.location === "hand";
+                    return card.location === "courtHand";
                 },
                 sort: BgaCards.sort("type_arg"),
+            }),
+            pactHand: new BgaCards.LineStock(manager, document.getElementById("pac_pactHand"), {
+                autoPlace: (card) => {
+                    return card.location === "pactHand";
+                },
             }),
         };
         this.game.pacts = {
@@ -421,11 +426,14 @@ class Game {
         gameAreaContainer.insertAdjacentHTML("beforeend", 
         /* html */
         `<div id="pac_gameArea" class="pac_gameArea">
-        <div id="pac_courtHandWrapper" class="pac_courtHandWrapper">
-          <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Hand (Court cards)")}</h3>
+        <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
+          <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Your Court cards")}</h3>
           <div id="pac_courtHand" class="pac_courtHand"></div>
         </div>
-        <div id="pac_pactHand" class="pac_pactHand"></div>
+        <div id="pac_pactHandWrapper" class="pac_handWrapper pac_pactHandWrapper">
+          <h3 id="pac_pactHandTitle" class="pac_title pac_pactHandTitle">${_("Current round")}</h3>
+          <div id="pac_pactHand" class="pac_pactHand"></div>
+        </div>
         <div id="pac_battleground" class="pac_battleground">
           <div id="pac_piles" class="pac_piles">
             <div id="pac_pile-1" class="pac_pile" data-pile="1"></div>

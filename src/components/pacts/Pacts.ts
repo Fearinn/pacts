@@ -69,14 +69,23 @@ export class Pacts extends Cards {
           cardNumber: specialDeckCount,
         },
       ),
-      hand: new BgaCards.LineStock(
+      courtHand: new BgaCards.LineStock(
         manager,
         document.getElementById("pac_courtHand"),
         {
           autoPlace: (card) => {
-            return card.location === "hand";
+            return card.location === "courtHand";
           },
           sort: BgaCards.sort("type_arg"),
+        },
+      ),
+      pactHand: new BgaCards.LineStock(
+        manager,
+        document.getElementById("pac_pactHand"),
+        {
+          autoPlace: (card) => {
+            return card.location === "pactHand";
+          },
         },
       ),
     };

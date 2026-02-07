@@ -2,6 +2,11 @@
   --matWidth: 1000px;
 }
 
+.pac_board {
+  display: flex;
+  justify-content: center;
+}
+
 .pac_mat {
   position: relative;
   background-image: url("img/mat.jpg");
