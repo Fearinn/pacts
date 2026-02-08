@@ -28,21 +28,16 @@ export class ChooseFaction extends State<Args> {
     board.setSelectionMode("single");
     board.setSelectableCards(factionHand);
     board.onSelectionChange = (selection, card) => {
-      document.getElementById("pac_confirmFaction")?.remove();
-
       if (selection.length === 0) {
+        this.game.removeConfirmation();
         return;
       }
 
-      this.bga.statusBar.addActionButton(
-        _("confirm"),
-        () => {
-          this.bga.actions.performAction("actChooseFaction", {
-            cardId: card.id,
-          });
-        },
-        { id: "pac_confirmFaction" },
-      );
+      this.game.addConfirmation(_("confirm"), () => {
+        this.game.performAction("actChooseFaction", {
+          cardId: card.id,
+        });
+      });
     };
   }
 

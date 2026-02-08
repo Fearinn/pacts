@@ -1,9 +1,9 @@
 import { Manager as AnimationManager } from "../bga-animations";
 import { Cubes } from "./components/cubes/Cubes";
-import { ICubes } from "./components/cubes/types";
+import type { ICubes } from "./components/cubes/types";
 import { Factions } from "./components/factions/Factions";
 import { NotifFactions } from "./components/factions/NotifFactions";
-import { IFactions } from "./components/factions/types";
+import type { IFactions } from "./components/factions/types";
 import { NotifPacts } from "./components/pacts/NotifPacts";
 import { Pacts } from "./components/pacts/Pacts";
 import type { IPacts } from "./components/pacts/types";
@@ -13,7 +13,7 @@ import { TimeMarker } from "./components/timeMarker/timeMarker";
 import type { ITimeMarker } from "./components/timeMarker/types";
 import { BgaAnimations, BgaZoom } from "./libs";
 import { NotifCommon } from "./NotifCommon";
-import type { PactsGamedatas } from "./pacts.d";
+import type { ActionName, PactsGamedatas } from "./pacts.d";
 import { ChooseCourt } from "./states/ChooseCourt";
 import { ChooseFaction } from "./states/ChooseFaction";
 
@@ -152,6 +152,53 @@ export class Game {
     return Object.keys(object).map((key) => {
       return Number(key);
     });
+  }
+
+  public async performAction(
+    actionName: ActionName,
+    args?: Record<string, any>,
+    params?: {
+      checkAction: boolean;
+      checkPossibleActions: boolean;
+    },
+  ): Promise<void> {
+    await this.bga.actions.performAction(actionName, args, params);
+  }
+
+  public addButton(
+    label: string,
+    callback: () => void,
+    params: {
+      type?: "general" | "alert" | "undo";
+      color?: "primary" | "secondary" | "alert";
+      id?: string;
+      classes?: string | string[];
+      destination?: HTMLElement;
+      disabled?: boolean;
+      tooltip?: string;
+    } = {},
+  ): HTMLButtonElement {
+    let { type = "general" } = params;
+
+    if (type === "alert" || type === "undo") {
+      params.color = "alert";
+    }
+
+    document.getElementById(params.id)?.remove();
+    return this.bga.statusBar.addActionButton(label, callback, params);
+  }
+
+  public addConfirmation(label: string, callback: () => void) {
+    const button = this.addButton(label, callback, {
+      id: "pac_confirmationBtn",
+    });
+    document
+      .getElementById("generalactions")
+      .insertAdjacentElement("afterbegin", button);
+  }
+
+  public removeConfirmation(): void {
+    document.getElementById("pac_confirmationBtn")?.remove();
   }
 
   public bgaFormatText(

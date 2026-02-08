@@ -21,3 +21,5 @@ export interface PactsGamedatas extends Gamedatas<PactsPlayer> {
 interface PactsPlayer extends Player {
   court: "seelie" | "unseelie";
 }
+
+type ActionName = "actSkip" | "actChooseCourt" | "actChooseFaction";

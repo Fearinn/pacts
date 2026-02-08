@@ -391,9 +391,9 @@ class ChooseCourt extends State {
     }
     onEnteringState(args, isCurrentPlayerActive) {
         this.onPlayerActivationChange(args, isCurrentPlayerActive);
-        const skipButton = this.bga.statusBar.addActionButton(_("skip"), () => {
+        this.game.addButton(_("skip"), () => {
             this.bga.actions.performAction("actSkip");
-        }, { color: "alert" });
+        }, { type: "alert" });
     }
     onPlayerActivationChange(args, isCurrentPlayerActive) {
         if (!isCurrentPlayerActive) {
@@ -405,18 +405,15 @@ class ChooseCourt extends State {
         courtHand.setSelectionMode("single");
         courtHand.setSelectableCards(cards);
         courtHand.onSelectionChange = (selection, card) => {
-            document.getElementById("pac_confirmCard")?.remove();
             if (selection.length === 0) {
+                this.game.removeConfirmation();
                 return;
             }
-            const button = this.bga.statusBar.addActionButton(_("confirm"), () => {
-                this.bga.actions.performAction("actChooseCourt", {
+            this.game.addConfirmation(_("confirm"), () => {
+                this.game.performAction("actChooseCourt", {
                     cardId: card.id,
                 });
-            }, {
-                id: "pac_confirmCard",
             });
-            document.getElementById("generalactions").prepend(button);
         };
     }
     onLeavingState(args, isCurrentPlayerActive) {
@@ -445,15 +442,15 @@ class ChooseFaction extends State {
         board.setSelectionMode("single");
         board.setSelectableCards(factionHand);
         board.onSelectionChange = (selection, card) => {
-            document.getElementById("pac_confirmFaction")?.remove();
             if (selection.length === 0) {
+                this.game.removeConfirmation();
                 return;
             }
-            this.bga.statusBar.addActionButton(_("confirm"), () => {
-                this.bga.actions.performAction("actChooseFaction", {
+            this.game.addConfirmation(_("confirm"), () => {
+                this.game.performAction("actChooseFaction", {
                     cardId: card.id,
                 });
-            }, { id: "pac_confirmFaction" });
+            });
         };
     }
     onLeavingState(args, isCurrentPlayerActive) {
@@ -570,6 +567,28 @@ class Game {
         return Object.keys(object).map((key) => {
             return Number(key);
         });
+    }
+    async performAction(actionName, args, params) {
+        await this.bga.actions.performAction(actionName, args, params);
+    }
+    addButton(label, callback, params = {}) {
+        let { type = "general" } = params;
+        if (type === "alert" || type === "undo") {
+            params.color = "alert";
+        }
+        document.getElementById(params.id)?.remove();
+        return this.bga.statusBar.addActionButton(label, callback, params);
+    }
+    addConfirmation(label, callback) {
+        const button = this.addButton(label, callback, {
+            id: "pac_confirmationBtn",
+        });
+        document
+            .getElementById("generalactions")
+            .insertAdjacentElement("afterbegin", button);
+    }
+    removeConfirmation() {
+        document.getElementById("pac_confirmationBtn")?.remove();
     }
     bgaFormatText(log, args) {
         try {

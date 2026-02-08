@@ -11,12 +11,12 @@ export class ChooseCourt extends State<Args> {
 
   protected onEnteringState(args: Args, isCurrentPlayerActive: boolean): void {
     this.onPlayerActivationChange(args, isCurrentPlayerActive);
-    const skipButton = this.bga.statusBar.addActionButton(
+    this.game.addButton(
       _("skip"),
       () => {
         this.bga.actions.performAction("actSkip");
       },
-      { color: "alert" },
+      { type: "alert" },
     );
   }
 
@@ -35,25 +35,16 @@ export class ChooseCourt extends State<Args> {
     courtHand.setSelectionMode("single");
     courtHand.setSelectableCards(cards);
     courtHand.onSelectionChange = (selection, card) => {
-      document.getElementById("pac_confirmCard")?.remove();
-
       if (selection.length === 0) {
+        this.game.removeConfirmation();
         return;
       }
 
-     const button = this.bga.statusBar.addActionButton(
-        _("confirm"),
-        () => {
-          this.bga.actions.performAction("actChooseCourt", {
-            cardId: card.id,
-          });
-        },
-        {
-          id: "pac_confirmCard",
-        },
-      );
-
-      document.getElementById("generalactions").prepend(button);
+      this.game.addConfirmation(_("confirm"), () => {
+        this.game.performAction("actChooseCourt", {
+          cardId: card.id,
+        });
+      });
     };
   }
 
