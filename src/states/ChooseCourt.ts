@@ -11,6 +11,13 @@ export class ChooseCourt extends State<Args> {
 
   protected onEnteringState(args: Args, isCurrentPlayerActive: boolean): void {
     this.onPlayerActivationChange(args, isCurrentPlayerActive);
+    const skipButton = this.bga.statusBar.addActionButton(
+      _("skip"),
+      () => {
+        this.bga.actions.performAction("actSkip");
+      },
+      { color: "alert" },
+    );
   }
 
   protected onPlayerActivationChange(
@@ -34,7 +41,7 @@ export class ChooseCourt extends State<Args> {
         return;
       }
 
-      this.bga.statusBar.addActionButton(
+     const button = this.bga.statusBar.addActionButton(
         _("confirm"),
         () => {
           this.bga.actions.performAction("actChooseCourt", {
@@ -45,6 +52,8 @@ export class ChooseCourt extends State<Args> {
           id: "pac_confirmCard",
         },
       );
+
+      document.getElementById("generalactions").prepend(button);
     };
   }
 

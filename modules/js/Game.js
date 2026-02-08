@@ -391,6 +391,9 @@ class ChooseCourt extends State {
     }
     onEnteringState(args, isCurrentPlayerActive) {
         this.onPlayerActivationChange(args, isCurrentPlayerActive);
+        const skipButton = this.bga.statusBar.addActionButton(_("skip"), () => {
+            this.bga.actions.performAction("actSkip");
+        }, { color: "alert" });
     }
     onPlayerActivationChange(args, isCurrentPlayerActive) {
         if (!isCurrentPlayerActive) {
@@ -406,13 +409,14 @@ class ChooseCourt extends State {
             if (selection.length === 0) {
                 return;
             }
-            this.bga.statusBar.addActionButton(_("confirm"), () => {
+            const button = this.bga.statusBar.addActionButton(_("confirm"), () => {
                 this.bga.actions.performAction("actChooseCourt", {
                     cardId: card.id,
                 });
             }, {
                 id: "pac_confirmCard",
             });
+            document.getElementById("generalactions").prepend(button);
         };
     }
     onLeavingState(args, isCurrentPlayerActive) {
