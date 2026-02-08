@@ -4,6 +4,7 @@ import { ICubes } from "./components/cubes/types";
 import { Factions } from "./components/factions/Factions";
 import { NotifFactions } from "./components/factions/NotifFactions";
 import { IFactions } from "./components/factions/types";
+import { NotifPacts } from "./components/pacts/NotifPacts";
 import { Pacts } from "./components/pacts/Pacts";
 import type { IPacts } from "./components/pacts/types";
 import { Tiles } from "./components/tiles/Tiles";
@@ -13,6 +14,7 @@ import type { ITimeMarker } from "./components/timeMarker/types";
 import { BgaAnimations, BgaZoom } from "./libs";
 import { NotifCommon } from "./NotifCommon";
 import type { PactsGamedatas } from "./pacts.d";
+import { ChooseCourt } from "./states/ChooseCourt";
 import { ChooseFaction } from "./states/ChooseFaction";
 
 export class Game {
@@ -44,7 +46,11 @@ export class Game {
 
   public setupNotifications() {
     this.bga.notifications.setupPromiseNotifications({
-      handlers: [new NotifCommon(this), new NotifFactions(this)],
+      handlers: [
+        new NotifCommon(this),
+        new NotifFactions(this),
+        new NotifPacts(this),
+      ],
     });
   }
 
@@ -55,11 +61,11 @@ export class Game {
       /* html */
       `<div id="pac_gameArea" class="pac_gameArea">
         <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
-          <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Your Court cards")}</h3>
+          <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Court cards")}</h3>
           <div id="pac_courtHand" class="pac_courtHand"></div>
         </div>
         <div id="pac_pactHandWrapper" class="pac_handWrapper pac_pactHandWrapper">
-          <h3 id="pac_pactHandTitle" class="pac_title pac_pactHandTitle">${_("Current round")}</h3>
+          <h3 id="pac_pactHandTitle" class="pac_title pac_pactHandTitle">${_("Cards to play")}</h3>
           <div id="pac_pactHand" class="pac_pactHand"></div>
         </div>
         <div id="pac_battleground" class="pac_battleground">
@@ -133,6 +139,7 @@ export class Game {
   private registerStates(): void {
     const states = {
       ChooseFaction: new ChooseFaction(this),
+      ChooseCourt: new ChooseCourt(this),
     };
 
     for (const stateName in states) {

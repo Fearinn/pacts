@@ -179,6 +179,18 @@ class NotifFactions extends NotifCommon {
     }
 }
 
+class NotifPacts extends NotifCommon {
+    constructor(game) {
+        super(game);
+        this.pacts = this.game.pacts;
+    }
+    async notif_chooseCourt(args) {
+        const { card } = args;
+        const { pactHand } = this.pacts.stocks;
+        await pactHand.addCard(card);
+    }
+}
+
 class Pacts extends Cards {
     constructor(game) {
         super(game);
@@ -189,8 +201,11 @@ class Pacts extends Cards {
             type: "pac_pact",
             cardHeight: 278,
             cardWidth: 204,
+            selectableCardStyle: {
+                outlineSize: 0,
+            },
             isCardVisible: (card) => {
-                return !!card.type_arg;
+                return !!card.type_arg && card.location !== "choosenCourt";
             },
             setupDiv: (card, element) => {
                 element.classList.add("pac_card");
@@ -201,7 +216,12 @@ class Pacts extends Cards {
                 }
                 element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${type}Pact_${type_arg}.jpg)`;
             },
-            setupBackDiv: ({ type }, element) => {
+            setupBackDiv: ({ type, location_arg: playerId }, element) => {
+                if (type === "court") {
+                    const { court } = this.gamedatas.players[playerId];
+                    element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${type}Pact_0-${court}.jpg)`;
+                    return;
+                }
                 element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${type}Pact_0.jpg)`;
             },
         });
@@ -241,7 +261,7 @@ class Pacts extends Cards {
             }),
             pactHand: new BgaCards.LineStock(manager, document.getElementById("pac_pactHand"), {
                 autoPlace: (card) => {
-                    return card.location === "pactHand";
+                    return (card.location === "pactHand" || card.location === "choosenCourt");
                 },
             }),
         };
@@ -254,9 +274,9 @@ class Pacts extends Cards {
     }
     setup() {
         this.build();
-        const { courtHand } = this.gamedatas;
+        const { courtHand, choosenCourt } = this.gamedatas;
         const { manager } = this.game.pacts;
-        manager.placeCards(courtHand);
+        manager.placeCards([...courtHand, choosenCourt]);
     }
 }
 
@@ -365,6 +385,45 @@ class State {
     onLeavingState(args, isCurrentPlayerActive) { }
 }
 
+class ChooseCourt extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        this.onPlayerActivationChange(args, isCurrentPlayerActive);
+    }
+    onPlayerActivationChange(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            this.onPlayerInactivation(args);
+            return;
+        }
+        const { courtHand: cards } = args._private;
+        const { courtHand } = this.game.pacts.stocks;
+        courtHand.setSelectionMode("single");
+        courtHand.setSelectableCards(cards);
+        courtHand.onSelectionChange = (selection, card) => {
+            document.getElementById("pac_confirmCard")?.remove();
+            if (selection.length === 0) {
+                return;
+            }
+            this.bga.statusBar.addActionButton(_("confirm"), () => {
+                this.bga.actions.performAction("actChooseCourt", {
+                    cardId: card.id,
+                });
+            }, {
+                id: "pac_confirmCard",
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        const { courtHand } = this.game.pacts.stocks;
+        courtHand.setSelectionMode("none");
+    }
+    onPlayerInactivation(args) {
+        this.onLeavingState(args, false);
+    }
+}
+
 class ChooseFaction extends State {
     constructor(game) {
         super(game);
@@ -418,7 +477,11 @@ class Game {
     }
     setupNotifications() {
         this.bga.notifications.setupPromiseNotifications({
-            handlers: [new NotifCommon(this), new NotifFactions(this)],
+            handlers: [
+                new NotifCommon(this),
+                new NotifFactions(this),
+                new NotifPacts(this),
+            ],
         });
     }
     setupTemplate() {
@@ -427,11 +490,11 @@ class Game {
         /* html */
         `<div id="pac_gameArea" class="pac_gameArea">
         <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
-          <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Your Court cards")}</h3>
+          <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Court cards")}</h3>
           <div id="pac_courtHand" class="pac_courtHand"></div>
         </div>
         <div id="pac_pactHandWrapper" class="pac_handWrapper pac_pactHandWrapper">
-          <h3 id="pac_pactHandTitle" class="pac_title pac_pactHandTitle">${_("Current round")}</h3>
+          <h3 id="pac_pactHandTitle" class="pac_title pac_pactHandTitle">${_("Cards to play")}</h3>
           <div id="pac_pactHand" class="pac_pactHand"></div>
         </div>
         <div id="pac_battleground" class="pac_battleground">
@@ -492,6 +555,7 @@ class Game {
     registerStates() {
         const states = {
             ChooseFaction: new ChooseFaction(this),
+            ChooseCourt: new ChooseCourt(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

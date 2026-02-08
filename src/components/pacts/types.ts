@@ -18,6 +18,7 @@ export interface PactCard extends Card {
     | "specialDeck"
     | "pactHand"
     | "courtHand"
+    | "choosenCourt"
     | "pile1"
     | "pile2"
     | "discard";

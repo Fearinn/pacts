@@ -25,5 +25,11 @@
 }
 
 .pac_pact {
-  box-shadow: 0 0 4px black;
+  &:has(.bga-cards_selected-card) {
+    z-index: 1;
+  }
+
+  &.pac_card .bga-cards_card-side {
+    box-shadow: 0 0 4px black !important;
+  }
 }

@@ -14,8 +14,11 @@ export class Pacts extends Cards {
       type: "pac_pact",
       cardHeight: 278,
       cardWidth: 204,
+      selectableCardStyle: {
+        outlineSize: 0,
+      },
       isCardVisible: (card): boolean => {
-        return !!card.type_arg;
+        return !!card.type_arg && card.location !== "choosenCourt";
       },
       setupDiv: (card, element): void => {
         element.classList.add("pac_card");
@@ -27,7 +30,13 @@ export class Pacts extends Cards {
 
         element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${type}Pact_${type_arg}.jpg)`;
       },
-      setupBackDiv: ({ type }, element): void => {
+      setupBackDiv: ({ type, location_arg: playerId }, element): void => {
+        if (type === "court") {
+          const { court } = this.gamedatas.players[playerId];
+          element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${type}Pact_0-${court}.jpg)`;
+          return;
+        }
+
         element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${type}Pact_0.jpg)`;
       },
     });
@@ -84,7 +93,9 @@ export class Pacts extends Cards {
         document.getElementById("pac_pactHand"),
         {
           autoPlace: (card) => {
-            return card.location === "pactHand";
+            return (
+              card.location === "pactHand" || card.location === "choosenCourt"
+            );
           },
         },
       ),
@@ -101,8 +112,8 @@ export class Pacts extends Cards {
 
   public setup(): void {
     this.build();
-    const { courtHand } = this.gamedatas;
+    const { courtHand, choosenCourt } = this.gamedatas;
     const { manager } = this.game.pacts;
-    manager.placeCards(courtHand);
+    manager.placeCards([...courtHand, choosenCourt]);
   }
 }
