@@ -89,7 +89,11 @@ class ChooseCourt extends GameState
         $this->gamestate->setPlayerNonMultiactive($currentPlayerId, NextPlayer::class);
     }
 
-    public function zombie(): void {
-
+    public function zombie(int $playerId): void
+    {
+        $courtHand = $this->pacts->getCardsInLocation("courtHand", $playerId);
+        $cardsIds = array_keys($courtHand);
+        $cardId = $this->getRandomZombieChoice($cardsIds);
+        $this->actChooseCourt($playerId, $cardId);
     }
 }
