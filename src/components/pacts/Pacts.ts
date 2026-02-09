@@ -18,7 +18,7 @@ export class Pacts extends Cards {
         outlineSize: 0,
       },
       isCardVisible: (card): boolean => {
-        return !!card.type_arg && card.location !== "choosenCourt";
+        return !!card.type_arg;
       },
       setupDiv: (card, element): void => {
         element.classList.add("pac_card");
@@ -82,8 +82,8 @@ export class Pacts extends Cards {
         manager,
         document.getElementById("pac_courtHand"),
         {
-          autoPlace: (card) => {
-            return card.location === "courtHand";
+          autoPlace: ({ location }) => {
+            return location === "courtHand";
           },
           sort: BgaCards.sort("type_arg"),
         },
@@ -92,10 +92,17 @@ export class Pacts extends Cards {
         manager,
         document.getElementById("pac_pactHand"),
         {
-          autoPlace: (card) => {
-            return (
-              card.location === "pactHand" || card.location === "choosenCourt"
-            );
+          autoPlace: ({ location }) => {
+            return location === "pactHand" || location === "choosenCourt";
+          },
+        },
+      ),
+      board: new BgaCards.LineStock(
+        manager,
+        document.getElementById("pac_pactBoard"),
+        {
+          autoPlace: ({ location }) => {
+            return location === "board";
           },
         },
       ),
@@ -112,8 +119,8 @@ export class Pacts extends Cards {
 
   public setup(): void {
     this.build();
-    const { courtHand, choosenCourt } = this.gamedatas;
+    const { courtHand, choosenCourt, pactBoard } = this.gamedatas;
     const { manager } = this.game.pacts;
-    manager.placeCards([...courtHand, choosenCourt]);
+    manager.placeCards([...courtHand, ...pactBoard, choosenCourt]);
   }
 }

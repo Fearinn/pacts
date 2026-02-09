@@ -13,6 +13,8 @@ export interface PactsGamedatas extends Gamedatas<PactsPlayer> {
   specialDeckCount: number;
   courtHand: PactCard[];
   choosenCourt: PactCard;
+  pactHand: PactCard[];
+  pactBoard: PactCard[];
   factionHand: FactionCard[];
   factionBoard: FactionCard[];
   cubeBoard: CubeCard[];

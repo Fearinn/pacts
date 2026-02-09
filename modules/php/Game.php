@@ -95,6 +95,7 @@ class Game extends \Bga\GameFramework\Table
             "specialDeckCount" => $Pacts->countCardsInLocation("specialDeck"),
             "courtHand" => $Pacts->getCardsInLocation("courtHand", $currentPlayerId),
             "pactHand" => $Pacts->getCardsInLocation("pactHand", $currentPlayerId),
+            "pactBoard" => $Pacts->getBoard(),
             "choosenCourt" => $Pacts->getAnyCard("choosenCourt", $currentPlayerId),
             "factionHand" => $Factions->getHand($currentPlayerId),
             "factionBoard" => $Factions->getBoard(),

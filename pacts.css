@@ -252,7 +252,7 @@
   --matWidth: 1000px;
 }
 
-.pac_board {
+.pac_matWrapper {
   display: flex;
   justify-content: center;
 }
@@ -273,14 +273,6 @@
 
 .pac_logHighlight {
   font-weight: bold;
-}
-
-.pac_battleground {
-  display: flex;
-  gap: 16px;
-}
-.pac_battleground:has(.pac_pile:empty) {
-  display: none;
 }
 
 .pac_assets {

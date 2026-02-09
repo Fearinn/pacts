@@ -8,6 +8,7 @@ export interface IPacts {
     specialDeck: Deck<PactCard>;
     courtHand: LineStock<PactCard>;
     pactHand: LineStock<PactCard>;
+    board: LineStock<PactCard>;
   };
 }
 
@@ -19,6 +20,7 @@ export interface PactCard extends Card {
     | "pactHand"
     | "courtHand"
     | "choosenCourt"
+    | "board"
     | "pile1"
     | "pile2"
     | "discard";

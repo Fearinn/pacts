@@ -11,13 +11,16 @@ export class ChooseCourt extends State<Args> {
 
   protected onEnteringState(args: Args, isCurrentPlayerActive: boolean): void {
     this.onPlayerActivationChange(args, isCurrentPlayerActive);
-    this.game.addButton(
-      _("skip"),
-      () => {
-        this.bga.actions.performAction("actSkip");
-      },
-      { type: "alert" },
-    );
+
+    if (isCurrentPlayerActive) {
+      this.game.addButton(
+        _("skip"),
+        () => {
+          this.bga.actions.performAction("actSkip");
+        },
+        { type: "alert" },
+      );
+    }
   }
 
   protected onPlayerActivationChange(
