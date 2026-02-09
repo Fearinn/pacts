@@ -209,7 +209,8 @@ export class Game {
       const keys = Object.keys(args);
       keys.forEach((key) => {
         if (key.includes("Label")) {
-          args[key] = `<span class="pac_logHighlight">${_(args[key])}</span>`;
+          args[key] =
+            /* html */ `<span class="pac_logHighlight">${_(args[key])}</span>`;
         }
       });
     } catch (error) {

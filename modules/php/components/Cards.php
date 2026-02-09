@@ -125,8 +125,22 @@ class Cards
         return $this->getCardsInLocation("board", 0, $includeKeys);
     }
 
-    public function countCardsInLocation(string $location, ?int $location_arg = 0): int
+    public function countCardsInLocation(string $location, ?int $location_arg = null): int
     {
         return (int) $this->deck->countCardsInLocation($location, $location_arg);
+    }
+
+    public function pickCardForLocation(string $from_location, string $to_location, ?int $location_arg = 0): array
+    {
+        $card = $this->deck->pickCardForLocation($from_location, $to_location, $location_arg);
+        $this->castCard($card);
+        return $card;
+    }
+
+    public function pickCardsForLocation(int $nbr, string $from_location, string $to_location, ?int $location_arg = 0): array
+    {
+        $cards = $this->deck->pickCardsForLocation($nbr, $from_location, $to_location, $location_arg);
+        $this->castCards($cards);
+        return array_values($cards);
     }
 }

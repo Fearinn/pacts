@@ -15,4 +15,15 @@ export class NotifPacts extends NotifCommon {
 
     await pactHand.addCard(card);
   }
+
+  public async notif_revealPacts(args: { cards: PactCard[] }): Promise<void> {
+    const { cards } = args;
+    const { pactHand, specialDeck, regularDeck } = this.pacts.stocks;
+
+    for (const card of cards) {
+      await pactHand.addCard(card, {
+        fromStock: card.type === "regular" ? regularDeck : specialDeck,
+      });
+    }
+  }
 }

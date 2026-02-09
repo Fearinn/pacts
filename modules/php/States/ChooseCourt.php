@@ -74,7 +74,7 @@ class ChooseCourt extends GameState
             ]
         );
 
-        $this->gamestate->setPlayerNonMultiactive($currentPlayerId, NextPlayer::class);
+        $this->gamestate->setPlayerNonMultiactive($currentPlayerId, RevealPacts::class);
     }
 
     #[PossibleAction]
@@ -86,7 +86,7 @@ class ChooseCourt extends GameState
             clienttranslate('You skip choosing a Court card'),
         );
 
-        $this->gamestate->setPlayerNonMultiactive($currentPlayerId, NextPlayer::class);
+        $this->gamestate->setPlayerNonMultiactive($currentPlayerId, RevealPacts::class);
     }
 
     public function zombie(int $playerId): void

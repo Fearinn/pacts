@@ -104,7 +104,6 @@ class Game extends \Bga\GameFramework\Table
         return $gamedatas;
     }
 
-
     protected function setupNewGame($players, $options = []): string
     {
         $gameinfos = $this->getGameinfos();

@@ -189,6 +189,15 @@ class NotifPacts extends NotifCommon {
         const { pactHand } = this.pacts.stocks;
         await pactHand.addCard(card);
     }
+    async notif_revealPacts(args) {
+        const { cards } = args;
+        const { pactHand, specialDeck, regularDeck } = this.pacts.stocks;
+        for (const card of cards) {
+            await pactHand.addCard(card, {
+                fromStock: card.type === "regular" ? regularDeck : specialDeck,
+            });
+        }
+    }
 }
 
 class Pacts extends Cards {
@@ -595,7 +604,8 @@ class Game {
             const keys = Object.keys(args);
             keys.forEach((key) => {
                 if (key.includes("Label")) {
-                    args[key] = `<span class="pac_logHighlight">${_(args[key])}</span>`;
+                    args[key] =
+                        /* html */ `<span class="pac_logHighlight">${_(args[key])}</span>`;
                 }
             });
         }

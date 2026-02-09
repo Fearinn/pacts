@@ -99,11 +99,19 @@
   margin-left: -5%;
 }
 
+.pac_pact {
+  height: var(--pactHeight);
+  width: var(--pactWidth);
+}
 .pac_pact:has(.bga-cards_selected-card) {
   z-index: 1;
 }
 .pac_pact.pac_card .bga-cards_card-side {
   box-shadow: 0 0 4px black !important;
+}
+.pac_pact.pac_logIcon {
+  display: block;
+  margin: 0 auto;
 }
 
 :root {
