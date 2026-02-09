@@ -29,14 +29,15 @@ class Cubes extends Cards {
         const manager = new BgaCards.Manager({
             animationManager: this.game.animations,
             type: "pac_cube",
-            cardHeight: 30,
+            cardHeight: 30 * (357 / 320),
             cardWidth: 30,
             isCardVisible: (card) => {
                 return true;
             },
             setupDiv: ({ type: court }, element) => {
                 element.classList.add("pac_card");
-                element.style.backgroundImage = `url(${g_gamethemeurl}img/cubes/seelieCube.svg)`;
+                element.dataset.court = court;
+                element.style.backgroundImage = `url(${g_gamethemeurl}img/cubes/${court}Cube.png)`;
             },
         });
         const board = {};
@@ -53,22 +54,37 @@ class Cubes extends Cards {
                             location_arg === regionId);
                     },
                 }, (container, cards, lastCard, stock) => {
-                    container.style.position = "relative";
                     const rect = container.getBoundingClientRect();
-                    const safeW = rect.width - 30;
-                    const safeH = rect.height - 30;
-                    const centerX = rect.width / 2 - 15;
-                    const centerY = rect.height / 2 - 15;
-                    let x = centerX;
-                    let y = centerY;
+                    const cardW = manager.getCardWidth();
+                    const cardH = manager.getCardHeight();
+                    const n = cards.length;
+                    if (n === 0)
+                        return;
+                    let cols = Math.ceil(Math.sqrt((rect.width / rect.height) * n));
+                    cols = Math.max(1, Math.min(n, cols));
+                    const rows = Math.ceil(n / cols);
+                    const minOffset = Math.max(4, Math.floor(cardW * 0.12));
+                    let spacingX = cols > 1 ? (rect.width - cardW) / (cols - 1) : 0;
+                    let spacingY = rows > 1 ? (rect.height - cardH) / (rows - 1) : 0;
+                    spacingX = Math.min(spacingX, cardW + 10);
+                    spacingY = Math.min(spacingY, cardH + 10);
+                    spacingX = Math.max(spacingX, minOffset);
+                    spacingY = Math.max(spacingY, minOffset);
+                    const totalWidth = (cols - 1) * spacingX + cardW;
+                    const totalHeight = (rows - 1) * spacingY + cardH;
+                    const startX = Math.max(0, (rect.width - totalWidth) / 2);
+                    const startY = Math.max(0, (rect.height - totalHeight) / 2);
                     let zIndex = 1;
-                    cards.forEach((card) => {
+                    cards.forEach((card, i) => {
                         const cardElement = stock.getCardElement(card);
-                        x = (x + 3) % safeW;
-                        y = (y + 3) % safeH;
-                        cardElement.style.left = `${Math.max(0, x)}px`;
-                        cardElement.style.top = `${Math.max(0, y)}px`;
-                        cardElement.style.position = "absolute";
+                        const col = i % cols;
+                        const row = Math.floor(i / cols);
+                        let x = startX + col * spacingX;
+                        let y = startY + row * spacingY;
+                        x = Math.max(0, Math.min(rect.width - cardW, x));
+                        y = Math.max(0, Math.min(rect.height - cardH, y));
+                        cardElement.style.left = `${x}px`;
+                        cardElement.style.top = `${y}px`;
                         cardElement.style.zIndex = `${zIndex++}`;
                     });
                 });

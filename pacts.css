@@ -184,15 +184,15 @@
   width: 6%;
 }
 .pac_cubeWrapper[data-region="6"][data-court=seelie] {
-  top: 60%;
-  left: 55%;
-  height: 10%;
+  top: 58%;
+  left: 56%;
+  height: 12%;
   width: 5%;
 }
 .pac_cubeWrapper[data-region="6"][data-court=unseelie] {
   top: 60%;
-  left: 70%;
-  height: 10%;
+  left: 68%;
+  height: 9%;
   width: 5%;
 }
 
@@ -223,8 +223,8 @@
   text-shadow: black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px;
 }
 .pac_cubeCounter[data-court=unseelie] {
-  color: black;
-  text-shadow: white 0 0 2px, white 0 0 2px, white 0 0 2px, white 0 0 2px, white 0 0 2px, white 0 0 2px;
+  color: darkgray;
+  text-shadow: black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px;
 }
 
 .pac_cubeSlot {
@@ -238,6 +238,12 @@
 
 .pac_cube {
   position: absolute !important;
+}
+.pac_cube[data-court=seelie] {
+  filter: drop-shadow(0 0 1px black);
+}
+.pac_cube[data-court=unseelie] {
+  filter: drop-shadow(0 0 1px white);
 }
 
 .pac_card {

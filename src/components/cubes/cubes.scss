@@ -34,14 +34,14 @@
   }
 
   &[data-court="unseelie"] {
-    color: black;
+    color: darkgray;
     text-shadow:
-      white 0 0 2px,
-      white 0 0 2px,
-      white 0 0 2px,
-      white 0 0 2px,
-      white 0 0 2px,
-      white 0 0 2px;
+      black 0 0 4px,
+      black 0 0 4px,
+      black 0 0 4px,
+      black 0 0 4px,
+      black 0 0 4px,
+      black 0 0 4px;
   }
 }
 
@@ -56,4 +56,12 @@
 
 .pac_cube {
   position: absolute !important;
+
+  &[data-court="seelie"] {
+    filter: drop-shadow(0 0 1px black);
+  }
+
+  &[data-court="unseelie"] {
+    filter: drop-shadow(0 0 1px white);
+  }
 }
