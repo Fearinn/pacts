@@ -76,9 +76,16 @@
 }
 
 .pac_battleground {
-  display: grid;
+  display: none;
   grid-template-areas: "a a" "b c";
   gap: 8px;
+  width: var(--handWidth);
+}
+
+.gamestate_RevealPacts .pac_battleground,
+.gamestate_SplitPacts .pac_battleground,
+.gamestate_ChoosePile .pac_battleground {
+  display: grid;
 }
 
 .pac_pactBoard {
@@ -101,6 +108,7 @@
   top: -5%;
   right: -5%;
   background-image: url("img/pileMarker.jpg");
+  box-shadow: 0 0 4px black;
   border-radius: 50%;
   height: 80px;
   width: 80px;
@@ -109,6 +117,7 @@
 :root {
   --pactHeight: 258px;
   --pactWidth: 204px;
+  --handWidth: calc(var(--matWidth) * 1.25);
 }
 
 .pac_decks {
@@ -122,7 +131,7 @@
   gap: 8px;
   background-color: rgba(255, 255, 255, 0.5019607843);
   padding: 8px 16px 16px 16px;
-  width: calc(var(--matWidth) * 1.25);
+  width: var(--handWidth);
   max-width: 95%;
 }
 

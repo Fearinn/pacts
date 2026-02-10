@@ -1,9 +1,18 @@
 .pac_battleground {
-  display: grid;
+  display: none;
   grid-template-areas:
     "a a"
     "b c";
   gap: 8px;
+  width: var(--handWidth);
+}
+
+.gamestate_RevealPacts,
+.gamestate_SplitPacts,
+.gamestate_ChoosePile {
+  .pac_battleground {
+    display: grid;
+  }
 }
 
 .pac_pactBoard {
@@ -27,6 +36,7 @@
       top: -5%;
       right: -5%;
       background-image: url("img/pileMarker.jpg");
+      box-shadow: 0 0 4px black;
       border-radius: 50%;
       height: 80px;
       width: 80px;
