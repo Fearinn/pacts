@@ -13,7 +13,7 @@ export class Cubes extends Cards {
     const manager = new BgaCards.Manager<CubeCard>({
       animationManager: this.game.animations,
       type: "pac_cube",
-      cardHeight: 30 * (357 / 320),
+      cardHeight: 30,
       cardWidth: 30,
       isCardVisible: (card): boolean => {
         return true;
