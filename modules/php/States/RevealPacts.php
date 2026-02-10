@@ -49,6 +49,7 @@ class RevealPacts extends GameState
             ],
         );
 
-        return ChooseCourt::class;
+        $this->game->activeNextPlayer();
+        return SplitPacts::class;
     }
 }

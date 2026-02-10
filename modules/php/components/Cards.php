@@ -52,13 +52,37 @@ class Cards
         return $card;
     }
 
+    public function getCards(array $cardsIds, ?bool $includeKeys = false): array
+    {
+        if (!$cardsIds) {
+            return [];
+        }
+
+        $cardsIds = implode(",", $cardsIds);
+        $sql = "SELECT {$this->cardFields} FROM {$this->dbTable} WHERE card_id IN ($cardsIds)";
+
+        if ($includeKeys) {
+            $cards = $this->game->getCollectionFromDB($sql);
+        } else {
+            $cards = $this->game->getObjectListFromDB($sql);
+        }
+
+        $this->castCards($cards);
+        return $cards;
+    }
+
     public function moveCard(int $cardId, string $location, ?int $location_arg = 0): array
     {
         $this->deck->moveCard($cardId, $location, $location_arg);
-        $card = $this->deck->getCard($cardId);
-        $this->castCard($card);
-
+        $card = $this->getCard($cardId);
         return $card;
+    }
+
+    public function moveCards(array $cardsIds, string $location, ?int $location_arg = 0): array
+    {
+        $this->deck->moveCards($cardsIds, $location, $location_arg);
+        $cards = $this->getCards($cardsIds);
+        return $cards;
     }
 
     public function getAnyCard(string $location, ?int $location_arg = 0): array
