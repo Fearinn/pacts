@@ -75,6 +75,37 @@
   border: 2px solid white;
 }
 
+.pac_battleground {
+  display: grid;
+  grid-template-areas: "a a" "b c";
+  gap: 8px;
+}
+
+.pac_pactBoard {
+  grid-area: a;
+}
+
+.pac_pile {
+  background-color: rgba(255, 255, 255, 0.5019607843);
+  min-height: var(--pactHeight);
+  padding: 4px;
+}
+.pac_pile[data-pile="1"] {
+  grid-area: b;
+}
+.pac_pile[data-pile="2"] {
+  grid-area: c;
+}
+.pac_pile[data-pile="2"] .pac_pileMarker {
+  position: absolute;
+  top: -5%;
+  right: -5%;
+  background-image: url("img/pileMarker.jpg");
+  border-radius: 50%;
+  height: 80px;
+  width: 80px;
+}
+
 :root {
   --pactHeight: 258px;
   --pactWidth: 204px;
@@ -95,7 +126,7 @@
   max-width: 95%;
 }
 
-.pac_courtHand .pac_pact:not(:first-child) {
+.line-stock .pac_pact:not(:first-child) {
   margin-left: -5%;
 }
 

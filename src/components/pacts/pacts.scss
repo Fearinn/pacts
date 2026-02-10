@@ -1,3 +1,5 @@
+@use "./battleground";
+
 :root {
   --pactHeight: 258px;
   --pactWidth: 204px;
@@ -18,7 +20,7 @@
   max-width: 95%;
 }
 
-.pac_courtHand {
+.line-stock {
   .pac_pact:not(:first-child) {
     margin-left: -5%;
   }

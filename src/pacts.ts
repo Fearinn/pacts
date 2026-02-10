@@ -62,10 +62,10 @@ export class Game {
       `<div id="pac_gameArea" class="pac_gameArea">
         <div id="pac_battleground" class="pac_battleground">
           <div id="pac_pactBoard" class="pac_pactBoard"></div>
-          <div id="pac_piles" class="pac_piles">
-            <div id="pac_pile-1" class="pac_pile" data-pile="1"></div>
-            <div id="pac_pile-2" class="pac_pile" data-pile="2"></div>
-          </div> 
+          <div id="pac_pile-1" class="pac_pile" data-pile="1"></div>
+          <div id="pac_pile-2" class="pac_pile" data-pile="2">
+            <div id="pac_pileMarker" class="pac_pileMarker pac_card"></div>
+          </div>
         </div>
         <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
           <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Court cards")}</h3>
@@ -92,6 +92,8 @@ export class Game {
         </div>
       </div>`,
     );
+
+    this.bga.gameui.addTooltip("pac_pileMarker", _("2nd Player marker"), "");
 
     const { players } = this.gamedatas;
     this.keysToNumber(players).forEach((playerId) => {

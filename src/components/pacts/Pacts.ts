@@ -106,6 +106,24 @@ export class Pacts extends Cards {
           },
         },
       ),
+      pile1: new BgaCards.LineStock(
+        manager,
+        document.getElementById("pac_pile-1"),
+        {
+          autoPlace: ({ location }) => {
+            return location === "pile1";
+          },
+        },
+      ),
+      pile2: new BgaCards.LineStock(
+        manager,
+        document.getElementById("pac_pile-2"),
+        {
+          autoPlace: ({ location }) => {
+            return location === "pile2";
+          },
+        },
+      ),
     };
 
     this.game.pacts = {

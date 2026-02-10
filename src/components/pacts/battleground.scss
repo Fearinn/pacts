@@ -1,0 +1,35 @@
+.pac_battleground {
+  display: grid;
+  grid-template-areas:
+    "a a"
+    "b c";
+  gap: 8px;
+}
+
+.pac_pactBoard {
+  grid-area: a;
+}
+
+.pac_pile {
+  background-color: #ffffff80;
+  min-height: var(--pactHeight);
+  padding: 4px;
+
+  &[data-pile="1"] {
+    grid-area: b;
+  }
+
+  &[data-pile="2"] {
+    grid-area: c;
+
+    .pac_pileMarker {
+      position: absolute;
+      top: -5%;
+      right: -5%;
+      background-image: url("img/pileMarker.jpg");
+      border-radius: 50%;
+      height: 80px;
+      width: 80px;
+    }
+  }
+}
