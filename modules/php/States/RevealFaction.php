@@ -21,7 +21,7 @@ class RevealFaction extends GameState
             $game,
             id: 3,
             type: StateType::GAME,
-            description: clienttranslate("Revealing choosen Factions..."),
+            description: clienttranslate("Revealing chosen Factions..."),
         );
 
         $this->factions = new Factions($this->game);

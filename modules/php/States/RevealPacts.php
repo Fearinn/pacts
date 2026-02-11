@@ -30,8 +30,8 @@ class RevealPacts extends GameState
 
     public function onEnteringState(): string
     {
-        $regularCards = $this->pacts->pickCardsForLocation(4, "regularDeck", "board");
-        $specialCard = $this->pacts->pickCardForLocation("regularDeck", "board");
+        $regularCards = $this->pacts->pickCardsForLocation(4, "regularDeck", "pile1");
+        $specialCard = $this->pacts->pickCardForLocation("regularDeck", "pile1");
 
         $this->notify->all(
             "revealPacts",

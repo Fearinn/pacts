@@ -95,8 +95,8 @@ class Game extends \Bga\GameFramework\Table
             "specialDeckCount" => $Pacts->countCardsInLocation("specialDeck"),
             "courtHand" => $Pacts->getCardsInLocation("courtHand", $currentPlayerId),
             "pactHand" => $Pacts->getCardsInLocation("pactHand", $currentPlayerId),
-            "pactBoard" => $Pacts->getBoard(),
-            "choosenCourt" => $Pacts->getAnyCard("choosenCourt", $currentPlayerId),
+            "publicPacts" => $Pacts->getPublic(), 
+            "chosenCourt" => $Pacts->getAnyCard("chosenCourt", $currentPlayerId),
             "factionHand" => $Factions->getHand($currentPlayerId),
             "factionBoard" => $Factions->getBoard(),
             "cubeBoard" => $Cubes->getBoard(),
@@ -114,19 +114,17 @@ class Game extends \Bga\GameFramework\Table
         shuffle($courts);
 
         foreach ($players as $player_id => $player) {
-            $query_values[] = vsprintf("('%s', '%s', '%s', '%s', '%s', '%s')", [
+            $query_values[] = vsprintf("('%s', '%s', '%s', '%s')", [
                 $player_id,
                 array_shift($default_colors),
-                $player["player_canal"],
                 addslashes($player["player_name"]),
-                addslashes($player["player_avatar"]),
                 array_shift($courts),
             ]);
         }
 
         static::DbQuery(
             sprintf(
-                "INSERT INTO player (player_id, player_color, player_canal, player_name, player_avatar, court) VALUES %s",
+                "INSERT INTO player (player_id, player_color, player_name, court) VALUES %s",
                 implode(",", $query_values)
             )
         );

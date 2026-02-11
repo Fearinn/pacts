@@ -207,9 +207,9 @@ class NotifPacts extends NotifCommon {
     }
     async notif_revealPacts(args) {
         const { cards } = args;
-        const { board, specialDeck, regularDeck } = this.pacts.stocks;
+        const { pile1, specialDeck, regularDeck } = this.pacts.stocks;
         for (const card of cards) {
-            await board.addCard(card, {
+            await pile1.addCard(card, {
                 fromStock: card.type === "regular" ? regularDeck : specialDeck,
             });
         }
@@ -286,12 +286,7 @@ class Pacts extends Cards {
             }),
             pactHand: new BgaCards.LineStock(manager, document.getElementById("pac_pactHand"), {
                 autoPlace: ({ location }) => {
-                    return location === "pactHand" || location === "choosenCourt";
-                },
-            }),
-            board: new BgaCards.LineStock(manager, document.getElementById("pac_pactBoard"), {
-                autoPlace: ({ location }) => {
-                    return location === "board";
+                    return location === "pactHand" || location === "chosenCourt";
                 },
             }),
             pile1: new BgaCards.LineStock(manager, document.getElementById("pac_pile-1"), {
@@ -314,9 +309,12 @@ class Pacts extends Cards {
     }
     setup() {
         this.build();
-        const { courtHand, choosenCourt, pactBoard } = this.gamedatas;
+        const { courtHand, chosenCourt, publicPacts } = this.gamedatas;
         const { manager } = this.game.pacts;
-        manager.placeCards([...courtHand, ...pactBoard, choosenCourt]);
+        manager.placeCards([...courtHand, ...publicPacts]);
+        if (chosenCourt) {
+            manager.placeCard(chosenCourt);
+        }
     }
 }
 
@@ -504,6 +502,38 @@ class ChooseFaction extends State {
     }
 }
 
+class SplitPacts extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        const { pile1, pile2 } = this.game.pacts.stocks;
+        pile1.setSelectionMode("single");
+        pile1.onCardClick = async (card) => {
+            await pile2.addCard(card);
+        };
+        pile2.setSelectionMode("single");
+        pile2.onCardClick = async (card) => {
+            await pile1.addCard(card);
+        };
+        this.game.addButton(_("confirm split"), () => {
+            const pile1Ids = pile1.getCards().map((card) => {
+                return card.id;
+            });
+            const pile2Ids = pile2.getCards().map((card) => {
+                return card.id;
+            });
+            this.game.performAction("actSplitPacts", {
+                pile1Ids,
+                pile2Ids,
+            });
+        });
+    }
+}
+
 class Game {
     constructor(bga) {
         this.bga = bga;
@@ -533,7 +563,6 @@ class Game {
         /* html */
         `<div id="pac_gameArea" class="pac_gameArea">
         <div id="pac_battleground" class="pac_battleground">
-          <div id="pac_pactBoard" class="pac_pactBoard"></div>
           <div id="pac_pile-1" class="pac_pile" data-pile="1"></div>
           <div id="pac_pile-2" class="pac_pile" data-pile="2">
             <div id="pac_pileMarker" class="pac_pileMarker pac_card"></div>
@@ -601,6 +630,7 @@ class Game {
         const states = {
             ChooseFaction: new ChooseFaction(this),
             ChooseCourt: new ChooseCourt(this),
+            SplitPacts: new SplitPacts(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

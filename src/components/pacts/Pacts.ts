@@ -93,16 +93,7 @@ export class Pacts extends Cards {
         document.getElementById("pac_pactHand"),
         {
           autoPlace: ({ location }) => {
-            return location === "pactHand" || location === "choosenCourt";
-          },
-        },
-      ),
-      board: new BgaCards.LineStock(
-        manager,
-        document.getElementById("pac_pactBoard"),
-        {
-          autoPlace: ({ location }) => {
-            return location === "board";
+            return location === "pactHand" || location === "chosenCourt";
           },
         },
       ),
@@ -137,8 +128,12 @@ export class Pacts extends Cards {
 
   public setup(): void {
     this.build();
-    const { courtHand, choosenCourt, pactBoard } = this.gamedatas;
+    const { courtHand, chosenCourt, publicPacts } = this.gamedatas;
     const { manager } = this.game.pacts;
-    manager.placeCards([...courtHand, ...pactBoard, choosenCourt]);
+    manager.placeCards([...courtHand, ...publicPacts]);
+
+    if (chosenCourt) {
+      manager.placeCard(chosenCourt);
+    }
   }
 }

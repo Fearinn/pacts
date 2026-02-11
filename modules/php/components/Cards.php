@@ -24,8 +24,12 @@ class Cards
         card_location location, card_location_arg location_arg";
     }
 
-    protected function castCard(&$card): void
+    protected function castCard(?array &$card): void
     {
+        if (!$card) {
+            return;
+        }
+
         $card["id"] = isset($card["id"]) ? (int) $card["id"] : null;
         $card["type_arg"] = isset($card["type_arg"]) ? (int) $card["type_arg"] : null;
         $card["location_arg"] = isset($card["location_arg"]) ? (int) $card["location_arg"] : null;
@@ -85,7 +89,7 @@ class Cards
         return $cards;
     }
 
-    public function getAnyCard(string $location, ?int $location_arg = 0): array
+    public function getAnyCard(string $location, ?int $location_arg = 0): ?array
     {
         $sql = "SELECT {$this->cardFields} FROM {$this->dbTable} WHERE card_location='{$location}' LIMIT 1";
         if ($location_arg) {

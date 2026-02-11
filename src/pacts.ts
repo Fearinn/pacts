@@ -16,6 +16,7 @@ import { NotifCommon } from "./NotifCommon";
 import type { ActionName, PactsGamedatas } from "./pacts.d";
 import { ChooseCourt } from "./states/ChooseCourt";
 import { ChooseFaction } from "./states/ChooseFaction";
+import { SplitPacts } from "./states/SplitPacts";
 
 export class Game {
   public bga: Bga<PactsGamedatas>;
@@ -61,7 +62,6 @@ export class Game {
       /* html */
       `<div id="pac_gameArea" class="pac_gameArea">
         <div id="pac_battleground" class="pac_battleground">
-          <div id="pac_pactBoard" class="pac_pactBoard"></div>
           <div id="pac_pile-1" class="pac_pile" data-pile="1"></div>
           <div id="pac_pile-2" class="pac_pile" data-pile="2">
             <div id="pac_pileMarker" class="pac_pileMarker pac_card"></div>
@@ -143,6 +143,7 @@ export class Game {
     const states = {
       ChooseFaction: new ChooseFaction(this),
       ChooseCourt: new ChooseCourt(this),
+      SplitPacts: new SplitPacts(this),
     };
 
     for (const stateName in states) {

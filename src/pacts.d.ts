@@ -11,8 +11,9 @@ export interface PactsGamedatas extends Gamedatas<PactsPlayer> {
   time: number;
   regularDeckCount: number;
   specialDeckCount: number;
+  publicPacts: PactCard[];
   courtHand: PactCard[];
-  choosenCourt: PactCard;
+  chosenCourt: PactCard | null;
   pactHand: PactCard[];
   pactBoard: PactCard[];
   factionHand: FactionCard[];
@@ -24,4 +25,8 @@ interface PactsPlayer extends Player {
   court: "seelie" | "unseelie";
 }
 
-type ActionName = "actSkip" | "actChooseCourt" | "actChooseFaction";
+type ActionName =
+  | "actSkip"
+  | "actChooseCourt"
+  | "actChooseFaction"
+  | "actSplitPacts";

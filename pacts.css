@@ -76,37 +76,27 @@
 }
 
 .pac_battleground {
-  display: none;
-  grid-template-areas: "a a" "b c";
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
-  width: var(--handWidth);
 }
 
-.gamestate_RevealPacts .pac_battleground,
-.gamestate_SplitPacts .pac_battleground,
-.gamestate_ChoosePile .pac_battleground {
-  display: grid;
-}
-
-.pac_pactBoard {
-  grid-area: a;
+.pac_battleground:has(.pac_pile:empty) {
+  display: none;
 }
 
 .pac_pile {
+  box-sizing: border-box;
   background-color: rgba(255, 255, 255, 0.5019607843);
   min-height: var(--pactHeight);
-  padding: 4px;
+  width: calc(var(--pactWidth) * 4.5);
+  padding: 8px 0;
 }
-.pac_pile[data-pile="1"] {
-  grid-area: b;
-}
-.pac_pile[data-pile="2"] {
-  grid-area: c;
-}
-.pac_pile[data-pile="2"] .pac_pileMarker {
+.pac_pile .pac_pileMarker {
   position: absolute;
-  top: -5%;
-  right: -5%;
+  top: -1%;
+  right: -1%;
   background-image: url("img/pileMarker.jpg");
   box-shadow: 0 0 4px black;
   border-radius: 50%;

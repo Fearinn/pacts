@@ -62,7 +62,7 @@ class ChooseCourt extends GameState
             throw new VisibleSystemException("Unexpected error. Please open a bug report (code 2)");
         }
 
-        $card = $this->pacts->moveCard($cardId, "choosenCourt", $currentPlayerId);
+        $card = $this->pacts->moveCard($cardId, "chosenCourt", $currentPlayerId);
 
         $this->notify->player(
             $currentPlayerId,

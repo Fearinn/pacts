@@ -1,0 +1,42 @@
+import { Game } from "../pacts";
+import { State } from "./State";
+
+export class SplitPacts extends State<Args> {
+  constructor(game: Game) {
+    super(game);
+  }
+
+  protected onEnteringState(args: Args, isCurrentPlayerActive: boolean): void {
+    if (!isCurrentPlayerActive) {
+      return;
+    }
+
+    const { pile1, pile2 } = this.game.pacts.stocks;
+
+    pile1.setSelectionMode("single");
+    pile1.onCardClick = async (card) => {
+      await pile2.addCard(card);
+    };
+
+    pile2.setSelectionMode("single");
+    pile2.onCardClick = async (card) => {
+      await pile1.addCard(card);
+    };
+
+    this.game.addButton(_("confirm split"), () => {
+      const pile1Ids = pile1.getCards().map((card) => {
+        return card.id;
+      });
+      const pile2Ids = pile2.getCards().map((card) => {
+        return card.id;
+      });
+
+      this.game.performAction("actSplitPacts", {
+        pile1Ids,
+        pile2Ids,
+      });
+    });
+  }
+}
+
+interface Args {}

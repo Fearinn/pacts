@@ -11,6 +11,7 @@ use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
+use BgaUserException;
 
 class SplitPacts extends GameState
 {
@@ -35,25 +36,27 @@ class SplitPacts extends GameState
     #[PossibleAction]
     public function actSplitPacts(
         int $activePlayerId,
-        #[IntArrayParam] array $pile1,
-        #[IntArrayParam] array $pile2
+        #[IntArrayParam] array $pile1Ids,
+        #[IntArrayParam] array $pile2Ids
     ): string {
-        $board = $this->pacts->getBoard(true);
-
-        foreach ($pile1 as $cardId) {
-            if (!array_key_exists($cardId, $board)) {
+        foreach ($pile1Ids as $cardId) {
+            $pile1 = $this->pacts->getCardsInLocation("pile1", null, true);
+            
+            if (!array_key_exists($cardId, $pile1)) {
                 throw new VisibleSystemException("Unexpected error. Please open a bug report (code 3)");
             }
         }
 
-        foreach ($pile2 as $cardId) {
-            if (!array_key_exists($cardId, $board)) {
+        foreach ($pile2Ids as $cardId) {
+            $pile2 = $this->pacts->getCardsInLocation("pile1", null, true);
+
+            if (!array_key_exists($cardId, $pile2)) {
                 throw new VisibleSystemException("Unexpected error. Please open a bug report (code 4)");
             }
         }
 
-        $pile1 = $this->pacts->moveCards($pile1, "pile1");
-        $pile2 = $this->pacts->moveCards($pile2, "pile2");
+        $pile1 = $this->pacts->moveCards($pile1Ids, "pile1");
+        $pile2 = $this->pacts->moveCards($pile2Ids, "pile2");
 
         $this->notify->all(
             "splitPacts",
