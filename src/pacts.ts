@@ -180,6 +180,7 @@ export class Game {
       destination?: HTMLElement;
       disabled?: boolean;
       tooltip?: string;
+      confirm?: () => string | null;
     } = {},
   ): HTMLButtonElement {
     let { type = "general" } = params;

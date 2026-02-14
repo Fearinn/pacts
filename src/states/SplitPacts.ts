@@ -23,19 +23,29 @@ export class SplitPacts extends State<Args> {
       await pile1.addCard(card);
     };
 
-    this.game.addButton(_("confirm split"), () => {
-      const pile1Ids = pile1.getCards().map((card) => {
-        return card.id;
-      });
-      const pile2Ids = pile2.getCards().map((card) => {
-        return card.id;
-      });
+    this.game.addButton(
+      _("confirm split"),
+      () => {
+        const pile1Ids = pile1.getCards().map((card) => {
+          return card.id;
+        });
+        const pile2Ids = pile2.getCards().map((card) => {
+          return card.id;
+        });
 
-      this.game.performAction("actSplitPacts", {
-        pile1Ids,
-        pile2Ids,
-      });
-    });
+        this.game.performAction("actSplitPacts", {
+          pile1Ids,
+          pile2Ids,
+        });
+      },
+      {
+        confirm: () => {
+          return pile1.getCards().length === 0 || pile2.getCards().length === 0
+            ? _("One of the piles is empty")
+            : null;
+        },
+      },
+    );
   }
 }
 

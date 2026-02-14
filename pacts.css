@@ -70,7 +70,7 @@
 }
 
 .pac_timeMarker {
-  background-color: darkgreen;
+  background-color: var(--themedGreen);
   border-radius: 50%;
   border: 2px solid white;
 }
@@ -90,18 +90,20 @@
   box-sizing: border-box;
   background-color: rgba(255, 255, 255, 0.5019607843);
   min-height: var(--pactHeight);
+  border: 4px solid var(--themedGreen);
+  box-shadow: 0 0 8px black;
   width: calc(var(--pactWidth) * 4.5);
   padding: 8px 0;
 }
 .pac_pile .pac_pileMarker {
   position: absolute;
-  top: -1%;
-  right: -1%;
+  bottom: -5%;
+  right: -5%;
   background-image: url("img/pileMarker.jpg");
   box-shadow: 0 0 4px black;
   border-radius: 50%;
-  height: 80px;
-  width: 80px;
+  height: 100px;
+  width: 100px;
 }
 
 :root {
@@ -120,6 +122,8 @@
   flex-direction: column;
   gap: 8px;
   background-color: rgba(255, 255, 255, 0.5019607843);
+  box-shadow: 0 0 8px black;
+  border: 4px solid var(--themedGreen);
   padding: 8px 16px 16px 16px;
   width: var(--handWidth);
   max-width: 95%;
@@ -242,7 +246,7 @@
 
 .pac_cubeCounter {
   font-size: 32px;
-  font-weight: bold;
+  font-weight: bolder;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -250,11 +254,11 @@
 }
 .pac_cubeCounter[data-court=seelie] {
   color: white;
-  text-shadow: black 0 0 2px, black 0 0 2px, black 0 0 2px, black 0 0 2px, black 0 0 2px, black 0 0 2px;
+  text-shadow: black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px;
 }
 .pac_cubeCounter[data-court=unseelie] {
-  color: darkgray;
-  text-shadow: black 0 0 2px, black 0 0 2px, black 0 0 2px, black 0 0 2px, black 0 0 2px, black 0 0 2px;
+  color: black;
+  text-shadow: white 0 0 2px, white 0 0 2px, white 0 0 2px, white 0 0 2px, white 0 0 2px, white 0 0 2px;
 }
 
 .pac_cubeSlot {
@@ -268,12 +272,6 @@
 
 .pac_cube {
   position: absolute !important;
-}
-.pac_cube[data-court=seelie] {
-  filter: drop-shadow(0 0 1px black);
-}
-.pac_cube[data-court=unseelie] {
-  filter: drop-shadow(0 0 1px white);
 }
 
 .pac_card {
@@ -300,6 +298,10 @@
   width: var(--matWidth);
   aspect-ratio: 1;
   box-shadow: 0 0 16px black;
+}
+
+:root {
+  --themedGreen: #183c26;
 }
 
 .pac_title {

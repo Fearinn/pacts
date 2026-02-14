@@ -101,6 +101,7 @@ export class Pacts extends Cards {
         manager,
         document.getElementById("pac_pile-1"),
         {
+          wrap: "nowrap",
           autoPlace: ({ location }) => {
             return location === "pile1";
           },
@@ -110,6 +111,7 @@ export class Pacts extends Cards {
         manager,
         document.getElementById("pac_pile-2"),
         {
+          wrap: "nowrap",
           autoPlace: ({ location }) => {
             return location === "pile2";
           },

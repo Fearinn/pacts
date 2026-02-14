@@ -290,11 +290,13 @@ class Pacts extends Cards {
                 },
             }),
             pile1: new BgaCards.LineStock(manager, document.getElementById("pac_pile-1"), {
+                wrap: "nowrap",
                 autoPlace: ({ location }) => {
                     return location === "pile1";
                 },
             }),
             pile2: new BgaCards.LineStock(manager, document.getElementById("pac_pile-2"), {
+                wrap: "nowrap",
                 autoPlace: ({ location }) => {
                     return location === "pile2";
                 },
@@ -530,6 +532,12 @@ class SplitPacts extends State {
                 pile1Ids,
                 pile2Ids,
             });
+        }, {
+            confirm: () => {
+                return pile1.getCards().length === 0 || pile2.getCards().length === 0
+                    ? _("One of the piles is empty")
+                    : null;
+            },
         });
     }
 }
