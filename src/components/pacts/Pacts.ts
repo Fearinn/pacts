@@ -92,8 +92,12 @@ export class Pacts extends Cards {
         manager,
         document.getElementById("pac_pactHand"),
         {
-          autoPlace: ({ location }) => {
-            return location === "pactHand" || location === "chosenCourt";
+          autoPlace: ({ location, location_arg }) => {
+            return (
+              (location === "pactHand" &&
+                location_arg === this.bga.players.getCurrentPlayerId()) ||
+              location === "chosenCourt"
+            );
           },
         },
       ),
@@ -130,9 +134,9 @@ export class Pacts extends Cards {
 
   public setup(): void {
     this.build();
-    const { courtHand, chosenCourt, publicPacts } = this.gamedatas;
+    const { courtHand, chosenCourt, publicPacts, pactHand } = this.gamedatas;
     const { manager } = this.game.pacts;
-    manager.placeCards([...courtHand, ...publicPacts]);
+    manager.placeCards([...courtHand, ...pactHand, ...publicPacts]);
 
     if (chosenCourt) {
       manager.placeCard(chosenCourt);

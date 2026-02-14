@@ -11,7 +11,6 @@ use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
-use BgaUserException;
 
 class SplitPacts extends GameState
 {
@@ -68,7 +67,7 @@ class SplitPacts extends GameState
             ]
         );
 
-        return SplitPacts::class;
+        return ChoosePile::class;
     }
 
     public function zombie(int $playerId): void

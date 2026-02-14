@@ -143,6 +143,17 @@ class Cards
         return $cards;
     }
 
+    public function moveAllCardsInLocation(
+        string $from_location,
+        string $to_location,
+        ?int $from_location_arg = null,
+        ?int $to_location_arg = 0
+    ): array {
+        $this->deck->moveAllCardsInLocation($from_location, $to_location, $from_location_arg, $to_location_arg);
+        $cards = $this->getCardsInLocation($to_location, $to_location_arg);
+        return $cards;
+    }
+
     public function getHand(int $playerId, ?bool $includeKeys = false): array
     {
         return $this->getCardsInLocation("hand", $playerId, $includeKeys);

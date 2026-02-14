@@ -13,10 +13,18 @@
   box-sizing: border-box;
   background-color: #ffffff80;
   min-height: var(--pactHeight);
-  border: 4px solid var(--themedGreen);
+  border: 6px double var(--themedGreen);
   box-shadow: 0 0 8px black;
   width: calc(var(--pactWidth) * 4.5);
   padding: 8px 0;
+
+  &-selectable {
+    cursor: pointer;
+  }
+
+  &-selected {
+    border: 6px solid purple;
+  }
 
   .pac_pileMarker {
     position: absolute;

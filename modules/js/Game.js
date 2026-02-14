@@ -214,6 +214,20 @@ class NotifPacts extends NotifCommon {
             });
         }
     }
+    async notif_choosePile(args) {
+        const { playerId, cards, pile } = args;
+        const currentPlayerId = this.bga.players.getCurrentPlayerId();
+        console.log(cards);
+        if (playerId === currentPlayerId) {
+            const { pactHand } = this.pacts.stocks;
+            await pactHand.addCards(cards);
+            return;
+        }
+        const pileStock = this.pacts.stocks[`pile${pile}`];
+        await pileStock.removeCards(cards, {
+            slideTo: this.bga.playerPanels.getElement(playerId),
+        });
+    }
 }
 
 class Pacts extends Cards {
@@ -285,8 +299,10 @@ class Pacts extends Cards {
                 sort: BgaCards.sort("type_arg"),
             }),
             pactHand: new BgaCards.LineStock(manager, document.getElementById("pac_pactHand"), {
-                autoPlace: ({ location }) => {
-                    return location === "pactHand" || location === "chosenCourt";
+                autoPlace: ({ location, location_arg }) => {
+                    return ((location === "pactHand" &&
+                        location_arg === this.bga.players.getCurrentPlayerId()) ||
+                        location === "chosenCourt");
                 },
             }),
             pile1: new BgaCards.LineStock(manager, document.getElementById("pac_pile-1"), {
@@ -311,9 +327,9 @@ class Pacts extends Cards {
     }
     setup() {
         this.build();
-        const { courtHand, chosenCourt, publicPacts } = this.gamedatas;
+        const { courtHand, chosenCourt, publicPacts, pactHand } = this.gamedatas;
         const { manager } = this.game.pacts;
-        manager.placeCards([...courtHand, ...publicPacts]);
+        manager.placeCards([...courtHand, ...pactHand, ...publicPacts]);
         if (chosenCourt) {
             manager.placeCard(chosenCourt);
         }
@@ -504,6 +520,41 @@ class ChooseFaction extends State {
     }
 }
 
+class ChoosePile extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        const pileElements = document.querySelectorAll(".pac_pile");
+        pileElements.forEach((pileElement) => {
+            pileElement.classList.add("pac_pile-selectable");
+            pileElement.onclick = () => {
+                this.game.removeConfirmation();
+                this.game.addConfirmation(_("confirm"), () => {
+                    this.game.performAction("actChoosePile", {
+                        pile: pileElement.dataset.pile,
+                    });
+                });
+                document.querySelectorAll(".pac_pile-selected").forEach((element) => {
+                    element.classList.remove("pac_pile-selected");
+                });
+                pileElement.classList.toggle("pac_pile-selected");
+            };
+        });
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        document
+            .querySelectorAll(".pac_pile")
+            .forEach((pileElement) => {
+            pileElement.classList.remove("pac_selectable", "pac_selected");
+            pileElement.onclick = null;
+        });
+    }
+}
+
 class SplitPacts extends State {
     constructor(game) {
         super(game);
@@ -639,6 +690,7 @@ class Game {
             ChooseFaction: new ChooseFaction(this),
             ChooseCourt: new ChooseCourt(this),
             SplitPacts: new SplitPacts(this),
+            ChoosePile: new ChoosePile(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

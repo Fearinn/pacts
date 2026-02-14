@@ -29,4 +29,5 @@ type ActionName =
   | "actSkip"
   | "actChooseCourt"
   | "actChooseFaction"
-  | "actSplitPacts";
+  | "actSplitPacts"
+  | "actChoosePile";
