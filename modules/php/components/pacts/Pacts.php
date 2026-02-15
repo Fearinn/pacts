@@ -70,4 +70,9 @@ class Pacts extends Cards
     {
         return $this->getCardsInLocation("courtHand", $playerId, $includeKeys);
     }
+
+    public function getPlayerPile(int $playerId): int
+    {
+        return $this->countCardsInLocation("pile1", $playerId) > 0 ? 1 : 2;
+    }
 }

@@ -231,6 +231,15 @@ class NotifPacts extends NotifCommon {
             });
         }
     }
+    async notif_revealCourt(args) {
+        const { playerId, card, pile } = args;
+        const pileStock = this.game.pacts.stocks[`pile${pile}`];
+        pileStock.addCard(card, {
+            fromElement: playerId === this.bga.players.getCurrentPlayerId()
+                ? undefined
+                : this.bga.playerPanels.getElement(playerId),
+        });
+    }
 }
 
 class Pacts extends Cards {
@@ -562,7 +571,7 @@ class ChoosePile extends State {
         document
             .querySelectorAll(".pac_pile")
             .forEach((pileElement) => {
-            pileElement.classList.remove("pac_selectable", "pac_selected");
+            pileElement.classList.remove("pac_pile-selectable", "pac_pile-selected");
             pileElement.onclick = null;
         });
     }

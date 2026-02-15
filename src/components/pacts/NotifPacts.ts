@@ -27,4 +27,19 @@ export class NotifPacts extends NotifCommon {
       });
     }
   }
+
+  public async notif_revealCourt(args: {
+    playerId: number;
+    card: PactCard;
+    pile: 1 | 2;
+  }): Promise<void> {
+    const { playerId, card, pile } = args;
+    const pileStock = this.game.pacts.stocks[`pile${pile}`];
+    pileStock.addCard(card, {
+      fromElement:
+        playerId === this.bga.players.getCurrentPlayerId()
+          ? undefined
+          : this.bga.playerPanels.getElement(playerId),
+    });
+  }
 }

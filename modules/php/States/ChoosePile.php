@@ -64,7 +64,7 @@ class ChoosePile extends GameState
             ]
         );
 
-        return ChoosePile::class;
+        return RevealCourt::class;
     }
 
     public function zombie(int $playerId): void

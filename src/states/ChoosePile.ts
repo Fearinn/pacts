@@ -54,7 +54,10 @@ export class ChoosePile extends State<Args> {
     document
       .querySelectorAll(".pac_pile")
       .forEach((pileElement: HTMLElement) => {
-        pileElement.classList.remove("pac_selectable", "pac_selected");
+        pileElement.classList.remove(
+          "pac_pile-selectable",
+          "pac_pile-selected",
+        );
         pileElement.onclick = null;
       });
   }
