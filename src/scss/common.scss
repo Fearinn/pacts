@@ -1,6 +1,22 @@
 @use "./mat";
 @use "./utils";
 
+.pac_gameArea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-width: calc(var(--matWidth) * 1.25);
+}
+
+.pac_main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
 .pac_assets {
   display: flex;
   gap: 16px;
