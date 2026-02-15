@@ -98,7 +98,7 @@
   cursor: pointer;
 }
 .pac_pile-selected {
-  border: 6px solid purple;
+  border: 6px solid #8a2be2;
 }
 .pac_pile .pac_pileMarker {
   position: absolute;

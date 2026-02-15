@@ -14,21 +14,38 @@ export class ChoosePile extends State<Args> {
     const pileElements = document.querySelectorAll(".pac_pile");
     pileElements.forEach((pileElement: HTMLElement) => {
       pileElement.classList.add("pac_pile-selectable");
+      const className = "pac_pile-selected";
 
       pileElement.onclick = () => {
         this.game.removeConfirmation();
 
-        this.game.addConfirmation(_("confirm"), () => {
-          this.game.performAction("actChoosePile", {
-            pile: pileElement.dataset.pile,
-          });
+        const selectedPile = document.querySelector(`.${className}`);
+        if (selectedPile?.id === pileElement.id) {
+          selectedPile.classList.remove(className);
+          return;
+        }
+
+        const pile = Number(pileElement.dataset.pile);
+
+        this.game.addConfirmation(
+          this.bga.gameui.format_string_recursive(
+            _("confirm (play ${firstOrSecond})"),
+            {
+              firstOrSecond: pile === 1 ? _("first") : _("second"),
+            },
+          ),
+          () => {
+            this.game.performAction("actChoosePile", {
+              pile,
+            });
+          },
+        );
+
+        document.querySelectorAll(`.${className}`).forEach((element) => {
+          element.classList.remove(className);
         });
 
-        document.querySelectorAll(".pac_pile-selected").forEach((element) => {
-          element.classList.remove("pac_pile-selected");
-        });
-
-        pileElement.classList.toggle("pac_pile-selected");
+        pileElement.classList.toggle(className);
       };
     });
   }

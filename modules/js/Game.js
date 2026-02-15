@@ -531,17 +531,26 @@ class ChoosePile extends State {
         const pileElements = document.querySelectorAll(".pac_pile");
         pileElements.forEach((pileElement) => {
             pileElement.classList.add("pac_pile-selectable");
+            const className = "pac_pile-selected";
             pileElement.onclick = () => {
                 this.game.removeConfirmation();
-                this.game.addConfirmation(_("confirm"), () => {
+                const selectedPile = document.querySelector(`.${className}`);
+                if (selectedPile?.id === pileElement.id) {
+                    selectedPile.classList.remove(className);
+                    return;
+                }
+                const pile = Number(pileElement.dataset.pile);
+                this.game.addConfirmation(this.bga.gameui.format_string_recursive(_("confirm (play ${firstOrSecond})"), {
+                    firstOrSecond: pile === 1 ? _("first") : _("second"),
+                }), () => {
                     this.game.performAction("actChoosePile", {
-                        pile: pileElement.dataset.pile,
+                        pile,
                     });
                 });
-                document.querySelectorAll(".pac_pile-selected").forEach((element) => {
-                    element.classList.remove("pac_pile-selected");
+                document.querySelectorAll(`.${className}`).forEach((element) => {
+                    element.classList.remove(className);
                 });
-                pileElement.classList.toggle("pac_pile-selected");
+                pileElement.classList.toggle(className);
             };
         });
     }
