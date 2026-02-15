@@ -47,21 +47,43 @@ export class Cubes extends Cards {
             },
           },
           (container, cards, lastCard, stock) => {
+            const scaledContainer = document.getElementById("pac_gameArea");
             const rect = container.getBoundingClientRect();
+
+            const style = window.getComputedStyle(scaledContainer);
+            const transform = style.transform;
+            let scale = 1;
+            if (transform && transform !== "none") {
+              const match = transform.match(/^matrix\((.+)\)$/);
+              if (match) {
+                const values = match[1]
+                  .split(",")
+                  .map((v) => parseFloat(v.trim()));
+                scale = values[0];
+              }
+            }
+
+            const unscaledWidth = rect.width / scale;
+            const unscaledHeight = rect.height / scale;
+
             const cardW = manager.getCardWidth();
             const cardH = manager.getCardHeight();
 
             const n = cards.length;
-            if (n === 0) return;
+            if (n === 0) {
+              return;
+            }
 
-            let cols = Math.ceil(Math.sqrt((rect.width / rect.height) * n));
+            let cols = Math.ceil(
+              Math.sqrt((unscaledWidth / unscaledHeight) * n),
+            );
             cols = Math.max(1, Math.min(n, cols));
             const rows = Math.ceil(n / cols);
 
             const minOffset = Math.max(4, Math.floor(cardW * 0.12));
 
-            let spacingX = cols > 1 ? (rect.width - cardW) / (cols - 1) : 0;
-            let spacingY = rows > 1 ? (rect.height - cardH) / (rows - 1) : 0;
+            let spacingX = cols > 1 ? (unscaledWidth - cardW) / (cols - 1) : 0;
+            let spacingY = rows > 1 ? (unscaledHeight - cardH) / (rows - 1) : 0;
 
             spacingX = Math.min(spacingX, cardW + 10);
             spacingY = Math.min(spacingY, cardH + 10);
@@ -71,8 +93,8 @@ export class Cubes extends Cards {
             const totalWidth = (cols - 1) * spacingX + cardW;
             const totalHeight = (rows - 1) * spacingY + cardH;
 
-            const startX = Math.max(0, (rect.width - totalWidth) / 2);
-            const startY = Math.max(0, (rect.height - totalHeight) / 2);
+            const startX = Math.max(0, (unscaledWidth - totalWidth) / 2);
+            const startY = Math.max(0, (unscaledHeight - totalHeight) / 2);
 
             let zIndex = 1;
             cards.forEach((card, i) => {
@@ -83,8 +105,8 @@ export class Cubes extends Cards {
               let x = startX + col * spacingX;
               let y = startY + row * spacingY;
 
-              x = Math.max(0, Math.min(rect.width - cardW, x));
-              y = Math.max(0, Math.min(rect.height - cardH, y));
+              x = Math.max(0, Math.min(unscaledWidth - cardW, x));
+              y = Math.max(0, Math.min(unscaledHeight - cardH, y));
 
               cardElement.style.left = `${x}px`;
               cardElement.style.top = `${y}px`;
