@@ -10,9 +10,8 @@
 }
 
 .pac_pile {
-  box-sizing: border-box;
   background-color: #ffffff80;
-  min-height: var(--pactHeight);
+  min-height: calc(var(--pactHeight) + (6px + 8px) * 2);
   border: 6px double var(--themedGreen);
   box-shadow: 0 0 8px black;
   width: calc(var(--pactWidth) * 4.5);

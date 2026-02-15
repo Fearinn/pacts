@@ -99,6 +99,7 @@ export class Pacts extends Cards {
               location === "chosenCourt"
             );
           },
+          sort: BgaCards.sort("type", "type_arg"),
         },
       ),
       pile1: new BgaCards.LineStock(
@@ -109,6 +110,7 @@ export class Pacts extends Cards {
           autoPlace: ({ location }) => {
             return location === "pile1";
           },
+          sort: BgaCards.sort("type", "type_arg"),
         },
       ),
       pile2: new BgaCards.LineStock(
@@ -119,6 +121,7 @@ export class Pacts extends Cards {
           autoPlace: ({ location }) => {
             return location === "pile2";
           },
+          sort: BgaCards.sort("type", "type_arg"),
         },
       ),
     };

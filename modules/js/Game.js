@@ -320,18 +320,21 @@ class Pacts extends Cards {
                         location_arg === this.bga.players.getCurrentPlayerId()) ||
                         location === "chosenCourt");
                 },
+                sort: BgaCards.sort("type", "type_arg"),
             }),
             pile1: new BgaCards.LineStock(manager, document.getElementById("pac_pile-1"), {
                 wrap: "nowrap",
                 autoPlace: ({ location }) => {
                     return location === "pile1";
                 },
+                sort: BgaCards.sort("type", "type_arg"),
             }),
             pile2: new BgaCards.LineStock(manager, document.getElementById("pac_pile-2"), {
                 wrap: "nowrap",
                 autoPlace: ({ location }) => {
                     return location === "pile2";
                 },
+                sort: BgaCards.sort("type", "type_arg"),
             }),
         };
         this.game.pacts = {
