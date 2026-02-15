@@ -53,6 +53,6 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
             }
         }
 
-        return ChooseCourt::class;
+        return PlayPacts::class;
     }
 }

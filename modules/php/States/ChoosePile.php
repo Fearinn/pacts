@@ -24,7 +24,7 @@ class ChoosePile extends GameState
             id: 7,
             type: StateType::ACTIVE_PLAYER,
             descriptionMyTurn: clienttranslate('${you} must choose a pile'),
-            description: clienttranslate('Another player must choose a pile'),
+            description: clienttranslate('${actplayer} must choose a pile'),
         );
 
         $this->pacts = new Pacts($this->game);

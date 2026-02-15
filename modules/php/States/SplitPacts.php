@@ -25,7 +25,7 @@ class SplitPacts extends GameState
             id: 6,
             type: StateType::ACTIVE_PLAYER,
             descriptionMyTurn: clienttranslate('${you} must split the Pacts'),
-            description: clienttranslate('Another player must split the Pacts'),
+            description: clienttranslate('${actplayer} must split the Pacts'),
         );
 
         $this->pacts = new Pacts($this->game);
