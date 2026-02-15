@@ -47,6 +47,15 @@ export class SplitPacts extends State<Args> {
       },
     );
   }
+
+  protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
+    const { pile1, pile2 } = this.game.pacts.stocks;
+    pile1.setSelectionMode("none");
+    pile1.onCardClick = null;
+
+    pile2.setSelectionMode("none");
+    pile2.onCardClick = null;
+  }
 }
 
 interface Args {}
