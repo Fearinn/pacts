@@ -14,7 +14,6 @@ export interface PactsGamedatas extends Gamedatas<PactsPlayer> {
   publicPacts: PactCard[];
   courtHand: PactCard[];
   chosenCourt: PactCard | null;
-  pactHand: PactCard[];
   pactBoard: PactCard[];
   factionHand: FactionCard[];
   factionBoard: FactionCard[];

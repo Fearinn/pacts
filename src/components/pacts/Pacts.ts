@@ -1,5 +1,6 @@
 import { BgaCards } from "../../libs";
 import { Game } from "../../pacts";
+import { ChooseCourt } from "../../states/ChooseCourt";
 import { Cards } from "../Cards";
 import type { PactCard } from "./types";
 
@@ -17,8 +18,8 @@ export class Pacts extends Cards {
       selectableCardStyle: {
         outlineSize: 0,
       },
-      isCardVisible: (card): boolean => {
-        return !!card.type_arg;
+      isCardVisible: ({ type_arg, location }): boolean => {
+        return !!type_arg || location === "chosenCourt";
       },
       setupDiv: (card, element): void => {
         element.classList.add("pac_card");
@@ -82,24 +83,13 @@ export class Pacts extends Cards {
         manager,
         document.getElementById("pac_courtHand"),
         {
-          autoPlace: ({ location }) => {
-            return location === "courtHand";
-          },
-          sort: BgaCards.sort("type_arg"),
-        },
-      ),
-      pactHand: new BgaCards.LineStock(
-        manager,
-        document.getElementById("pac_pactHand"),
-        {
           autoPlace: ({ location, location_arg }) => {
             return (
-              (location === "pactHand" &&
-                location_arg === this.bga.players.getCurrentPlayerId()) ||
-              location === "chosenCourt"
+              (location === "courtHand" || location === "chosenCourt") &&
+              location_arg === this.bga.players.getCurrentPlayerId()
             );
           },
-          sort: BgaCards.sort("type", "type_arg"),
+          sort: BgaCards.sort("type_arg"),
         },
       ),
       pile1: new BgaCards.LineStock(
@@ -137,12 +127,13 @@ export class Pacts extends Cards {
 
   public setup(): void {
     this.build();
-    const { courtHand, chosenCourt, publicPacts, pactHand } = this.gamedatas;
+    const { courtHand, chosenCourt, publicPacts } = this.gamedatas;
     const { manager } = this.game.pacts;
-    manager.placeCards([...courtHand, ...pactHand, ...publicPacts]);
+    manager.placeCards([...courtHand, ...publicPacts]);
 
     if (chosenCourt) {
       manager.placeCard(chosenCourt);
+      manager.setCardVisible(chosenCourt, false);
     }
   }
 }

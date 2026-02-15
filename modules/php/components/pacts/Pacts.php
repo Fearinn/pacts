@@ -65,4 +65,9 @@ class Pacts extends Cards
         $this->castCards($cards);
         return $cards;
     }
+
+    public function getHand(int $playerId, ?bool $includeKeys = false): array
+    {
+        return $this->getCardsInLocation("courtHand", $playerId, $includeKeys);
+    }
 }

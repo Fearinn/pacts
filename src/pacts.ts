@@ -72,10 +72,6 @@ export class Game {
           <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Court cards")}</h3>
           <div id="pac_courtHand" class="pac_courtHand"></div>
         </div>
-        <div id="pac_pactHandWrapper" class="pac_handWrapper pac_pactHandWrapper">
-          <h3 id="pac_pactHandTitle" class="pac_title pac_pactHandTitle">${_("Hand (current round)")}</h3>
-          <div id="pac_pactHand" class="pac_pactHand"></div>
-        </div>
         <div id="pac_assets" class="pac_assets"><div id="pac_factions" class="pac_factions"></div>
           <div id="pac_decks" class="pac_decks">
           <div id="pac_regularDeck" class="pac_deck"></div>

@@ -36,11 +36,11 @@ class ChoosePile extends GameState
         int $activePlayerId,
         #[IntParam(min: 1, max: 2)] int $pile,
     ): string {
-        $cards = $this->pacts->moveAllCardsInLocation("pile{$pile}", "pactHand", null, $activePlayerId);
+        $cards = $this->pacts->moveAllCardsInLocation("pile{$pile}", "pile{$pile}", null, $activePlayerId);
 
         $oppPile = $pile === 1 ? 2 : 1;
         $oppId = $this->game->getPlayerAfter($activePlayerId);
-        $oppCards = $this->pacts->moveAllCardsInLocation("pile{$oppPile}", "pactHand", null, $oppId);
+        $oppCards = $this->pacts->moveAllCardsInLocation("pile{$oppPile}", "pile{$oppPile}", null, $oppId);
 
         $this->notify->all(
             "choosePile",

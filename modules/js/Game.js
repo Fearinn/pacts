@@ -218,8 +218,9 @@ class NotifPacts extends NotifCommon {
     }
     async notif_chooseCourt(args) {
         const { card } = args;
-        const { pactHand } = this.pacts.stocks;
-        await pactHand.addCard(card);
+        const { courtHand } = this.pacts.stocks;
+        courtHand.flipCard(card);
+        await this.bga.gameui.wait(500);
     }
     async notif_revealPacts(args) {
         const { cards } = args;
@@ -229,20 +230,6 @@ class NotifPacts extends NotifCommon {
                 fromStock: card.type === "regular" ? regularDeck : specialDeck,
             });
         }
-    }
-    async notif_choosePile(args) {
-        const { playerId, cards, pile } = args;
-        const currentPlayerId = this.bga.players.getCurrentPlayerId();
-        console.log(cards);
-        if (playerId === currentPlayerId) {
-            const { pactHand } = this.pacts.stocks;
-            await pactHand.addCards(cards);
-            return;
-        }
-        const pileStock = this.pacts.stocks[`pile${pile}`];
-        await pileStock.removeCards(cards, {
-            slideTo: this.bga.playerPanels.getElement(playerId),
-        });
     }
 }
 
@@ -259,8 +246,8 @@ class Pacts extends Cards {
             selectableCardStyle: {
                 outlineSize: 0,
             },
-            isCardVisible: (card) => {
-                return !!card.type_arg;
+            isCardVisible: ({ type_arg, location }) => {
+                return !!type_arg || location === "chosenCourt";
             },
             setupDiv: (card, element) => {
                 element.classList.add("pac_card");
@@ -309,18 +296,11 @@ class Pacts extends Cards {
                 cardNumber: specialDeckCount,
             }),
             courtHand: new BgaCards.LineStock(manager, document.getElementById("pac_courtHand"), {
-                autoPlace: ({ location }) => {
-                    return location === "courtHand";
+                autoPlace: ({ location, location_arg }) => {
+                    return ((location === "courtHand" || location === "chosenCourt") &&
+                        location_arg === this.bga.players.getCurrentPlayerId());
                 },
                 sort: BgaCards.sort("type_arg"),
-            }),
-            pactHand: new BgaCards.LineStock(manager, document.getElementById("pac_pactHand"), {
-                autoPlace: ({ location, location_arg }) => {
-                    return ((location === "pactHand" &&
-                        location_arg === this.bga.players.getCurrentPlayerId()) ||
-                        location === "chosenCourt");
-                },
-                sort: BgaCards.sort("type", "type_arg"),
             }),
             pile1: new BgaCards.LineStock(manager, document.getElementById("pac_pile-1"), {
                 wrap: "nowrap",
@@ -346,11 +326,12 @@ class Pacts extends Cards {
     }
     setup() {
         this.build();
-        const { courtHand, chosenCourt, publicPacts, pactHand } = this.gamedatas;
+        const { courtHand, chosenCourt, publicPacts } = this.gamedatas;
         const { manager } = this.game.pacts;
-        manager.placeCards([...courtHand, ...pactHand, ...publicPacts]);
+        manager.placeCards([...courtHand, ...publicPacts]);
         if (chosenCourt) {
             manager.placeCard(chosenCourt);
+            manager.setCardVisible(chosenCourt, false);
         }
     }
 }
@@ -656,10 +637,6 @@ class Game {
         <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
           <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Court cards")}</h3>
           <div id="pac_courtHand" class="pac_courtHand"></div>
-        </div>
-        <div id="pac_pactHandWrapper" class="pac_handWrapper pac_pactHandWrapper">
-          <h3 id="pac_pactHandTitle" class="pac_title pac_pactHandTitle">${_("Hand (current round)")}</h3>
-          <div id="pac_pactHand" class="pac_pactHand"></div>
         </div>
         <div id="pac_assets" class="pac_assets"><div id="pac_factions" class="pac_factions"></div>
           <div id="pac_decks" class="pac_decks">
