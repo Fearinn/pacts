@@ -11,16 +11,6 @@ export class ChooseCourt extends State<Args> {
 
   protected onEnteringState(args: Args, isCurrentPlayerActive: boolean): void {
     this.onPlayerActivationChange(args, isCurrentPlayerActive);
-
-    if (isCurrentPlayerActive) {
-      this.game.addButton(
-        _("skip"),
-        () => {
-          this.bga.actions.performAction("actSkip");
-        },
-        { type: "alert" },
-      );
-    }
   }
 
   protected onPlayerActivationChange(
@@ -31,6 +21,14 @@ export class ChooseCourt extends State<Args> {
       this.onPlayerInactivation(args);
       return;
     }
+
+    this.game.addButton(
+      _("skip"),
+      () => {
+        this.bga.actions.performAction("actSkip");
+      },
+      { type: "alert", id: "pac_skipButton" },
+    );
 
     const { courtHand: cards } = args._private;
     const { courtHand } = this.game.pacts.stocks;

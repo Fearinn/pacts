@@ -453,17 +453,15 @@ class ChooseCourt extends State {
     }
     onEnteringState(args, isCurrentPlayerActive) {
         this.onPlayerActivationChange(args, isCurrentPlayerActive);
-        if (isCurrentPlayerActive) {
-            this.game.addButton(_("skip"), () => {
-                this.bga.actions.performAction("actSkip");
-            }, { type: "alert" });
-        }
     }
     onPlayerActivationChange(args, isCurrentPlayerActive) {
         if (!isCurrentPlayerActive) {
             this.onPlayerInactivation(args);
             return;
         }
+        this.game.addButton(_("skip"), () => {
+            this.bga.actions.performAction("actSkip");
+        }, { type: "alert", id: "pac_skipButton" });
         const { courtHand: cards } = args._private;
         const { courtHand } = this.game.pacts.stocks;
         courtHand.setSelectionMode("single");
