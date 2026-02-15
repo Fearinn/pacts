@@ -48,8 +48,11 @@ class RevealPacts extends GameState
                 "cards" => [$specialCard],
             ],
         );
-
-        $this->game->activeNextPlayer();
+        
+        $activeCourt = $this->game->getActiveCourt();
+        $playerId = $this->game->getPlayerIdByCourt($activeCourt);
+        $this->gamestate->changeActivePlayer($playerId);
+        
         return SplitPacts::class;
     }
 }

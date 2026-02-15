@@ -165,4 +165,14 @@ class Game extends \Bga\GameFramework\Table
     {
         $this->bga->debug->playUntil(fn(int $count) => $count == 1);
     }
+
+    public function getActiveCourt(): string
+    {
+        $time = $this->timeMarker->get();
+        return $time % 2 ? "unseelie" : "seelie";
+    }
+
+    public function getPlayerIdByCourt(string $court): int {
+        return (int) $this->getUniqueValueFromDB("SELECT player_id FROM player WHERE court='{$court}'");
+    }
 }
