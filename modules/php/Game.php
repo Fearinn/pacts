@@ -91,6 +91,7 @@ class Game extends \Bga\GameFramework\Table
             "TILES" => $this->TILES,
             "tileCards" => $Tiles->getPublic(),
             "time" => $this->timeMarker->get(),
+            "PACTS" => $this->PACTS,
             "regularDeckCount" => $Pacts->countCardsInLocation("regularDeck"),
             "specialDeckCount" => $Pacts->countCardsInLocation("specialDeck"),
             "courtHand" => $Pacts->getHand($currentPlayerId),

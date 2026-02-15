@@ -1,12 +1,15 @@
 import { BgaCards } from "../../libs";
 import { Game } from "../../pacts";
-import { ChooseCourt } from "../../states/ChooseCourt";
+import type { PactsGamedatas } from "../../pacts.d";
 import { Cards } from "../Cards";
 import type { PactCard } from "./types";
 
 export class Pacts extends Cards {
+  PACTS: PactsGamedatas["PACTS"];
+
   constructor(game: Game) {
     super(game);
+    this.PACTS = this.gamedatas.PACTS;
   }
 
   private build(): void {
@@ -21,15 +24,22 @@ export class Pacts extends Cards {
       isCardVisible: ({ type_arg, location }): boolean => {
         return !!type_arg || location === "chosenCourt";
       },
-      setupDiv: (card, element): void => {
+      setupDiv: ({ type_arg: pactId }, element): void => {
         element.classList.add("pac_card");
+
+        if (!pactId) {
+          return;
+        }
+        
+        const { label } = this.PACTS[pactId];
+        this.bga.gameui.addTooltip(element.id, _(label), "");
       },
-      setupFrontDiv: ({ type, type_arg }, element): void => {
-        if (!type_arg) {
+      setupFrontDiv: ({ type, type_arg: pactId }, element): void => {
+        if (!pactId) {
           return;
         }
 
-        element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${type}Pact_${type_arg}.jpg)`;
+        element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${type}Pact_${pactId}.jpg)`;
       },
       setupBackDiv: ({ type, location_arg: playerId }, element): void => {
         if (type === "court") {

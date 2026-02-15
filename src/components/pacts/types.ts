@@ -24,3 +24,9 @@ export interface PactCard extends Card {
     | "pile2"
     | "discard";
 }
+
+export interface Pact {
+  id: number;
+  type: "court" | "regular" | "special";
+  label: string;
+}

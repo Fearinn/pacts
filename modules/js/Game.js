@@ -236,6 +236,7 @@ class NotifPacts extends NotifCommon {
 class Pacts extends Cards {
     constructor(game) {
         super(game);
+        this.PACTS = this.gamedatas.PACTS;
     }
     build() {
         const manager = new BgaCards.Manager({
@@ -249,14 +250,19 @@ class Pacts extends Cards {
             isCardVisible: ({ type_arg, location }) => {
                 return !!type_arg || location === "chosenCourt";
             },
-            setupDiv: (card, element) => {
+            setupDiv: ({ type_arg: pactId }, element) => {
                 element.classList.add("pac_card");
-            },
-            setupFrontDiv: ({ type, type_arg }, element) => {
-                if (!type_arg) {
+                if (!pactId) {
                     return;
                 }
-                element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${type}Pact_${type_arg}.jpg)`;
+                const { label } = this.PACTS[pactId];
+                this.bga.gameui.addTooltip(element.id, _(label), "");
+            },
+            setupFrontDiv: ({ type, type_arg: pactId }, element) => {
+                if (!pactId) {
+                    return;
+                }
+                element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${type}Pact_${pactId}.jpg)`;
             },
             setupBackDiv: ({ type, location_arg: playerId }, element) => {
                 if (type === "court") {
