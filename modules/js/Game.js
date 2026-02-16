@@ -577,6 +577,38 @@ class ChoosePile extends State {
     }
 }
 
+class PlayPacts extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        const { gamedatas, pacts } = this.game;
+        const { PACTS } = gamedatas;
+        const { pile } = args;
+        const pileStock = pacts.stocks[`pile${pile}`];
+        pileStock.setSelectionMode("single");
+        pileStock.onSelectionChange = (selection, { id: cardId, type_arg: pactId }) => {
+            this.bga.statusBar.removeActionButtons();
+            const { effectId } = PACTS[pactId];
+            if (effectId === 3) {
+                this.game.addButton(_("score 3 points"), () => {
+                    this.game.performAction("actPoints", { cardId });
+                });
+                return;
+            }
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        const { pile } = args;
+        const pileStock = this.game.pacts.stocks[`pile${pile}`];
+        pileStock.setSelectionMode("none");
+        pileStock.onSelectionChange = null;
+    }
+}
+
 class SplitPacts extends State {
     constructor(game) {
         super(game);
@@ -718,6 +750,7 @@ class Game {
             ChooseCourt: new ChooseCourt(this),
             SplitPacts: new SplitPacts(this),
             ChoosePile: new ChoosePile(this),
+            PlayPacts: new PlayPacts(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

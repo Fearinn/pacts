@@ -29,4 +29,5 @@ export interface Pact {
   id: number;
   type: "court" | "regular" | "special";
   label: string;
+  effectId: 1 | 2 | 3 | 4;
 }

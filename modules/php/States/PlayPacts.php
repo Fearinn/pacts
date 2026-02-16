@@ -28,14 +28,23 @@ class PlayPacts extends GameState
             $game,
             id: 9,
             type: StateType::ACTIVE_PLAYER,
-            descriptionMyTurn: clienttranslate('${you} may play his Pacts'),
-            description: clienttranslate('${actplayer} may play his Pacts'),
+            descriptionMyTurn: clienttranslate('${you} may play a Pact'),
+            description: clienttranslate('${actplayer} may play a Pact'),
         );
 
         $this->pacts = new Pacts($this->game);
         $this->PACTS = $this->game->PACTS;
         $this->REGIONS = $this->game->REGIONS;
         $this->cubes = new Cubes($this->game);
+    }
+
+    public function getArgs(int $activePlayerId): array
+    {
+        $args = [
+            "pile" => $this->pacts->getPlayerPile($activePlayerId),
+        ];
+
+        return $args;
     }
 
     #[PossibleAction]
@@ -64,16 +73,20 @@ class PlayPacts extends GameState
         return PlayPacts::class;
     }
 
+    #[PossibleAction]
     public function actPoints(
         int $activePlayerId,
         #[IntParam(min: 1, max: 47)] int $cardId,
-    ): void {
+    ): string {
         $this->validateCard($activePlayerId, $cardId, 3);
+        
         $this->playerScore->inc(
             $activePlayerId,
             3,
             new NotificationMessage('${player_name} scores 3 points')
         );
+
+        return PlayPacts::class;
     }
 
     private function validateCard(int $playerId, int $cardId, int $effectId)

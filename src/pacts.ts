@@ -17,6 +17,7 @@ import type { ActionName, PactsGamedatas } from "./pacts.d";
 import { ChooseCourt } from "./states/ChooseCourt";
 import { ChooseFaction } from "./states/ChooseFaction";
 import { ChoosePile } from "./states/ChoosePile";
+import { PlayPacts } from "./states/PlayPacts";
 import { SplitPacts } from "./states/SplitPacts";
 
 export class Game {
@@ -144,6 +145,7 @@ export class Game {
       ChooseCourt: new ChooseCourt(this),
       SplitPacts: new SplitPacts(this),
       ChoosePile: new ChoosePile(this),
+      PlayPacts: new PlayPacts(this),
     };
 
     for (const stateName in states) {

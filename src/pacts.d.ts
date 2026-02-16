@@ -30,4 +30,5 @@ type ActionName =
   | "actChooseCourt"
   | "actChooseFaction"
   | "actSplitPacts"
-  | "actChoosePile";
+  | "actChoosePile"
+  | "actPoints";
