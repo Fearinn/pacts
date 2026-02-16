@@ -1,5 +1,6 @@
 import { Manager as AnimationManager } from "../bga-animations";
 import { Cubes } from "./components/cubes/Cubes";
+import { NotifCubes } from "./components/cubes/NotifCubes";
 import type { ICubes } from "./components/cubes/types";
 import { Factions } from "./components/factions/Factions";
 import { NotifFactions } from "./components/factions/NotifFactions";
@@ -56,6 +57,7 @@ export class Game {
         new NotifCommon(this),
         new NotifFactions(this),
         new NotifPacts(this),
+        new NotifCubes(this),
       ],
     });
   }
@@ -79,7 +81,7 @@ export class Game {
           </div>
           <div id="pac_assets" class="pac_assets"><div id="pac_factions" class="pac_factions"></div>
             <div id="pac_decks" class="pac_decks">
-            <div id="pac_regularDeck" class="pac_deck"></div>
+              <div id="pac_regularDeck" class="pac_deck"></div>
               <div id="pac_specialDeck" class="pac_deck"></div>
               <div id="pac_discard" class="pac_discard"></div> 
             </div>

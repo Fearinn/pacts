@@ -75,4 +75,19 @@ class Pacts extends Cards
     {
         return $this->countCardsInLocation("pile1", $playerId) > 0 ? 1 : 2;
     }
+
+    public function discard(int $playerId, int $cardId): array
+    {
+        $card = $this->moveCard($cardId, "discard", $playerId);
+
+        $this->bga->notify->all(
+            "discardPact",
+            "",
+            [
+                "card" => $card
+            ]
+        );
+
+        return $card;
+    }
 }

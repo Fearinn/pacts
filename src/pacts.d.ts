@@ -31,4 +31,5 @@ type ActionName =
   | "actChooseFaction"
   | "actSplitPacts"
   | "actChoosePile"
-  | "actPoints";
+  | "actPoints"
+  | "actPlace";

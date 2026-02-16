@@ -27,7 +27,19 @@ export class PlayPacts extends State<Args> {
       { id: cardId, type_arg: pactId },
     ) => {
       this.bga.statusBar.removeActionButtons();
+
+      if (selection.length === 0) {
+        return;
+      }
+
       const { effectId } = PACTS[pactId];
+
+      if (effectId === 1) {
+        this.game.addButton(_("place cubes"), () => {
+          this.game.performAction("actPlace", { cardId, regionId: 1 });
+        });
+        return;
+      }
 
       if (effectId === 3) {
         this.game.addButton(_("score 3 points"), () => {

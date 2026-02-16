@@ -30,7 +30,7 @@ export class Pacts extends Cards {
         if (!pactId) {
           return;
         }
-        
+
         const { label } = this.PACTS[pactId];
         this.bga.gameui.addTooltip(element.id, _(label), "");
       },
@@ -122,6 +122,15 @@ export class Pacts extends Cards {
             return location === "pile2";
           },
           sort: BgaCards.sort("type", "type_arg"),
+        },
+      ),
+      discard: new BgaCards.DiscardDeck(
+        manager,
+        document.getElementById("pac_discard"),
+        {
+          autoPlace: ({ location }) => {
+            return location === "discard";
+          },
         },
       ),
     };

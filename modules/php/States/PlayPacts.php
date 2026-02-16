@@ -9,10 +9,12 @@ use Bga\GameFramework\NotificationMessage;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
+use BgaUserException;
 
 class PlayPacts extends GameState
 {
@@ -20,6 +22,7 @@ class PlayPacts extends GameState
     protected readonly Cubes $cubes;
     protected readonly array $PACTS;
     protected readonly array $REGIONS;
+    protected readonly array $COLORS;
 
     function __construct(
         protected Game $game,
@@ -33,9 +36,10 @@ class PlayPacts extends GameState
         );
 
         $this->pacts = new Pacts($this->game);
+        $this->cubes = new Cubes($this->game);
         $this->PACTS = $this->game->PACTS;
         $this->REGIONS = $this->game->REGIONS;
-        $this->cubes = new Cubes($this->game);
+        $this->COLORS = $this->game->COLORS;
     }
 
     public function getArgs(int $activePlayerId): array
@@ -54,19 +58,23 @@ class PlayPacts extends GameState
         #[IntParam(min: 1, max: 6)] int $regionId,
     ): string {
         $this->validateCard($activePlayerId, $cardId, 1);
+        $card = $this->pacts->discard($activePlayerId, $cardId);
 
-        $card = $this->pacts->moveCard($cardId, "discard", $activePlayerId);
-        $cubes = $this->pacts->moveAnyCard("hand", "board", $activePlayerId, $regionId);
+        $pactId = $card["type_arg"];
+        $maxCubes = $this->PACTS[$pactId]["value"];
+        $cubeCards = $this->cubes->moveAnyCards($maxCubes, "hand", "board", $activePlayerId, $regionId);
 
-        $region = $this->REGIONS[$regionId];
+        $colorId = $this->REGIONS[$regionId]["colorId"];
+        $colorLabel = $this->COLORS[$colorId]["label"];
 
         $this->notify->all(
-            "placeCube",
-            clienttranslate('${player_name} places ${nbr} cube(s) on a ${color} region'),
+            "placeCubes",
+            clienttranslate('${player_name} places ${nbr} cube(s) on a ${colorLabel} region'),
             [
-                "card" => $card,
-                "color" => $region["color"],
-                "cubes" => $cubes,
+                "playerId" => $activePlayerId,
+                "colorLabel" => $colorLabel,
+                "nbr" => count($cubeCards),
+                "cubeCards" => $cubeCards,
             ]
         );
 
@@ -79,7 +87,8 @@ class PlayPacts extends GameState
         #[IntParam(min: 1, max: 47)] int $cardId,
     ): string {
         $this->validateCard($activePlayerId, $cardId, 3);
-        
+        $this->pacts->discard($activePlayerId, $cardId);
+
         $this->playerScore->inc(
             $activePlayerId,
             3,
@@ -92,13 +101,16 @@ class PlayPacts extends GameState
     private function validateCard(int $playerId, int $cardId, int $effectId)
     {
         $card = $this->pacts->getCard($cardId);
-        $this->validateHand($playerId, $card);
+        $this->validatePlayer($playerId, $card);
         $this->validateEffect($card, $effectId);
     }
 
-    private function validateHand(int $playerId, array $card): void
+    private function validatePlayer(int $playerId, array $card): void
     {
-        if ($card["location"] !== "hand" || $card["location_arg"] !== $playerId) {
+        if (
+            ($card["location"] !== "pile1" && $card["location"] !== "pile2")
+            || $card["location_arg"] !== $playerId
+        ) {
             throw new VisibleSystemException("Unexpected error. Please open a bug report (code 5)");
         }
     }

@@ -4,6 +4,7 @@ namespace Bga\Games\Pacts\components;
 
 use Bga\GameFramework\Bga;
 use Bga\GameFramework\Components\Deck;
+use Bga\GameFramework\UserException;
 use Bga\Games\Pacts\Game;
 
 class Cards
@@ -101,7 +102,7 @@ class Cards
         return $card;
     }
 
-    public function getAnyCardId(string $location, ?int $location_arg = 0): int
+    private function getAnyCardId(string $location, ?int $location_arg = 0): int
     {
         $sql = "SELECT card_id FROM {$this->dbTable} WHERE card_location='{$location}' LIMIT 1";
         if ($location_arg) {
@@ -121,6 +122,29 @@ class Cards
         $cardId = $this->getAnyCardId($from_location, $from_location_arg);
         $card = $this->moveCard($cardId, $to_location, $to_location_arg);
         return $card;
+    }
+
+    private function getAnyCardsIds(int $nbr, string $location, ?int $location_arg = 0): array
+    {
+        $sql = "SELECT card_id FROM {$this->dbTable} WHERE card_location='{$location}' LIMIT {$nbr}";
+        if ($location_arg) {
+            $sql = str_replace("LIMIT {$nbr}", " AND card_location_arg={$location_arg} LIMIT {$nbr}", $sql);
+        }
+
+        $cardsIds = $this->game->getObjectListFromDB($sql, true);
+        return $cardsIds;
+    }
+
+    public function moveAnyCards(
+        int $nbr,
+        string $from_location,
+        string $to_location,
+        ?int $from_location_arg = 0,
+        ?int $to_location_arg = 0
+    ): array {
+        $cardsIds = $this->getAnyCardsIds($nbr, $from_location, $from_location_arg);
+        $cards = $this->moveCards($cardsIds, $to_location, $to_location_arg);
+        return $cards;
     }
 
     public function getCardsInLocation(

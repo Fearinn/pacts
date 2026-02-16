@@ -1,4 +1,9 @@
-import type { LineStock, Manager, Deck, HandStock } from "../../../bga-cards";
+import type {
+  Deck,
+  DiscardDeck,
+  LineStock,
+  Manager
+} from "../../../bga-cards";
 import type { Card } from "../Cards";
 
 export interface IPacts {
@@ -9,6 +14,7 @@ export interface IPacts {
     courtHand: LineStock<PactCard>;
     pile1: LineStock<PactCard>;
     pile2: LineStock<PactCard>;
+    discard: DiscardDeck<PactCard>;
   };
 }
 

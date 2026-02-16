@@ -129,6 +129,24 @@ class Cubes extends Cards {
     }
 }
 
+class NotifCommon {
+    constructor(game) {
+        this.game = game;
+        this.bga = game.bga;
+    }
+}
+
+class NotifCubes extends NotifCommon {
+    constructor(game) {
+        super(game);
+        this.cubes = this.game.cubes;
+    }
+    async notif_placeCubes(args) {
+        const { cubeCards } = args;
+        await this.cubes.manager.placeCards(cubeCards);
+    }
+}
+
 class Factions extends Cards {
     constructor(game) {
         super(game);
@@ -175,13 +193,6 @@ class Factions extends Cards {
         const { factionHand, factionBoard } = this.gamedatas;
         const { manager } = this.game.factions;
         manager.placeCards([...factionHand, ...factionBoard]);
-    }
-}
-
-class NotifCommon {
-    constructor(game) {
-        this.game = game;
-        this.bga = game.bga;
     }
 }
 
@@ -239,6 +250,11 @@ class NotifPacts extends NotifCommon {
                 ? undefined
                 : this.bga.playerPanels.getElement(playerId),
         });
+    }
+    async notif_discardPact(args) {
+        const { card } = args;
+        const { discard } = this.pacts.stocks;
+        await discard.addCard(card);
     }
 }
 
@@ -330,6 +346,11 @@ class Pacts extends Cards {
                     return location === "pile2";
                 },
                 sort: BgaCards.sort("type", "type_arg"),
+            }),
+            discard: new BgaCards.DiscardDeck(manager, document.getElementById("pac_discard"), {
+                autoPlace: ({ location }) => {
+                    return location === "discard";
+                },
             }),
         };
         this.game.pacts = {
@@ -636,7 +657,16 @@ class PlayPacts extends State {
         pileStock.setSelectionMode("single");
         pileStock.onSelectionChange = (selection, { id: cardId, type_arg: pactId }) => {
             this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                return;
+            }
             const { effectId } = PACTS[pactId];
+            if (effectId === 1) {
+                this.game.addButton(_("place cubes"), () => {
+                    this.game.performAction("actPlace", { cardId, regionId: 1 });
+                });
+                return;
+            }
             if (effectId === 3) {
                 this.game.addButton(_("score 3 points"), () => {
                     this.game.performAction("actPoints", { cardId });
@@ -718,6 +748,7 @@ class Game {
                 new NotifCommon(this),
                 new NotifFactions(this),
                 new NotifPacts(this),
+                new NotifCubes(this),
             ],
         });
     }
@@ -739,7 +770,7 @@ class Game {
           </div>
           <div id="pac_assets" class="pac_assets"><div id="pac_factions" class="pac_factions"></div>
             <div id="pac_decks" class="pac_decks">
-            <div id="pac_regularDeck" class="pac_deck"></div>
+              <div id="pac_regularDeck" class="pac_deck"></div>
               <div id="pac_specialDeck" class="pac_deck"></div>
               <div id="pac_discard" class="pac_discard"></div> 
             </div>

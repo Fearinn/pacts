@@ -42,4 +42,10 @@ export class NotifPacts extends NotifCommon {
           : this.bga.playerPanels.getElement(playerId),
     });
   }
+
+  public async notif_discardPact(args: { card: PactCard }): Promise<void> {
+    const { card } = args;
+    const { discard } = this.pacts.stocks;
+    await discard.addCard(card);
+  }
 }
