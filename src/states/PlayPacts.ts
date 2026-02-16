@@ -1,4 +1,3 @@
-import type { Pact } from "../components/pacts/types";
 import { Game } from "../pacts";
 import type { PactsGamedatas } from "../pacts.d";
 import { State } from "./State";
@@ -22,11 +21,9 @@ export class PlayPacts extends State<Args> {
     const pileStock = pacts.stocks[`pile${pile}`];
 
     pileStock.setSelectionMode("single");
-    pileStock.onSelectionChange = (
-      selection,
-      { id: cardId, type_arg: pactId },
-    ) => {
+    pileStock.onSelectionChange = (selection, card) => {
       this.bga.statusBar.removeActionButtons();
+      const { id: cardId, type_arg: pactId } = card;
 
       if (selection.length === 0) {
         return;
@@ -35,8 +32,11 @@ export class PlayPacts extends State<Args> {
       const { effectId } = PACTS[pactId];
 
       if (effectId === 1) {
-        this.game.addButton(_("place cubes"), () => {
-          this.game.performAction("actPlace", { cardId, regionId: 1 });
+        this.bga.states.setClientState("ChooseRegionToPlace", {
+          descriptionmyturn: _(
+            "${you} must choose a region to place the cubes",
+          ),
+          args: { pactCard: card, pile },
         });
         return;
       }

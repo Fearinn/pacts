@@ -58,13 +58,21 @@ class PlayPacts extends GameState
         #[IntParam(min: 1, max: 6)] int $regionId,
     ): string {
         $this->validateCard($activePlayerId, $cardId, 1);
-        $card = $this->pacts->discard($activePlayerId, $cardId);
 
+        $card = $this->pacts->discard($activePlayerId, $cardId);
         $pactId = $card["type_arg"];
-        $maxCubes = $this->PACTS[$pactId]["value"];
+        $PACT = $this->PACTS[$pactId];
+
+        $REGION = $this->REGIONS[$regionId];
+        $colorId = $REGION["colorId"];
+
+        if ($PACT["colorId"] !== 0 && $colorId !== $PACT["colorId"]) {
+            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 6)");
+        }
+
+        $maxCubes = (int) $PACT["value"];
         $cubeCards = $this->cubes->moveAnyCards($maxCubes, "hand", "board", $activePlayerId, $regionId);
 
-        $colorId = $this->REGIONS[$regionId]["colorId"];
         $colorLabel = $this->COLORS[$colorId]["label"];
 
         $this->notify->all(
@@ -75,6 +83,7 @@ class PlayPacts extends GameState
                 "colorLabel" => $colorLabel,
                 "nbr" => count($cubeCards),
                 "cubeCards" => $cubeCards,
+                "regionId" => $regionId,
             ]
         );
 

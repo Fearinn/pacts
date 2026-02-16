@@ -1,9 +1,4 @@
-import type {
-  Deck,
-  DiscardDeck,
-  LineStock,
-  Manager
-} from "../../../bga-cards";
+import type { Deck, DiscardDeck, LineStock, Manager } from "../../../bga-cards";
 import type { Card } from "../Cards";
 
 export interface IPacts {
@@ -31,9 +26,10 @@ export interface PactCard extends Card {
     | "discard";
 }
 
-export interface Pact {
+export interface PACT {
   id: number;
   type: "court" | "regular" | "special";
   label: string;
   effectId: 1 | 2 | 3 | 4;
+  colorId: 0 | 1 | 2 | 3;
 }

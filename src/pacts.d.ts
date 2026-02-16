@@ -1,17 +1,18 @@
 /// <reference path="../bga-framework.d.ts" />
 
 import { CubeCard } from "./components/cubes/types";
-import type { FactionCard, IFactions } from "./components/factions/types";
-import { IPacts } from "./components/pacts/types";
-import type { ITiles } from "./components/tiles/types";
+import type { FactionCard } from "./components/factions/types";
+import type { PACT } from "./components/pacts/types";
+import type { REGION } from "./components/regions/types";
+import type { TILE } from "./components/tiles/types";
 
 export interface PactsGamedatas extends Gamedatas<PactsPlayer> {
-  TILES: Record<number, Tile>;
+  TILES: Record<number, TILE>;
   tileCards: TileCard[];
   time: number;
   regularDeckCount: number;
   specialDeckCount: number;
-  PACTS: Record<number, Pact>;
+  PACTS: Record<number, PACT>;
   publicPacts: PactCard[];
   courtHand: PactCard[];
   chosenCourt: PactCard | null;
@@ -19,6 +20,7 @@ export interface PactsGamedatas extends Gamedatas<PactsPlayer> {
   factionHand: FactionCard[];
   factionBoard: FactionCard[];
   cubeBoard: CubeCard[];
+  REGIONS: Record<number, REGION>;
 }
 
 interface PactsPlayer extends Player {

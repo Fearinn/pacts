@@ -1,8 +1,8 @@
-import { Game } from "../../pacts";
-import { Cards, formatCard } from "../Cards";
 import { BgaCards } from "../../libs";
-import type { TileCard } from "./types";
+import { Game } from "../../pacts";
 import { PactsGamedatas } from "../../pacts.d";
+import { Cards } from "../Cards";
+import type { TileCard } from "./types";
 
 export class Tiles extends Cards {
   protected readonly TILES: PactsGamedatas["TILES"];

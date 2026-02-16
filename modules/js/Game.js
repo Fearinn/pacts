@@ -142,8 +142,11 @@ class NotifCubes extends NotifCommon {
         this.cubes = this.game.cubes;
     }
     async notif_placeCubes(args) {
-        const { cubeCards } = args;
-        await this.cubes.manager.placeCards(cubeCards);
+        const { playerId, regionId, cubeCards } = args;
+        const { board } = this.cubes.stocks;
+        await board[playerId][regionId].addCards(cubeCards, {
+            fromElement: this.bga.playerPanels.getElement(playerId),
+        });
     }
 }
 
@@ -642,6 +645,53 @@ class ChoosePile extends State {
     }
 }
 
+class ChooseRegionToPlace extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        const { pacts, regions, gamedatas } = this.game;
+        const { pactCard, pile } = args;
+        const pileStock = pacts.stocks[`pile${pile}`];
+        pileStock.setSelectionMode("single");
+        pileStock.selectCard(pactCard, true);
+        pileStock.onSelectionChange = (selection, card) => {
+            this.bga.states.restoreServerGameState();
+        };
+        const { board } = regions.stocks;
+        board.setSelectionMode("single");
+        board.setSelectableCards(board.getCards().filter(({ id: regionId }) => {
+            const { type_arg: pactId } = pactCard;
+            const PACT = gamedatas.PACTS[pactId];
+            if (PACT.colorId === 0) {
+                return true;
+            }
+            const REGION = gamedatas.REGIONS[regionId];
+            return REGION.colorId === PACT.colorId;
+        }));
+        board.onSelectionChange = (selection, { id: regionId }) => {
+            this.game.addButton(_("place cubes"), () => {
+                this.game.performAction("actPlace", {
+                    cardId: pactCard.id,
+                    regionId,
+                });
+            }, {
+                id: "pac_placeButton",
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        const { pactCard, pile } = args;
+        const pileStock = this.game.pacts.stocks[`pile${pile}`];
+        pileStock.setSelectionMode("none");
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("none");
+    }
+}
+
 class PlayPacts extends State {
     constructor(game) {
         super(game);
@@ -655,15 +705,17 @@ class PlayPacts extends State {
         const { pile } = args;
         const pileStock = pacts.stocks[`pile${pile}`];
         pileStock.setSelectionMode("single");
-        pileStock.onSelectionChange = (selection, { id: cardId, type_arg: pactId }) => {
+        pileStock.onSelectionChange = (selection, card) => {
             this.bga.statusBar.removeActionButtons();
+            const { id: cardId, type_arg: pactId } = card;
             if (selection.length === 0) {
                 return;
             }
             const { effectId } = PACTS[pactId];
             if (effectId === 1) {
-                this.game.addButton(_("place cubes"), () => {
-                    this.game.performAction("actPlace", { cardId, regionId: 1 });
+                this.bga.states.setClientState("ChooseRegionToPlace", {
+                    descriptionmyturn: _("${you} must choose a region to place the cubes"),
+                    args: { pactCard: card, pile },
                 });
                 return;
             }
@@ -828,6 +880,7 @@ class Game {
             SplitPacts: new SplitPacts(this),
             ChoosePile: new ChoosePile(this),
             PlayPacts: new PlayPacts(this),
+            ChooseRegionToPlace: new ChooseRegionToPlace(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

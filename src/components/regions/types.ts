@@ -10,6 +10,7 @@ export interface IRegions {
 
 export interface RegionCard extends Card {}
 
-export interface Region {
-  id: number;
+export interface REGION {
+  id: 1 | 2 | 3 | 4 | 5 | 6;
+  colorId: 1 | 2 | 3;
 }

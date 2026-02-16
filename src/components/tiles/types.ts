@@ -11,3 +11,5 @@ export interface TileCard extends Card {
   location: "region" | "box";
   value: number;
 }
+
+export interface TILE {}
