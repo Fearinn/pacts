@@ -351,6 +351,50 @@ class Pacts extends Cards {
     }
 }
 
+class Regions extends Cards {
+    constructor(game) {
+        super(game);
+    }
+    build() {
+        const manager = new BgaCards.Manager({
+            animationManager: this.game.animations,
+            type: "pac_region",
+            cardHeight: 70,
+            cardWidth: 70,
+            isCardVisible: (card) => {
+                return true;
+            },
+            setupDiv: ({ id: regionId }, element) => {
+                element.classList.add("pac_card");
+                element.dataset.region = `${regionId}`;
+            },
+        });
+        const stocks = {
+            board: new BgaCards.CardStock(manager, document.getElementById("pac_regions"), {
+                autoPlace: () => {
+                    return true;
+                },
+            }),
+        };
+        this.game.regions = {
+            manager,
+            stocks,
+        };
+    }
+    setup() {
+        this.build();
+        const { manager } = this.game.regions;
+        manager.placeCards([
+            { id: 1 },
+            { id: 2 },
+            { id: 3 },
+            { id: 4 },
+            { id: 5 },
+            { id: 6 },
+        ]);
+    }
+}
+
 class Tiles extends Cards {
     constructor(game) {
         super(game);
@@ -704,9 +748,9 @@ class Game {
         <div id="pac_matWrapper" class="pac_matWrapper">
           <div id="pac_mat" class="pac_mat">
             <div id="pac_timeTrack" class="pac_timeTrack"></div>
-            <div id="pac_regions" class="pac_regions"></div>
             <div id="pac_tiles" class="pac_tiles"></div>
             <div id="pac_cubes" class="pac_cubes"></div>
+            <div id="pac_regions" class="pac_regions"></div>
           </div>
         </div>
       </div>`);
@@ -743,6 +787,8 @@ class Game {
         _Factions.setup();
         const _Cubes = new Cubes(this);
         _Cubes.setup();
+        const _Regions = new Regions(this);
+        _Regions.setup();
     }
     registerStates() {
         const states = {

@@ -7,6 +7,8 @@ import type { IFactions } from "./components/factions/types";
 import { NotifPacts } from "./components/pacts/NotifPacts";
 import { Pacts } from "./components/pacts/Pacts";
 import type { IPacts } from "./components/pacts/types";
+import { Regions } from "./components/regions/Regions";
+import { IRegions } from "./components/regions/types";
 import { Tiles } from "./components/tiles/Tiles";
 import type { ITiles } from "./components/tiles/types";
 import { TimeMarker } from "./components/timeMarker/timeMarker";
@@ -29,6 +31,7 @@ export class Game {
   public pacts: IPacts;
   public factions: IFactions;
   public cubes: ICubes;
+  public regions: IRegions;
 
   constructor(bga: Bga<PactsGamedatas>) {
     this.bga = bga;
@@ -85,9 +88,9 @@ export class Game {
         <div id="pac_matWrapper" class="pac_matWrapper">
           <div id="pac_mat" class="pac_mat">
             <div id="pac_timeTrack" class="pac_timeTrack"></div>
-            <div id="pac_regions" class="pac_regions"></div>
             <div id="pac_tiles" class="pac_tiles"></div>
             <div id="pac_cubes" class="pac_cubes"></div>
+            <div id="pac_regions" class="pac_regions"></div>
           </div>
         </div>
       </div>`,
@@ -137,6 +140,9 @@ export class Game {
 
     const _Cubes = new Cubes(this);
     _Cubes.setup();
+
+    const _Regions = new Regions(this);
+    _Regions.setup();
   }
 
   private registerStates(): void {
