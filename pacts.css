@@ -76,14 +76,13 @@
 }
 
 .pac_battleground {
-  display: flex;
+  display: none;
   flex-direction: column;
   align-items: center;
   gap: 8px;
 }
-
-.pac_battleground:has(.pac_pile:empty) {
-  display: none;
+.pac_battleground-visible {
+  display: flex;
 }
 
 .pac_pile {
@@ -335,10 +334,6 @@
   box-shadow: 0 0 16px black;
 }
 
-.gamestate_PlayPacts .pac_mat {
-  order: -1;
-}
-
 :root {
   --themedGreen: #183c26;
 }
@@ -375,11 +370,6 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
-}
-
-.gamestate_ChooseFaction .pac_assets,
-.gamestate_RevealFactions .pac_assets {
-  order: -1;
 }
 
 #bga-zoom-wrapper {

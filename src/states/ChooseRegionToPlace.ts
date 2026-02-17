@@ -41,7 +41,7 @@ export class ChooseRegionToPlace extends State<Args> {
 
     board.onSelectionChange = (selection, { id: regionId }) => {
       this.game.addButton(
-        _("place cubes"),
+        _("confirm"),
         () => {
           this.game.performAction("actPlace", {
             cardId: pactCard.id,

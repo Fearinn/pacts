@@ -25,10 +25,3 @@
   justify-content: center;
   gap: 16px;
 }
-
-.gamestate_ChooseFaction,
-.gamestate_RevealFactions {
-  .pac_assets {
-    order: -1;
-  }
-}

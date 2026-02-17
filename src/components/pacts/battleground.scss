@@ -1,12 +1,12 @@
 .pac_battleground {
-  display: flex;
+  display: none;
   flex-direction: column;
   align-items: center;
   gap: 8px;
-}
 
-.pac_battleground:has(.pac_pile:empty) {
-  display: none;
+  &-visible {
+    display: flex;
+  }
 }
 
 .pac_pile {

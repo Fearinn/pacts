@@ -22,6 +22,8 @@ export class ChooseCourt extends State<Args> {
       return;
     }
 
+    document.getElementById("pac_courtHandWrapper").style.order = "-2";
+
     this.game.addButton(
       _("skip"),
       () => {
@@ -50,12 +52,16 @@ export class ChooseCourt extends State<Args> {
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
-    const { courtHand } = this.game.pacts.stocks;
-    courtHand.setSelectionMode("none");
+    this.onPlayerInactivation(args);
+
+    document
+      .getElementById("pac_courtHandWrapper")
+      .style.removeProperty("order");
   }
 
   protected onPlayerInactivation(args: Args): void {
-    this.onLeavingState(args, false);
+    const { courtHand } = this.game.pacts.stocks;
+    courtHand.setSelectionMode("none");
   }
 }
 

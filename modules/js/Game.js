@@ -536,6 +536,7 @@ class ChooseCourt extends State {
             this.onPlayerInactivation(args);
             return;
         }
+        document.getElementById("pac_courtHandWrapper").style.order = "-2";
         this.game.addButton(_("skip"), () => {
             this.bga.actions.performAction("actSkip");
         }, { type: "alert", id: "pac_skipButton" });
@@ -556,11 +557,14 @@ class ChooseCourt extends State {
         };
     }
     onLeavingState(args, isCurrentPlayerActive) {
-        const { courtHand } = this.game.pacts.stocks;
-        courtHand.setSelectionMode("none");
+        this.onPlayerInactivation(args);
+        document
+            .getElementById("pac_courtHandWrapper")
+            .style.removeProperty("order");
     }
     onPlayerInactivation(args) {
-        this.onLeavingState(args, false);
+        const { courtHand } = this.game.pacts.stocks;
+        courtHand.setSelectionMode("none");
     }
 }
 
@@ -673,7 +677,7 @@ class ChooseRegionToPlace extends State {
             return REGION.colorId === PACT.colorId;
         }));
         board.onSelectionChange = (selection, { id: regionId }) => {
-            this.game.addButton(_("place cubes"), () => {
+            this.game.addButton(_("confirm"), () => {
                 this.game.performAction("actPlace", {
                     cardId: pactCard.id,
                     regionId,
@@ -732,6 +736,17 @@ class PlayPacts extends State {
         const pileStock = this.game.pacts.stocks[`pile${pile}`];
         pileStock.setSelectionMode("none");
         pileStock.onSelectionChange = null;
+    }
+}
+
+class RevealPacts extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        document
+            .getElementById("pac_battleground")
+            .classList.add("pac_battleground-visible");
     }
 }
 
@@ -809,16 +824,10 @@ class Game {
         gameAreaContainer.insertAdjacentHTML("beforeend", 
         /* html */
         `<div id="pac_gameArea" class="pac_gameArea">
-        <div id="pac_main" class="pac_main">
-          <div id="pac_battleground" class="pac_battleground">
-            <div id="pac_pile-1" class="pac_pile" data-pile="1"></div>
-            <div id="pac_pile-2" class="pac_pile" data-pile="2">
-              <div id="pac_pileMarker" class="pac_pileMarker pac_card"></div>
-            </div>
-          </div>
-          <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
-            <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Court cards")}</h3>
-            <div id="pac_courtHand" class="pac_courtHand"></div>
+        <div id="pac_battleground" class="pac_battleground">
+          <div id="pac_pile-1" class="pac_pile" data-pile="1"></div>
+          <div id="pac_pile-2" class="pac_pile" data-pile="2">
+            <div id="pac_pileMarker" class="pac_pileMarker pac_card"></div>
           </div>
         </div>
         <div id="pac_mat" class="pac_mat">
@@ -826,6 +835,10 @@ class Game {
           <div id="pac_tiles" class="pac_tiles"></div>
           <div id="pac_cubes" class="pac_cubes"></div>
           <div id="pac_regions" class="pac_regions"></div>
+        </div>
+        <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
+          <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Court cards")}</h3>
+          <div id="pac_courtHand" class="pac_courtHand"></div>
         </div>
         <div id="pac_assets" class="pac_assets">
           <div id="pac_factions" class="pac_factions"></div>
@@ -876,6 +889,7 @@ class Game {
         const states = {
             ChooseFaction: new ChooseFaction(this),
             ChooseCourt: new ChooseCourt(this),
+            RevealPacts: new RevealPacts(this),
             SplitPacts: new SplitPacts(this),
             ChoosePile: new ChoosePile(this),
             PlayPacts: new PlayPacts(this),
