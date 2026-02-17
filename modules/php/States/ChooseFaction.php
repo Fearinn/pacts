@@ -84,7 +84,7 @@ class ChooseFaction extends GameState
             ]
         );
 
-        $this->gamestate->setPlayerNonMultiactive($currentPlayerId, RevealFaction::class);
+        $this->gamestate->setPlayerNonMultiactive($currentPlayerId, RevealFactions::class);
     }
 
     public function zombie(int $playerId): void

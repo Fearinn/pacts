@@ -9,7 +9,7 @@ use Bga\GameFramework\States\GameState;
 use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\Game;
 
-class RevealFaction extends GameState
+class RevealFactions extends GameState
 {
     protected readonly Factions $factions;
     protected readonly array $FACTIONS;

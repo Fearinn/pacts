@@ -2,12 +2,13 @@
 @use "./utils";
 
 .pac_gameArea {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 16px;
-  min-width: calc(var(--matWidth) * 1.25);
+  min-width: var(--handWidth);
+  margin: 0 auto;
 }
 
 .pac_main {
@@ -19,7 +20,15 @@
 
 .pac_assets {
   display: flex;
-  gap: 16px;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: 16px;
+}
+
+.gamestate_ChooseFaction,
+.gamestate_RevealFactions {
+  .pac_assets {
+    order: -1;
+  }
 }

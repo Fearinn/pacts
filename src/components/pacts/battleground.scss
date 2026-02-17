@@ -14,8 +14,8 @@
   min-height: calc(var(--pactHeight) + (6px + 8px) * 2);
   border: 6px double var(--themedGreen);
   box-shadow: 0 0 8px black;
-  width: calc(var(--pactWidth) * 4.5);
-  padding: 8px 0;
+  width: var(--handWidth);
+  padding: 8px 16px;
 
   &-selectable {
     cursor: pointer;
@@ -27,8 +27,8 @@
 
   .pac_pileMarker {
     position: absolute;
-    bottom: -5%;
-    right: -5%;
+    bottom: -2%;
+    right: -2%;
     background-image: url("img/pileMarker.jpg");
     box-shadow: 0 0 4px black;
     border-radius: 50%;

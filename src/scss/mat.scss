@@ -2,11 +2,6 @@
   --matWidth: 1000px;
 }
 
-.pac_matWrapper {
-  display: flex;
-  justify-content: center;
-}
-
 .pac_mat {
   position: relative;
   background-image: url("img/mat.jpg");
@@ -14,4 +9,10 @@
   width: var(--matWidth);
   aspect-ratio: 1;
   box-shadow: 0 0 16px black;
+}
+
+.gamestate_PlayPacts {
+  .pac_mat {
+    order: -1;
+  }
 }

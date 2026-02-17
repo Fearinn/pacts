@@ -91,8 +91,8 @@
   min-height: calc(var(--pactHeight) + 28px);
   border: 6px double var(--themedGreen);
   box-shadow: 0 0 8px black;
-  width: calc(var(--pactWidth) * 4.5);
-  padding: 8px 0;
+  width: var(--handWidth);
+  padding: 8px 16px;
 }
 .pac_pile-selectable {
   cursor: pointer;
@@ -102,8 +102,8 @@
 }
 .pac_pile .pac_pileMarker {
   position: absolute;
-  bottom: -5%;
-  right: -5%;
+  bottom: -2%;
+  right: -2%;
   background-image: url("img/pileMarker.jpg");
   box-shadow: 0 0 4px black;
   border-radius: 50%;
@@ -114,7 +114,7 @@
 :root {
   --pactHeight: 258px;
   --pactWidth: 204px;
-  --handWidth: calc(var(--matWidth) * 1.25);
+  --handWidth: var(--matWidth);
 }
 
 .pac_decks {
@@ -132,7 +132,7 @@
   border: 6px double var(--themedGreen);
   padding: 8px 16px 16px 16px;
   width: var(--handWidth);
-  max-width: 95%;
+  max-width: var(--hand);
 }
 
 .line-stock .pac_pact:not(:first-child) {
@@ -326,11 +326,6 @@
   --matWidth: 1000px;
 }
 
-.pac_matWrapper {
-  display: flex;
-  justify-content: center;
-}
-
 .pac_mat {
   position: relative;
   background-image: url("img/mat.jpg");
@@ -338,6 +333,10 @@
   width: var(--matWidth);
   aspect-ratio: 1;
   box-shadow: 0 0 16px black;
+}
+
+.gamestate_PlayPacts .pac_mat {
+  order: -1;
 }
 
 :root {
@@ -354,12 +353,13 @@
 }
 
 .pac_gameArea {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 16px;
-  min-width: calc(var(--matWidth) * 1.25);
+  min-width: var(--handWidth);
+  margin: 0 auto;
 }
 
 .pac_main {
@@ -371,9 +371,15 @@
 
 .pac_assets {
   display: flex;
-  gap: 16px;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
+  gap: 16px;
+}
+
+.gamestate_ChooseFaction .pac_assets,
+.gamestate_RevealFactions .pac_assets {
+  order: -1;
 }
 
 #bga-zoom-wrapper {
