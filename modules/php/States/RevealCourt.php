@@ -33,6 +33,13 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
 
         foreach ($players as $playerId => $player) {
             $pile = $this->pacts->getPlayerPile($playerId);
+
+            if ($pile === 2) {
+                continue;
+            }
+
+            $this->gamestate->changeActivePlayer($playerId);
+
             $card = $this->pacts->moveAnyCard("chosenCourt", "pile{$pile}", $playerId, $playerId);
             $pactId = $card["type_arg"];
 
@@ -47,10 +54,6 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
                     "i18n" => ["pactLabel"],
                 ]
             );
-
-            if ($pile === 1) {
-                $this->gamestate->changeActivePlayer($playerId);
-            }
         }
 
         return PlayPacts::class;
