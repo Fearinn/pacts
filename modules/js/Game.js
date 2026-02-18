@@ -580,6 +580,7 @@ class ChooseFaction extends State {
             this.onPlayerInactivation(args);
             return;
         }
+        document.getElementById("pac_assets").style.order = "-1";
         const { factionHand } = args._private;
         const { board } = this.game.factions.stocks;
         board.setSelectionMode("single");
@@ -597,11 +598,11 @@ class ChooseFaction extends State {
         };
     }
     onLeavingState(args, isCurrentPlayerActive) {
-        const { board } = this.game.factions.stocks;
-        board.setSelectionMode("none");
+        this.onPlayerInactivation(args);
     }
     onPlayerInactivation(args) {
-        this.onLeavingState(args, false);
+        const { board } = this.game.factions.stocks;
+        board.setSelectionMode("none");
     }
 }
 
@@ -736,6 +737,15 @@ class PlayPacts extends State {
         const pileStock = this.game.pacts.stocks[`pile${pile}`];
         pileStock.setSelectionMode("none");
         pileStock.onSelectionChange = null;
+    }
+}
+
+class RevealFactions extends State {
+    constructor(game) {
+        super(game);
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        document.getElementById("pac_assets").style.removeProperty("order");
     }
 }
 
@@ -888,6 +898,7 @@ class Game {
     registerStates() {
         const states = {
             ChooseFaction: new ChooseFaction(this),
+            RevealFactions: new RevealFactions(this),
             ChooseCourt: new ChooseCourt(this),
             RevealPacts: new RevealPacts(this),
             SplitPacts: new SplitPacts(this),

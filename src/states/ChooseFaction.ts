@@ -22,6 +22,8 @@ export class ChooseFaction extends State<Args> {
       return;
     }
 
+    document.getElementById("pac_assets").style.order = "-1";
+
     const { factionHand } = args._private;
     const { board } = this.game.factions.stocks;
 
@@ -42,12 +44,12 @@ export class ChooseFaction extends State<Args> {
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
-    const { board } = this.game.factions.stocks;
-    board.setSelectionMode("none");
+    this.onPlayerInactivation(args);
   }
 
   protected onPlayerInactivation(args: Args): void {
-    this.onLeavingState(args, false);
+    const { board } = this.game.factions.stocks;
+    board.setSelectionMode("none");
   }
 }
 

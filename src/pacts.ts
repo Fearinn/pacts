@@ -22,6 +22,7 @@ import { ChooseFaction } from "./states/ChooseFaction";
 import { ChoosePile } from "./states/ChoosePile";
 import { ChooseRegionToPlace } from "./states/ChooseRegionToPlace";
 import { PlayPacts } from "./states/PlayPacts";
+import { RevealFactions } from "./states/RevealFactions";
 import { RevealPacts } from "./states/RevealPacts";
 import { SplitPacts } from "./states/SplitPacts";
 
@@ -149,6 +150,7 @@ export class Game {
   private registerStates(): void {
     const states = {
       ChooseFaction: new ChooseFaction(this),
+      RevealFactions: new RevealFactions(this),
       ChooseCourt: new ChooseCourt(this),
       RevealPacts: new RevealPacts(this),
       SplitPacts: new SplitPacts(this),
