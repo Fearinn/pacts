@@ -5,6 +5,8 @@ import type { ICubes } from "./components/cubes/types";
 import { Factions } from "./components/factions/Factions";
 import { NotifFactions } from "./components/factions/NotifFactions";
 import type { IFactions } from "./components/factions/types";
+import { Moves } from "./components/moves/Moves";
+import type { IMoves } from "./components/moves/types";
 import { NotifPacts } from "./components/pacts/NotifPacts";
 import { Pacts } from "./components/pacts/Pacts";
 import type { IPacts } from "./components/pacts/types";
@@ -36,6 +38,7 @@ export class Game {
   public factions: IFactions;
   public cubes: ICubes;
   public regions: IRegions;
+  public moves: IMoves;
 
   constructor(bga: Bga<PactsGamedatas>) {
     this.bga = bga;
@@ -82,6 +85,7 @@ export class Game {
           <div id="pac_tiles" class="pac_tiles"></div>
           <div id="pac_cubes" class="pac_cubes"></div>
           <div id="pac_regions" class="pac_regions"></div>
+          <div id="pac_moves" class="pac_moves"></div>
         </div>
         <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
           <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Court cards")}</h3>
@@ -101,7 +105,7 @@ export class Game {
     this.bga.gameui.addTooltip("pac_pileMarker", _("2nd Player marker"), "");
 
     const { players } = this.gamedatas;
-    this.keysToNumber(players).forEach((playerId) => {
+    this.keysToNumbers(players).forEach((playerId) => {
       const { court } = players[playerId];
       [1, 2, 3, 4, 5, 6].forEach((regionId) => {
         document.getElementById("pac_cubes").insertAdjacentHTML(
@@ -145,6 +149,9 @@ export class Game {
 
     const _Regions = new Regions(this);
     _Regions.setup();
+
+    const _Moves = new Moves(this);
+    _Moves.setup();
   }
 
   private registerStates(): void {
@@ -165,7 +172,7 @@ export class Game {
     }
   }
 
-  public keysToNumber(object: Record<string, any>): number[] {
+  public keysToNumbers(object: Record<string, any>): number[] {
     return Object.keys(object).map((key) => {
       return Number(key);
     });

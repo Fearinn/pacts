@@ -29,7 +29,7 @@ export class Cubes extends Cards {
     const counters: ICubes["counters"] = {};
 
     const players = this.gamedatas.players;
-    this.game.keysToNumber(players).forEach((playerId) => {
+    this.game.keysToNumbers(players).forEach((playerId) => {
       const { court } = players[playerId];
       board[playerId] = {};
 

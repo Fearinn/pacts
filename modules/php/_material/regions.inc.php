@@ -4,7 +4,7 @@ $this->REGIONS = [
     1 => [
         "colorId" => 1,
         "points" => [1, 6],
-        "borders" => [2, 5, 6],
+        "borders" => [2, 3, 5, 6],
     ],
     2 => [
         "colorId" => 1,

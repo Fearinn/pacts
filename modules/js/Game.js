@@ -43,7 +43,7 @@ class Cubes extends Cards {
         const board = {};
         const counters = {};
         const players = this.gamedatas.players;
-        this.game.keysToNumber(players).forEach((playerId) => {
+        this.game.keysToNumbers(players).forEach((playerId) => {
             const { court } = players[playerId];
             board[playerId] = {};
             [1, 2, 3, 4, 5, 6].forEach((regionId) => {
@@ -222,6 +222,52 @@ class NotifFactions extends NotifCommon {
         await board.addCard(card, {
             fromElement: this.bga.playerPanels.getElement(playerId),
         });
+    }
+}
+
+class Moves extends Cards {
+    constructor(game) {
+        super(game);
+        this.REGIONS = this.gamedatas.REGIONS;
+    }
+    build() {
+        const manager = new BgaCards.Manager({
+            animationManager: this.game.animations,
+            type: "pac_move",
+            cardHeight: 20,
+            cardWidth: 90,
+            getId: ({ originId, targetId }) => {
+                return `${originId}-${targetId}`;
+            },
+            setupDiv: ({ originId, targetId }, element) => {
+                element.classList.add("pac_card");
+                element.dataset.origin = `${originId}`;
+                element.dataset.target = `${targetId}`;
+            },
+        });
+        const stocks = {
+            board: new BgaCards.CardStock(manager, document.getElementById("pac_moves"), {
+                autoPlace: () => {
+                    return true;
+                },
+            }),
+        };
+        this.game.moves = {
+            manager,
+            stocks,
+        };
+    }
+    setup() {
+        this.build();
+        const cards = [];
+        this.game.keysToNumbers(this.REGIONS).forEach((originId) => {
+            const REGION = this.REGIONS[originId];
+            REGION.borders.forEach((targetId) => {
+                cards.push({ originId, targetId });
+            });
+        });
+        const { manager } = this.game.moves;
+        manager.placeCards(cards);
     }
 }
 
@@ -845,6 +891,7 @@ class Game {
           <div id="pac_tiles" class="pac_tiles"></div>
           <div id="pac_cubes" class="pac_cubes"></div>
           <div id="pac_regions" class="pac_regions"></div>
+          <div id="pac_moves" class="pac_moves"></div>
         </div>
         <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
           <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Court cards")}</h3>
@@ -861,7 +908,7 @@ class Game {
       </div>`);
         this.bga.gameui.addTooltip("pac_pileMarker", _("2nd Player marker"), "");
         const { players } = this.gamedatas;
-        this.keysToNumber(players).forEach((playerId) => {
+        this.keysToNumbers(players).forEach((playerId) => {
             const { court } = players[playerId];
             [1, 2, 3, 4, 5, 6].forEach((regionId) => {
                 document.getElementById("pac_cubes").insertAdjacentHTML("beforeend", `<div id="pac_cubeWrapper-${regionId}-${court}" class="pac_cubeWrapper"
@@ -894,6 +941,8 @@ class Game {
         _Cubes.setup();
         const _Regions = new Regions(this);
         _Regions.setup();
+        const _Moves = new Moves(this);
+        _Moves.setup();
     }
     registerStates() {
         const states = {
@@ -911,7 +960,7 @@ class Game {
             this.bga.states.register(stateName, stateClass);
         }
     }
-    keysToNumber(object) {
+    keysToNumbers(object) {
         return Object.keys(object).map((key) => {
             return Number(key);
         });

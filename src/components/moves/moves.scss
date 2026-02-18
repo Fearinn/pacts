@@ -1,0 +1,67 @@
+.pac_moves {
+  position: absolute !important;
+  height: 100%;
+  width: 100%;
+}
+
+.pac_move {
+  position: absolute !important;
+  background-color: red;
+
+  &[data-origin="1"][data-target="2"] {
+    top: 38%;
+    left: 43%;
+  }
+
+  &[data-origin="2"][data-target="1"] {
+    top: 43%;
+    left: 43%;
+    transform: rotate(180deg);
+  }
+
+  &[data-origin="1"][data-target="3"] {
+    top: 25%;
+    left: 41%;
+    transform: rotate(-45deg);
+  }
+
+  &[data-origin="3"][data-target="1"] {
+    top: 25%;
+    left: 48%;
+    transform: rotate(-45deg);
+  }
+
+  &[data-origin="1"][data-target="5"] {
+    top: 60%;
+    left: 31%;
+    transform: rotate(90deg);
+  }
+
+  &[data-origin="5"][data-target="1"] {
+    top: 60%;
+    left: 38%;
+    transform: rotate(90deg);
+  }
+
+  &[data-origin="1"][data-target="6"] {
+    top: 48%;
+    left: 46%;
+    transform: rotate(45deg);
+  }
+
+  &[data-origin="6"][data-target="1"] {
+    top: 53%;
+    left: 45%;
+    transform: rotate(45deg);
+  }
+
+  &[data-origin="2"][data-target="4"] {
+    top: 37%;
+    left: 62%;
+  }
+
+  &[data-origin="4"][data-target="2"] {
+    top: 45%;
+    left: 62%;
+  }
+}
