@@ -18,10 +18,13 @@ export class Moves extends Cards {
     const manager = new BgaCards.Manager<MoveCard>({
       animationManager: this.game.animations,
       type: "pac_move",
-      cardHeight: 20,
-      cardWidth: 90,
+      cardHeight: 40,
+      cardWidth: 100,
       getId: ({ originId, targetId }) => {
         return `${originId}-${targetId}`;
+      },
+      isCardVisible: ({ selectable }) => {
+        return !!selectable;
       },
       setupDiv: ({ originId, targetId }, element): void => {
         element.classList.add("pac_card");

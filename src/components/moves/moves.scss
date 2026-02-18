@@ -6,15 +6,19 @@
 
 .pac_move {
   position: absolute !important;
-  background-color: red;
+
+  &-front {
+    background-image: url("img/move.png");
+    filter: drop-shadow(0 0 2px white);
+  }
 
   &[data-origin="1"][data-target="2"] {
-    top: 38%;
+    top: 36%;
     left: 43%;
   }
 
   &[data-origin="2"][data-target="1"] {
-    top: 43%;
+    top: 41%;
     left: 43%;
     transform: rotate(180deg);
   }
@@ -28,7 +32,7 @@
   &[data-origin="3"][data-target="1"] {
     top: 25%;
     left: 48%;
-    transform: rotate(-45deg);
+    transform: rotate(135deg);
   }
 
   &[data-origin="1"][data-target="5"] {
@@ -40,19 +44,31 @@
   &[data-origin="5"][data-target="1"] {
     top: 60%;
     left: 38%;
-    transform: rotate(90deg);
+    transform: rotate(-90deg);
   }
 
   &[data-origin="1"][data-target="6"] {
-    top: 48%;
+    top: 53%;
     left: 46%;
     transform: rotate(45deg);
   }
 
   &[data-origin="6"][data-target="1"] {
-    top: 53%;
+    top: 48%;
     left: 45%;
-    transform: rotate(45deg);
+    transform: rotate(-135deg);
+  }
+
+  &[data-origin="2"][data-target="3"] {
+    top: 20%;
+    left: 56%;
+    transform: rotate(-50deg);
+  }
+
+  &[data-origin="3"][data-target="2"] {
+    top: 22%;
+    left: 64%;
+    transform: rotate(130deg);
   }
 
   &[data-origin="2"][data-target="4"] {
@@ -61,7 +77,54 @@
   }
 
   &[data-origin="4"][data-target="2"] {
-    top: 45%;
+    top: 44%;
     left: 62%;
+    transform: rotate(180deg);
+  }
+
+  &[data-origin="2"][data-target="6"] {
+    top: 47%;
+    left: 55%;
+    transform: rotate(90deg);
+  }
+
+  &[data-origin="6"][data-target="2"] {
+    top: 47%;
+    left: 50%;
+    transform: rotate(-90deg);
+  }
+
+  &[data-origin="3"][data-target="4"] {
+    top: 23%;
+    left: 70%;
+    transform: rotate(90deg);
+  }
+
+  &[data-origin="4"][data-target="3"] {
+    top: 25%;
+    left: 78%;
+    transform: rotate(-45deg);
+  }
+
+  &[data-origin="4"][data-target="6"] {
+    top: 60%;
+    left: 72%;
+    transform: rotate(130deg);
+  }
+
+  &[data-origin="6"][data-target="4"] {
+    top: 55%;
+    left: 65%;
+  }
+
+  &[data-origin="5"][data-target="6"] {
+    top: 60%;
+    left: 48%;
+  }
+
+  &[data-origin="6"][data-target="5"] {
+    top: 70%;
+    left: 48%;
+    transform: rotate(180deg);
   }
 }

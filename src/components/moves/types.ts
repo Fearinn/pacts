@@ -11,4 +11,5 @@ export interface IMoves {
 export interface MoveCard {
   originId: REGION["id"];
   targetId: REGION["id"];
+  selectable?: boolean;
 }
