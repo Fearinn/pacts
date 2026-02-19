@@ -14,6 +14,10 @@ export class PlayPacts extends State<Args> {
       return;
     }
 
+    document
+      .getElementById("pac_battleground")
+      .classList.add("pac_battleground-visible");
+
     const { gamedatas, pacts } = this.game;
     const { PACTS } = gamedatas;
 

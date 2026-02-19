@@ -11,6 +11,10 @@ export class SplitPacts extends State<Args> {
       return;
     }
 
+    document
+      .getElementById("pac_battleground")
+      .classList.add("pac_battleground-visible");
+
     const { pile1, pile2 } = this.game.pacts.stocks;
 
     pile1.setSelectionMode("single");

@@ -754,6 +754,9 @@ class PlayPacts extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
+        document
+            .getElementById("pac_battleground")
+            .classList.add("pac_battleground-visible");
         const { gamedatas, pacts } = this.game;
         const { PACTS } = gamedatas;
         const { pile } = args;
@@ -817,6 +820,9 @@ class SplitPacts extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
+        document
+            .getElementById("pac_battleground")
+            .classList.add("pac_battleground-visible");
         const { pile1, pile2 } = this.game.pacts.stocks;
         pile1.setSelectionMode("single");
         pile1.onCardClick = async (card) => {

@@ -12,7 +12,7 @@ export class ChooseRegionToPlace extends State<Args> {
       return;
     }
 
-    const { pacts, gamedatas } = this.game;
+    const { pacts } = this.game;
 
     const { pactCard, pile } = args;
     const pileStock = pacts.stocks[`pile${pile}`];
@@ -22,6 +22,10 @@ export class ChooseRegionToPlace extends State<Args> {
     pileStock.onSelectionChange = (selection, card) => {
       this.bga.states.restoreServerGameState();
     };
+
+    const { board } = this.game.moves.stocks;
+    board.setSelectionMode("single");
+    board.setSelectableCards([{ originId: 1, targetId: 2 }]);
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
@@ -29,7 +33,7 @@ export class ChooseRegionToPlace extends State<Args> {
     const pileStock = this.game.pacts.stocks[`pile${pile}`];
     pileStock.setSelectionMode("none");
 
-    const { board } = this.game.regions.stocks;
+    const { board } = this.game.moves.stocks;
     board.setSelectionMode("none");
   }
 }
