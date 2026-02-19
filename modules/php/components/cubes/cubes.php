@@ -36,4 +36,41 @@ class Cubes extends Cards
             }
         }
     }
+
+    public function move(int $playerId, int $originId, int $targetId): array
+    {
+        $sql = "SELECT card_id FROM {$this->dbTable} WHERE 
+        card_type_arg={$playerId} AND card_location='board' AND card_location_arg={$originId} LIMIT 1";
+
+        $cardId = $this->game->getUniqueValueFromDB($sql);
+        $card = $this->moveCard($cardId, "board", $targetId);
+
+        $colorId = $this->REGIONS[$targetId]["colorId"];
+
+        $this->game->notify->all(
+            "moveCube",
+            clienttranslate('${player_name} moves a cube to a ${colorLabel} region'),
+            [
+                "playerId" => $playerId,
+                "card" => $card,
+                "colorLabel" => $this->COLORS[$colorId]["label"],
+                "i18n" => ["colorLabel"],
+            ]
+        );
+
+        return $card;
+    }
+
+    public function getOccupiedRegions(int $playerId): array
+    {
+        $occupiedRegions = [];
+        foreach ($this->REGIONS as $regionId => $region) {
+            $cubeCount = $this->countCardsInLocation("board", $regionId);
+            if ($cubeCount > 0) {
+                $occupiedRegions[] = $regionId;
+            }
+        }
+
+        return $occupiedRegions;
+    }
 }

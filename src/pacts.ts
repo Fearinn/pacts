@@ -22,6 +22,7 @@ import type { ActionName, PactsGamedatas } from "./pacts.d";
 import { ChooseCourt } from "./states/ChooseCourt";
 import { ChooseFaction } from "./states/ChooseFaction";
 import { ChoosePile } from "./states/ChoosePile";
+import { ChooseRegionsToMove } from "./states/ChooseRegionsToMove";
 import { ChooseRegionToPlace } from "./states/ChooseRegionToPlace";
 import { PlayPacts } from "./states/PlayPacts";
 import { RevealFactions } from "./states/RevealFactions";
@@ -84,8 +85,8 @@ export class Game {
           <div id="pac_timeTrack" class="pac_timeTrack"></div>
           <div id="pac_tiles" class="pac_tiles"></div>
           <div id="pac_cubes" class="pac_cubes"></div>
-          <div id="pac_regions" class="pac_regions"></div>
           <div id="pac_moves" class="pac_moves"></div>
+          <div id="pac_regions" class="pac_regions"></div>
         </div>
         <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
           <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Court cards")}</h3>
@@ -164,6 +165,7 @@ export class Game {
       ChoosePile: new ChoosePile(this),
       PlayPacts: new PlayPacts(this),
       ChooseRegionToPlace: new ChooseRegionToPlace(this),
+      ChooseRegionsToMove: new ChooseRegionsToMove(this),
     };
 
     for (const stateName in states) {

@@ -236,11 +236,17 @@ class Moves extends Cards {
             type: "pac_move",
             cardHeight: 40,
             cardWidth: 100,
+            selectableCardStyle: {
+                outlineSize: 0,
+            },
+            selectedCardStyle: {
+                outlineSize: 0,
+            },
             getId: ({ originId, targetId }) => {
                 return `${originId}-${targetId}`;
             },
-            isCardVisible: ({ selectable }) => {
-                return !!selectable;
+            isCardVisible: () => {
+                return true;
             },
             setupDiv: ({ originId, targetId }, element) => {
                 element.classList.add("pac_card");
@@ -262,15 +268,6 @@ class Moves extends Cards {
     }
     setup() {
         this.build();
-        const cards = [];
-        this.game.keysToNumbers(this.REGIONS).forEach((originId) => {
-            const REGION = this.REGIONS[originId];
-            REGION.borders.forEach((targetId) => {
-                cards.push({ originId, targetId });
-            });
-        });
-        const { manager } = this.game.moves;
-        manager.placeCards(cards);
     }
 }
 
@@ -699,6 +696,37 @@ class ChoosePile extends State {
     }
 }
 
+class ChooseRegionsToMove extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        const { occupiedRegions } = args;
+        const { board } = this.game.moves.stocks;
+        occupiedRegions.forEach((originId) => {
+            const { borders } = this.game.gamedatas.REGIONS[originId];
+            borders.forEach((targetId) => {
+                board.addCard({ originId, targetId });
+            });
+        });
+        board.setSelectionMode("single");
+        board.setSelectableCards();
+        board.onCardClick = ({ originId, targetId }) => {
+            this.game.performAction("actMove", {
+                originId,
+                targetId,
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        const { board } = this.game.moves.stocks;
+        board.setSelectionMode("none");
+    }
+}
+
 class ChooseRegionToPlace extends State {
     constructor(game) {
         super(game);
@@ -762,9 +790,9 @@ class PlayPacts extends State {
         const { pile } = args;
         const pileStock = pacts.stocks[`pile${pile}`];
         pileStock.setSelectionMode("single");
-        pileStock.onSelectionChange = (selection, card) => {
+        pileStock.onSelectionChange = (selection, pactCard) => {
             this.bga.statusBar.removeActionButtons();
-            const { id: cardId, type_arg: pactId } = card;
+            const { id: cardId, type_arg: pactId } = pactCard;
             if (selection.length === 0) {
                 return;
             }
@@ -772,8 +800,12 @@ class PlayPacts extends State {
             if (effectId === 1) {
                 this.bga.states.setClientState("ChooseRegionToPlace", {
                     descriptionmyturn: _("${you} must choose a region to place the cubes"),
-                    args: { pactCard: card, pile },
+                    args: { pactCard, pile },
                 });
+                return;
+            }
+            if (effectId === 2) {
+                this.game.performAction("actStartMove", { cardId });
                 return;
             }
             if (effectId === 3) {
@@ -899,8 +931,8 @@ class Game {
           <div id="pac_timeTrack" class="pac_timeTrack"></div>
           <div id="pac_tiles" class="pac_tiles"></div>
           <div id="pac_cubes" class="pac_cubes"></div>
-          <div id="pac_regions" class="pac_regions"></div>
           <div id="pac_moves" class="pac_moves"></div>
+          <div id="pac_regions" class="pac_regions"></div>
         </div>
         <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
           <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Court cards")}</h3>
@@ -963,6 +995,7 @@ class Game {
             ChoosePile: new ChoosePile(this),
             PlayPacts: new PlayPacts(this),
             ChooseRegionToPlace: new ChooseRegionToPlace(this),
+            ChooseRegionsToMove: new ChooseRegionsToMove(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

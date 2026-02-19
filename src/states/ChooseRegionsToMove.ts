@@ -1,8 +1,10 @@
+import { MoveCard } from "../components/moves/types";
 import { PactCard } from "../components/pacts/types";
+import { REGION } from "../components/regions/types";
 import { Game } from "../pacts";
 import { State } from "./State";
 
-export class ChooseRegionToPlace extends State<Args> {
+export class ChooseRegionsToMove extends State<Args> {
   constructor(game: Game) {
     super(game);
   }
@@ -12,27 +14,28 @@ export class ChooseRegionToPlace extends State<Args> {
       return;
     }
 
-    const { pacts } = this.game;
-
-    const { pactCard, pile } = args;
-    const pileStock = pacts.stocks[`pile${pile}`];
-    pileStock.setSelectionMode("single");
-    pileStock.selectCard(pactCard, true);
-
-    pileStock.onSelectionChange = (selection, card) => {
-      this.bga.states.restoreServerGameState();
-    };
-
+    const { occupiedRegions } = args;
     const { board } = this.game.moves.stocks;
+
+    occupiedRegions.forEach((originId) => {
+      const { borders } = this.game.gamedatas.REGIONS[originId];
+
+      borders.forEach((targetId) => {
+        board.addCard({ originId, targetId });
+      });
+    });
+
     board.setSelectionMode("single");
-    board.setSelectableCards([{ originId: 1, targetId: 2 }]);
+    board.setSelectableCards();
+    board.onCardClick = ({ originId, targetId }) => {
+      this.game.performAction("actMove", {
+        originId,
+        targetId,
+      });
+    };
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
-    const { pile } = args;
-    const pileStock = this.game.pacts.stocks[`pile${pile}`];
-    pileStock.setSelectionMode("none");
-
     const { board } = this.game.moves.stocks;
     board.setSelectionMode("none");
   }
@@ -41,4 +44,5 @@ export class ChooseRegionToPlace extends State<Args> {
 interface Args {
   pactCard: PactCard;
   pile: 1 | 2;
+  occupiedRegions: REGION["id"][];
 }

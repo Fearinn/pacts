@@ -20,11 +20,17 @@ export class Moves extends Cards {
       type: "pac_move",
       cardHeight: 40,
       cardWidth: 100,
+      selectableCardStyle: {
+        outlineSize: 0,
+      },
+      selectedCardStyle: {
+        outlineSize: 0,
+      },
       getId: ({ originId, targetId }) => {
         return `${originId}-${targetId}`;
       },
-      isCardVisible: ({ selectable }) => {
-        return !!selectable;
+      isCardVisible: () => {
+        return true;
       },
       setupDiv: ({ originId, targetId }, element): void => {
         element.classList.add("pac_card");
@@ -53,17 +59,5 @@ export class Moves extends Cards {
 
   public setup(): void {
     this.build();
-    const cards: MoveCard[] = [];
-
-    this.game.keysToNumbers(this.REGIONS).forEach((originId: REGION["id"]) => {
-      const REGION = this.REGIONS[originId];
-
-      REGION.borders.forEach((targetId) => {
-        cards.push({ originId, targetId });
-      });
-    });
-
-    const { manager } = this.game.moves;
-    manager.placeCards(cards);
   }
 }

@@ -2,9 +2,11 @@
   position: absolute !important;
   height: 100%;
   width: 100%;
+  pointer-events: none;
 }
 
 .pac_region {
+  pointer-events: auto;
   position: absolute !important;
 
   &[data-region="1"] {

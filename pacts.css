@@ -283,9 +283,11 @@
   position: absolute !important;
   height: 100%;
   width: 100%;
+  pointer-events: none;
 }
 
 .pac_region {
+  pointer-events: auto;
   position: absolute !important;
 }
 .pac_region[data-region="1"] {
@@ -317,9 +319,11 @@
   position: absolute !important;
   height: 100%;
   width: 100%;
+  pointer-events: none;
 }
 
 .pac_move {
+  pointer-events: auto;
   position: absolute !important;
 }
 .pac_move-front {

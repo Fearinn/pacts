@@ -107,6 +107,17 @@ class PlayPacts extends GameState
         return PlayPacts::class;
     }
 
+    #[PossibleAction]
+    public function actStartMove(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 47)] int $cardId,
+    ): string {
+        $this->validateCard($activePlayerId, $cardId, 2);
+        $this->pacts->discard($activePlayerId, $cardId);
+
+        return ChooseRegionsToMove::class;
+    }
+
     private function validateCard(int $playerId, int $cardId, int $effectId)
     {
         $card = $this->pacts->getCard($cardId);

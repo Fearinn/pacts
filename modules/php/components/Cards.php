@@ -102,7 +102,7 @@ class Cards
         return $card;
     }
 
-    private function getAnyCardId(string $location, ?int $location_arg = 0): int
+    protected function getAnyCardId(string $location, ?int $location_arg = 0): int
     {
         $sql = "SELECT card_id FROM {$this->dbTable} WHERE card_location='{$location}' LIMIT 1";
         if ($location_arg) {
@@ -124,7 +124,7 @@ class Cards
         return $card;
     }
 
-    private function getAnyCardsIds(int $nbr, string $location, ?int $location_arg = 0): array
+    protected function getAnyCardsIds(int $nbr, string $location, ?int $location_arg = 0): array
     {
         $sql = "SELECT card_id FROM {$this->dbTable} WHERE card_location='{$location}' LIMIT {$nbr}";
         if ($location_arg) {
