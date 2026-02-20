@@ -51,7 +51,7 @@ class Cards
 
     public function getCard(int $cardId): array
     {
-        $sql = "SELECT {$this->cardFields} FROM {$this->dbTable} WHERE card_id={$cardId}";
+        $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_id={$cardId}";
         $card = $this->game->getObjectFromDB($sql);
         $this->castCard($card);
         return $card;
@@ -64,7 +64,7 @@ class Cards
         }
 
         $cardsIds = implode(",", $cardsIds);
-        $sql = "SELECT {$this->cardFields} FROM {$this->dbTable} WHERE card_id IN ($cardsIds)";
+        $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_id IN ($cardsIds)";
 
         if ($includeKeys) {
             $cards = $this->game->getCollectionFromDB($sql);
@@ -92,7 +92,7 @@ class Cards
 
     public function getAnyCard(string $location, ?int $location_arg = 0): ?array
     {
-        $sql = "SELECT {$this->cardFields} FROM {$this->dbTable} WHERE card_location='{$location}' LIMIT 1";
+        $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_location='{$location}' LIMIT 1";
         if ($location_arg) {
             $sql = str_replace("LIMIT 1", " AND card_location_arg={$location_arg} LIMIT 1", $sql);
         }
@@ -104,7 +104,7 @@ class Cards
 
     protected function getAnyCardId(string $location, ?int $location_arg = 0): int
     {
-        $sql = "SELECT card_id FROM {$this->dbTable} WHERE card_location='{$location}' LIMIT 1";
+        $sql = "SELECT card_id FROM `{$this->dbTable}` WHERE card_location='{$location}' LIMIT 1";
         if ($location_arg) {
             $sql = str_replace("LIMIT 1", " AND card_location_arg={$location_arg} LIMIT 1", $sql);
         }
@@ -126,7 +126,7 @@ class Cards
 
     protected function getAnyCardsIds(int $nbr, string $location, ?int $location_arg = 0): array
     {
-        $sql = "SELECT card_id FROM {$this->dbTable} WHERE card_location='{$location}' LIMIT {$nbr}";
+        $sql = "SELECT card_id FROM `{$this->dbTable}` WHERE card_location='{$location}' LIMIT {$nbr}";
         if ($location_arg) {
             $sql = str_replace("LIMIT {$nbr}", " AND card_location_arg={$location_arg} LIMIT {$nbr}", $sql);
         }
@@ -152,7 +152,7 @@ class Cards
         ?int $location_arg = 0,
         ?bool $includeKeys = false
     ): array {
-        $sql = "SELECT {$this->cardFields} FROM {$this->dbTable} WHERE card_location='{$location}'";
+        $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_location='{$location}'";
         if ($location_arg) {
             $sql .= " AND card_location_arg={$location_arg}";
         }

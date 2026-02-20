@@ -30,7 +30,7 @@ export class Moves extends Cards {
         return `${originId}-${targetId}`;
       },
       isCardVisible: () => {
-        return true;
+        return false;
       },
       setupDiv: ({ originId, targetId }, element): void => {
         element.classList.add("pac_card");
@@ -59,5 +59,16 @@ export class Moves extends Cards {
 
   public setup(): void {
     this.build();
+    const { manager } = this.game.moves;
+
+    const cards = [];
+    this.game.keysToNumbers(this.REGIONS).map((originId) => {
+      const { borders } = this.REGIONS[originId];
+      borders.forEach((targetId) => {
+        cards.push({ originId, targetId });
+      });
+    });
+
+    manager.placeCards(cards);
   }
 }

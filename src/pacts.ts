@@ -21,8 +21,9 @@ import { NotifCommon } from "./NotifCommon";
 import type { ActionName, PactsGamedatas } from "./pacts.d";
 import { ChooseCourt } from "./states/ChooseCourt";
 import { ChooseFaction } from "./states/ChooseFaction";
+import { ChooseMoveOrigin } from "./states/ChooseMoveOrigin";
+import { ChooseMoveTarget } from "./states/ChooseMoveTarget";
 import { ChoosePile } from "./states/ChoosePile";
-import { ChooseRegionsToMove } from "./states/ChooseRegionsToMove";
 import { ChooseRegionToPlace } from "./states/ChooseRegionToPlace";
 import { PlayPacts } from "./states/PlayPacts";
 import { RevealFactions } from "./states/RevealFactions";
@@ -165,7 +166,8 @@ export class Game {
       ChoosePile: new ChoosePile(this),
       PlayPacts: new PlayPacts(this),
       ChooseRegionToPlace: new ChooseRegionToPlace(this),
-      ChooseRegionsToMove: new ChooseRegionsToMove(this),
+      ChooseMoveOrigin: new ChooseMoveOrigin(this),
+      ChooseMoveTarget: new ChooseMoveTarget(this),
     };
 
     for (const stateName in states) {

@@ -28,6 +28,9 @@ use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\components\tiles\Tiles;
 use Bga\Games\Pacts\States\ChooseFaction;
 
+define("gPactCard", "gPactCard");
+define("gMoves", "gMoves");
+
 class Game extends \Bga\GameFramework\Table
 {
     public readonly array $PACTS;
@@ -49,7 +52,7 @@ class Game extends \Bga\GameFramework\Table
         $this->initGameStateLabels([]);
 
         $this->pact_cards = $this->bga->deckFactory->createDeck("pact");
-        $this->cube_cards = $this->bga->deckFactory->createDeck("cube");
+        $this->cube_cards = $this->bga->deckFactory->createDeck("cubes");
         $this->tile_cards = $this->bga->deckFactory->createDeck("tile");
         $this->faction_cards = $this->bga->deckFactory->createDeck("faction");
 
@@ -147,6 +150,8 @@ class Game extends \Bga\GameFramework\Table
         $Factions = new Factions($this);
         $Factions->setup();
 
+        $this->globals->set(gMoves, 0);
+
         return ChooseFaction::class;
     }
 
@@ -173,7 +178,8 @@ class Game extends \Bga\GameFramework\Table
         return $time % 2 ? "unseelie" : "seelie";
     }
 
-    public function getPlayerIdByCourt(string $court): int {
+    public function getPlayerIdByCourt(string $court): int
+    {
         return (int) $this->getUniqueValueFromDB("SELECT player_id FROM player WHERE court='{$court}'");
     }
 }

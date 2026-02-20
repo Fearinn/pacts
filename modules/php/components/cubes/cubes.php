@@ -13,7 +13,7 @@ class Cubes extends Cards
 
     public function __construct(Game $game)
     {
-        parent::__construct($game, $game->cube_cards, "cube");
+        parent::__construct($game, $game->cube_cards, "cubes");
         $this->COLORS = $game->COLORS;
         $this->REGIONS = $game->REGIONS;
     }
@@ -30,7 +30,7 @@ class Cubes extends Cards
             $this->deck->createCards($cubeCards, "hand", $playerId);
 
             foreach ([2, 6] as $regionId) {
-                $sql = "UPDATE {$this->dbTable} SET card_location='board', card_location_arg={$regionId}
+                $sql = "UPDATE `{$this->dbTable}` SET card_location='board', card_location_arg={$regionId}
                 WHERE card_location='hand' AND card_type_arg={$playerId} LIMIT 3";
                 $this->game->DbQuery($sql);
             }
@@ -39,7 +39,7 @@ class Cubes extends Cards
 
     public function move(int $playerId, int $originId, int $targetId): array
     {
-        $sql = "SELECT card_id FROM {$this->dbTable} WHERE 
+        $sql = "SELECT card_id FROM `{$this->dbTable}` WHERE 
         card_type_arg={$playerId} AND card_location='board' AND card_location_arg={$originId} LIMIT 1";
 
         $cardId = $this->game->getUniqueValueFromDB($sql);
@@ -52,6 +52,7 @@ class Cubes extends Cards
             clienttranslate('${player_name} moves a cube to a ${colorLabel} region'),
             [
                 "playerId" => $playerId,
+                "targetId" => $targetId,
                 "card" => $card,
                 "colorLabel" => $this->COLORS[$colorId]["label"],
                 "i18n" => ["colorLabel"],

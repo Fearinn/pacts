@@ -9,11 +9,13 @@ use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\Games\Pacts\components\cubes\Cubes;
+use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
 
-class ChooseRegionsToMove extends GameState
+class ChooseMoveOrigin extends GameState
 {
     protected readonly Cubes $cubes;
+    protected readonly Pacts $pacts;
 
     function __construct(
         protected Game $game,
@@ -27,14 +29,29 @@ class ChooseRegionsToMove extends GameState
         );
 
         $this->cubes = new Cubes($this->game);
+        $this->pacts = new Pacts($this->game);
+    }
+
+    public function onEnteringState(int $activePlayerId, array $args)
+    {
+        if ($args["movesLeft"] === 0) {
+            $pactCard = $args["pactCard"];
+            $this->pacts->discard($activePlayerId, $pactCard["id"]);
+
+            return PlayPacts::class;
+        }
     }
 
     public function getArgs(int $activePlayerId): array
     {
-        $occupiedRegions =  $this->cubes->getOccupiedRegions($activePlayerId);
+        $occupiedRegions = $this->cubes->getOccupiedRegions($activePlayerId);
+        $movesLeft = $this->globals->get(gMoves);
+        $pactCard = $this->globals->get(gPactCard);
 
         $args = [
+            "pactCard" => $pactCard,
             "occupiedRegions" => $occupiedRegions,
+            "movesLeft" => $movesLeft,
         ];
 
         return $args;
@@ -47,7 +64,8 @@ class ChooseRegionsToMove extends GameState
         #[IntParam(min: 1, max: 6)] int $targetId,
     ): string {
         $this->cubes->move($activePlayerId, $originId, $targetId);
-        return ChooseRegionsToMove::class;
+        $this->globals->inc(gMoves, -1);
+        return ChooseMoveOrigin::class;
     }
 
     public function zombie(int $playerId): void {}

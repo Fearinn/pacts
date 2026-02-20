@@ -60,7 +60,7 @@ class Pacts extends Cards
 
     public function getPublic(): array
     {
-        $sql = "SELECT {$this->cardFields} FROM {$this->dbTable} WHERE card_location IN ('pile1', 'pile2', 'discard')";
+        $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_location IN ('pile1', 'pile2', 'discard')";
         $cards = $this->game->getObjectListFromDB($sql);
         $this->castCards($cards);
         return $cards;

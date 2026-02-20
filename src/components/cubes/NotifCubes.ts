@@ -21,4 +21,14 @@ export class NotifCubes extends NotifCommon {
       fromElement: this.bga.playerPanels.getElement(playerId),
     });
   }
+
+  public async notif_moveCube(args: {
+    playerId: number;
+    targetId: number;
+    card: CubeCard;
+  }): Promise<void> {
+    const { playerId, targetId, card } = args;
+    const { board } = this.cubes.stocks;
+    await board[playerId][targetId].addCard(card);
+  }
 }

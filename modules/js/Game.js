@@ -148,6 +148,11 @@ class NotifCubes extends NotifCommon {
             fromElement: this.bga.playerPanels.getElement(playerId),
         });
     }
+    async notif_moveCube(args) {
+        const { playerId, targetId, card } = args;
+        const { board } = this.cubes.stocks;
+        await board[playerId][targetId].addCard(card);
+    }
 }
 
 class Factions extends Cards {
@@ -246,7 +251,7 @@ class Moves extends Cards {
                 return `${originId}-${targetId}`;
             },
             isCardVisible: () => {
-                return true;
+                return false;
             },
             setupDiv: ({ originId, targetId }, element) => {
                 element.classList.add("pac_card");
@@ -268,6 +273,15 @@ class Moves extends Cards {
     }
     setup() {
         this.build();
+        const { manager } = this.game.moves;
+        const cards = [];
+        this.game.keysToNumbers(this.REGIONS).map((originId) => {
+            const { borders } = this.REGIONS[originId];
+            borders.forEach((targetId) => {
+                cards.push({ originId, targetId });
+            });
+        });
+        manager.placeCards(cards);
     }
 }
 
@@ -652,6 +666,74 @@ class ChooseFaction extends State {
     }
 }
 
+class ChooseMoveOrigin extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        const { occupiedRegions } = args;
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("single");
+        board.setSelectableCards(occupiedRegions.map((regionId) => {
+            return { id: regionId };
+        }));
+        board.onSelectionChange = (selection, { id: regionId }) => {
+            if (selection.length === 0) {
+                return;
+            }
+            this.bga.states.setClientState("ChooseMoveTarget", {
+                descriptionmyturn: _("${you} must choose a region to move to"),
+                args: {
+                    originId: regionId,
+                },
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("none");
+        board.onSelectionChange = null;
+    }
+}
+
+class ChooseMoveTarget extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        const { originId } = args;
+        const { moves, gamedatas } = this.game;
+        const { board } = moves.stocks;
+        const { borders } = gamedatas.REGIONS[originId];
+        board.setSelectionMode("single");
+        const selectableCards = borders.map((targetId) => {
+            const card = { originId, targetId };
+            board.setCardVisible(card, true);
+            return card;
+        });
+        board.setSelectableCards(selectableCards);
+        board.onCardClick = ({ originId, targetId }) => {
+            this.game.performAction("actMove", {
+                originId,
+                targetId,
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        const { board } = this.game.moves.stocks;
+        board.setSelectionMode("none");
+        board.getCards().forEach((card) => {
+            board.setCardVisible(card, false);
+        });
+    }
+}
+
 class ChoosePile extends State {
     constructor(game) {
         super(game);
@@ -693,37 +775,6 @@ class ChoosePile extends State {
             pileElement.classList.remove("pac_pile-selectable", "pac_pile-selected");
             pileElement.onclick = null;
         });
-    }
-}
-
-class ChooseRegionsToMove extends State {
-    constructor(game) {
-        super(game);
-    }
-    onEnteringState(args, isCurrentPlayerActive) {
-        if (!isCurrentPlayerActive) {
-            return;
-        }
-        const { occupiedRegions } = args;
-        const { board } = this.game.moves.stocks;
-        occupiedRegions.forEach((originId) => {
-            const { borders } = this.game.gamedatas.REGIONS[originId];
-            borders.forEach((targetId) => {
-                board.addCard({ originId, targetId });
-            });
-        });
-        board.setSelectionMode("single");
-        board.setSelectableCards();
-        board.onCardClick = ({ originId, targetId }) => {
-            this.game.performAction("actMove", {
-                originId,
-                targetId,
-            });
-        };
-    }
-    onLeavingState(args, isCurrentPlayerActive) {
-        const { board } = this.game.moves.stocks;
-        board.setSelectionMode("none");
     }
 }
 
@@ -995,7 +1046,8 @@ class Game {
             ChoosePile: new ChoosePile(this),
             PlayPacts: new PlayPacts(this),
             ChooseRegionToPlace: new ChooseRegionToPlace(this),
-            ChooseRegionsToMove: new ChooseRegionsToMove(this),
+            ChooseMoveOrigin: new ChooseMoveOrigin(this),
+            ChooseMoveTarget: new ChooseMoveTarget(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

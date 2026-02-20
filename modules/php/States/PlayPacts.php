@@ -42,6 +42,11 @@ class PlayPacts extends GameState
         $this->COLORS = $this->game->COLORS;
     }
 
+    public function onEnteringState(): void
+    {
+        $this->globals->set(gPactCard, null);
+    }
+
     public function getArgs(int $activePlayerId): array
     {
         $args = [
@@ -112,17 +117,22 @@ class PlayPacts extends GameState
         int $activePlayerId,
         #[IntParam(min: 1, max: 47)] int $cardId,
     ): string {
-        $this->validateCard($activePlayerId, $cardId, 2);
-        $this->pacts->discard($activePlayerId, $cardId);
+        $card = $this->validateCard($activePlayerId, $cardId, 2);
+        $this->globals->set(gPactCard, $card);
 
-        return ChooseRegionsToMove::class;
+        $pactId = $card["type_arg"];
+        $moves = $this->PACTS[$pactId]["value"];
+        $this->globals->set(gMoves, $moves);
+
+        return ChooseMoveOrigin::class;
     }
 
-    private function validateCard(int $playerId, int $cardId, int $effectId)
+    private function validateCard(int $playerId, int $cardId, int $effectId): array
     {
         $card = $this->pacts->getCard($cardId);
         $this->validatePlayer($playerId, $card);
         $this->validateEffect($card, $effectId);
+        return $card;
     }
 
     private function validatePlayer(int $playerId, array $card): void

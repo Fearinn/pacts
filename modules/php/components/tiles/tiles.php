@@ -33,7 +33,7 @@ class Tiles extends Cards
 
     public function getPublic(): array
     {
-        $sql = "SELECT {$this->cardFields} FROM {$this->dbTable} WHERE card_location='region'";
+        $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_location='region'";
         $cards = $this->game->getObjectListFromDB($sql);
 
         $cards = array_map(function ($card) {
