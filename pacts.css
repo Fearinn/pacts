@@ -340,21 +340,22 @@
   transform: rotate(180deg);
 }
 .pac_move[data-origin="1"][data-target="3"] {
-  top: 25%;
-  left: 44%;
+  top: 22%;
+  left: 49%;
+  transform: rotate(-45deg);
 }
 .pac_move[data-origin="3"][data-target="1"] {
-  top: 25%;
-  left: 44%;
+  top: 22%;
+  left: 49%;
   transform: rotate(135deg);
 }
 .pac_move[data-origin="1"][data-target="5"] {
-  top: 60%;
+  top: 58%;
   left: 34%;
   transform: rotate(90deg);
 }
 .pac_move[data-origin="5"][data-target="1"] {
-  top: 60%;
+  top: 58%;
   left: 34%;
   transform: rotate(-90deg);
 }
@@ -370,12 +371,12 @@
 }
 .pac_move[data-origin="2"][data-target="3"] {
   top: 21%;
-  left: 60%;
+  left: 63%;
   transform: rotate(-50deg);
 }
 .pac_move[data-origin="3"][data-target="2"] {
   top: 21%;
-  left: 60%;
+  left: 63%;
   transform: rotate(130deg);
 }
 .pac_move[data-origin="2"][data-target="4"] {
@@ -389,18 +390,18 @@
 }
 .pac_move[data-origin="2"][data-target="6"] {
   top: 47%;
-  left: 52%;
+  left: 57%;
   transform: rotate(90deg);
 }
 .pac_move[data-origin="6"][data-target="2"] {
   top: 47%;
-  left: 52%;
+  left: 57%;
   transform: rotate(-90deg);
 }
 .pac_move[data-origin="3"][data-target="4"] {
   top: 24%;
   left: 74%;
-  transform: rotate(90deg);
+  transform: rotate(135deg);
 }
 .pac_move[data-origin="4"][data-target="3"] {
   top: 24%;
@@ -415,14 +416,15 @@
 .pac_move[data-origin="6"][data-target="4"] {
   top: 58%;
   left: 68%;
+  transform: rotate(-50deg);
 }
 .pac_move[data-origin="5"][data-target="6"] {
-  top: 65%;
-  left: 48%;
+  top: 62%;
+  left: 46%;
 }
 .pac_move[data-origin="6"][data-target="5"] {
-  top: 65%;
-  left: 48%;
+  top: 62%;
+  left: 46%;
   transform: rotate(180deg);
 }
 
