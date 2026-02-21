@@ -30,11 +30,19 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
     public function onEnteringState(): string
     {
         $players = $this->game->loadPlayersBasicInfos();
+        $currentPile = (int) $this->globals->get(gPile, 1);
+
+        if ($currentPile > 2) {
+            return ChooseCourt::class;
+        }
 
         foreach ($players as $playerId => $player) {
             $pile = $this->pacts->getPlayerPile($playerId);
+            $hasChosenCourt = $this->pacts->countCardsInLocation("chosenCourt", $playerId) > 0;
 
-            if ($pile === 2) {
+            if (
+                $pile !== $currentPile || !$hasChosenCourt
+            ) {
                 continue;
             }
 

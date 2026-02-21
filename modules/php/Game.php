@@ -30,6 +30,7 @@ use Bga\Games\Pacts\States\ChooseFaction;
 
 define("gPactCard", "gPactCard");
 define("gMoves", "gMoves");
+define("gPile", "gPile");
 
 class Game extends \Bga\GameFramework\Table
 {
@@ -151,6 +152,7 @@ class Game extends \Bga\GameFramework\Table
         $Factions->setup();
 
         $this->globals->set(gMoves, 0);
+        $this->globals->set(gPile, 1);
 
         return ChooseFaction::class;
     }
