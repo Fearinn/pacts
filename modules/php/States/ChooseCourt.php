@@ -63,14 +63,17 @@ class ChooseCourt extends GameState
         }
 
         $card = $this->pacts->moveCard($cardId, "chosenCourt", $currentPlayerId);
+        $pactId = $card["type_arg"];
 
         $this->notify->player(
             $currentPlayerId,
             "chooseCourt",
-            clienttranslate('You secretely choose a Court card'),
+            clienttranslate('You secretely choose a Court card: ${pactLabel}'),
             [
                 "playerId" => $currentPlayerId,
                 "card" => $card,
+                "pactLabel" => $this->PACTS[$pactId]["label"],
+                "i18n" => ["pactLabel"],
             ]
         );
 
