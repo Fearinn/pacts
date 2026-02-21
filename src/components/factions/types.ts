@@ -4,6 +4,7 @@ import type { Card } from "../Cards";
 export interface IFactions {
   manager: Manager<FactionCard>;
   stocks: {
+    hand: LineStock<FactionCard>;
     board: LineStock<FactionCard>;
   };
 }

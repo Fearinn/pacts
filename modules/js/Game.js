@@ -181,12 +181,17 @@ class Factions extends Cards {
             },
         });
         const stocks = {
-            board: new BgaCards.LineStock(manager, document.getElementById("pac_factions"), {
+            hand: new BgaCards.LineStock(manager, document.getElementById("pac_factionHand"), {
                 gap: "16px",
                 autoPlace: ({ location, location_arg }) => {
-                    const autoPlace = location === "board" ||
-                        (location === "hand" &&
-                            location_arg === this.bga.players.getCurrentPlayerId());
+                    return (location === "hand" &&
+                        location_arg === this.bga.players.getCurrentPlayerId());
+                },
+            }),
+            board: new BgaCards.LineStock(manager, document.getElementById("pac_factionBoard"), {
+                gap: "16px",
+                autoPlace: ({ location }) => {
+                    const autoPlace = location === "board";
                     return autoPlace;
                 },
             }),
@@ -210,19 +215,16 @@ class NotifFactions extends NotifCommon {
     }
     async notif_chooseFaction(args) {
         const { playerId, card } = args;
-        const { board } = this.game.factions.stocks;
-        const cardToRemove = board.getCards().find((filteredCard) => {
+        const { hand } = this.game.factions.stocks;
+        const cardToRemove = hand.getCards().find((filteredCard) => {
             return card.id !== filteredCard.id;
         });
-        await board.removeCard(cardToRemove, {
+        await hand.removeCard(cardToRemove, {
             slideTo: this.bga.playerPanels.getElement(playerId),
         });
     }
     async notif_revealFaction(args) {
         const { playerId, card } = args;
-        if (playerId === this.bga.players.getCurrentPlayerId()) {
-            return;
-        }
         const { board } = this.game.factions.stocks;
         await board.addCard(card, {
             fromElement: this.bga.playerPanels.getElement(playerId),
@@ -640,12 +642,11 @@ class ChooseFaction extends State {
             this.onPlayerInactivation(args);
             return;
         }
-        document.getElementById("pac_assets").style.order = "-1";
         const { factionHand } = args._private;
-        const { board } = this.game.factions.stocks;
-        board.setSelectionMode("single");
-        board.setSelectableCards(factionHand);
-        board.onSelectionChange = (selection, card) => {
+        const { hand } = this.game.factions.stocks;
+        hand.setSelectionMode("single");
+        hand.setSelectableCards(factionHand);
+        hand.onSelectionChange = (selection, card) => {
             if (selection.length === 0) {
                 this.game.removeConfirmation();
                 return;
@@ -833,9 +834,6 @@ class PlayPacts extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
-        document
-            .getElementById("pac_battleground")
-            .classList.add("pac_battleground-visible");
         const { gamedatas, pacts } = this.game;
         const { PACTS } = gamedatas;
         const { pile } = args;
@@ -875,26 +873,6 @@ class PlayPacts extends State {
     }
 }
 
-class RevealFactions extends State {
-    constructor(game) {
-        super(game);
-    }
-    onLeavingState(args, isCurrentPlayerActive) {
-        document.getElementById("pac_assets").style.removeProperty("order");
-    }
-}
-
-class RevealPacts extends State {
-    constructor(game) {
-        super(game);
-    }
-    onEnteringState(args, isCurrentPlayerActive) {
-        document
-            .getElementById("pac_battleground")
-            .classList.add("pac_battleground-visible");
-    }
-}
-
 class SplitPacts extends State {
     constructor(game) {
         super(game);
@@ -903,9 +881,6 @@ class SplitPacts extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
-        document
-            .getElementById("pac_battleground")
-            .classList.add("pac_battleground-visible");
         const { pile1, pile2 } = this.game.pacts.stocks;
         pile1.setSelectionMode("single");
         pile1.onCardClick = async (card) => {
@@ -972,11 +947,10 @@ class Game {
         gameAreaContainer.insertAdjacentHTML("beforeend", 
         /* html */
         `<div id="pac_gameArea" class="pac_gameArea">
-        <div id="pac_battleground" class="pac_battleground">
-          <div id="pac_pile-1" class="pac_pile" data-pile="1"></div>
-          <div id="pac_pile-2" class="pac_pile" data-pile="2">
-            <div id="pac_pileMarker" class="pac_pileMarker pac_card"></div>
-          </div>
+        <div id="pac_factionHand" class="pac_factionHand"></div>
+        <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
+          <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Court cards")}</h3>
+          <div id="pac_courtHand" class="pac_courtHand"></div>
         </div>
         <div id="pac_mat" class="pac_mat">
           <div id="pac_timeTrack" class="pac_timeTrack"></div>
@@ -985,12 +959,14 @@ class Game {
           <div id="pac_moves" class="pac_moves"></div>
           <div id="pac_regions" class="pac_regions"></div>
         </div>
-        <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
-          <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Court cards")}</h3>
-          <div id="pac_courtHand" class="pac_courtHand"></div>
+        <div id="pac_battleground" class="pac_battleground">
+          <div id="pac_pile-1" class="pac_pile" data-pile="1"></div>
+          <div id="pac_pile-2" class="pac_pile" data-pile="2">
+            <div id="pac_pileMarker" class="pac_pileMarker pac_card"></div>
+          </div>
         </div>
         <div id="pac_assets" class="pac_assets">
-          <div id="pac_factions" class="pac_factions"></div>
+          <div id="pac_factionBoard" class="pac_factionBoard"></div>
           <div id="pac_decks" class="pac_decks">
               <div id="pac_regularDeck" class="pac_deck"></div>
               <div id="pac_specialDeck" class="pac_deck"></div>
@@ -1039,9 +1015,7 @@ class Game {
     registerStates() {
         const states = {
             ChooseFaction: new ChooseFaction(this),
-            RevealFactions: new RevealFactions(this),
             ChooseCourt: new ChooseCourt(this),
-            RevealPacts: new RevealPacts(this),
             SplitPacts: new SplitPacts(this),
             ChoosePile: new ChoosePile(this),
             PlayPacts: new PlayPacts(this),

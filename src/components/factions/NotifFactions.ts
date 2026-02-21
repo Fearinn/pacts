@@ -2,7 +2,6 @@ import { Game } from "../../pacts";
 import { NotifCommon } from "../../NotifCommon";
 import { FactionCard } from "./types";
 
-
 export class NotifFactions extends NotifCommon {
   constructor(game: Game) {
     super(game);
@@ -13,12 +12,12 @@ export class NotifFactions extends NotifCommon {
     card: FactionCard;
   }): Promise<void> {
     const { playerId, card } = args;
-    const { board } = this.game.factions.stocks;
-    const cardToRemove = board.getCards().find((filteredCard) => {
+    const { hand } = this.game.factions.stocks;
+    const cardToRemove = hand.getCards().find((filteredCard) => {
       return card.id !== filteredCard.id;
     });
 
-    await board.removeCard(cardToRemove, {
+    await hand.removeCard(cardToRemove, {
       slideTo: this.bga.playerPanels.getElement(playerId),
     });
   }
@@ -28,9 +27,6 @@ export class NotifFactions extends NotifCommon {
     card: FactionCard;
   }): Promise<void> {
     const { playerId, card } = args;
-    if (playerId === this.bga.players.getCurrentPlayerId()) {
-      return;
-    }
 
     const { board } = this.game.factions.stocks;
     await board.addCard(card, {

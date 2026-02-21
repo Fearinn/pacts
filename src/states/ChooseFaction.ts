@@ -22,14 +22,12 @@ export class ChooseFaction extends State<Args> {
       return;
     }
 
-    document.getElementById("pac_assets").style.order = "-1";
-
     const { factionHand } = args._private;
-    const { board } = this.game.factions.stocks;
+    const { hand } = this.game.factions.stocks;
 
-    board.setSelectionMode("single");
-    board.setSelectableCards(factionHand);
-    board.onSelectionChange = (selection, card) => {
+    hand.setSelectionMode("single");
+    hand.setSelectableCards(factionHand);
+    hand.onSelectionChange = (selection, card) => {
       if (selection.length === 0) {
         this.game.removeConfirmation();
         return;
