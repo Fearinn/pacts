@@ -28,6 +28,18 @@ export class NotifPacts extends NotifCommon {
     }
   }
 
+  public async notif_splitPacts(args: {
+    pile1: PactCard[];
+    pile2: PactCard[];
+  }): Promise<void> {
+    const { pile1: pileStock1, pile2: pileStock2 } = this.pacts.stocks;
+    const { pile1, pile2 } = args;
+
+    pileStock1.addCards(pile1);
+    pileStock2.addCards(pile2);
+    await this.bga.gameui.wait(1000);
+  }
+
   public async notif_revealCourt(args: {
     playerId: number;
     card: PactCard;

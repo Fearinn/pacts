@@ -24,7 +24,7 @@ export class SplitPacts extends State<Args> {
     };
 
     this.game.addButton(
-      _("confirm split"),
+      _("confirm"),
       () => {
         const pile1Ids = pile1.getCards().map((card) => {
           return card.id;

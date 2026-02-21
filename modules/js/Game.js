@@ -307,6 +307,13 @@ class NotifPacts extends NotifCommon {
             });
         }
     }
+    async notif_splitPacts(args) {
+        const { pile1: pileStock1, pile2: pileStock2 } = this.pacts.stocks;
+        const { pile1, pile2 } = args;
+        pileStock1.addCards(pile1);
+        pileStock2.addCards(pile2);
+        await this.bga.gameui.wait(1000);
+    }
     async notif_revealCourt(args) {
         const { playerId, card, pile } = args;
         const pileStock = this.game.pacts.stocks[`pile${pile}`];
@@ -890,7 +897,7 @@ class SplitPacts extends State {
         pile2.onCardClick = async (card) => {
             await pile1.addCard(card);
         };
-        this.game.addButton(_("confirm split"), () => {
+        this.game.addButton(_("confirm"), () => {
             const pile1Ids = pile1.getCards().map((card) => {
                 return card.id;
             });
