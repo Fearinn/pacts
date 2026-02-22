@@ -75,10 +75,6 @@ export class Game {
       /* html */
       `<div id="pac_gameArea" class="pac_gameArea">
         <div id="pac_factionHand" class="pac_factionHand"></div>
-        <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
-          <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Court cards")}</h3>
-          <div id="pac_courtHand" class="pac_courtHand"></div>
-        </div>
         <div id="pac_mat" class="pac_mat">
           <div id="pac_timeTrack" class="pac_timeTrack"></div>
           <div id="pac_tiles" class="pac_tiles"></div>
@@ -87,6 +83,10 @@ export class Game {
           <div id="pac_regions" class="pac_regions"></div>
         </div>
         <div id="pac_battleground" class="pac_battleground">
+          <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
+            <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Court cards")}</h3>
+            <div id="pac_courtHand" class="pac_courtHand"></div>
+          </div>
           <div id="pac_pile-1" class="pac_pile" data-pile="1"></div>
           <div id="pac_pile-2" class="pac_pile" data-pile="2">
             <div id="pac_pileMarker" class="pac_pileMarker pac_card"></div>
