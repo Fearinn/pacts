@@ -87,7 +87,7 @@
   min-height: calc(var(--pactHeight) + 28px);
   border: 6px double var(--themedGreen);
   box-shadow: 0 0 8px black;
-  width: var(--matWidth);
+  width: calc(var(--matWidth) * 1.15);
   padding: 8px 16px;
 }
 .pac_pile-selectable {
@@ -245,20 +245,21 @@
 }
 
 .pac_cubeCounter {
-  font-size: 40px;
+  font-size: 60px;
   font-weight: bolder;
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  user-select: none;
 }
 .pac_cubeCounter[data-court=seelie] {
-  color: white;
+  color: beige;
   text-shadow: black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px;
 }
 .pac_cubeCounter[data-court=unseelie] {
-  color: black;
-  text-shadow: white 0 0 2px, white 0 0 2px, white 0 0 2px, white 0 0 2px, white 0 0 2px, white 0 0 2px;
+  color: gray;
+  text-shadow: black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px;
 }
 
 .pac_cubeSlot {

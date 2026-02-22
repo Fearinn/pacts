@@ -119,6 +119,14 @@ export class Game {
             data-region="${regionId}" data-court="${court}"></div>
           </div>`,
         );
+
+        this.bga.gameui.addTooltip(
+          `pac_cubeCounter-${regionId}-${court}`,
+          this.bga.gameui.format_string(_("${court} cubes"), {
+            court: court === "seelie" ? _("Seelie") : _("Unseelie"),
+          }),
+          "",
+        );
       });
     });
 

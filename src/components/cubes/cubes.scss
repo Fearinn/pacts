@@ -15,15 +15,16 @@
 }
 
 .pac_cubeCounter {
-  font-size: 40px;
+  font-size: 60px;
   font-weight: bolder;
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  user-select: none;
 
   &[data-court="seelie"] {
-    color: white;
+    color: beige;
     text-shadow:
       black 0 0 4px,
       black 0 0 4px,
@@ -34,14 +35,14 @@
   }
 
   &[data-court="unseelie"] {
-    color: black;
+    color: gray;
     text-shadow:
-      white 0 0 2px,
-      white 0 0 2px,
-      white 0 0 2px,
-      white 0 0 2px,
-      white 0 0 2px,
-      white 0 0 2px;
+      black 0 0 4px,
+      black 0 0 4px,
+      black 0 0 4px,
+      black 0 0 4px,
+      black 0 0 4px,
+      black 0 0 4px;
   }
 }
 

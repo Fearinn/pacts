@@ -1008,6 +1008,9 @@ class Game {
             <div id="pac_cubeCounter-${regionId}-${court}" class="pac_cubeCounter" 
             data-region="${regionId}" data-court="${court}"></div>
           </div>`);
+                this.bga.gameui.addTooltip(`pac_cubeCounter-${regionId}-${court}`, this.bga.gameui.format_string(_("${court} cubes"), {
+                    court: court === "seelie" ? _("Seelie") : _("Unseelie"),
+                }), "");
             });
         });
         const gameArea = document.getElementById("pac_gameArea");
