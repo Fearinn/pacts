@@ -35,12 +35,15 @@ class SplitPacts extends GameState
     #[PossibleAction]
     public function actSplitPacts(
         int $activePlayerId,
-        #[IntArrayParam] array $pile1Ids,
-        #[IntArrayParam] array $pile2Ids
+        #[IntArrayParam] ?array $pile1Ids,
+        #[IntArrayParam] ?array $pile2Ids
     ): string {
+        $pile1Ids = $pile1Ids ? $pile1Ids : [];
+        $pile2Ids = $pile2Ids ? $pile2Ids : [];
+
         foreach ($pile1Ids as $cardId) {
             $pile1 = $this->pacts->getCardsInLocation("pile1", null, true);
-            
+
             if (!array_key_exists($cardId, $pile1)) {
                 throw new VisibleSystemException("Unexpected error. Please open a bug report (code 3)");
             }

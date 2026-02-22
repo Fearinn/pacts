@@ -46,8 +46,8 @@ export class ChooseFaction extends State<Args> {
   }
 
   protected onPlayerInactivation(args: Args): void {
-    const { board } = this.game.factions.stocks;
-    board.setSelectionMode("none");
+    const { hand } = this.game.factions.stocks;
+    hand.setSelectionMode("none");
   }
 }
 

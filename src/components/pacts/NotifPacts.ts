@@ -60,4 +60,10 @@ export class NotifPacts extends NotifCommon {
     const { discard } = this.pacts.stocks;
     await discard.addCard(card);
   }
+
+  public async notif_discardPacts(args: { cards: PactCard[] }): Promise<void> {
+    const { cards } = args;
+    const { discard } = this.pacts.stocks;
+    await discard.addCards(cards, null, true);
+  }
 }

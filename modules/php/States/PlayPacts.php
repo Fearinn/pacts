@@ -57,7 +57,7 @@ class PlayPacts extends GameState
     public function getArgs(int $activePlayerId): array
     {
         $pile = $this->pacts->getPlayerPile($activePlayerId);
-        
+
         $args = [
             "pile" => $pile,
         ];
@@ -134,6 +134,25 @@ class PlayPacts extends GameState
         $this->globals->set(gMoves, $moves);
 
         return ChooseMoveOrigin::class;
+    }
+
+    #[PossibleAction]
+    public function actSkipTurn(
+        int $activePlayerId,
+    ): string {
+        $pile = $this->pacts->getPlayerPile($activePlayerId);
+        $cards = $this->pacts->moveAllCardsInLocation("pile{$pile}", "discard", $activePlayerId, $activePlayerId);
+
+        $this->notify->all(
+            "discardPacts",
+            clienttranslate('${player_name} discards all his other Pacts'),
+            [
+                "playerId" => $activePlayerId,
+                "cards" => $cards,
+            ]
+        );
+
+        return NextRound::class;
     }
 
     private function validateCard(int $playerId, int $cardId, int $effectId): array

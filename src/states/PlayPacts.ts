@@ -14,9 +14,16 @@ export class PlayPacts extends State<Args> {
       return;
     }
 
+    this.game.addButton(
+      _("skip"),
+      () => {
+        this.game.performAction("actSkipTurn");
+      },
+      { type: "alert" },
+    );
+
     const { gamedatas, pacts } = this.game;
     const { PACTS } = gamedatas;
-
     const { pile } = args;
     const pileStock = pacts.stocks[`pile${pile}`];
 
@@ -33,9 +40,7 @@ export class PlayPacts extends State<Args> {
 
       if (effectId === 1) {
         this.bga.states.setClientState("ChooseRegionToPlace", {
-          descriptionmyturn: _(
-            "${you} must choose a region to place the cubes",
-          ),
+          descriptionmyturn: _("${you} must place the cubes on a region"),
           args: { pactCard, pile },
         });
         return;

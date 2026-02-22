@@ -31,6 +31,7 @@ use Bga\Games\Pacts\States\ChooseFaction;
 define("gPactCard", "gPactCard");
 define("gMoves", "gMoves");
 define("gPile", "gPile");
+define("gTime", "gTime");
 
 class Game extends \Bga\GameFramework\Table
 {
@@ -43,7 +44,6 @@ class Game extends \Bga\GameFramework\Table
     public readonly Deck $cube_cards;
     public readonly Deck $tile_cards;
     public readonly Deck $faction_cards;
-    public readonly TableCounter $timeMarker;
 
     public function __construct()
     {
@@ -56,8 +56,6 @@ class Game extends \Bga\GameFramework\Table
         $this->cube_cards = $this->bga->deckFactory->createDeck("cubes");
         $this->tile_cards = $this->bga->deckFactory->createDeck("tile");
         $this->faction_cards = $this->bga->deckFactory->createDeck("faction");
-
-        $this->timeMarker = $this->bga->counterFactory->createTableCounter("time", 1, 6);
 
         $this->notify->addDecorator(function (string $message, array $args): array {
             if (isset($args["playerId"])) {
@@ -94,7 +92,7 @@ class Game extends \Bga\GameFramework\Table
             ),
             "TILES" => $this->TILES,
             "tileCards" => $Tiles->getPublic(),
-            "time" => $this->timeMarker->get(),
+            "time" => $this->globals->get(gTime),
             "PACTS" => $this->PACTS,
             "regularDeckCount" => $Pacts->countCardsInLocation("regularDeck"),
             "specialDeckCount" => $Pacts->countCardsInLocation("specialDeck"),
@@ -137,8 +135,6 @@ class Game extends \Bga\GameFramework\Table
         $this->reattributeColorsBasedOnPreferences($players, $gameinfos["player_colors"]);
         $this->reloadPlayersBasicInfos();
 
-        $this->timeMarker->initDb(1);
-
         $Pacts = new Pacts($this);
         $Pacts->setup();
 
@@ -153,6 +149,7 @@ class Game extends \Bga\GameFramework\Table
 
         $this->globals->set(gMoves, 0);
         $this->globals->set(gPile, 1);
+        $this->globals->set(gTime, 1);
 
         return ChooseFaction::class;
     }
@@ -176,7 +173,7 @@ class Game extends \Bga\GameFramework\Table
 
     public function getActiveCourt(): string
     {
-        $time = $this->timeMarker->get();
+        $time = $this->globals->get(gTime);
         return $time % 2 ? "unseelie" : "seelie";
     }
 

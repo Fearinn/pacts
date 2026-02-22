@@ -27,7 +27,7 @@ export class ChooseCourt extends State<Args> {
     this.game.addButton(
       _("skip"),
       () => {
-        this.bga.actions.performAction("actSkip");
+        this.game.performAction("actSkipCourt");
       },
       { type: "alert", id: "pac_skipButton" },
     );

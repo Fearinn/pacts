@@ -30,10 +30,10 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
     public function onEnteringState(): string
     {
         $players = $this->game->loadPlayersBasicInfos();
-        $currentPile = (int) $this->globals->get(gPile, 1);
+        $currentPile = (int) $this->globals->get(gPile);
 
         if ($currentPile > 2) {
-            return ChooseCourt::class;
+            return NextRound::class;
         }
 
         foreach ($players as $playerId => $player) {

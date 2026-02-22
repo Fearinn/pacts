@@ -98,8 +98,8 @@
 }
 .pac_pile .pac_pileMarker {
   position: absolute;
-  bottom: -2%;
-  right: -2%;
+  bottom: -5%;
+  right: -5%;
   background-image: url("img/pileMarker.jpg");
   box-shadow: 0 0 4px black;
   border-radius: 50%;

@@ -28,7 +28,7 @@ interface PactsPlayer extends Player {
 }
 
 type ActionName =
-  | "actSkip"
+  | "actSkipCourt"
   | "actChooseCourt"
   | "actChooseFaction"
   | "actSplitPacts"
@@ -36,4 +36,5 @@ type ActionName =
   | "actPoints"
   | "actPlace"
   | "actStartMove"
-  | "actMove";
+  | "actMove"
+  | "actSkipTurn";

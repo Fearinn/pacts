@@ -81,7 +81,7 @@ class ChooseCourt extends GameState
     }
 
     #[PossibleAction]
-    public function actSkip(int $currentPlayerId): void
+    public function actSkipCourt(int $currentPlayerId): void
     {
         $this->notify->player(
             $currentPlayerId,

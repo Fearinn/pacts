@@ -134,6 +134,11 @@ class NotifCommon {
         this.game = game;
         this.bga = game.bga;
     }
+    async notif_incTime(args) {
+        const { time } = args;
+        const { board } = this.game.timeMarker.stocks;
+        board.addCard({ id: 1, location_arg: time });
+    }
 }
 
 class NotifCubes extends NotifCommon {
@@ -327,6 +332,11 @@ class NotifPacts extends NotifCommon {
         const { card } = args;
         const { discard } = this.pacts.stocks;
         await discard.addCard(card);
+    }
+    async notif_discardPacts(args) {
+        const { cards } = args;
+        const { discard } = this.pacts.stocks;
+        await discard.addCards(cards, null, true);
     }
 }
 
@@ -607,7 +617,7 @@ class ChooseCourt extends State {
         }
         document.getElementById("pac_courtHandWrapper").style.order = "-2";
         this.game.addButton(_("skip"), () => {
-            this.bga.actions.performAction("actSkip");
+            this.game.performAction("actSkipCourt");
         }, { type: "alert", id: "pac_skipButton" });
         const { courtHand: cards } = args._private;
         const { courtHand } = this.game.pacts.stocks;
@@ -669,8 +679,8 @@ class ChooseFaction extends State {
         this.onPlayerInactivation(args);
     }
     onPlayerInactivation(args) {
-        const { board } = this.game.factions.stocks;
-        board.setSelectionMode("none");
+        const { hand } = this.game.factions.stocks;
+        hand.setSelectionMode("none");
     }
 }
 
@@ -814,13 +824,15 @@ class ChooseRegionToPlace extends State {
             return REGION.colorId === PACT.colorId;
         }));
         board.onSelectionChange = (selection, { id: regionId }) => {
-            this.game.addButton(_("confirm"), () => {
+            this.game.removeConfirmation();
+            if (selection.length === 0) {
+                return;
+            }
+            this.game.addConfirmation(_("confirm"), () => {
                 this.game.performAction("actPlace", {
                     cardId: pactCard.id,
                     regionId,
                 });
-            }, {
-                id: "pac_placeButton",
             });
         };
     }
@@ -841,6 +853,9 @@ class PlayPacts extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
+        this.game.addButton(_("skip"), () => {
+            this.game.performAction("actSkipTurn");
+        }, { type: "alert" });
         const { gamedatas, pacts } = this.game;
         const { PACTS } = gamedatas;
         const { pile } = args;
@@ -855,7 +870,7 @@ class PlayPacts extends State {
             const { effectId } = PACTS[pactId];
             if (effectId === 1) {
                 this.bga.states.setClientState("ChooseRegionToPlace", {
-                    descriptionmyturn: _("${you} must choose a region to place the cubes"),
+                    descriptionmyturn: _("${you} must place the cubes on a region"),
                     args: { pactCard, pile },
                 });
                 return;

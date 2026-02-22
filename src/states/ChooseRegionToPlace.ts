@@ -40,18 +40,18 @@ export class ChooseRegionToPlace extends State<Args> {
     );
 
     board.onSelectionChange = (selection, { id: regionId }) => {
-      this.game.addButton(
-        _("confirm"),
-        () => {
-          this.game.performAction("actPlace", {
-            cardId: pactCard.id,
-            regionId,
-          });
-        },
-        {
-          id: "pac_placeButton",
-        },
-      );
+      this.game.removeConfirmation();
+
+      if (selection.length === 0) {
+        return;
+      }
+
+      this.game.addConfirmation(_("confirm"), () => {
+        this.game.performAction("actPlace", {
+          cardId: pactCard.id,
+          regionId,
+        });
+      });
     };
   }
 
