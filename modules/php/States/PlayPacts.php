@@ -14,7 +14,6 @@ use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
-use BgaUserException;
 
 class PlayPacts extends GameState
 {
@@ -49,7 +48,7 @@ class PlayPacts extends GameState
         $cardCount = $this->pacts->countCardsInLocation("pile{$pile}", $activePlayerId);
 
         if ($cardCount === 0) {
-            $this->globals->set(gPile, 2);
+            $this->globals->inc(gPile, 1);
             return RevealCourt::class;
         }
     }
@@ -152,7 +151,7 @@ class PlayPacts extends GameState
             ]
         );
 
-        return RevealCourt::class;
+        return PlayPacts::class;
     }
 
     private function validateCard(int $playerId, int $cardId, int $effectId): array
