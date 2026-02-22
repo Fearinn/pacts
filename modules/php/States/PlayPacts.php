@@ -152,7 +152,7 @@ class PlayPacts extends GameState
             ]
         );
 
-        return NextRound::class;
+        return RevealCourt::class;
     }
 
     private function validateCard(int $playerId, int $cardId, int $effectId): array

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Bga\Games\Pacts\States;
 
-use Bga\GameFramework\Components\Deck;
 use Bga\GameFramework\StateType;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
@@ -40,28 +39,26 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
             $pile = $this->pacts->getPlayerPile($playerId);
             $hasChosenCourt = $this->pacts->countCardsInLocation("chosenCourt", $playerId) > 0;
 
-            if (
-                $pile !== $currentPile || !$hasChosenCourt
-            ) {
-                continue;
+            if ($pile === $currentPile) {
+                $this->gamestate->changeActivePlayer($playerId);
+
+                if ($hasChosenCourt) {
+                    $card = $this->pacts->moveAnyCard("chosenCourt", "pile{$pile}", $playerId, $playerId);
+                    $pactId = (int) $card["type_arg"];
+
+                    $this->notify->all(
+                        "revealCourt",
+                        clienttranslate('${player_name} reveals his Court card: ${pactLabel}'),
+                        [
+                            "playerId" => $playerId,
+                            "card" => $card,
+                            "pile" => $pile,
+                            "pactLabel" => $this->PACTS[$pactId]["label"],
+                            "i18n" => ["pactLabel"],
+                        ]
+                    );
+                }
             }
-
-            $this->gamestate->changeActivePlayer($playerId);
-
-            $card = $this->pacts->moveAnyCard("chosenCourt", "pile{$pile}", $playerId, $playerId);
-            $pactId = $card["type_arg"];
-
-            $this->notify->all(
-                "revealCourt",
-                clienttranslate('${player_name} reveals his Court card: ${pactLabel}'),
-                [
-                    "playerId" => $playerId,
-                    "card" => $card,
-                    "pile" => $pile,
-                    "pactLabel" => $this->PACTS[$pactId]["label"],
-                    "i18n" => ["pactLabel"],
-                ]
-            );
         }
 
         return PlayPacts::class;
