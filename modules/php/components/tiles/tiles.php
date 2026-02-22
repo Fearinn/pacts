@@ -23,7 +23,7 @@ class Tiles extends Cards
     {
         foreach ($this->REGIONS as $regionId => $region) {
             $card = [
-                "type" => "front",
+                "type" => "",
                 "type_arg" => $regionId,
                 "nbr" => 1,
             ];
@@ -36,7 +36,8 @@ class Tiles extends Cards
     {
         $cards = $this->getCardsInLocation("board");
         $cards = array_map(function ($card) {
-            $side = $card["type"];
+            $side = $this->bga->globals->get(gTime) >= 3 ? "back" : "front";
+
             $tileId = $card["type_arg"];
             unset($card["type_arg"]);
 

@@ -498,6 +498,21 @@ class Regions extends Cards {
     }
 }
 
+class NotifTiles extends NotifCommon {
+    constructor(game) {
+        super(game);
+        this.tiles = this.game.tiles;
+    }
+    async notif_flipTiles(args) {
+        const { cards } = args;
+        const { board } = this.game.tiles.stocks;
+        cards.forEach((card) => {
+            board.flipCard(card);
+        });
+        await this.bga.gameui.wait(1000);
+    }
+}
+
 class Tiles extends Cards {
     constructor(game) {
         super(game);
@@ -516,17 +531,11 @@ class Tiles extends Cards {
                 element.classList.add("pac_card");
             },
             setupFrontDiv: (card, element) => {
-                const { type, value } = card;
-                if (type !== "front") {
-                    return;
-                }
+                const { value } = card;
                 element.style.backgroundImage = `url(${g_gamethemeurl}img/tiles/tileFront-${value}.jpg)`;
             },
             setupBackDiv: (card, element) => {
-                const { type, value } = card;
-                if (type !== "back") {
-                    return;
-                }
+                const { value } = card;
                 element.style.backgroundImage = `url(${g_gamethemeurl}img/tiles/tileBack-${value}.jpg)`;
             },
         });
@@ -961,6 +970,7 @@ class Game {
                 new NotifFactions(this),
                 new NotifPacts(this),
                 new NotifCubes(this),
+                new NotifTiles(this),
             ],
         });
     }

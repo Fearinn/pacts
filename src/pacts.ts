@@ -12,6 +12,7 @@ import { Pacts } from "./components/pacts/Pacts";
 import type { IPacts } from "./components/pacts/types";
 import { Regions } from "./components/regions/Regions";
 import { IRegions } from "./components/regions/types";
+import { NotifTiles } from "./components/tiles/NotifTiles";
 import { Tiles } from "./components/tiles/Tiles";
 import type { ITiles } from "./components/tiles/types";
 import { TimeMarker } from "./components/timeMarker/timeMarker";
@@ -64,6 +65,7 @@ export class Game {
         new NotifFactions(this),
         new NotifPacts(this),
         new NotifCubes(this),
+        new NotifTiles(this),
       ],
     });
   }

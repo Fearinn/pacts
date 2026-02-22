@@ -27,6 +27,7 @@ use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\components\tiles\Tiles;
 use Bga\Games\Pacts\States\ChooseFaction;
+use Bga\Games\Pacts\States\ScoringPhase;
 
 define("gPactCard", "gPactCard");
 define("gMoves", "gMoves");
@@ -158,7 +159,18 @@ class Game extends \Bga\GameFramework\Table
 
     public function getCourt(int $playerId): string
     {
-        return $this->getUniqueValueFromDB("SELECT court FROM player WHERE player_id={$playerId}");
+        return $this->getUniqueValueFromDB("SELECT `court` FROM `player` WHERE player_id={$playerId}");
+    }
+
+    public function getActiveCourt(): string
+    {
+        $time = $this->globals->get(gTime);
+        return $time % 2 ? "unseelie" : "seelie";
+    }
+
+    public function getPlayerIdByCourt(string $court): int
+    {
+        return (int) $this->getUniqueValueFromDB("SELECT `player_id` FROM `player` WHERE court='{$court}'");
     }
 
     public function debug_goToState(int $state = 3)
@@ -171,14 +183,8 @@ class Game extends \Bga\GameFramework\Table
         $this->bga->debug->playUntil(fn(int $count) => $count == 1);
     }
 
-    public function getActiveCourt(): string
-    {
-        $time = $this->globals->get(gTime);
-        return $time % 2 ? "unseelie" : "seelie";
-    }
-
-    public function getPlayerIdByCourt(string $court): int
-    {
-        return (int) $this->getUniqueValueFromDB("SELECT player_id FROM player WHERE court='{$court}'");
+    public function debug_scoringPhase(): void {
+        $ScoringPhase = new ScoringPhase($this);
+        $ScoringPhase->onEnteringState();
     }
 }

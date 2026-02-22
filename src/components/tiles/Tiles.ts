@@ -25,21 +25,11 @@ export class Tiles extends Cards {
         element.classList.add("pac_card");
       },
       setupFrontDiv: (card, element): void => {
-        const { type, value } = card;
-
-        if (type !== "front") {
-          return;
-        }
-
+        const { value } = card;
         element.style.backgroundImage = `url(${g_gamethemeurl}img/tiles/tileFront-${value}.jpg)`;
       },
       setupBackDiv: (card, element): void => {
-        const { type, value } = card;
-
-        if (type !== "back") {
-          return;
-        }
-
+        const { value } = card;
         element.style.backgroundImage = `url(${g_gamethemeurl}img/tiles/tileBack-${value}.jpg)`;
       },
     });

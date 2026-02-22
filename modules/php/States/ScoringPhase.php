@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bga\Games\Pacts\States;
 
+use Bga\GameFramework\NotificationMessage;
 use Bga\GameFramework\StateType;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\tiles\Tiles;
@@ -34,18 +35,43 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
 
     public function onEnteringState(): string
     {
-        $players = $this->game->loadPlayersBasicInfos();
-
         foreach ($this->REGIONS as $regionId => $REGION) {
-            $cubeCounts = [];
+            $playerId1 = $this->game->getPlayerIdByCourt("seelie");
+            $playerId2 = $this->game->getPlayerIdByCourt("unseelie");
+
+            $cubeCount1 = $this->cubes->countOnRegion($playerId1, $regionId);
+            $cubeCount2 = $this->cubes->countOnRegion($playerId2, $regionId);
+
+            if ($cubeCount1 === $cubeCount2) {
+                continue;
+            }
+
             $tileCard = $this->tiles->getAnyCard("board", $regionId);
             $tileId = (int) $tileCard["type_arg"];
-            $tilePoints = $this->TILES[$tileId]["points"];
 
-            foreach ($players as $playerId => $player) {
-                $cubeCounts[$playerId] = $this->cubes->countOnRegion($playerId, $regionId);
-            }
+            $side = $this->bga->globals->get(gTime) >= 3 ? "back" : "front";
+            $points = $this->TILES[$tileId][$side];
+
+            $winnerId = $cubeCount1 > $cubeCount2 ? $playerId1 : $playerId2;
+            $this->playerScore->inc(
+                $winnerId,
+                $points,
+                new NotificationMessage(
+                    '${player_name} wins a region scores ${points} point(s)',
+                    [
+                        "points" => $points,
+                    ]
+                )
+            );
         }
+
+        $this->notify->all(
+            "flipTiles",
+            clienttranslate('The Scoring Phase ends'),
+            [
+                "cards" => $this->tiles->getPublic(),
+            ]
+        );
 
         return ChooseCourt::class;
     }
