@@ -3,12 +3,12 @@ import type { Card } from "../Cards";
 
 export interface ITiles {
   manager: Manager<TileCard>;
-  stocks: { regions: SlotStock<TileCard> };
+  stocks: { board: SlotStock<TileCard> };
 }
 
 export interface TileCard extends Card {
   type: "front" | "back";
-  location: "region" | "box";
+  location: "board" | "box";
   value: number;
 }
 

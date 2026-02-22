@@ -13,7 +13,7 @@ class Cubes extends Cards
 
     public function __construct(Game $game)
     {
-        parent::__construct($game, $game->cube_cards, "cubes");
+        parent::__construct($game, $game->cube_cards, "cube");
         $this->COLORS = $game->COLORS;
         $this->REGIONS = $game->REGIONS;
     }
@@ -62,11 +62,21 @@ class Cubes extends Cards
         return $card;
     }
 
+    public function countOnRegion(int $playerId, int $regionId): int
+    {
+        $sql = "SELECT COUNT(card_id) FROM `{$this->dbTable}` 
+        WHERE card_type_arg='{$playerId}' AND card_location='board' AND card_location_arg={$regionId}";
+        $cubeCount = (int) $this->game->getUniqueValueFromDB($sql);
+
+        return $cubeCount;
+    }
+
     public function getOccupiedRegions(int $playerId): array
     {
         $occupiedRegions = [];
         foreach ($this->REGIONS as $regionId => $region) {
-            $cubeCount = $this->countCardsInLocation("board", $regionId);
+            $cubeCount = $this->countOnRegion($playerId, $regionId);
+
             if ($cubeCount > 0) {
                 $occupiedRegions[] = $regionId;
             }

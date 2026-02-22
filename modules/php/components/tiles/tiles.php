@@ -2,6 +2,7 @@
 
 namespace Bga\Games\Pacts\components\tiles;
 
+use Bga\GameFramework\UserException;
 use Bga\Games\Pacts\components\Cards;
 use Bga\Games\Pacts\Game;
 
@@ -27,19 +28,18 @@ class Tiles extends Cards
                 "nbr" => 1,
             ];
 
-            $this->deck->createCards([$card], "region", $regionId);
+            $this->deck->createCards([$card], "board", $regionId);
         }
     }
 
     public function getPublic(): array
     {
-        $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_location='region'";
-        $cards = $this->game->getObjectListFromDB($sql);
-
+        $cards = $this->getCardsInLocation("board");
         $cards = array_map(function ($card) {
-            $this->castCard($card);
             $side = $card["type"];
             $tileId = $card["type_arg"];
+            unset($card["type_arg"]);
+
             $tile = $this->TILES[$tileId];
             $card["value"] = $tile[$side];
 

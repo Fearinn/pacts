@@ -531,13 +531,13 @@ class Tiles extends Cards {
             },
         });
         const stocks = {
-            regions: new BgaCards.SlotStock(manager, document.getElementById("pac_tiles"), {
+            board: new BgaCards.SlotStock(manager, document.getElementById("pac_tiles"), {
                 slotsIds: [1, 2, 3, 4, 5, 6],
-                mapCardToSlot: (card) => {
-                    return card.location_arg;
+                mapCardToSlot: ({ location_arg }) => {
+                    return location_arg;
                 },
-                autoPlace: (card) => {
-                    return card.location === "region";
+                autoPlace: ({ location }) => {
+                    return location === "board";
                 },
             }),
         };

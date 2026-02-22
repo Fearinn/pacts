@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace Bga\Games\Pacts\States;
 
-use Bga\GameFramework\NotificationMessage;
 use Bga\GameFramework\StateType;
 use Bga\Games\Pacts\Game;
-
 
 class NextRound extends \Bga\GameFramework\States\GameState
 {
@@ -38,6 +36,7 @@ class NextRound extends \Bga\GameFramework\States\GameState
         );
 
         if ($time % 3 === 0) {
+            return ScoringPhase::class;
         }
 
         return ChooseCourt::class;
