@@ -87,7 +87,7 @@
   min-height: calc(var(--pactHeight) + 28px);
   border: 6px double var(--themedGreen);
   box-shadow: 0 0 8px black;
-  width: var(--handWidth);
+  width: var(--matWidth);
   padding: 8px 16px;
 }
 .pac_pile-selectable {
@@ -110,7 +110,6 @@
 :root {
   --pactHeight: 258px;
   --pactWidth: 204px;
-  --handWidth: var(--matWidth);
 }
 
 .pac_decks {
@@ -127,8 +126,7 @@
   box-shadow: 0 0 8px black;
   border: 6px double var(--themedGreen);
   padding: 8px 16px 16px 16px;
-  width: var(--handWidth);
-  max-width: var(--hand);
+  width: calc(var(--matWidth) * 1.15);
 }
 
 .line-stock .pac_pact:not(:first-child) {
@@ -468,7 +466,6 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
-  min-width: var(--handWidth);
   margin: 0 auto;
 }
 
@@ -481,10 +478,11 @@
 
 .pac_assets {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 16px;
+  width: var(--matWidth);
 }
 
 #bga-zoom-wrapper {

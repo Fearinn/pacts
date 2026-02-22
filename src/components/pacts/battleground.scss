@@ -10,7 +10,7 @@
   min-height: calc(var(--pactHeight) + (6px + 8px) * 2);
   border: 6px double var(--themedGreen);
   box-shadow: 0 0 8px black;
-  width: var(--handWidth);
+  width: var(--matWidth);
   padding: 8px 16px;
 
   &-selectable {

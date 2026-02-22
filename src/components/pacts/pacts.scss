@@ -3,7 +3,6 @@
 :root {
   --pactHeight: 258px;
   --pactWidth: 204px;
-  --handWidth: var(--matWidth);
 }
 
 .pac_decks {
@@ -20,8 +19,7 @@
   box-shadow: 0 0 8px black;
   border: 6px double var(--themedGreen);
   padding: 8px 16px 16px 16px;
-  width: var(--handWidth);
-  max-width: var(--hand);
+  width: calc(var(--matWidth) * 1.15);
 }
 
 .line-stock {
