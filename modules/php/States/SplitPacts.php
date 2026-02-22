@@ -24,8 +24,8 @@ class SplitPacts extends GameState
             $game,
             id: 6,
             type: StateType::ACTIVE_PLAYER,
-            descriptionMyTurn: clienttranslate('${you} must split the Pacts'),
-            description: clienttranslate('${actplayer} must split the Pacts'),
+            descriptionMyTurn: clienttranslate('${you} must split the revealed Pacts'),
+            description: clienttranslate('${actplayer} must split the revealed Pacts'),
         );
 
         $this->pacts = new Pacts($this->game);
@@ -70,7 +70,7 @@ class SplitPacts extends GameState
             ]
         );
 
-        return ChoosePile::class;
+        return AfterSplit::class;
     }
 
     public function zombie(int $playerId): void
