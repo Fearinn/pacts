@@ -7,7 +7,7 @@ $this->COURTS = [
         "value" => 1,
         "nbr" => 2,
         "type" => "court",
-        "label" => clienttranslate("PLACE 1 (blue)"),
+        "label" => clienttranslate("PLACE 1 BLUE"),
     ],
     2 => [
         "colorId" => 2,
@@ -15,7 +15,7 @@ $this->COURTS = [
         "value" => 1,
         "nbr" => 2,
         "type" => "court",
-        "label" => clienttranslate("PLACE 1 (purple)"),
+        "label" => clienttranslate("PLACE 1 PURPLE"),
     ],
     3 => [
         "colorId" => 3,
@@ -23,7 +23,7 @@ $this->COURTS = [
         "value" => 1,
         "nbr" => 2,
         "type" => "court",
-        "label" => clienttranslate("PLACE 1 (red)"),
+        "label" => clienttranslate("PLACE 1 RED"),
     ],
     4 => [
         "colorId" => 0,
@@ -31,7 +31,7 @@ $this->COURTS = [
         "value" => 1,
         "nbr" => 2,
         "type" => "court",
-        "label" => clienttranslate("PLACE 1 (wild)"),
+        "label" => clienttranslate("PLACE 1 WILD"),
     ],
     5 => [
         "colorId" => 0,
@@ -47,7 +47,7 @@ $this->COURTS = [
         "value" => 3,
         "nbr" => 2,
         "type" => "court",
-        "label" => clienttranslate("3 POINTS"),
+        "label" => clienttranslate("POINTS"),
     ],
     7 => [
         "colorId" => 0,
@@ -66,7 +66,7 @@ $this->REGULAR_PACTS = [
         "value" => 1,
         "nbr" => 5,
         "type" => "regular",
-        "label" => clienttranslate("PLACE 1 (blue)"),
+        "label" => clienttranslate("PLACE 1 BLUE"),
     ],
     9 => [
         "colorId" => 1,
@@ -74,7 +74,7 @@ $this->REGULAR_PACTS = [
         "value" => 2,
         "nbr" => 2,
         "type" => "regular",
-        "label" => clienttranslate("PLACE 2 (blue)"),
+        "label" => clienttranslate("PLACE 2 BLUE"),
     ],
     10 => [
         "colorId" => 2,
@@ -82,7 +82,7 @@ $this->REGULAR_PACTS = [
         "value" => 1,
         "nbr" => 5,
         "type" => "regular",
-        "label" => clienttranslate("PLACE 1 (purple)"),
+        "label" => clienttranslate("PLACE 1 PURPLE"),
     ],
     11 => [
         "colorId" => 2,
@@ -90,7 +90,7 @@ $this->REGULAR_PACTS = [
         "value" => 2,
         "nbr" => 2,
         "type" => "regular",
-        "label" => clienttranslate("PLACE 2 (purple)"),
+        "label" => clienttranslate("PLACE 2 PURPLE"),
     ],
     12 => [
         "colorId" => 3,
@@ -98,7 +98,7 @@ $this->REGULAR_PACTS = [
         "value" => 1,
         "nbr" => 5,
         "type" => "regular",
-        "label" => clienttranslate("PLACE 1 (red)"),
+        "label" => clienttranslate("PLACE 1 RED"),
     ],
     13 => [
         "colorId" => 3,
@@ -106,7 +106,7 @@ $this->REGULAR_PACTS = [
         "value" => 2,
         "nbr" => 2,
         "type" => "regular",
-        "label" => clienttranslate("PLACE 2 (red)"),
+        "label" => clienttranslate("PLACE 2 RED"),
     ],
     14 => [
         "colorId" => 0,
@@ -114,7 +114,7 @@ $this->REGULAR_PACTS = [
         "value" => 1,
         "nbr" => 2,
         "type" => "regular",
-        "label" => clienttranslate("PLACE 1 (wild)"),
+        "label" => clienttranslate("PLACE 1 WILD"),
     ],
     15 => [
         "colorId" => 0,
@@ -122,7 +122,7 @@ $this->REGULAR_PACTS = [
         "value" => 2,
         "nbr" => 1,
         "type" => "regular",
-        "label" => clienttranslate("PLACE 2 (wild)"),
+        "label" => clienttranslate("PLACE 2 WILD"),
     ],
     16 => [
         "colorId" => 0,
@@ -165,7 +165,7 @@ $this->SPECIAL_PACTS = [
         "value" => 3,
         "nbr" => 5,
         "type" => "special",
-        "label" => clienttranslate("3 POINTS"),
+        "label" => clienttranslate("POINTS"),
     ]
 ];
 

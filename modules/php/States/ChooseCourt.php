@@ -24,8 +24,8 @@ class ChooseCourt extends GameState
             $game,
             id: 4,
             type: StateType::MULTIPLE_ACTIVE_PLAYER,
-            description: clienttranslate("Another player may choose a Court card"),
-            descriptionMyTurn: clienttranslate('${you} may choose a Court card'),
+            description: clienttranslate("Another player may choose a COURT card"),
+            descriptionMyTurn: clienttranslate('${you} may choose a COURT card'),
         );
 
         $this->pacts = new Pacts($this->game);
@@ -68,7 +68,7 @@ class ChooseCourt extends GameState
         $this->notify->player(
             $currentPlayerId,
             "chooseCourt",
-            clienttranslate('You secretely choose a Court card: ${pactLabel}'),
+            clienttranslate('You secretely choose a COURT card: ${pactLabel}'),
             [
                 "playerId" => $currentPlayerId,
                 "card" => $card,
@@ -86,7 +86,7 @@ class ChooseCourt extends GameState
         $this->notify->player(
             $currentPlayerId,
             "message",
-            clienttranslate('You skip choosing a Court card'),
+            clienttranslate('You skip choosing a COURT card'),
         );
 
         $this->gamestate->setPlayerNonMultiactive($currentPlayerId, RevealPacts::class);

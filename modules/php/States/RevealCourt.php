@@ -48,7 +48,7 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
 
                     $this->notify->all(
                         "revealCourt",
-                        clienttranslate('${player_name} reveals his Court card: ${pactLabel}'),
+                        clienttranslate('${player_name} reveals his COURT card: ${pactLabel}'),
                         [
                             "playerId" => $playerId,
                             "card" => $card,

@@ -1012,7 +1012,7 @@ class Game {
         </div>
         <div id="pac_battleground" class="pac_battleground">
           <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
-            <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("Court cards")}</h3>
+            <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("COURT cards")}</h3>
             <div id="pac_courtHand" class="pac_courtHand"></div>
           </div>
           <div id="pac_pile-1" class="pac_pile" data-pile="1"></div>
