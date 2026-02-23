@@ -25,7 +25,7 @@ class NextRound extends \Bga\GameFramework\States\GameState
     public function onEnteringState(): string
     {
         $this->globals->set(gPile, 1);
-        $time = $this->globals->inc(gPile, 1);
+        $time = $this->globals->inc(gTime, 1);
 
         $this->notify->all(
             "incTime",

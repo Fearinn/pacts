@@ -22,9 +22,11 @@ class EndScore extends \Bga\GameFramework\States\GameState
         );
     }
 
-
     public function onEnteringState()
     {
+        $playerId = $this->game->getPlayerIdByCourt("seelie");
+        $this->playerScoreAux->set($playerId, 1);
+
         return ST_END_GAME;
     }
 }
