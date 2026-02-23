@@ -157,6 +157,28 @@
   box-shadow: 0 0 4px black;
 }
 
+.pac_factionTooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pac_factionTooltip h4, .pac_factionTooltip h5 {
+  font-size: 20px;
+  margin: 0;
+  text-align: center;
+}
+.pac_factionTooltip h5 {
+  font-size: 18px;
+  font-weight: normal;
+}
+.pac_factionTooltip p {
+  font-size: 18px;
+  margin: 0;
+}
+.pac_factionTooltip p span {
+  font-weight: bold;
+}
+
 .pac_cubeWrapper[data-region="1"][data-court=seelie] {
   top: 30%;
   left: 30%;
@@ -273,6 +295,14 @@
 
 .pac_cube {
   position: absolute !important;
+}
+
+.pac_cubeIcon {
+  display: inline-block;
+  vertical-align: middle;
+  height: var(--cubeWidth);
+  width: var(--cubeWidth);
+  filter: drop-shadow(0 0 2px black);
 }
 
 .pac_regions {

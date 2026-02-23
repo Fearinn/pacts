@@ -1,12 +1,15 @@
 import { BgaCards } from "../../libs";
-import type { PactsPlayer } from "../../pacts.d";
+import type { PactsGamedatas, PactsPlayer } from "../../pacts.d";
 import { Game } from "../../pacts";
 import { Cards } from "../Cards";
 import type { FactionCard } from "./types";
 
 export class Factions extends Cards {
+  protected readonly FACTIONS: PactsGamedatas["FACTIONS"];
+
   constructor(game: Game) {
     super(game);
+    this.FACTIONS = this.gamedatas.FACTIONS;
   }
 
   private build(): void {
@@ -24,10 +27,40 @@ export class Factions extends Cards {
       setupDiv: (card, element): void => {
         element.classList.add("pac_card");
       },
-      setupFrontDiv: ({ type_arg, location_arg: playerId }, element): void => {
-        const { color } = this.bga.players.getPlayer(playerId) as PactsPlayer;
-        const court = color === "ffffff" ? "seelie" : "unseelie";
-        element.style.backgroundImage = `url(${g_gamethemeurl}img/factions/${court}Faction_${type_arg}.jpg)`;
+      setupFrontDiv: (
+        { type_arg: factionId, location_arg: playerId },
+        element,
+      ): void => {
+        const { court } = this.bga.players.getPlayer(playerId) as PactsPlayer;
+        element.style.backgroundImage = `url(${g_gamethemeurl}img/factions/${court}Faction_${factionId}.jpg)`;
+
+        const { label, passiveAbility, activeAbility, subtitle } =
+          this.FACTIONS[factionId];
+
+        this.bga.gameui.addTooltipHtml(
+          element.id,
+          /* html */
+          `<div class="pac_factionTooltip">
+            <h4>${_(label)}</h4>
+            <h5>~ ${_(subtitle)} ~</h5>
+            <p><span>Passive:</span> ${this.bga.gameui.format_string_recursive(
+              _(passiveAbility),
+              {
+                cubes: _("cubes"),
+                oppCubes: _("opposing cubes"),
+                playerId,
+              },
+            )}</p>
+            <p><span>Active:</span> ${this.bga.gameui.format_string_recursive(
+              _(activeAbility),
+              {
+                cubes: _("cubes"),
+                oppCubes: _("opposing cubes"),
+                playerId,
+              },
+            )}</p>
+          </div>`,
+        );
       },
     });
 
@@ -54,6 +87,13 @@ export class Factions extends Cards {
             const autoPlace = location === "board";
 
             return autoPlace;
+          },
+          sort: (a, b) => {
+            const currentPlayerId = this.bga.players.getCurrentPlayerId();
+
+            const aMatches = a.location_arg === currentPlayerId ? 0 : 1;
+            const bMatches = b.location_arg === currentPlayerId ? 0 : 1;
+            return aMatches - bMatches;
           },
         },
       ),

@@ -100,6 +100,7 @@ class Game extends \Bga\GameFramework\Table
             "courtHand" => $Pacts->getHand($currentPlayerId),
             "publicPacts" => $Pacts->getPublic(),
             "chosenCourt" => $Pacts->getAnyCard("chosenCourt", $currentPlayerId),
+            "FACTIONS" => $this->FACTIONS,
             "factionHand" => $Factions->getHand($currentPlayerId),
             "factionBoard" => $Factions->getBoard(),
             "cubeBoard" => $Cubes->getBoard(),

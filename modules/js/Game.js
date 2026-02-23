@@ -163,6 +163,7 @@ class NotifCubes extends NotifCommon {
 class Factions extends Cards {
     constructor(game) {
         super(game);
+        this.FACTIONS = this.gamedatas.FACTIONS;
     }
     build() {
         const manager = new BgaCards.Manager({
@@ -179,10 +180,26 @@ class Factions extends Cards {
             setupDiv: (card, element) => {
                 element.classList.add("pac_card");
             },
-            setupFrontDiv: ({ type_arg, location_arg: playerId }, element) => {
-                const { color } = this.bga.players.getPlayer(playerId);
-                const court = color === "ffffff" ? "seelie" : "unseelie";
-                element.style.backgroundImage = `url(${g_gamethemeurl}img/factions/${court}Faction_${type_arg}.jpg)`;
+            setupFrontDiv: ({ type_arg: factionId, location_arg: playerId }, element) => {
+                const { court } = this.bga.players.getPlayer(playerId);
+                element.style.backgroundImage = `url(${g_gamethemeurl}img/factions/${court}Faction_${factionId}.jpg)`;
+                const { label, passiveAbility, activeAbility, subtitle } = this.FACTIONS[factionId];
+                this.bga.gameui.addTooltipHtml(element.id, 
+                /* html */
+                `<div class="pac_factionTooltip">
+            <h4>${_(label)}</h4>
+            <h5>~ ${_(subtitle)} ~</h5>
+            <p><span>Passive:</span> ${this.bga.gameui.format_string_recursive(_(passiveAbility), {
+                    cubes: _("cubes"),
+                    oppCubes: _("opposing cubes"),
+                    playerId,
+                })}</p>
+            <p><span>Active:</span> ${this.bga.gameui.format_string_recursive(_(activeAbility), {
+                    cubes: _("cubes"),
+                    oppCubes: _("opposing cubes"),
+                    playerId,
+                })}</p>
+          </div>`);
             },
         });
         const stocks = {
@@ -198,6 +215,12 @@ class Factions extends Cards {
                 autoPlace: ({ location }) => {
                     const autoPlace = location === "board";
                     return autoPlace;
+                },
+                sort: (a, b) => {
+                    const currentPlayerId = this.bga.players.getCurrentPlayerId();
+                    const aMatches = a.location_arg === currentPlayerId ? 0 : 1;
+                    const bMatches = b.location_arg === currentPlayerId ? 0 : 1;
+                    return aMatches - bMatches;
                 },
             }),
         };
@@ -1097,6 +1120,15 @@ class Game {
                 if (key.includes("Label")) {
                     args[key] =
                         /* html */ `<span class="pac_logHighlight">${_(args[key])}</span>`;
+                }
+                if ((key === "cubes" || key === "oppCubes") && args.playerId) {
+                    let { court } = this.bga.players.getPlayer(args.playerId);
+                    if (key === "oppCubes") {
+                        court = court === "seelie" ? "unseelie" : "seelie";
+                    }
+                    const backgroundImage = `url(${g_gamethemeurl}img/cubes/${court}Cube.png)`;
+                    args[key] =
+                        /* html */ `<span class="pac_cubeIcon pac_card" style="background-image: ${backgroundImage};"></span>`;
                 }
             });
         }

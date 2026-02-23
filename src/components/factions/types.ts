@@ -12,3 +12,11 @@ export interface IFactions {
 export interface FactionCard extends Card {
   location: "hand" | "board";
 }
+
+export interface Faction {
+  id: number;
+  label: string;
+  subtitle: string;
+  passiveAbility: string;
+  activeAbility: string;
+}

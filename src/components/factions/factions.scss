@@ -6,3 +6,29 @@
 .pac_faction {
   box-shadow: 0 0 4px black;
 }
+
+.pac_factionTooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  h4, h5 {
+    font-size: 20px;
+    margin: 0;
+    text-align: center;
+  }
+
+  h5 {
+    font-size: 18px;
+    font-weight: normal;
+  }
+
+  p {
+    font-size: 18px;
+    margin: 0;
+
+    span {
+      font-weight: bold;
+    }
+  }
+}

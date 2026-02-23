@@ -19,7 +19,7 @@ import { TimeMarker } from "./components/timeMarker/timeMarker";
 import type { ITimeMarker } from "./components/timeMarker/types";
 import { BgaAnimations, BgaZoom } from "./libs";
 import { NotifCommon } from "./NotifCommon";
-import type { ActionName, PactsGamedatas } from "./pacts.d";
+import type { ActionName, PactsGamedatas, PactsPlayer } from "./pacts.d";
 import { ChooseCourt } from "./states/ChooseCourt";
 import { ChooseFaction } from "./states/ChooseFaction";
 import { ChooseMoveOrigin } from "./states/ChooseMoveOrigin";
@@ -247,6 +247,20 @@ export class Game {
         if (key.includes("Label")) {
           args[key] =
             /* html */ `<span class="pac_logHighlight">${_(args[key])}</span>`;
+        }
+
+        if ((key === "cubes" || key === "oppCubes") && args.playerId) {
+          let { court } = this.bga.players.getPlayer(
+            args.playerId,
+          ) as PactsPlayer;
+
+          if (key === "oppCubes") {
+            court = court === "seelie" ? "unseelie" : "seelie";
+          }
+
+          const backgroundImage = `url(${g_gamethemeurl}img/cubes/${court}Cube.png)`;
+          args[key] =
+            /* html */ `<span class="pac_cubeIcon pac_card" style="background-image: ${backgroundImage};"></span>`;
         }
       });
     } catch (error) {
