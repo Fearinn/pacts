@@ -73,7 +73,15 @@ class Pacts extends Cards
 
     public function getPlayerPile(int $playerId): int
     {
-        return $this->countCardsInLocation("pile1", $playerId) > 0 ? 1 : 2;
+        if ($this->countCardsInLocation("pile1", $playerId)) {
+            return 1;
+        }
+
+        if ($this->countCardsInLocation("pile2", $playerId)) {
+            return 2;
+        }
+
+        return 0;
     }
 
     public function discard(int $playerId, int $cardId): array

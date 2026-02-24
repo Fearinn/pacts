@@ -9,6 +9,7 @@ use Bga\GameFramework\NotificationMessage;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\pacts\Pacts;
@@ -151,6 +152,12 @@ class PlayPacts extends GameState
         );
 
         return PlayPacts::class;
+    }
+
+    #[PossibleAction]
+    public function actRestartTurn(): void
+    {
+        $this->game->undoRestorePoint();
     }
 
     private function validateCard(int $playerId, int $cardId, int $effectId): array

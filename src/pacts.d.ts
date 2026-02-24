@@ -39,4 +39,5 @@ type ActionName =
   | "actPlace"
   | "actStartMove"
   | "actMove"
-  | "actSkipTurn";
+  | "actSkipTurn"
+  | "actRestartTurn";
