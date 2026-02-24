@@ -104,6 +104,7 @@ class Game extends \Bga\GameFramework\Table
             "factionHand" => $Factions->getHand($currentPlayerId),
             "factionBoard" => $Factions->getBoard(),
             "cubeBoard" => $Cubes->getBoard(),
+            "cubeHandCounts" => $Cubes->getHandsCounts(),
             "REGIONS" => $this->REGIONS,
         ];
 

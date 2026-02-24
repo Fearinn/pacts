@@ -28,10 +28,34 @@ export class Cubes extends Cards {
     const board: ICubes["stocks"]["board"] = {};
     const counters: ICubes["counters"] = {};
 
-    const players = this.gamedatas.players;
+    const { players, cubeHandCounts } = this.gamedatas;
     this.game.keysToNumbers(players).forEach((playerId) => {
       const { court } = players[playerId];
       board[playerId] = {};
+
+      this.bga.playerPanels.getElement(playerId).insertAdjacentHTML(
+        "beforeend",
+        /* html */
+        `<div id="pac_cubeHandCounter-${playerId}" class="pac_cubeHandCounter">
+          <i class="pac_cubeIcon pac_card" style="background-image: url(${g_gamethemeurl}/img/cubes/${court}Cube.png);"></i>
+          <span id="pac_cubeHandCount-${playerId}"></span>
+        </div>`,
+      );
+
+      const handCounter = new ebg.counter();
+      handCounter.create(`pac_cubeHandCount-${playerId}`, {
+        value: cubeHandCounts[playerId],
+      });
+
+      this.bga.gameui.addTooltip(
+        `pac_cubeHandCounter-${playerId}`,
+        _("cubes left"),
+        "",
+      );
+
+      counters[playerId] = {
+        hand: handCounter,
+      };
 
       [1, 2, 3, 4, 5, 6].forEach((regionId) => {
         board[playerId][regionId] = new BgaCards.ManualPositionStock(
@@ -117,7 +141,7 @@ export class Cubes extends Cards {
 
         const counter = new ebg.counter();
         counter.create(`pac_cubeCounter-${regionId}-${court}`);
-        counters[regionId] = counter;
+        counters[playerId][regionId] = counter;
 
         board[playerId][regionId].onCardCountChange = (cardCount) => {
           counter.toValue(cardCount);

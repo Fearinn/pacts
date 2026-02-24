@@ -84,4 +84,16 @@ class Cubes extends Cards
 
         return $occupiedRegions;
     }
+
+    public function getHandsCounts(): array
+    {
+        $handsCounts = [];
+
+        $players = $this->game->loadPlayersBasicInfos();
+        foreach ($players as $playerId => $player) {
+            $handsCounts[$playerId] = $this->countCardsInLocation("hand", $playerId);
+        }
+
+        return $handsCounts;
+    }
 }

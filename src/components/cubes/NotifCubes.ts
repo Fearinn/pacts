@@ -16,7 +16,11 @@ export class NotifCubes extends NotifCommon {
     cubeCards: CubeCard[];
   }): Promise<void> {
     const { playerId, regionId, cubeCards } = args;
-    const { board } = this.cubes.stocks;
+    const { stocks, counters } = this.cubes;
+
+    counters[playerId].hand.incValue(-cubeCards.length);
+
+    const { board } = stocks;
     await board[playerId][regionId].addCards(cubeCards, {
       fromElement: this.bga.playerPanels.getElement(playerId),
     });

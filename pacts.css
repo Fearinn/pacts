@@ -305,6 +305,14 @@
   filter: drop-shadow(0 0 2px black);
 }
 
+.pac_cubeHandCounter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+}
+
 .pac_regions {
   position: absolute !important;
   height: 100%;
