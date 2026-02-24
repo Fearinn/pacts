@@ -547,8 +547,8 @@ class Tiles extends Cards {
             type: "pac_tile",
             cardHeight: 50,
             cardWidth: 50,
-            isCardVisible: (card) => {
-                return card.type === "front";
+            isCardVisible: ({ type }) => {
+                return type === "front";
             },
             setupDiv: (card, element) => {
                 element.classList.add("pac_card");

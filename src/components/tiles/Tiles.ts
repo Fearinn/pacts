@@ -18,8 +18,8 @@ export class Tiles extends Cards {
       type: "pac_tile",
       cardHeight: 50,
       cardWidth: 50,
-      isCardVisible: (card): boolean => {
-        return card.type === "front";
+      isCardVisible: ({ type }): boolean => {
+        return type === "front";
       },
       setupDiv: (card, element): void => {
         element.classList.add("pac_card");
