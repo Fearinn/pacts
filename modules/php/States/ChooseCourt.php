@@ -94,7 +94,7 @@ class ChooseCourt extends GameState
 
     public function zombie(int $playerId): void
     {
-        $courtHand = $this->pacts->getCardsInLocation("courtHand", $playerId);
+        $courtHand = $this->pacts->getCardsInLocation("courtHand", $playerId, true);
         $cardsIds = array_keys($courtHand);
         $cardId = $this->getRandomZombieChoice($cardsIds);
         $this->actChooseCourt($playerId, $cardId);

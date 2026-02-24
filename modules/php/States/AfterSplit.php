@@ -14,9 +14,9 @@ class AfterSplit extends \Bga\GameFramework\States\GameState
     ) {
         parent::__construct(
             $game,
-            id: 14,
+            id: 7,
             type: StateType::GAME,
-            description: "",
+            description: "...",
         );
     }
 

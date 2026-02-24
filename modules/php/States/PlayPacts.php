@@ -27,7 +27,7 @@ class PlayPacts extends GameState
     ) {
         parent::__construct(
             $game,
-            id: 9,
+            id: 10,
             type: StateType::ACTIVE_PLAYER,
             descriptionMyTurn: clienttranslate('${you} may play a Pact'),
             description: clienttranslate('${actplayer} may play a Pact'),
@@ -179,8 +179,8 @@ class PlayPacts extends GameState
         }
     }
 
-    public function zombie(int $playerId): void
+    public function zombie(int $playerId): string
     {
-        $this->actSkipTurn($playerId);
+        return $this->actSkipTurn($playerId);
     }
 }

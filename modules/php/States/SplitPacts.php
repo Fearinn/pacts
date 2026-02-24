@@ -8,6 +8,7 @@ use Bga\GameFramework\Actions\Types\IntArrayParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
@@ -73,16 +74,17 @@ class SplitPacts extends GameState
         return AfterSplit::class;
     }
 
-    public function zombie(int $playerId): void
+    public function zombie(int $playerId): string
     {
-        $board = $this->pacts->getBoard(true);
-        $cardsIds = array_keys($board);
-        $cardCount = count($cardsIds);
+        $cards = $this->pacts->getCardsInLocation("pile1", 0, true);
+        $cardCount = count($cards);
+        $cardsIds = array_keys($cards);
+        shuffle($cardsIds);
 
-        $break = bga_rand(0, $cardCount);
-        $pile1 = array_slice($cardsIds, 0, $break);
-        $pile2 = array_slice($cardsIds, $break);
+        $break = bga_rand(1, $cardCount - 1);
+        $pile1Ids = array_slice($cardsIds, 0, $break);
+        $pile2Ids = array_slice($cardsIds, $break);
 
-        $this->actSplitPacts($playerId, $pile1, $pile2);
+        return $this->actSplitPacts($playerId, $pile1Ids, $pile2Ids);
     }
 }

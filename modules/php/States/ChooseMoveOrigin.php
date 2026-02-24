@@ -22,7 +22,7 @@ class ChooseMoveOrigin extends GameState
     ) {
         parent::__construct(
             $game,
-            id: 10,
+            id: 11,
             type: StateType::ACTIVE_PLAYER,
             descriptionMyTurn: clienttranslate('${you} must move a cube between 2 regions'),
             description: clienttranslate('${actplayer} must move a cube between 2 regions'),
@@ -68,5 +68,14 @@ class ChooseMoveOrigin extends GameState
         return ChooseMoveOrigin::class;
     }
 
-    public function zombie(int $playerId): void {}
+    public function zombie(int $playerId, array $args): string
+    {
+        $occupiedRegions = $args["occupiedRegions"];
+        $originId = $this->getRandomZombieChoice($occupiedRegions);
+
+        $borders = $this->game->REGIONS[$originId]["borders"];
+        $targetId = $this->getRandomZombieChoice($borders);
+
+        return $this->actMove($playerId, $originId, $targetId);
+    }
 }

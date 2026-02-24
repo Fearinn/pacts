@@ -18,7 +18,7 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
     ) {
         parent::__construct(
             $game,
-            id: 8,
+            id: 9,
             type: StateType::GAME,
         );
 

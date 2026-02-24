@@ -21,7 +21,7 @@ class ChoosePile extends GameState
     ) {
         parent::__construct(
             $game,
-            id: 7,
+            id: 8,
             type: StateType::ACTIVE_PLAYER,
             descriptionMyTurn: clienttranslate('${you} must choose a pile'),
             description: clienttranslate('${actplayer} must choose a pile'),
@@ -67,9 +67,9 @@ class ChoosePile extends GameState
         return RevealCourt::class;
     }
 
-    public function zombie(int $playerId): void
+    public function zombie(int $playerId): string
     {
         $pile = bga_rand(1, 2);
-        $this->actChoosePile($playerId, $pile);
+        return $this->actChoosePile($playerId, $pile);
     }
 }
