@@ -54,7 +54,7 @@ class Game extends \Bga\GameFramework\Table
         $this->initGameStateLabels([]);
 
         $this->pact_cards = $this->bga->deckFactory->createDeck("pact");
-        $this->cube_cards = $this->bga->deckFactory->createDeck("cube");
+        $this->cube_cards = $this->bga->deckFactory->createDeck("cubes");
         $this->tile_cards = $this->bga->deckFactory->createDeck("tile");
         $this->faction_cards = $this->bga->deckFactory->createDeck("faction");
 
