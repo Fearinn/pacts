@@ -21,9 +21,7 @@ export class ChooseCourt extends State<Args> {
       this.onPlayerInactivation(args);
       return;
     }
-
-    document.getElementById("pac_courtHandWrapper").style.order = "-2";
-
+    
     this.game.addButton(
       _("skip"),
       () => {
@@ -53,10 +51,6 @@ export class ChooseCourt extends State<Args> {
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     this.onPlayerInactivation(args);
-
-    document
-      .getElementById("pac_courtHandWrapper")
-      .style.removeProperty("order");
   }
 
   protected onPlayerInactivation(args: Args): void {

@@ -647,7 +647,6 @@ class ChooseCourt extends State {
             this.onPlayerInactivation(args);
             return;
         }
-        document.getElementById("pac_courtHandWrapper").style.order = "-2";
         this.game.addButton(_("skip"), () => {
             this.game.performAction("actSkipCourt");
         }, { type: "alert", id: "pac_skipButton" });
@@ -669,9 +668,6 @@ class ChooseCourt extends State {
     }
     onLeavingState(args, isCurrentPlayerActive) {
         this.onPlayerInactivation(args);
-        document
-            .getElementById("pac_courtHandWrapper")
-            .style.removeProperty("order");
     }
     onPlayerInactivation(args) {
         const { courtHand } = this.game.pacts.stocks;
@@ -1029,6 +1025,9 @@ class Game {
           </div>
         </div>
       </div>`);
+        if (this.bga.players.isCurrentPlayerSpectator()) {
+            document.getElementById("pac_courtHandWrapper").style.display = "none";
+        }
         this.bga.gameui.addTooltip("pac_pileMarker", _("2nd Player marker"), "");
         const { players } = this.gamedatas;
         this.keysToNumbers(players).forEach((playerId) => {

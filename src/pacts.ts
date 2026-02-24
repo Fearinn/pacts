@@ -105,6 +105,10 @@ export class Game {
       </div>`,
     );
 
+    if (this.bga.players.isCurrentPlayerSpectator()) {
+      document.getElementById("pac_courtHandWrapper").style.display = "none";
+    }
+
     this.bga.gameui.addTooltip("pac_pileMarker", _("2nd Player marker"), "");
 
     const { players } = this.gamedatas;
