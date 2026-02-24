@@ -9,7 +9,6 @@ use Bga\GameFramework\NotificationMessage;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
-use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\pacts\Pacts;
@@ -174,11 +173,14 @@ class PlayPacts extends GameState
 
     private function validateEffect(array $card, int $effectId): void
     {
-        $pactId = $card["type_arg"];
+        $pactId = (int) $card["type_arg"];
         if ($this->PACTS[$pactId]["effectId"] !== $effectId) {
             throw new VisibleSystemException("Unexpected error. Please open a bug report (code 6)");
         }
     }
 
-    public function zombie(int $playerId): void {}
+    public function zombie(int $playerId): void
+    {
+        $this->actSkipTurn($playerId);
+    }
 }
