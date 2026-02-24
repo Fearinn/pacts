@@ -58,7 +58,7 @@ $this->FACTIONS = [
         "difficult" => 2,
     ],
     9 => [
-        "label" => clienttranslate('Fomorians'),
+        "label" => clienttranslate('Formorians'),
         "subtitle" => clienttranslate('vengeful giants of old'),
         "passiveAbility" => clienttranslate('Your WILD cards may be played twice.'),
         "activeAbility" => clienttranslate('Remove 1 point tile from play.'),
