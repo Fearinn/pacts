@@ -34,7 +34,7 @@ class ChooseMoveOrigin extends GameState
 
     public function onEnteringState(int $activePlayerId, array $args)
     {
-        if ($args["movesLeft"] === 0) {
+        if ($args["_no_notify"]) {
             $pactCard = $args["pactCard"];
             $this->pacts->discard($activePlayerId, $pactCard["id"]);
 
@@ -52,6 +52,7 @@ class ChooseMoveOrigin extends GameState
             "pactCard" => $pactCard,
             "occupiedRegions" => $occupiedRegions,
             "movesLeft" => $movesLeft,
+            "_no_notify" => $movesLeft === 0 || !$occupiedRegions,
         ];
 
         return $args;

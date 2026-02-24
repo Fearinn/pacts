@@ -40,13 +40,11 @@ class PlayPacts extends GameState
         $this->COLORS = $this->game->COLORS;
     }
 
-    public function onEnteringState(int $activePlayerId)
+    public function onEnteringState(int $activePlayerId, array $args)
     {
         $this->globals->set(gPactCard, null);
-        $pile = $this->pacts->getPlayerPile($activePlayerId);
-        $cardCount = $this->pacts->countCardsInLocation("pile{$pile}", $activePlayerId);
 
-        if ($cardCount === 0) {
+        if ($args["_no_notify"]) {
             $this->globals->inc(gPile, 1);
             return RevealCourt::class;
         }
@@ -55,9 +53,11 @@ class PlayPacts extends GameState
     public function getArgs(int $activePlayerId): array
     {
         $pile = $this->pacts->getPlayerPile($activePlayerId);
+        $cardCount = $this->pacts->countCardsInLocation("pile{$pile}", $activePlayerId);
 
         $args = [
             "pile" => $pile,
+            "_no_notify" => $cardCount === 0,
         ];
 
         return $args;

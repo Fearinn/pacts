@@ -32,9 +32,16 @@ class ChooseCourt extends GameState
         $this->PACTS = $this->game->PACTS;
     }
 
-    public function onEnteringState(): void
+    public function onEnteringState(array $args): void
     {
         $this->gamestate->setAllPlayersMultiactive();
+
+        $players = $this->game->loadPlayersBasicInfos();
+        foreach ($players as $playerId => $player) {
+            if ($args["_private"][$playerId]["_no_notify"]) {
+                $this->gamestate->setPlayerNonMultiactive($playerId, RevealPacts::class);
+            }
+        }
     }
 
     public function getArgs(): array
@@ -45,8 +52,10 @@ class ChooseCourt extends GameState
 
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
+            $courtHand = $this->pacts->getCardsInLocation("courtHand", $playerId);
             $args["_private"][$playerId] = [
-                "courtHand" => $this->pacts->getCardsInLocation("courtHand", $playerId),
+                "courtHand" => $courtHand,
+                "_no_notify" => count($courtHand) === 0,
             ];
         }
 
