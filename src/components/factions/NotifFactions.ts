@@ -22,6 +22,17 @@ export class NotifFactions extends NotifCommon {
     });
   }
 
+  public async notif_chooseFactionUndo(args: {
+    playerId: number;
+    card: FactionCard;
+  }): Promise<void> {
+    const { playerId, card } = args;
+    const { hand } = this.game.factions.stocks;
+    await hand.addCard(card, {
+      fromElement: this.bga.playerPanels.getElement(playerId),
+    });
+  }
+
   public async notif_revealFaction(args: {
     playerId: number;
     card: FactionCard;

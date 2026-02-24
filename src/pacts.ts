@@ -30,7 +30,7 @@ import { PlayPacts } from "./states/PlayPacts";
 import { SplitPacts } from "./states/SplitPacts";
 
 export class Game {
-  public bga: Bga<PactsGamedatas>;
+  public bga: Bga<PactsPlayer, PactsGamedatas>;
   public gamedatas: PactsGamedatas;
   public animations: AnimationManager;
   public tiles: ITiles;
@@ -41,7 +41,7 @@ export class Game {
   public regions: IRegions;
   public moves: IMoves;
 
-  constructor(bga: Bga<PactsGamedatas>) {
+  constructor(bga: Bga<PactsPlayer, PactsGamedatas>) {
     this.bga = bga;
     this.registerStates();
   }

@@ -10,23 +10,13 @@ export class ChooseFaction extends State<Args> {
   }
 
   protected onEnteringState(args: Args, isCurrentPlayerActive: boolean): void {
-    this.onPlayerActivationChange(args, isCurrentPlayerActive);
-  }
-
-  protected onPlayerActivationChange(
-    args: Args,
-    isCurrentPlayerActive: boolean,
-  ): void {
     if (!isCurrentPlayerActive) {
-      this.onPlayerInactivation(args);
       return;
     }
 
-    const { factionHand } = args._private;
     const { hand } = this.game.factions.stocks;
 
     hand.setSelectionMode("single");
-    hand.setSelectableCards(factionHand);
     hand.onSelectionChange = (selection, card) => {
       if (selection.length === 0) {
         this.game.removeConfirmation();
@@ -41,11 +31,41 @@ export class ChooseFaction extends State<Args> {
     };
   }
 
+  protected onPlayerActivationChange(
+    args: Args,
+    isCurrentPlayerActive: boolean,
+  ): void {
+    if (!isCurrentPlayerActive) {
+      this.onPlayerInactivation(args);
+      return;
+    }
+
+    this.onEnteringState(args, isCurrentPlayerActive);
+  }
+
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
-    this.onPlayerInactivation(args);
+    const { hand } = this.game.factions.stocks;
+    hand.setSelectionMode("none");
   }
 
   protected onPlayerInactivation(args: Args): void {
+    this.game.addButton(
+      `<i class="fa6 fa6-backward"></i>`,
+      () => {
+        this.game.performAction(
+          "actChooseFactionUndo",
+          {},
+          { checkAction: false, checkPossibleActions: true },
+        );
+      },
+      {
+        type: "undo",
+        confirm: () => {
+          return _("Your turn will be restarted");
+        },
+      },
+    );
+
     const { hand } = this.game.factions.stocks;
     hand.setSelectionMode("none");
   }

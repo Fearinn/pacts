@@ -33,6 +33,7 @@ type ActionName =
   | "actSkipCourt"
   | "actChooseCourt"
   | "actChooseFaction"
+  | "actChooseFactionUndo"
   | "actSplitPacts"
   | "actChoosePile"
   | "actPoints"

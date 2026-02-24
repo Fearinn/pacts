@@ -80,7 +80,7 @@ class PlayPacts extends GameState
         $colorId = $REGION["colorId"];
 
         if ($PACT["colorId"] !== 0 && $colorId !== $PACT["colorId"]) {
-            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 6)");
+            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 7)");
         }
 
         $maxCubes = (int) $PACT["value"];

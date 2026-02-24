@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bga\Games\Pacts\States;
 
+use Bga\GameFramework\Actions\CheckAction;
 use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
@@ -37,22 +38,6 @@ class ChooseFaction extends GameState
         $this->gamestate->setAllPlayersMultiactive();
     }
 
-    public function getArgs(): array
-    {
-        $args = [
-            "_private" => [],
-        ];
-
-        $players = $this->game->loadPlayersBasicInfos();
-        foreach ($players as $playerId => $player) {
-            $args["_private"][$playerId] = [
-                "factionHand" => $this->factions->getHand($playerId)
-            ];
-        }
-
-        return $args;
-    }
-
     #[PossibleAction]
     public function actChooseFaction(int $currentPlayerId, #[IntParam(min: 1, max: 10)] int $cardId): void
     {
@@ -77,14 +62,39 @@ class ChooseFaction extends GameState
             "chooseFaction",
             clienttranslate('You secretely choose ${factionLabel} as your Faction'),
             [
+                "playerId" => $currentPlayerId,
                 "factionLabel" => $FACTION["label"],
                 "card" => $card,
-                "playerId" => $currentPlayerId,
                 "i18n" => ["factionLabel"],
             ]
         );
 
         $this->gamestate->setPlayerNonMultiactive($currentPlayerId, RevealFactions::class);
+    }
+
+    #[PossibleAction]
+    #[CheckAction(false)]
+    public function actChooseFactionUndo(int $currentPlayerId): void
+    {
+        $this->gamestate->checkPossibleAction("actChooseFactionUndo");
+        
+        if ($this->factions->countCardsInLocation("box") === 0) {
+            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 8)");
+        }
+
+        $card = $this->factions->moveAnyCard("box", "hand", $currentPlayerId, $currentPlayerId);
+
+        $this->notify->player(
+            $currentPlayerId,
+            "chooseFactionUndo",
+            clienttranslate('You restart your turn'),
+            [
+                "playerId" => $currentPlayerId,
+                "card" => $card,
+            ]
+        );
+
+        $this->gamestate->setPlayersMultiactive([$currentPlayerId], RevealFactions::class);
     }
 
     public function zombie(int $playerId): void

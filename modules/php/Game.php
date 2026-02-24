@@ -20,7 +20,6 @@ declare(strict_types=1);
 
 namespace Bga\Games\Pacts;
 
-use Bga\GameFramework\Components\Counters\TableCounter;
 use Bga\GameFramework\Components\Deck;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\factions\Factions;
@@ -33,6 +32,7 @@ define("gPactCard", "gPactCard");
 define("gMoves", "gMoves");
 define("gPile", "gPile");
 define("gTime", "gTime");
+define("gMoveId", "gMoveId");
 
 class Game extends \Bga\GameFramework\Table
 {

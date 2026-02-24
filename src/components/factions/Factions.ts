@@ -31,7 +31,7 @@ export class Factions extends Cards {
         { type_arg: factionId, location_arg: playerId },
         element,
       ): void => {
-        const { court } = this.bga.players.getPlayer(playerId) as PactsPlayer;
+        const { court } = this.bga.players.getPlayer(playerId);
         element.style.backgroundImage = `url(${g_gamethemeurl}img/factions/${court}Faction_${factionId}.jpg)`;
 
         const { label, passiveAbility, activeAbility, subtitle } =

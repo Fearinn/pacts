@@ -1,9 +1,9 @@
 const BgaAnimations = await globalThis.importEsmLib("bga-animations", "1.x");
 const BgaCards = await globalThis.importEsmLib("bga-cards", "1.x");
-const [BgaHelp, BgaZoom] = await globalThis.importDojoLibs([
+const [BgaHelp, BgaZoom] = (await globalThis.importDojoLibs([
     g_gamethemeurl + "modules/js/bga-help.js",
     g_gamethemeurl + "modules/js/bga-zoom.js",
-]);
+]));
 
 class Cards {
     constructor(game) {
@@ -265,6 +265,13 @@ class NotifFactions extends NotifCommon {
         });
         await hand.removeCard(cardToRemove, {
             slideTo: this.bga.playerPanels.getElement(playerId),
+        });
+    }
+    async notif_chooseFactionUndo(args) {
+        const { playerId, card } = args;
+        const { hand } = this.game.factions.stocks;
+        await hand.addCard(card, {
+            fromElement: this.bga.playerPanels.getElement(playerId),
         });
     }
     async notif_revealFaction(args) {
@@ -696,17 +703,11 @@ class ChooseFaction extends State {
         super(game);
     }
     onEnteringState(args, isCurrentPlayerActive) {
-        this.onPlayerActivationChange(args, isCurrentPlayerActive);
-    }
-    onPlayerActivationChange(args, isCurrentPlayerActive) {
         if (!isCurrentPlayerActive) {
-            this.onPlayerInactivation(args);
             return;
         }
-        const { factionHand } = args._private;
         const { hand } = this.game.factions.stocks;
         hand.setSelectionMode("single");
-        hand.setSelectableCards(factionHand);
         hand.onSelectionChange = (selection, card) => {
             if (selection.length === 0) {
                 this.game.removeConfirmation();
@@ -719,10 +720,26 @@ class ChooseFaction extends State {
             });
         };
     }
+    onPlayerActivationChange(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            this.onPlayerInactivation(args);
+            return;
+        }
+        this.onEnteringState(args, isCurrentPlayerActive);
+    }
     onLeavingState(args, isCurrentPlayerActive) {
-        this.onPlayerInactivation(args);
+        const { hand } = this.game.factions.stocks;
+        hand.setSelectionMode("none");
     }
     onPlayerInactivation(args) {
+        this.game.addButton(`<i class="fa6 fa6-backward"></i>`, () => {
+            this.game.performAction("actChooseFactionUndo", {}, { checkAction: false, checkPossibleActions: true });
+        }, {
+            type: "undo",
+            confirm: () => {
+                return _("Your turn will be restarted");
+            },
+        });
         const { hand } = this.game.factions.stocks;
         hand.setSelectionMode("none");
     }

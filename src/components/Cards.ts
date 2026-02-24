@@ -1,9 +1,9 @@
-import { PactsGamedatas } from "../pacts.d";
+import { PactsGamedatas, PactsPlayer } from "../pacts.d";
 import { Game } from "../pacts";
 
 export class Cards {
   protected readonly game: Game;
-  protected readonly bga: Bga<PactsGamedatas>;
+  protected readonly bga: Bga<PactsPlayer, PactsGamedatas>;
   protected readonly gamedatas: PactsGamedatas;
 
   constructor(game: Game) {
