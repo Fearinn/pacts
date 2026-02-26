@@ -17,6 +17,21 @@ export class NotifPacts extends NotifCommon {
     await this.bga.gameui.wait(500);
   }
 
+  public async notif_chooseCourtUndo(args: {
+    card: PactCard | null;
+  }): Promise<void> {
+    const { card } = args;
+
+    if (!card) {
+      return;
+    }
+
+    const { courtHand } = this.pacts.stocks;
+
+    courtHand.flipCard(card);
+    await this.bga.gameui.wait(500);
+  }
+
   public async notif_revealPacts(args: { cards: PactCard[] }): Promise<void> {
     const { cards } = args;
     const { pile1, specialDeck, regularDeck } = this.pacts.stocks;

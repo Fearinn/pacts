@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bga\Games\Pacts\States;
 
+use Bga\GameFramework\Actions\CheckAction;
 use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
@@ -99,6 +100,31 @@ class ChooseCourt extends GameState
         );
 
         $this->gamestate->setPlayerNonMultiactive($currentPlayerId, RevealPacts::class);
+    }
+
+    #[PossibleAction]
+    #[CheckAction(false)]
+    public function actChooseCourtUndo(int $currentPlayerId): void
+    {
+        $this->gamestate->checkPossibleAction("actChooseCourtUndo");
+
+        $card = null;
+
+        if ($this->pacts->countCardsInLocation("chosenCourt", $currentPlayerId) > 0) {
+            $card = $this->pacts->moveAnyCard("chosenCourt", "courtHand", $currentPlayerId, $currentPlayerId);
+        }
+
+        $this->notify->player(
+            $currentPlayerId,
+            "chooseCourtUndo",
+            clienttranslate('You restart your turn'),
+            [
+                "playerId" => $currentPlayerId,
+                "card" => $card,
+            ]
+        );
+
+        $this->gamestate->setPlayersMultiactive([$currentPlayerId], RevealPacts::class);
     }
 
     public function zombie(int $playerId): void

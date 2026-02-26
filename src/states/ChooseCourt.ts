@@ -10,24 +10,18 @@ export class ChooseCourt extends State<Args> {
   }
 
   protected onEnteringState(args: Args, isCurrentPlayerActive: boolean): void {
-    this.onPlayerActivationChange(args, isCurrentPlayerActive);
-  }
-
-  protected onPlayerActivationChange(
-    args: Args,
-    isCurrentPlayerActive: boolean,
-  ): void {
     if (!isCurrentPlayerActive) {
-      this.onPlayerInactivation(args);
       return;
     }
-    
+
+    this.game.removeUndo();
+
     this.game.addButton(
       _("skip"),
       () => {
         this.game.performAction("actSkipCourt");
       },
-      { type: "alert", id: "pac_skipButton" },
+      { id: "pac_skipButton", type: "alert" },
     );
 
     const { courtHand: cards } = args._private;
@@ -49,11 +43,28 @@ export class ChooseCourt extends State<Args> {
     };
   }
 
+  protected onPlayerActivationChange(
+    args: Args,
+    isCurrentPlayerActive: boolean,
+  ): void {
+    if (!isCurrentPlayerActive) {
+      this.onPlayerInactivation(args);
+      return;
+    }
+
+    this.onEnteringState(args, isCurrentPlayerActive);
+  }
+
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
-    this.onPlayerInactivation(args);
+    this.game.removeUndo();
+
+    const { courtHand } = this.game.pacts.stocks;
+    courtHand.setSelectionMode("none");
   }
 
   protected onPlayerInactivation(args: Args): void {
+    this.game.addUndo("actChooseCourtUndo");
+
     const { courtHand } = this.game.pacts.stocks;
     courtHand.setSelectionMode("none");
   }

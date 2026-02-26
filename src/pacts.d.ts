@@ -32,6 +32,7 @@ interface PactsPlayer extends Player {
 type ActionName =
   | "actSkipCourt"
   | "actChooseCourt"
+  | "actChooseCourtUndo"
   | "actChooseFaction"
   | "actChooseFactionUndo"
   | "actSplitPacts"

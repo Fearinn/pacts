@@ -14,6 +14,8 @@ export class ChooseFaction extends State<Args> {
       return;
     }
 
+    this.game.removeUndo();
+
     const { hand } = this.game.factions.stocks;
 
     hand.setSelectionMode("single");
@@ -40,11 +42,12 @@ export class ChooseFaction extends State<Args> {
       return;
     }
 
-    this.game.removeUndo();
     this.onEnteringState(args, isCurrentPlayerActive);
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
+    this.game.removeUndo();
+
     const { hand } = this.game.factions.stocks;
     hand.setSelectionMode("none");
   }

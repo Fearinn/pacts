@@ -349,6 +349,15 @@ class NotifPacts extends NotifCommon {
         courtHand.flipCard(card);
         await this.bga.gameui.wait(500);
     }
+    async notif_chooseCourtUndo(args) {
+        const { card } = args;
+        if (!card) {
+            return;
+        }
+        const { courtHand } = this.pacts.stocks;
+        courtHand.flipCard(card);
+        await this.bga.gameui.wait(500);
+    }
     async notif_revealPacts(args) {
         const { cards } = args;
         const { pile1, specialDeck, regularDeck } = this.pacts.stocks;
@@ -663,16 +672,13 @@ class ChooseCourt extends State {
         super(game);
     }
     onEnteringState(args, isCurrentPlayerActive) {
-        this.onPlayerActivationChange(args, isCurrentPlayerActive);
-    }
-    onPlayerActivationChange(args, isCurrentPlayerActive) {
         if (!isCurrentPlayerActive) {
-            this.onPlayerInactivation(args);
             return;
         }
+        this.game.removeUndo();
         this.game.addButton(_("skip"), () => {
             this.game.performAction("actSkipCourt");
-        }, { type: "alert", id: "pac_skipButton" });
+        }, { id: "pac_skipButton", type: "alert" });
         const { courtHand: cards } = args._private;
         const { courtHand } = this.game.pacts.stocks;
         courtHand.setSelectionMode("single");
@@ -689,10 +695,20 @@ class ChooseCourt extends State {
             });
         };
     }
+    onPlayerActivationChange(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            this.onPlayerInactivation(args);
+            return;
+        }
+        this.onEnteringState(args, isCurrentPlayerActive);
+    }
     onLeavingState(args, isCurrentPlayerActive) {
-        this.onPlayerInactivation(args);
+        this.game.removeUndo();
+        const { courtHand } = this.game.pacts.stocks;
+        courtHand.setSelectionMode("none");
     }
     onPlayerInactivation(args) {
+        this.game.addUndo("actChooseCourtUndo");
         const { courtHand } = this.game.pacts.stocks;
         courtHand.setSelectionMode("none");
     }
@@ -706,6 +722,7 @@ class ChooseFaction extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
+        this.game.removeUndo();
         const { hand } = this.game.factions.stocks;
         hand.setSelectionMode("single");
         hand.onSelectionChange = (selection, card) => {
@@ -725,10 +742,10 @@ class ChooseFaction extends State {
             this.onPlayerInactivation(args);
             return;
         }
-        this.game.removeUndo();
         this.onEnteringState(args, isCurrentPlayerActive);
     }
     onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
         const { hand } = this.game.factions.stocks;
         hand.setSelectionMode("none");
     }
