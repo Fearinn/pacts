@@ -24,3 +24,11 @@
   justify-content: center;
   gap: 16px;
 }
+
+.pac_undoActions {
+  position: relative;
+  top: 2px;
+  right: 2px;
+  float: right;
+  display: inline-flex;
+}

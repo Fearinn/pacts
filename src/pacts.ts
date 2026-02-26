@@ -71,6 +71,12 @@ export class Game {
   }
 
   private setupTemplate() {
+    document.getElementById("gotonexttable_wrap").insertAdjacentHTML(
+      "afterend",
+      /* html */
+      `<div id="pac_undoActions" class="pac_undoActions"></div>`,
+    );
+
     const gameAreaContainer = this.bga.gameArea.getElement();
     gameAreaContainer.insertAdjacentHTML(
       "beforeend",
@@ -222,6 +228,10 @@ export class Game {
 
     if (type === "alert" || type === "undo") {
       params.color = "alert";
+
+      if (type === "undo") {
+        params.destination = document.getElementById("pac_undoActions");
+      }
     }
 
     document.getElementById(params.id)?.remove();
@@ -239,6 +249,29 @@ export class Game {
 
   public removeConfirmation(): void {
     document.getElementById("pac_confirmationBtn")?.remove();
+  }
+
+  public addUndo(actionName: ActionName): HTMLButtonElement {
+    return this.addButton(
+      `<i class="fa6 fa6-backward"></i>`,
+      () => {
+        this.performAction(
+          actionName,
+          {},
+          { checkAction: false, checkPossibleActions: true },
+        );
+      },
+      {
+        type: "undo",
+        confirm: () => {
+          return _("Your turn will be restarted");
+        },
+      },
+    );
+  }
+
+  public removeUndo(): void {
+    document.getElementById("pac_undoActions").innerHTML = "";
   }
 
   public bgaFormatText(

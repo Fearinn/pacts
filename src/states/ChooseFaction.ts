@@ -40,6 +40,7 @@ export class ChooseFaction extends State<Args> {
       return;
     }
 
+    this.game.removeUndo();
     this.onEnteringState(args, isCurrentPlayerActive);
   }
 
@@ -49,22 +50,7 @@ export class ChooseFaction extends State<Args> {
   }
 
   protected onPlayerInactivation(args: Args): void {
-    this.game.addButton(
-      `<i class="fa6 fa6-backward"></i>`,
-      () => {
-        this.game.performAction(
-          "actChooseFactionUndo",
-          {},
-          { checkAction: false, checkPossibleActions: true },
-        );
-      },
-      {
-        type: "undo",
-        confirm: () => {
-          return _("Your turn will be restarted");
-        },
-      },
-    );
+    this.game.addUndo("actChooseFactionUndo");
 
     const { hand } = this.game.factions.stocks;
     hand.setSelectionMode("none");

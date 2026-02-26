@@ -725,6 +725,7 @@ class ChooseFaction extends State {
             this.onPlayerInactivation(args);
             return;
         }
+        this.game.removeUndo();
         this.onEnteringState(args, isCurrentPlayerActive);
     }
     onLeavingState(args, isCurrentPlayerActive) {
@@ -732,14 +733,7 @@ class ChooseFaction extends State {
         hand.setSelectionMode("none");
     }
     onPlayerInactivation(args) {
-        this.game.addButton(`<i class="fa6 fa6-backward"></i>`, () => {
-            this.game.performAction("actChooseFactionUndo", {}, { checkAction: false, checkPossibleActions: true });
-        }, {
-            type: "undo",
-            confirm: () => {
-                return _("Your turn will be restarted");
-            },
-        });
+        this.game.addUndo("actChooseFactionUndo");
         const { hand } = this.game.factions.stocks;
         hand.setSelectionMode("none");
     }
@@ -1027,6 +1021,9 @@ class Game {
         });
     }
     setupTemplate() {
+        document.getElementById("gotonexttable_wrap").insertAdjacentHTML("afterend", 
+        /* html */
+        `<div id="pac_undoActions" class="pac_undoActions"></div>`);
         const gameAreaContainer = this.bga.gameArea.getElement();
         gameAreaContainer.insertAdjacentHTML("beforeend", 
         /* html */
@@ -1130,6 +1127,9 @@ class Game {
         let { type = "general" } = params;
         if (type === "alert" || type === "undo") {
             params.color = "alert";
+            if (type === "undo") {
+                params.destination = document.getElementById("pac_undoActions");
+            }
         }
         document.getElementById(params.id)?.remove();
         return this.bga.statusBar.addActionButton(label, callback, params);
@@ -1144,6 +1144,19 @@ class Game {
     }
     removeConfirmation() {
         document.getElementById("pac_confirmationBtn")?.remove();
+    }
+    addUndo(actionName) {
+        return this.addButton(`<i class="fa6 fa6-backward"></i>`, () => {
+            this.performAction(actionName, {}, { checkAction: false, checkPossibleActions: true });
+        }, {
+            type: "undo",
+            confirm: () => {
+                return _("Your turn will be restarted");
+            },
+        });
+    }
+    removeUndo() {
+        document.getElementById("pac_undoActions").innerHTML = "";
     }
     bgaFormatText(log, args) {
         try {
