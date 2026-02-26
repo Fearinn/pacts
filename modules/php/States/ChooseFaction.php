@@ -78,7 +78,7 @@ class ChooseFaction extends GameState
     {
         $this->gamestate->checkPossibleAction("actChooseFactionUndo");
         
-        if ($this->factions->countCardsInLocation("box") === 0) {
+        if ($this->factions->countCardsInLocation("box", $currentPlayerId) === 0) {
             throw new VisibleSystemException("Unexpected error. Please open a bug report (code 8)");
         }
 
