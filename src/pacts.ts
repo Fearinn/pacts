@@ -19,14 +19,14 @@ import { TimeMarker } from "./components/timeMarker/timeMarker";
 import type { ITimeMarker } from "./components/timeMarker/types";
 import { BgaAnimations, BgaZoom } from "./libs";
 import { NotifCommon } from "./NotifCommon";
-import type { ActionName, PactsGamedatas, PactsPlayer } from "./pacts.d";
+import type { ActionName, PactsPlayer, PactsGamedatas } from "./pacts.d";
 import { ChooseCourt } from "./states/ChooseCourt";
 import { ChooseFaction } from "./states/ChooseFaction";
 import { ChooseMoveOrigin } from "./states/ChooseMoveOrigin";
 import { ChooseMoveTarget } from "./states/ChooseMoveTarget";
 import { ChoosePile } from "./states/ChoosePile";
 import { ChooseRegionToPlace } from "./states/ChooseRegionToPlace";
-import { PlayPacts } from "./states/PlayPacts";
+import { PlayerTurn } from "./states/PlayerTurn";
 import { SplitPacts } from "./states/SplitPacts";
 
 export class Game {
@@ -182,7 +182,7 @@ export class Game {
       ChooseCourt: new ChooseCourt(this),
       SplitPacts: new SplitPacts(this),
       ChoosePile: new ChoosePile(this),
-      PlayPacts: new PlayPacts(this),
+      PlayerTurn: new PlayerTurn(this),
       ChooseRegionToPlace: new ChooseRegionToPlace(this),
       ChooseMoveOrigin: new ChooseMoveOrigin(this),
       ChooseMoveTarget: new ChooseMoveTarget(this),

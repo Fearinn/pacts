@@ -38,7 +38,7 @@ class ChooseMoveOrigin extends GameState
             $pactCard = $args["pactCard"];
             $this->pacts->discard($activePlayerId, $pactCard["id"]);
 
-            return PlayPacts::class;
+            return PlayerTurn::class;
         }
     }
 

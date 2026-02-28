@@ -941,7 +941,7 @@ class ChooseRegionToPlace extends State {
     }
 }
 
-class PlayPacts extends State {
+class PlayerTurn extends State {
     constructor(game) {
         super(game);
     }
@@ -1148,7 +1148,7 @@ class Game {
             ChooseCourt: new ChooseCourt(this),
             SplitPacts: new SplitPacts(this),
             ChoosePile: new ChoosePile(this),
-            PlayPacts: new PlayPacts(this),
+            PlayerTurn: new PlayerTurn(this),
             ChooseRegionToPlace: new ChooseRegionToPlace(this),
             ChooseMoveOrigin: new ChooseMoveOrigin(this),
             ChooseMoveTarget: new ChooseMoveTarget(this),

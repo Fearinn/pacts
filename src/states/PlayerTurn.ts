@@ -2,7 +2,7 @@ import { Game } from "../pacts";
 import type { PactsGamedatas } from "../pacts.d";
 import { State } from "./State";
 
-export class PlayPacts extends State<Args> {
+export class PlayerTurn extends State<Args> {
   protected readonly PACTS: PactsGamedatas["PACTS"];
 
   constructor(game: Game) {

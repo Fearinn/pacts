@@ -14,7 +14,7 @@ use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
 
-class PlayPacts extends GameState
+class PlayerTurn extends GameState
 {
     protected readonly Pacts $pacts;
     protected readonly Cubes $cubes;
@@ -105,7 +105,7 @@ class PlayPacts extends GameState
             ]
         );
 
-        return PlayPacts::class;
+        return PlayerTurn::class;
     }
 
     #[PossibleAction]
@@ -122,7 +122,7 @@ class PlayPacts extends GameState
             new NotificationMessage('${player_name} scores 3 points')
         );
 
-        return PlayPacts::class;
+        return PlayerTurn::class;
     }
 
     #[PossibleAction]
@@ -156,7 +156,7 @@ class PlayPacts extends GameState
             ]
         );
 
-        return PlayPacts::class;
+        return PlayerTurn::class;
     }
 
     #[PossibleAction]
