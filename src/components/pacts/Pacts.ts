@@ -1,3 +1,4 @@
+import { CardStock } from "../../../bga-cards";
 import { BgaCards } from "../../libs";
 import { Game } from "../../pacts";
 import type { PactsGamedatas } from "../../pacts.d";
@@ -153,6 +154,16 @@ export class Pacts extends Cards {
     if (chosenCourt) {
       manager.placeCard(chosenCourt);
       manager.setCardVisible(chosenCourt, false);
+    }
+  }
+
+  public async removeAllStocks(): Promise<void> {
+    const { pacts } = this.game;
+
+    for (const stockName in pacts.stocks) {
+      const stock: CardStock<PactCard> = pacts.stocks[stockName];
+      stock.removeAll();
+      stock.remove();
     }
   }
 }

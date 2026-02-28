@@ -166,4 +166,17 @@ export class Cubes extends Cards {
     const { manager } = this.game.cubes;
     manager.placeCards(cubeBoard);
   }
+
+  public async removeAllStocks(): Promise<void> {
+    const { stocks } = this.game.cubes;
+    const { board } = stocks;
+
+    this.game.keysToNumbers(board).forEach((playerId) => {
+      this.game.keysToNumbers(board[playerId]).forEach((regionId) => {
+        const stock = board[playerId][regionId];
+        stock.removeAll();
+        stock.remove();
+      });
+    });
+  }
 }

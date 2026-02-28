@@ -51,6 +51,7 @@ class PlayPacts extends GameState
 
         if ($args["_no_notify"]) {
             $this->globals->inc(gPile, 1);
+            $this->globals->set(gSavePoint, null);
             return RevealCourt::class;
         }
     }
@@ -161,6 +162,7 @@ class PlayPacts extends GameState
     #[PossibleAction]
     public function actRestartTurn(): void
     {
+        $this->notify->all("restartTurn");
         $this->game->undoRestorePoint();
     }
 

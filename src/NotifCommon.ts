@@ -14,4 +14,14 @@ export class NotifCommon {
     const { board } = this.game.timeMarker.stocks;
     board.addCard({ id: 1, location_arg: time });
   }
+
+  public async notif_restartTurn(): Promise<void> {
+    this.bga.dialogs.showMessage(
+      _("Undo triggered. Reload in progress..."),
+      "info",
+    );
+    await this.bga.gameui.wait(500);
+
+    window.location.reload();
+  }
 }

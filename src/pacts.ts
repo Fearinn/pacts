@@ -48,6 +48,7 @@ export class Game {
 
   public setup(gamedatas: PactsGamedatas) {
     this.gamedatas = gamedatas;
+
     this.animations = new BgaAnimations.Manager({
       animationsActive: () => this.bga.gameui.bgaAnimationsActive(),
     });

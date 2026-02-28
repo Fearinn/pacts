@@ -141,6 +141,17 @@ class Cubes extends Cards {
         const { manager } = this.game.cubes;
         manager.placeCards(cubeBoard);
     }
+    async removeAllStocks() {
+        const { stocks } = this.game.cubes;
+        const { board } = stocks;
+        this.game.keysToNumbers(board).forEach((playerId) => {
+            this.game.keysToNumbers(board[playerId]).forEach((regionId) => {
+                const stock = board[playerId][regionId];
+                stock.removeAll();
+                stock.remove();
+            });
+        });
+    }
 }
 
 class NotifCommon {
@@ -152,6 +163,11 @@ class NotifCommon {
         const { time } = args;
         const { board } = this.game.timeMarker.stocks;
         board.addCard({ id: 1, location_arg: time });
+    }
+    async notif_restartTurn() {
+        this.bga.dialogs.showMessage(_("Undo triggered. Reload in progress..."), "info");
+        await this.bga.gameui.wait(500);
+        window.location.reload();
     }
 }
 
@@ -505,6 +521,14 @@ class Pacts extends Cards {
         if (chosenCourt) {
             manager.placeCard(chosenCourt);
             manager.setCardVisible(chosenCourt, false);
+        }
+    }
+    async removeAllStocks() {
+        const { pacts } = this.game;
+        for (const stockName in pacts.stocks) {
+            const stock = pacts.stocks[stockName];
+            stock.removeAll();
+            stock.remove();
         }
     }
 }
@@ -953,7 +977,7 @@ class PlayPacts extends State {
                 return;
             }
             if (effectId === 3) {
-                this.game.addButton(_("score 3 points"), () => {
+                this.game.addButton(_("confirm"), () => {
                     this.game.performAction("actPoints", { cardId });
                 });
                 return;

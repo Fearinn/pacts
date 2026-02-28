@@ -54,7 +54,7 @@ export class PlayPacts extends State<Args> {
       }
 
       if (effectId === 3) {
-        this.game.addButton(_("score 3 points"), () => {
+        this.game.addButton(_("confirm"), () => {
           this.game.performAction("actPoints", { cardId });
         });
         return;
