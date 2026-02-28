@@ -9,7 +9,6 @@ use Bga\GameFramework\NotificationMessage;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
-use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\pacts\Pacts;
@@ -44,6 +43,11 @@ class PlayPacts extends GameState
     public function onEnteringState(int $activePlayerId, array $args)
     {
         $this->globals->set(gPactCard, null);
+
+        if (!$this->globals->get(gSavePoint)) {
+            $this->game->undoSavepoint();
+            $this->globals->set(gSavePoint, $activePlayerId);
+        }
 
         if ($args["_no_notify"]) {
             $this->globals->inc(gPile, 1);

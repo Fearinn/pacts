@@ -262,6 +262,7 @@ export class Game {
         );
       },
       {
+        id: "pac_undoButton",
         type: "undo",
         confirm: () => {
           return _("Your turn will be restarted");

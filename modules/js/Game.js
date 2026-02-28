@@ -928,6 +928,7 @@ class PlayPacts extends State {
         this.game.addButton(_("skip"), () => {
             this.game.performAction("actSkipTurn");
         }, { type: "alert" });
+        this.game.addUndo("actRestartTurn");
         const { gamedatas, pacts } = this.game;
         const { PACTS } = gamedatas;
         const { pile } = args;
@@ -960,6 +961,7 @@ class PlayPacts extends State {
         };
     }
     onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
         const { pile } = args;
         const pileStock = this.game.pacts.stocks[`pile${pile}`];
         pileStock.setSelectionMode("none");
@@ -1166,6 +1168,7 @@ class Game {
         return this.addButton(`<i class="fa6 fa6-backward"></i>`, () => {
             this.performAction(actionName, {}, { checkAction: false, checkPossibleActions: true });
         }, {
+            id: "pac_undoButton",
             type: "undo",
             confirm: () => {
                 return _("Your turn will be restarted");

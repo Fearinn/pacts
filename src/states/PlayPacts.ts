@@ -22,6 +22,8 @@ export class PlayPacts extends State<Args> {
       { type: "alert" },
     );
 
+    this.game.addUndo("actRestartTurn");
+
     const { gamedatas, pacts } = this.game;
     const { PACTS } = gamedatas;
     const { pile } = args;
@@ -61,6 +63,8 @@ export class PlayPacts extends State<Args> {
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
+    this.game.removeUndo();
+
     const { pile } = args;
     const pileStock = this.game.pacts.stocks[`pile${pile}`];
     pileStock.setSelectionMode("none");

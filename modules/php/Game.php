@@ -32,7 +32,7 @@ define("gPactCard", "gPactCard");
 define("gMoves", "gMoves");
 define("gPile", "gPile");
 define("gTime", "gTime");
-define("gMoveId", "gMoveId");
+define("gSavePoint", "gSavePoint");
 
 class Game extends \Bga\GameFramework\Table
 {
