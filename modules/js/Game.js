@@ -959,7 +959,6 @@ class PlayerTurn extends State {
         const pileStock = pacts.stocks[`pile${pile}`];
         pileStock.setSelectionMode("single");
         pileStock.onSelectionChange = (selection, pactCard) => {
-            this.bga.statusBar.removeActionButtons();
             const { id: cardId, type_arg: pactId } = pactCard;
             if (selection.length === 0) {
                 return;
@@ -973,11 +972,13 @@ class PlayerTurn extends State {
                 return;
             }
             if (effectId === 2) {
-                this.game.performAction("actStartMove", { cardId });
+                this.game.addConfirmation(_("confirm"), () => {
+                    this.game.performAction("actStartMove", { cardId });
+                });
                 return;
             }
             if (effectId === 3) {
-                this.game.addButton(_("confirm"), () => {
+                this.game.addConfirmation(_("confirm"), () => {
                     this.game.performAction("actPoints", { cardId });
                 });
                 return;
