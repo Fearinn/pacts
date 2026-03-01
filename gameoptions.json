@@ -1,1 +1,17 @@
-{}
+{
+  "100": {
+    "name": "Random Regions",
+    "values": {
+      "0": {
+        "name": "Off",
+        "tmdisplay": "",
+        "description": "Standard Point tiles"
+      },
+      "1": {
+        "name": "On",
+        "tmdisplay": "On",
+        "description": "Random Point tiles"
+      }
+    }
+  }
+}

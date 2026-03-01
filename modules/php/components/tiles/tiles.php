@@ -2,7 +2,6 @@
 
 namespace Bga\Games\Pacts\components\tiles;
 
-use Bga\GameFramework\UserException;
 use Bga\Games\Pacts\components\Cards;
 use Bga\Games\Pacts\Game;
 
@@ -21,7 +20,28 @@ class Tiles extends Cards
 
     public function setup(): void
     {
-        foreach ($this->REGIONS as $regionId => $region) {
+        if ($this->bga->tableOptions->get(100) === 1) {
+            $cards = [];
+
+            foreach ($this->TILES as $tileId => $TILE) {
+                $cards[] = [
+                    "type" => "",
+                    "type_arg" => $tileId,
+                    "nbr" => 1,
+                ];
+            }
+
+            $this->deck->createCards($cards, "box");
+            $this->deck->shuffle("box");
+
+            foreach ($this->REGIONS as $regionId => $REGION) {
+                $this->deck->pickCardForLocation("box", "board", $regionId);
+            }
+
+            return;
+        }
+
+        foreach ($this->REGIONS as $regionId => $REGION) {
             $card = [
                 "type" => "",
                 "type_arg" => $regionId,
