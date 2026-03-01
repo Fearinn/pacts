@@ -35,4 +35,10 @@ class Factions extends Cards
             $this->deck->pickCards(2, "deck", $playerId);
         }
     }
+
+    public function getPlayerFactionId(int $playerId): int
+    {
+        $card = $this->getAnyCard("board", $playerId);
+        return (int) $card["type_arg"];
+    }
 }

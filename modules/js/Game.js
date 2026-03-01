@@ -176,12 +176,21 @@ class NotifCubes extends NotifCommon {
         this.cubes = this.game.cubes;
     }
     async notif_placeCubes(args) {
-        const { playerId, regionId, cubeCards } = args;
+        const { playerId, regionId, cards } = args;
         const { stocks, counters } = this.cubes;
-        counters[playerId].hand.incValue(-cubeCards.length);
+        counters[playerId].hand.incValue(-cards.length);
         const { board } = stocks;
-        await board[playerId][regionId].addCards(cubeCards, {
+        await board[playerId][regionId].addCards(cards, {
             fromElement: this.bga.playerPanels.getElement(playerId),
+        });
+    }
+    async notif_removeOppCubes(args) {
+        const { oppId: playerId, regionId, cards } = args;
+        const { stocks, counters } = this.cubes;
+        counters[playerId].hand.incValue(cards.length);
+        const { board } = stocks;
+        await board[playerId][regionId].removeCards(cards, {
+            slideTo: this.bga.playerPanels.getElement(playerId),
         });
     }
     async notif_moveCube(args) {

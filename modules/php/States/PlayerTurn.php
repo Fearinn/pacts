@@ -11,6 +11,8 @@ use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
+use Bga\Games\Pacts\components\factions\Factions;
+use Bga\Games\Pacts\components\factions\Kelpis;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
 
@@ -18,6 +20,7 @@ class PlayerTurn extends GameState
 {
     protected readonly Pacts $pacts;
     protected readonly Cubes $cubes;
+    protected readonly Factions $factions;
     protected readonly array $PACTS;
     protected readonly array $REGIONS;
     protected readonly array $COLORS;
@@ -35,6 +38,7 @@ class PlayerTurn extends GameState
 
         $this->pacts = new Pacts($this->game);
         $this->cubes = new Cubes($this->game);
+        $this->factions = new Factions($this->game);
         $this->PACTS = $this->game->PACTS;
         $this->REGIONS = $this->game->REGIONS;
         $this->COLORS = $this->game->COLORS;
@@ -72,7 +76,7 @@ class PlayerTurn extends GameState
     #[PossibleAction]
     public function actPlace(
         int $activePlayerId,
-        #[IntParam(min: 1, max: 47)] int $cardId,
+        #[IntParam(min: 1, max: 49)] int $cardId,
         #[IntParam(min: 1, max: 6)] int $regionId,
     ): string {
         $this->validateCard($activePlayerId, $cardId, 1);
@@ -82,28 +86,19 @@ class PlayerTurn extends GameState
         $PACT = $this->PACTS[$pactId];
 
         $REGION = $this->REGIONS[$regionId];
-        $colorId = $REGION["colorId"];
+        $colorId = $PACT["colorId"];
 
-        if ($PACT["colorId"] !== 0 && $colorId !== $PACT["colorId"]) {
+        if ($colorId !== 0 && $colorId !== $REGION["colorId"]) {
             throw new VisibleSystemException("Unexpected error. Please open a bug report (code 7)");
         }
 
-        $maxCubes = (int) $PACT["value"];
-        $cubeCards = $this->cubes->moveAnyCards($maxCubes, "hand", "board", $activePlayerId, $regionId);
+        $this->cubes->place($activePlayerId, $regionId, $PACT["value"]);
 
-        $colorLabel = $this->COLORS[$colorId]["label"];
-
-        $this->notify->all(
-            "placeCubes",
-            clienttranslate('${player_name} places ${nbr} cube(s) on a ${colorLabel} region'),
-            [
-                "playerId" => $activePlayerId,
-                "colorLabel" => $colorLabel,
-                "nbr" => count($cubeCards),
-                "cubeCards" => $cubeCards,
-                "regionId" => $regionId,
-            ]
-        );
+        $factionId = $this->factions->getPlayerFactionId($activePlayerId);
+        if ($factionId === 1 && $colorId === 0) {
+            $Kelpis = new Kelpis($this->game, $activePlayerId);
+            $Kelpis->passive($regionId);
+        }
 
         return PlayerTurn::class;
     }
@@ -111,7 +106,7 @@ class PlayerTurn extends GameState
     #[PossibleAction]
     public function actPoints(
         int $activePlayerId,
-        #[IntParam(min: 1, max: 47)] int $cardId,
+        #[IntParam(min: 1, max: 49)] int $cardId,
     ): string {
         $this->validateCard($activePlayerId, $cardId, 3);
         $this->pacts->discard($activePlayerId, $cardId);
@@ -128,7 +123,7 @@ class PlayerTurn extends GameState
     #[PossibleAction]
     public function actStartMove(
         int $activePlayerId,
-        #[IntParam(min: 1, max: 47)] int $cardId,
+        #[IntParam(min: 1, max: 49)] int $cardId,
     ): string {
         $card = $this->validateCard($activePlayerId, $cardId, 2);
         $this->globals->set(gPactCard, $card);

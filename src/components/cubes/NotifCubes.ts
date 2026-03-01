@@ -13,16 +13,32 @@ export class NotifCubes extends NotifCommon {
   public async notif_placeCubes(args: {
     playerId: number;
     regionId: number;
-    cubeCards: CubeCard[];
+    cards: CubeCard[];
   }): Promise<void> {
-    const { playerId, regionId, cubeCards } = args;
+    const { playerId, regionId, cards } = args;
     const { stocks, counters } = this.cubes;
 
-    counters[playerId].hand.incValue(-cubeCards.length);
+    counters[playerId].hand.incValue(-cards.length);
 
     const { board } = stocks;
-    await board[playerId][regionId].addCards(cubeCards, {
+    await board[playerId][regionId].addCards(cards, {
       fromElement: this.bga.playerPanels.getElement(playerId),
+    });
+  }
+
+  public async notif_removeOppCubes(args: {
+    oppId: number;
+    regionId: number;
+    cards: CubeCard[];
+  }): Promise<void> {
+    const { oppId: playerId, regionId, cards } = args;
+    const { stocks, counters } = this.cubes;
+
+    counters[playerId].hand.incValue(cards.length);
+
+    const { board } = stocks;
+    await board[playerId][regionId].removeCards(cards, {
+      slideTo: this.bga.playerPanels.getElement(playerId),
     });
   }
 
