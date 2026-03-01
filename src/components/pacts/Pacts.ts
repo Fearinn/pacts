@@ -19,9 +19,6 @@ export class Pacts extends Cards {
       type: "pac_pact",
       cardHeight: 278,
       cardWidth: 204,
-      selectableCardStyle: {
-        outlineSize: 0,
-      },
       isCardVisible: ({ type_arg, location }): boolean => {
         return !!type_arg || location === "chosenCourt";
       },

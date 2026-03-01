@@ -91,6 +91,7 @@
   padding: 8px 16px;
 }
 .pac_pile-selectable {
+  border: 6px dashed orange;
   cursor: pointer;
 }
 .pac_pile-selected {
