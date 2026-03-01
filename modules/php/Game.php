@@ -34,6 +34,9 @@ define("gPile", "gPile");
 define("gRound", "gRound");
 define("gSavePoint", "gSavePoint");
 
+define("fKelpies", 1);
+define("fSluagh", 4);
+
 class Game extends \Bga\GameFramework\Table
 {
     public readonly array $PACTS;

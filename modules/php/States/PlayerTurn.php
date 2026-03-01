@@ -12,7 +12,8 @@ use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\factions\Factions;
-use Bga\Games\Pacts\components\factions\Kelpis;
+use Bga\Games\Pacts\components\factions\Kelpies;
+use Bga\Games\Pacts\components\factions\Sluagh;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
 
@@ -81,6 +82,7 @@ class PlayerTurn extends GameState
     ): string {
         $this->validateCard($activePlayerId, $cardId, 1);
 
+
         $card = $this->pacts->discard($activePlayerId, $cardId);
         $pactId = $card["type_arg"];
         $PACT = $this->PACTS[$pactId];
@@ -92,12 +94,20 @@ class PlayerTurn extends GameState
             throw new VisibleSystemException("Unexpected error. Please open a bug report (code 7)");
         }
 
-        $this->cubes->place($activePlayerId, $regionId, $PACT["value"]);
-
         $factionId = $this->factions->getPlayerFactionId($activePlayerId);
-        if ($factionId === 1 && $colorId === 0) {
-            $Kelpis = new Kelpis($this->game, $activePlayerId);
-            $Kelpis->passive($regionId);
+
+        $nbr = $PACT["value"];
+
+        if ($factionId === fSluagh) {
+            $Sluagh = new Sluagh($this->game, $activePlayerId);
+            $nbr = $Sluagh->passive($nbr);
+        }
+
+        $this->cubes->place($activePlayerId, $regionId, $nbr);
+
+        if ($factionId === fKelpies) {
+            $Kelpies = new Kelpies($this->game, $activePlayerId);
+            $Kelpies->passive($colorId, $regionId);
         }
 
         return PlayerTurn::class;

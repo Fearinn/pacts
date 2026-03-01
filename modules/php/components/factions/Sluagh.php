@@ -5,19 +5,18 @@ namespace Bga\Games\Pacts\components\factions;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\Game;
 
-class Kelpis extends Faction
+class Sluagh extends Faction
 {
     private readonly int $playerId;
     private readonly Cubes $cubes;
 
     public function __construct(Game $game, int $playerId)
     {
-        parent::__construct($game, 1);
+        parent::__construct($game, 4);
         $this->playerId = $playerId;
-        $this->cubes = new Cubes($this->game);
     }
 
-    public function passive(int $regionId): void
+    public function passive(int $nbr): int
     {
         $this->bga->notify->all(
             "message",
@@ -29,6 +28,6 @@ class Kelpis extends Faction
             ]
         );
 
-        $this->cubes->removeOpp($this->playerId, $regionId, 2);
+        return $nbr === 2 ? 4 : $nbr;
     }
 }

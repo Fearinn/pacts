@@ -2,7 +2,7 @@
 
 $this->FACTIONS = [
     1 => [
-        "label" => clienttranslate('Kelpis'),
+        "label" => clienttranslate('Kelpies'),
         "subtitle" => clienttranslate('deadly river keepers'),
         "passiveAbility" => clienttranslate('Your WILD cards also remove 2 ${oppCubeIcon} in the same region.'),
         "activeAbility" => clienttranslate('Place 3 ${cubeIcon} in 1 region.'),
