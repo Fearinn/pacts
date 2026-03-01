@@ -36,7 +36,7 @@ class Tiles extends Cards
     {
         $cards = $this->getCardsInLocation("board");
         $cards = array_map(function ($card) {
-            $side = $this->bga->globals->get(gTime) >= 3 ? "back" : "front";
+            $side = $this->bga->globals->get(gRound) >= 3 ? "back" : "front";
             $card["type"] = $side;
 
             $tileId = $card["type_arg"];

@@ -25,13 +25,13 @@ class NextRound extends \Bga\GameFramework\States\GameState
     public function onEnteringState(): string
     {
         $this->globals->set(gPile, 1);
-        $time = $this->globals->inc(gTime, 1);
+        $round = $this->globals->inc(gRound, 1);
 
         $this->notify->all(
-            "incTime",
+            "incRound",
             clienttranslate('The round ends'),
             [
-                "time" => $time
+                "round" => $round
             ],
         );
 
@@ -40,7 +40,7 @@ class NextRound extends \Bga\GameFramework\States\GameState
             $this->game->giveExtraTime($playerId);
         }
 
-        if ($time % 3 === 0) {
+        if ($round % 3 === 0) {
             return ScoringPhase::class;
         }
 

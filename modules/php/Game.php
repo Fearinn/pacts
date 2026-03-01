@@ -31,7 +31,7 @@ use Bga\Games\Pacts\States\ScoringPhase;
 define("gPactCard", "gPactCard");
 define("gMoves", "gMoves");
 define("gPile", "gPile");
-define("gTime", "gTime");
+define("gRound", "gRound");
 define("gSavePoint", "gSavePoint");
 
 class Game extends \Bga\GameFramework\Table
@@ -75,7 +75,9 @@ class Game extends \Bga\GameFramework\Table
 
     public function getGameProgression(): int
     {
-        return 0;
+        $round = $this->globals->get(gRound);
+        $progression = ($round - 1) / 6 * 100;
+        return (int) round($progression);
     }
 
     protected function getAllDatas(int $currentPlayerId): array
@@ -93,7 +95,7 @@ class Game extends \Bga\GameFramework\Table
             ),
             "TILES" => $this->TILES,
             "tileCards" => $Tiles->getPublic(),
-            "time" => $this->globals->get(gTime),
+            "round" => $this->globals->get(gRound),
             "PACTS" => $this->PACTS,
             "regularDeckCount" => $Pacts->countCardsInLocation("regularDeck"),
             "specialDeckCount" => $Pacts->countCardsInLocation("specialDeck"),
@@ -152,7 +154,7 @@ class Game extends \Bga\GameFramework\Table
 
         $this->globals->set(gMoves, 0);
         $this->globals->set(gPile, 1);
-        $this->globals->set(gTime, 1);
+        $this->globals->set(gRound, 1);
 
         return ChooseFaction::class;
     }
@@ -166,8 +168,8 @@ class Game extends \Bga\GameFramework\Table
 
     public function getActiveCourt(): string
     {
-        $time = $this->globals->get(gTime);
-        return $time % 2 ? "unseelie" : "seelie";
+        $round = $this->globals->get(gRound);
+        return $round % 2 ? "unseelie" : "seelie";
     }
 
     public function getPlayerIdByCourt(string $court): int
@@ -185,7 +187,8 @@ class Game extends \Bga\GameFramework\Table
         $this->bga->debug->playUntil(fn(int $count) => $count == 1);
     }
 
-    public function debug_scoringPhase(): void {
+    public function debug_scoringPhase(): void
+    {
         $ScoringPhase = new ScoringPhase($this);
         $ScoringPhase->onEnteringState();
     }

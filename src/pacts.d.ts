@@ -9,7 +9,7 @@ import type { TILE } from "./components/tiles/types";
 export interface PactsGamedatas extends Gamedatas<PactsPlayer> {
   TILES: Record<number, TILE>;
   tileCards: TileCard[];
-  time: number;
+  round: number;
   regularDeckCount: number;
   specialDeckCount: number;
   PACTS: Record<number, PACT>;

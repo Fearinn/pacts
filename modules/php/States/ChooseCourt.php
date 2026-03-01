@@ -27,6 +27,7 @@ class ChooseCourt extends GameState
             type: StateType::MULTIPLE_ACTIVE_PLAYER,
             description: clienttranslate("Another player may choose a COURT card"),
             descriptionMyTurn: clienttranslate('${you} may choose a COURT card'),
+            updateGameProgression: true,
         );
 
         $this->pacts = new Pacts($this->game);
@@ -109,7 +110,6 @@ class ChooseCourt extends GameState
         $this->gamestate->checkPossibleAction("actChooseCourtUndo");
 
         $card = null;
-
         if ($this->pacts->countCardsInLocation("chosenCourt", $currentPlayerId) > 0) {
             $card = $this->pacts->moveAnyCard("chosenCourt", "courtHand", $currentPlayerId, $currentPlayerId);
         }

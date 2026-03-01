@@ -44,7 +44,7 @@ export class TimeMarker extends Cards {
   public setup(): void {
     this.build();
     const { manager } = this.game.timeMarker;
-    const { time } = this.gamedatas;
-    manager.placeCard({ id: 1, location_arg: time });
+    const { round } = this.gamedatas;
+    manager.placeCard({ id: 1, location_arg: round });
   }
 }

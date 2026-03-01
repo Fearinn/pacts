@@ -35,7 +35,7 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
 
     public function onEnteringState(): string
     {
-        $time = $this->bga->globals->get(gTime);
+        $round = $this->bga->globals->get(gRound);
 
         foreach ($this->REGIONS as $regionId => $REGION) {
             $playerId1 = $this->game->getPlayerIdByCourt("seelie");
@@ -51,7 +51,7 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
             $tileCard = $this->tiles->getAnyCard("board", $regionId);
             $tileId = (int) $tileCard["type_arg"];
 
-            $side = $time >= 3 ? "back" : "front";
+            $side = $round >= 3 ? "back" : "front";
             $points = $this->TILES[$tileId][$side];
 
             $winnerId = $cubeCount1 > $cubeCount2 ? $playerId1 : $playerId2;
@@ -67,7 +67,7 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
             );
         }
 
-        if ($time > 6) {
+        if ($round > 6) {
             return EndScore::class;
         }
 

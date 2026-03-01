@@ -9,10 +9,10 @@ export class NotifCommon {
     this.bga = game.bga;
   }
 
-  public async notif_incTime(args: { time: number }): Promise<void> {
-    const { time } = args;
+  public async notif_incRound(args: { round: number }): Promise<void> {
+    const { round } = args;
     const { board } = this.game.timeMarker.stocks;
-    board.addCard({ id: 1, location_arg: time });
+    board.addCard({ id: 1, location_arg: round });
   }
 
   public async notif_restartTurn(): Promise<void> {

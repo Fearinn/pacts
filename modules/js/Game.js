@@ -159,10 +159,10 @@ class NotifCommon {
         this.game = game;
         this.bga = game.bga;
     }
-    async notif_incTime(args) {
-        const { time } = args;
+    async notif_incRound(args) {
+        const { round } = args;
         const { board } = this.game.timeMarker.stocks;
-        board.addCard({ id: 1, location_arg: time });
+        board.addCard({ id: 1, location_arg: round });
     }
     async notif_restartTurn() {
         this.bga.dialogs.showMessage(_("Undo triggered. Reload in progress..."), "info");
@@ -676,8 +676,8 @@ class TimeMarker extends Cards {
     setup() {
         this.build();
         const { manager } = this.game.timeMarker;
-        const { time } = this.gamedatas;
-        manager.placeCard({ id: 1, location_arg: time });
+        const { round } = this.gamedatas;
+        manager.placeCard({ id: 1, location_arg: round });
     }
 }
 
