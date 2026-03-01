@@ -50,9 +50,7 @@ export class PlayerTurn extends State<Args> {
       }
 
       if (effectId === 2) {
-        this.game.addConfirmation(_("confirm"), () => {
-          this.game.performAction("actStartMove", { cardId });
-        });
+        this.game.performAction("actStartMove", { cardId });
         return;
       }
 

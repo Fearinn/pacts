@@ -24,8 +24,8 @@ class ChooseMoveOrigin extends GameState
             $game,
             id: 11,
             type: StateType::ACTIVE_PLAYER,
-            descriptionMyTurn: clienttranslate('${you} must move a cube between 2 regions'),
-            description: clienttranslate('${actplayer} must move a cube between 2 regions'),
+            descriptionMyTurn: clienttranslate('${you} may move a cube from a region (${movesLeft} left)'),
+            description: clienttranslate('${actplayer} may move a cube from a region (${movesLeft} left)'),
         );
 
         $this->cubes = new Cubes($this->game);
@@ -67,6 +67,28 @@ class ChooseMoveOrigin extends GameState
         $this->cubes->move($activePlayerId, $originId, $targetId);
         $this->globals->inc(gMoves, -1);
         return ChooseMoveOrigin::class;
+    }
+
+    #[PossibleAction]
+    public function actFinishMove(int $activePlayerId): string
+    {
+        $this->notify->all(
+            "message",
+            clienttranslate('${player_name} finishes moving cubes'),
+            [
+                "playerId" => $activePlayerId,
+            ],
+        );
+
+        $this->globals->set(gMoves, 0);
+        return ChooseMoveOrigin::class;
+    }
+
+    #[PossibleAction]
+    public function actRestartTurn(): void
+    {
+        $this->notify->all("restartTurn");
+        $this->game->undoRestorePoint();
     }
 
     public function zombie(int $playerId, array $args): string

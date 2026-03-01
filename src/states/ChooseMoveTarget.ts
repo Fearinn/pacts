@@ -14,6 +14,14 @@ export class ChooseMoveTarget extends State<Args> {
 
     this.game.addUndo("actRestartTurn");
 
+    this.game.addButton(
+      "cancel",
+      () => {
+        this.bga.states.restoreServerGameState();
+      },
+      { id: "pac_cancelButton", type: "alert" },
+    );
+
     const { originId } = args;
     const { moves, gamedatas } = this.game;
     const { board } = moves.stocks;

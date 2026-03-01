@@ -166,7 +166,6 @@ class NotifCommon {
     }
     async notif_restartTurn() {
         this.bga.dialogs.showMessage(_("Undo triggered. Reload in progress..."), "info");
-        await this.bga.gameui.wait(500);
         window.location.reload();
     }
 }
@@ -785,6 +784,10 @@ class ChooseMoveOrigin extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
+        this.game.addUndo("actRestartTurn");
+        this.game.addButton(_("finish"), () => {
+            this.game.performAction("actFinishMove");
+        }, { id: "pac_finishButton", type: "alert" });
         const { occupiedRegions } = args;
         const { board } = this.game.regions.stocks;
         board.setSelectionMode("single");
@@ -796,7 +799,7 @@ class ChooseMoveOrigin extends State {
                 return;
             }
             this.bga.states.setClientState("ChooseMoveTarget", {
-                descriptionmyturn: _("${you} must choose a region to move to"),
+                descriptionmyturn: _("${you} may move a cube into a neighbor region"),
                 args: {
                     originId: regionId,
                 },
@@ -804,6 +807,7 @@ class ChooseMoveOrigin extends State {
         };
     }
     onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
         const { board } = this.game.regions.stocks;
         board.setSelectionMode("none");
         board.onSelectionChange = null;
@@ -819,6 +823,9 @@ class ChooseMoveTarget extends State {
             return;
         }
         this.game.addUndo("actRestartTurn");
+        this.game.addButton("cancel", () => {
+            this.bga.states.restoreServerGameState();
+        }, { id: "pac_cancelButton", type: "alert" });
         const { originId } = args;
         const { moves, gamedatas } = this.game;
         const { board } = moves.stocks;
@@ -974,9 +981,7 @@ class PlayerTurn extends State {
                 return;
             }
             if (effectId === 2) {
-                this.game.addConfirmation(_("confirm"), () => {
-                    this.game.performAction("actStartMove", { cardId });
-                });
+                this.game.performAction("actStartMove", { cardId });
                 return;
             }
             if (effectId === 3) {

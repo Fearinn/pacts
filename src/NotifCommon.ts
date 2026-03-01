@@ -20,7 +20,6 @@ export class NotifCommon {
       _("Undo triggered. Reload in progress..."),
       "info",
     );
-    await this.bga.gameui.wait(500);
 
     window.location.reload();
   }

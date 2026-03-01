@@ -1,5 +1,4 @@
-import { PactCard } from "../components/pacts/types";
-import { REGION } from "../components/regions/types";
+import type { REGION } from "../components/regions/types";
 import { Game } from "../pacts";
 import { State } from "./State";
 
@@ -12,6 +11,16 @@ export class ChooseMoveOrigin extends State<Args> {
     if (!isCurrentPlayerActive) {
       return;
     }
+
+    this.game.addUndo("actRestartTurn");
+
+    this.game.addButton(
+      _("finish"),
+      () => {
+        this.game.performAction("actFinishMove");
+      },
+      { id: "pac_finishButton", type: "alert" },
+    );
 
     const { occupiedRegions } = args;
     const { board } = this.game.regions.stocks;
@@ -29,7 +38,7 @@ export class ChooseMoveOrigin extends State<Args> {
       }
 
       this.bga.states.setClientState("ChooseMoveTarget", {
-        descriptionmyturn: _("${you} must choose a region to move to"),
+        descriptionmyturn: _("${you} may move a cube into a neighbor region"),
         args: {
           originId: regionId,
         },
@@ -38,6 +47,8 @@ export class ChooseMoveOrigin extends State<Args> {
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
+    this.game.removeUndo();
+
     const { board } = this.game.regions.stocks;
     board.setSelectionMode("none");
     board.onSelectionChange = null;
