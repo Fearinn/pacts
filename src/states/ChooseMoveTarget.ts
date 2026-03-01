@@ -12,6 +12,8 @@ export class ChooseMoveTarget extends State<Args> {
       return;
     }
 
+    this.game.addUndo("actRestartTurn");
+
     const { originId } = args;
     const { moves, gamedatas } = this.game;
     const { board } = moves.stocks;
@@ -33,6 +35,8 @@ export class ChooseMoveTarget extends State<Args> {
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
+    this.game.removeUndo();
+
     const { board } = this.game.moves.stocks;
     board.setSelectionMode("none");
     board.getCards().forEach((card) => {

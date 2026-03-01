@@ -31,6 +31,8 @@ export class PlayerTurn extends State<Args> {
 
     pileStock.setSelectionMode("single");
     pileStock.onSelectionChange = (selection, pactCard) => {
+      this.game.removeConfirmation();
+
       const { id: cardId, type_arg: pactId } = pactCard;
 
       if (selection.length === 0) {
@@ -41,7 +43,7 @@ export class PlayerTurn extends State<Args> {
 
       if (effectId === 1) {
         this.bga.states.setClientState("ChooseRegionToPlace", {
-          descriptionmyturn: _("${you} must place the cubes on a region"),
+          descriptionmyturn: _("${you} must place cubes on a region"),
           args: { pactCard, pile },
         });
         return;

@@ -256,6 +256,8 @@ export class Game {
     return this.addButton(
       `<i class="fa6 fa6-backward"></i>`,
       () => {
+        this.bga.states.restoreServerGameState();
+
         this.performAction(
           actionName,
           {},
@@ -268,6 +270,7 @@ export class Game {
         confirm: () => {
           return _("Your turn will be restarted");
         },
+        tooltip: _("restart turn"),
       },
     );
   }

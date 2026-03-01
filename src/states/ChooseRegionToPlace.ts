@@ -12,6 +12,8 @@ export class ChooseRegionToPlace extends State<Args> {
       return;
     }
 
+    this.game.addUndo("actRestartTurn");
+
     const { pacts, regions, gamedatas } = this.game;
 
     const { pactCard, pile } = args;
@@ -56,7 +58,9 @@ export class ChooseRegionToPlace extends State<Args> {
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
-    const { pactCard, pile } = args;
+    this.game.removeUndo();
+
+    const { pile } = args;
     const pileStock = this.game.pacts.stocks[`pile${pile}`];
     pileStock.setSelectionMode("none");
 

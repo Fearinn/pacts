@@ -821,6 +821,7 @@ class ChooseMoveTarget extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
+        this.game.addUndo("actRestartTurn");
         const { originId } = args;
         const { moves, gamedatas } = this.game;
         const { board } = moves.stocks;
@@ -840,6 +841,7 @@ class ChooseMoveTarget extends State {
         };
     }
     onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
         const { board } = this.game.moves.stocks;
         board.setSelectionMode("none");
         board.getCards().forEach((card) => {
@@ -900,6 +902,7 @@ class ChooseRegionToPlace extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
+        this.game.addUndo("actRestartTurn");
         const { pacts, regions, gamedatas } = this.game;
         const { pactCard, pile } = args;
         const pileStock = pacts.stocks[`pile${pile}`];
@@ -933,7 +936,8 @@ class ChooseRegionToPlace extends State {
         };
     }
     onLeavingState(args, isCurrentPlayerActive) {
-        const { pactCard, pile } = args;
+        this.game.removeUndo();
+        const { pile } = args;
         const pileStock = this.game.pacts.stocks[`pile${pile}`];
         pileStock.setSelectionMode("none");
         const { board } = this.game.regions.stocks;
@@ -959,6 +963,7 @@ class PlayerTurn extends State {
         const pileStock = pacts.stocks[`pile${pile}`];
         pileStock.setSelectionMode("single");
         pileStock.onSelectionChange = (selection, pactCard) => {
+            this.game.removeConfirmation();
             const { id: cardId, type_arg: pactId } = pactCard;
             if (selection.length === 0) {
                 return;
@@ -966,7 +971,7 @@ class PlayerTurn extends State {
             const { effectId } = PACTS[pactId];
             if (effectId === 1) {
                 this.bga.states.setClientState("ChooseRegionToPlace", {
-                    descriptionmyturn: _("${you} must place the cubes on a region"),
+                    descriptionmyturn: _("${you} must place cubes on a region"),
                     args: { pactCard, pile },
                 });
                 return;
@@ -1191,6 +1196,7 @@ class Game {
     }
     addUndo(actionName) {
         return this.addButton(`<i class="fa6 fa6-backward"></i>`, () => {
+            this.bga.states.restoreServerGameState();
             this.performAction(actionName, {}, { checkAction: false, checkPossibleActions: true });
         }, {
             id: "pac_undoButton",
@@ -1198,6 +1204,7 @@ class Game {
             confirm: () => {
                 return _("Your turn will be restarted");
             },
+            tooltip: _("restart turn"),
         });
     }
     removeUndo() {
