@@ -46,17 +46,17 @@ export class Factions extends Cards {
             <p><span>Passive:</span> ${this.bga.gameui.format_string_recursive(
               _(passiveAbility),
               {
-                cubes: _("cubes"),
-                oppCubes: _("opposing cubes"),
                 playerId,
+                cubeIcon: _("cubes"),
+                oppCubeIcon: _("opposing cubes"),
               },
             )}</p>
             <p><span>Active:</span> ${this.bga.gameui.format_string_recursive(
               _(activeAbility),
               {
-                cubes: _("cubes"),
-                oppCubes: _("opposing cubes"),
                 playerId,
+                cubeIcon: _("cubes"),
+                oppCubeIcon: _("opposing cubes"),
               },
             )}</p>
           </div>`,

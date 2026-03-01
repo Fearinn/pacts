@@ -301,9 +301,9 @@
 .pac_cubeIcon {
   display: inline-block;
   vertical-align: middle;
-  height: var(--cubeWidth);
+  aspect-ratio: 1;
   width: var(--cubeWidth);
-  filter: drop-shadow(0 0 2px black);
+  filter: drop-shadow(0 0 1px black);
 }
 
 .pac_cubeHandCounter {

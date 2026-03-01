@@ -6,11 +6,15 @@ use Bga\Games\Pacts\Game;
 
 class Faction extends Factions
 {
-    protected readonly int $factionId;
+    protected readonly int $id;
+    protected readonly string $label;
 
-    public function __construct(Game $game, int $factionId)
+    public function __construct(Game $game, int $id)
     {
         parent::__construct($game);
-        $this->factionId = $factionId;
+        $this->id = $id;
+        
+        $FACTION = $this->FACTIONS[$this->id];
+        $this->label = $FACTION["label"];
     }
 }

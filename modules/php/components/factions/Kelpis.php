@@ -17,7 +17,18 @@ class Kelpis extends Faction
         $this->cubes = new Cubes($this->game);
     }
 
-    public function passive(int $regionId): void {
+    public function passive(int $regionId): void
+    {
+        $this->bga->notify->all(
+            "message",
+            clienttranslate('${player_name} triggers the passive ability of ${factionLabel}'),
+            [
+                "playerId" => $this->playerId,
+                "factionLabel" => $this->label,
+                "i18n" => ["factionLabel"],
+            ]
+        );
+
         $this->cubes->removeOpp($this->playerId, $regionId, 2);
     }
 }

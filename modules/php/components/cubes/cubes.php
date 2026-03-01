@@ -79,14 +79,16 @@ class Cubes extends Cards
 
         $this->bga->notify->all(
             "placeCubes",
-            clienttranslate('${player_name} places ${nbr} cube(s) on a ${colorLabel} region'),
+            clienttranslate('${player_name} places ${nbr} ${cubeIcon} on a ${colorLabel} region'),
             [
                 "playerId" => $playerId,
                 "nbr" => count($cards),
                 "cards" => $cards,
                 "regionId" => $regionId,
                 "colorLabel" => $this->COLORS[$colorId]["label"],
-                "i18n" => ["colorLabel"],
+                "cubeIcon" => clienttranslate('cube(s)'),
+                "i18n" => ["colorLabel", "cubeIcon"],
+                "preserve" => ["playerId"],
             ]
         );
 
@@ -103,6 +105,7 @@ class Cubes extends Cards
         $this->game->DbQuery($sql);
 
         $cards = $this->getCardsInLocation("temp");
+
         if (!$cards) {
             return [];
         }
@@ -116,16 +119,16 @@ class Cubes extends Cards
 
         $this->bga->notify->all(
             "removeOppCubes",
-            clienttranslate('${player_name} removes ${nbr} ${oppCubes} from a ${colorLabel} region'),
+            clienttranslate('${player_name} removes ${nbr} ${oppCubeIcon} from a ${colorLabel} region'),
             [
                 "playerId" => $playerId,
                 "oppId" => $oppId,
                 "nbr" => count($cards),
                 "cards" => $cards,
                 "regionId" => $regionId,
-                "oppCubes" => clienttranslate("opposing cubes"),
                 "colorLabel" => $this->COLORS[$colorId]["label"],
-                "i18n" => ["oppCubes", "colorLabel"],
+                "oppCubeIcon" => clienttranslate("opposing cube(s)"),
+                "i18n" => ["colorLabel", "oppCubeIcon"],
             ]
         );
 
@@ -144,13 +147,15 @@ class Cubes extends Cards
 
         $this->bga->notify->all(
             "moveCube",
-            clienttranslate('${player_name} moves a cube to a ${colorLabel} region'),
+            clienttranslate('${player_name} moves a ${cubeIcon} to a ${colorLabel} region'),
             [
                 "playerId" => $playerId,
                 "targetId" => $targetId,
                 "card" => $card,
                 "colorLabel" => $this->COLORS[$colorId]["label"],
-                "i18n" => ["colorLabel"],
+                "cubeIcon" => clienttranslate("cube(s)"),
+                "i18n" => ["colorLabel", "cubeIcon"],
+                "preserve" => ["playerId"],
             ]
         );
 

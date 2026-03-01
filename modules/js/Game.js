@@ -230,14 +230,14 @@ class Factions extends Cards {
             <h4>${_(label)}</h4>
             <h5>~ ${_(subtitle)} ~</h5>
             <p><span>Passive:</span> ${this.bga.gameui.format_string_recursive(_(passiveAbility), {
-                    cubes: _("cubes"),
-                    oppCubes: _("opposing cubes"),
                     playerId,
+                    cubeIcon: _("cubes"),
+                    oppCubeIcon: _("opposing cubes"),
                 })}</p>
             <p><span>Active:</span> ${this.bga.gameui.format_string_recursive(_(activeAbility), {
-                    cubes: _("cubes"),
-                    oppCubes: _("opposing cubes"),
                     playerId,
+                    cubeIcon: _("cubes"),
+                    oppCubeIcon: _("opposing cubes"),
                 })}</p>
           </div>`);
             },
@@ -1231,9 +1231,9 @@ class Game {
                     args[key] =
                         /* html */ `<span class="pac_logHighlight">${_(args[key])}</span>`;
                 }
-                if ((key === "cubes" || key === "oppCubes") && args.playerId) {
+                if ((key === "cubeIcon" || key === "oppCubeIcon") && args.playerId) {
                     let { court } = this.bga.players.getPlayer(args.playerId);
-                    if (key === "oppCubes") {
+                    if (key === "oppCubeIcon") {
                         court = court === "seelie" ? "unseelie" : "seelie";
                     }
                     const backgroundImage = `url(${g_gamethemeurl}img/cubes/${court}Cube.png)`;
