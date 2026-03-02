@@ -11,7 +11,7 @@ class Kelpies extends Faction
 
     public function __construct(Game $game, int $playerId)
     {
-        parent::__construct($game, 1, $playerId);
+        parent::__construct($game, fKelpies, $playerId);
         $this->cubes = new Cubes($this->game);
     }
 

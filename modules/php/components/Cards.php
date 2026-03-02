@@ -4,7 +4,6 @@ namespace Bga\Games\Pacts\components;
 
 use Bga\GameFramework\Bga;
 use Bga\GameFramework\Components\Deck;
-use Bga\GameFramework\UserException;
 use Bga\Games\Pacts\Game;
 
 class Cards

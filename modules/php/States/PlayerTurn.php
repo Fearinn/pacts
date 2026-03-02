@@ -12,6 +12,7 @@ use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\factions\Factions;
+use Bga\Games\Pacts\components\factions\Formorians;
 use Bga\Games\Pacts\components\factions\Kelpies;
 use Bga\Games\Pacts\components\factions\Sluagh;
 use Bga\Games\Pacts\components\pacts\Pacts;
@@ -108,6 +109,11 @@ class PlayerTurn extends GameState
         if ($factionId === fKelpies) {
             $Kelpies = new Kelpies($this->game, $activePlayerId);
             $Kelpies->passive($colorId, $regionId);
+        }
+
+        if ($factionId === fFormorians) {
+            $Formorians = new Formorians($this->game, $activePlayerId);
+            $Formorians->passive($colorId, $regionId, $nbr);
         }
 
         return PlayerTurn::class;

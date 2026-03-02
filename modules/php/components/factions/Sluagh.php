@@ -9,7 +9,7 @@ class Sluagh extends Faction
 {
     public function __construct(Game $game, int $playerId)
     {
-        parent::__construct($game, 4, $playerId);
+        parent::__construct($game, fSluagh, $playerId);
         $this->playerId = $playerId;
     }
 

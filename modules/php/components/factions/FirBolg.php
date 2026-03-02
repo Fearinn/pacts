@@ -12,7 +12,7 @@ class FirBolg extends Faction
 
     public function __construct(Game $game, int $playerId)
     {
-        parent::__construct($game, 3, $playerId);
+        parent::__construct($game, fFirBolg, $playerId);
         $this->cubes = new Cubes($this->game);
         $this->REGIONS = $this->game->REGIONS;
     }
@@ -29,7 +29,7 @@ class FirBolg extends Faction
                 $this->notifyPassive();
                 $notified = true;
             }
-            
+
             $this->cubes->place($this->playerId, $regionId, 1);
         }
     }
