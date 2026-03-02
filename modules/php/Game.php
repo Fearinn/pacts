@@ -35,6 +35,7 @@ define("gRound", "gRound");
 define("gSavePoint", "gSavePoint");
 
 define("fKelpies", 1);
+define("fFirBolg", 3);
 define("fSluagh", 4);
 
 class Game extends \Bga\GameFramework\Table

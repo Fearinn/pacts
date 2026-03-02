@@ -7,27 +7,19 @@ use Bga\Games\Pacts\Game;
 
 class Sluagh extends Faction
 {
-    private readonly int $playerId;
-    private readonly Cubes $cubes;
-
     public function __construct(Game $game, int $playerId)
     {
-        parent::__construct($game, 4);
+        parent::__construct($game, 4, $playerId);
         $this->playerId = $playerId;
     }
 
     public function passive(int $nbr): int
     {
-        $this->bga->notify->all(
-            "message",
-            clienttranslate('${player_name} triggers the passive ability of ${factionLabel}'),
-            [
-                "playerId" => $this->playerId,
-                "factionLabel" => $this->label,
-                "i18n" => ["factionLabel"],
-            ]
-        );
+        if ($nbr !== 2) {
+            return $nbr;
+        }
 
-        return $nbr === 2 ? 4 : $nbr;
+        $this->notifyPassive();
+        return 4;
     }
 }

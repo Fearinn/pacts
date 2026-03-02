@@ -10,6 +10,8 @@ use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\VisibleSystemException;
+use Bga\Games\Pacts\components\factions\Factions;
+use Bga\Games\Pacts\components\factions\FirBolg;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
 
@@ -17,6 +19,7 @@ class ChooseCourt extends GameState
 {
     protected readonly Pacts $pacts;
     protected readonly array $PACTS;
+    protected readonly Factions $factions;
 
     function __construct(
         protected Game $game,
@@ -32,6 +35,7 @@ class ChooseCourt extends GameState
 
         $this->pacts = new Pacts($this->game);
         $this->PACTS = $this->game->PACTS;
+        $this->factions = new Factions($this->game);
     }
 
     public function onEnteringState(array $args): void
@@ -40,6 +44,13 @@ class ChooseCourt extends GameState
 
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
+            $factionId = $this->factions->getPlayerFactionId($playerId);
+
+            if (true) {
+                $FirBolg = new FirBolg($this->game, $playerId);
+                $FirBolg->passive();
+            }
+
             if ($args["_private"][$playerId]["_no_notify"]) {
                 $this->gamestate->setPlayerNonMultiactive($playerId, RevealPacts::class);
             }
