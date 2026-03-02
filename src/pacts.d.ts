@@ -44,4 +44,5 @@ type ActionName =
   | "actMove"
   | "actFinishMove"
   | "actSkipTurn"
-  | "actRestartTurn";
+  | "actRestartTurn"
+  | "actChangelingsPassive";

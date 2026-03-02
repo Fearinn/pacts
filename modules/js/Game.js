@@ -695,6 +695,36 @@ class State {
     onLeavingState(args, isCurrentPlayerActive) { }
 }
 
+class ChangelingsPassive extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.game.addUndo("actRestartTurn");
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("single");
+        board.onSelectionChange = (selection, { id: regionId }) => {
+            this.game.removeConfirmation();
+            if (selection.length === 0) {
+                return;
+            }
+            this.game.addConfirmation(_("confirm"), () => {
+                this.game.performAction("actChangelingsPassive", {
+                    regionId,
+                });
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("none");
+    }
+}
+
 class ChooseCourt extends State {
     constructor(game) {
         super(game);
@@ -965,26 +995,24 @@ class PlayerTurn extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
-        this.game.addButton(_("skip"), () => {
-            this.game.performAction("actSkipTurn");
-        }, { type: "alert" });
-        this.game.addUndo("actRestartTurn");
+        const { pile, factionId } = args;
+        this.restoreButtons(args);
         const { gamedatas, pacts } = this.game;
         const { PACTS } = gamedatas;
-        const { pile, factionId } = args;
         const pileStock = pacts.stocks[`pile${pile}`];
         pileStock.setSelectionMode("single");
         pileStock.onSelectionChange = (selection, pactCard) => {
             this.bga.statusBar.removeActionButtons();
             const { id: cardId, type_arg: pactId } = pactCard;
             if (selection.length === 0) {
+                this.restoreButtons(args);
                 return;
             }
-            const { effectId } = PACTS[pactId];
+            const { effectId, value: nbr } = PACTS[pactId];
             if (effectId === 1) {
                 this.bga.states.setClientState("ChooseRegionToPlace", {
-                    descriptionmyturn: _("${you} may place cubes in a region"),
-                    args: { pactCard, pile },
+                    descriptionmyturn: _("${you} may place ${nbr} ${cubeIcon} in a region"),
+                    args: { pactCard, pile, nbr, cubeIcon: _("cube(s)") },
                 });
                 return;
             }
@@ -999,8 +1027,8 @@ class PlayerTurn extends State {
                 if (factionId === 8) {
                     this.game.addButton(_("PLACE 4 WILD (Selkies)"), () => {
                         this.bga.states.setClientState("ChooseRegionToPlace", {
-                            descriptionmyturn: _("Selkies: ${you} may place 4 cubes in a region"),
-                            args: { pactCard, pile },
+                            descriptionmyturn: _("Selkies: ${you} may place 4 ${cubeIcon} in a region"),
+                            args: { pactCard, pile, cubeIcon: _("cube(s)") },
                         });
                     }, {
                         color: "secondary",
@@ -1016,6 +1044,23 @@ class PlayerTurn extends State {
         const pileStock = this.game.pacts.stocks[`pile${pile}`];
         pileStock.setSelectionMode("none");
         pileStock.onSelectionChange = null;
+    }
+    restoreButtons(args) {
+        const { pile, gChangelingsPassive } = args;
+        if (gChangelingsPassive) {
+            this.game.addButton(_("PLACE 1 WILD (Changelings)"), () => {
+                this.bga.states.setClientState("ChangelingsPassive", {
+                    descriptionmyturn: _("Changelings: ${you} may place a ${cubeIcon} in a region"),
+                    args: { pile, cubeIcon: _("cube") },
+                });
+            }, {
+                color: "secondary",
+            });
+        }
+        this.game.addButton(_("skip"), () => {
+            this.game.performAction("actSkipTurn");
+        }, { type: "alert" });
+        this.game.addUndo("actRestartTurn");
     }
 }
 
@@ -1180,6 +1225,7 @@ class Game {
             ChooseRegionToPlace: new ChooseRegionToPlace(this),
             ChooseMoveOrigin: new ChooseMoveOrigin(this),
             ChooseMoveTarget: new ChooseMoveTarget(this),
+            ChangelingsPassive: new ChangelingsPassive(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

@@ -38,6 +38,7 @@ class NextRound extends \Bga\GameFramework\States\GameState
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
             $this->game->giveExtraTime($playerId);
+            $this->globals->set(gChangelingsPassive, false);
         }
 
         if ($round % 3 === 0) {

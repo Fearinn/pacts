@@ -32,4 +32,5 @@ export interface PACT {
   label: string;
   effectId: 1 | 2 | 3 | 4;
   colorId: 0 | 1 | 2 | 3;
+  value: number;
 }

@@ -33,8 +33,10 @@ define("gMoves", "gMoves");
 define("gPile", "gPile");
 define("gRound", "gRound");
 define("gSavePoint", "gSavePoint");
+define("gChangelingsPassive", "gChangelingsPassive");
 
 define("fKelpies", 1);
+define("fChangelings", 2);
 define("fFirBolg", 3);
 define("fSluagh", 4);
 define("fDragons", 5);

@@ -6,6 +6,7 @@ namespace Bga\Games\Pacts\States;
 
 use Bga\GameFramework\StateType;
 use Bga\Games\Pacts\components\factions\Banshees;
+use Bga\Games\Pacts\components\factions\Changelings;
 use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
@@ -45,6 +46,12 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
 
             if ($pile === $currentPile) {
                 $this->gamestate->changeActivePlayer($playerId);
+                $factionId = $this->factions->getPlayerFactionId($playerId);
+
+                if ($factionId === fChangelings || true) {
+                    $Changelings = new Changelings($this->game, $playerId);
+                    $Changelings->setPassive();
+                }
 
                 if ($hasChosenCourt) {
                     $card = $this->pacts->moveAnyCard("chosenCourt", "pile{$pile}", $playerId, $playerId);
@@ -62,8 +69,7 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
                         ]
                     );
 
-                    $factionId = $this->factions->getPlayerFactionId($playerId);
-                    if ($factionId === fBanshees || true) {
+                    if ($factionId === fBanshees) {
                         $Banshees = new Banshees($this->game, $playerId);
                         $Banshees->passive($pactId);
                     }

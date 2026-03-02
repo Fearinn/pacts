@@ -11,6 +11,7 @@ use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
+use Bga\Games\Pacts\components\factions\Changelings;
 use Bga\Games\Pacts\components\factions\CuSidhe;
 use Bga\Games\Pacts\components\factions\Dragons;
 use Bga\Games\Pacts\components\factions\Factions;
@@ -70,11 +71,14 @@ class PlayerTurn extends GameState
         $pile = $this->pacts->getPlayerPile($activePlayerId);
         $cardCount = $this->pacts->countCardsInLocation("pile{$pile}", $activePlayerId);
         $factionId = $this->factions->getPlayerFactionId($activePlayerId);
+        $gChangelingsPassive = $this->globals->get(gChangelingsPassive, false);
+        $_no_notify = $cardCount === 0 && !$gChangelingsPassive;
 
         $args = [
             "pile" => $pile,
             "factionId" => $factionId,
-            "_no_notify" => $cardCount === 0,
+            "gChangelingsPassive" => $gChangelingsPassive,
+            "_no_notify" => $_no_notify,
         ];
 
         return $args;
@@ -196,6 +200,16 @@ class PlayerTurn extends GameState
         $this->game->undoRestorePoint();
     }
 
+    #[PossibleAction]
+    public function actChangelingsPassive(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 6)] int $regionId
+    ): string {
+        $Changelings = new Changelings($this->game, $activePlayerId);
+        $Changelings->passive($regionId);
+        return PlayerTurn::class;
+    }
+
     private function validateCard(int $playerId, int $cardId, int $effectId): array
     {
         $card = $this->pacts->getCard($cardId);
@@ -220,7 +234,7 @@ class PlayerTurn extends GameState
         $PACT = (array) $this->PACTS[$pactId];
 
         $factionId = $this->factions->getPlayerFactionId($playerId);
-        if (true || $factionId === fSelkies && $PACT["effectId"] === 3 && $effectId === 1) {
+        if ($factionId === fSelkies && $PACT["effectId"] === 3 && $effectId === 1) {
             $Selkies = new Selkies($this->game, $playerId);
             $Selkies->passive();
             return;

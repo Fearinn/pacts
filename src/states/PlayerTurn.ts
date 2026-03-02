@@ -14,19 +14,11 @@ export class PlayerTurn extends State<Args> {
       return;
     }
 
-    this.game.addButton(
-      _("skip"),
-      () => {
-        this.game.performAction("actSkipTurn");
-      },
-      { type: "alert" },
-    );
-
-    this.game.addUndo("actRestartTurn");
+    const { pile, factionId } = args;
+    this.restoreButtons(args);
 
     const { gamedatas, pacts } = this.game;
     const { PACTS } = gamedatas;
-    const { pile, factionId } = args;
     const pileStock = pacts.stocks[`pile${pile}`];
 
     pileStock.setSelectionMode("single");
@@ -36,15 +28,18 @@ export class PlayerTurn extends State<Args> {
       const { id: cardId, type_arg: pactId } = pactCard;
 
       if (selection.length === 0) {
+        this.restoreButtons(args);
         return;
       }
 
-      const { effectId } = PACTS[pactId];
+      const { effectId, value: nbr } = PACTS[pactId];
 
       if (effectId === 1) {
         this.bga.states.setClientState("ChooseRegionToPlace", {
-          descriptionmyturn: _("${you} may place cubes in a region"),
-          args: { pactCard, pile },
+          descriptionmyturn: _(
+            "${you} may place ${nbr} ${cubeIcon} in a region",
+          ),
+          args: { pactCard, pile, nbr, cubeIcon: _("cube(s)") },
         });
         return;
       }
@@ -65,9 +60,9 @@ export class PlayerTurn extends State<Args> {
             () => {
               this.bga.states.setClientState("ChooseRegionToPlace", {
                 descriptionmyturn: _(
-                  "Selkies: ${you} may place 4 cubes in a region",
+                  "Selkies: ${you} may place 4 ${cubeIcon} in a region",
                 ),
-                args: { pactCard, pile },
+                args: { pactCard, pile, cubeIcon: _("cube(s)") },
               });
             },
             {
@@ -89,9 +84,41 @@ export class PlayerTurn extends State<Args> {
     pileStock.setSelectionMode("none");
     pileStock.onSelectionChange = null;
   }
+
+  private restoreButtons(args: Args): void {
+    const { pile, gChangelingsPassive } = args;
+
+    if (gChangelingsPassive) {
+      this.game.addButton(
+        _("PLACE 1 WILD (Changelings)"),
+        () => {
+          this.bga.states.setClientState("ChangelingsPassive", {
+            descriptionmyturn: _(
+              "Changelings: ${you} may place a ${cubeIcon} in a region",
+            ),
+            args: { pile, cubeIcon: _("cube") },
+          });
+        },
+        {
+          color: "secondary",
+        },
+      );
+    }
+
+    this.game.addButton(
+      _("skip"),
+      () => {
+        this.game.performAction("actSkipTurn");
+      },
+      { type: "alert" },
+    );
+
+    this.game.addUndo("actRestartTurn");
+  }
 }
 
 interface Args {
   pile: 1 | 2;
   factionId: number;
+  gChangelingsPassive: boolean;
 }
