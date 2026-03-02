@@ -11,6 +11,7 @@ use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
+use Bga\Games\Pacts\components\factions\CuSidhe;
 use Bga\Games\Pacts\components\factions\Dragons;
 use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\components\factions\Formorians;
@@ -97,11 +98,16 @@ class PlayerTurn extends GameState
 
         $factionId = $this->factions->getPlayerFactionId($activePlayerId);
 
-        $nbr = $PACT["value"];
+        $nbr = (int) $PACT["value"];
 
         if ($factionId === fSluagh) {
             $Sluagh = new Sluagh($this->game, $activePlayerId);
             $nbr = $Sluagh->passive($nbr);
+        }
+
+        if ($factionId === fCuSidhe) {
+            $CuSidhe = new CuSidhe($this->game, $activePlayerId);
+            $nbr = $CuSidhe->passive($regionId, $nbr);
         }
 
         $this->cubes->place($activePlayerId, $regionId, $nbr);

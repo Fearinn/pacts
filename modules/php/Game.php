@@ -39,6 +39,7 @@ define("fFirBolg", 3);
 define("fSluagh", 4);
 define("fDragons", 5);
 define("fBanshees", 6);
+define("fCuSidhe", 7);
 define("fFormorians", 9);
 define("fTuathDe", 10);
 
