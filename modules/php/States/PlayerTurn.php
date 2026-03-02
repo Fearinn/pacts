@@ -83,7 +83,6 @@ class PlayerTurn extends GameState
     ): string {
         $this->validateCard($activePlayerId, $cardId, 1);
 
-
         $card = $this->pacts->discard($activePlayerId, $cardId);
         $pactId = $card["type_arg"];
         $PACT = $this->PACTS[$pactId];
@@ -158,13 +157,14 @@ class PlayerTurn extends GameState
         $pile = $this->pacts->getPlayerPile($activePlayerId);
         $cards = $this->pacts->moveAllCardsInLocation("pile{$pile}", "discard", $activePlayerId, $activePlayerId);
 
+        foreach ($cards as $card) {
+            $cardId = (int) $card["id"];
+            $this->pacts->discard($activePlayerId, $cardId);
+        }
+
         $this->notify->all(
-            "discardPacts",
+            "message",
             clienttranslate('${player_name} discards all his other Pacts'),
-            [
-                "playerId" => $activePlayerId,
-                "cards" => $cards,
-            ]
         );
 
         return PlayerTurn::class;

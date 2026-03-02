@@ -70,15 +70,18 @@ export class NotifPacts extends NotifCommon {
     });
   }
 
-  public async notif_discardPact(args: { card: PactCard }): Promise<void> {
-    const { card } = args;
+  public async notif_discardPact(args: {
+    playerId: number;
+    card: PactCard;
+    banshees: boolean;
+  }): Promise<void> {
+    const { playerId, card, banshees } = args;
     const { discard } = this.pacts.stocks;
-    await discard.addCard(card);
-  }
-
-  public async notif_discardPacts(args: { cards: PactCard[] }): Promise<void> {
-    const { cards } = args;
-    const { discard } = this.pacts.stocks;
-    await discard.addCards(cards, null, true);
+    
+    await discard.addCard(card, {
+      fromElement: banshees
+        ? undefined
+        : this.bga.playerPanels.getElement(playerId),
+    });
   }
 }

@@ -87,11 +87,11 @@ class Pacts extends Cards
     public function discard(int $playerId, int $cardId): array
     {
         $card = $this->moveCard($cardId, "discard", $playerId);
-
         $this->bga->notify->all(
             "discardPact",
             "",
             [
+                "playerId" => $playerId,
                 "card" => $card
             ]
         );

@@ -408,14 +408,13 @@ class NotifPacts extends NotifCommon {
         });
     }
     async notif_discardPact(args) {
-        const { card } = args;
+        const { playerId, card, banshees } = args;
         const { discard } = this.pacts.stocks;
-        await discard.addCard(card);
-    }
-    async notif_discardPacts(args) {
-        const { cards } = args;
-        const { discard } = this.pacts.stocks;
-        await discard.addCards(cards, null, true);
+        await discard.addCard(card, {
+            fromElement: banshees
+                ? undefined
+                : this.bga.playerPanels.getElement(playerId),
+        });
     }
 }
 

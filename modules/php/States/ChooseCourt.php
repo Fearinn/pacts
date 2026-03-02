@@ -46,7 +46,7 @@ class ChooseCourt extends GameState
         foreach ($players as $playerId => $player) {
             $factionId = $this->factions->getPlayerFactionId($playerId);
 
-            if (true) {
+            if ($factionId === fFirBolg) {
                 $FirBolg = new FirBolg($this->game, $playerId);
                 $FirBolg->passive();
             }

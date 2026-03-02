@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Bga\Games\Pacts\States;
 
 use Bga\GameFramework\StateType;
+use Bga\Games\Pacts\components\factions\Banshees;
+use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
 
@@ -12,6 +14,7 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
 {
     protected readonly Pacts $pacts;
     protected readonly array $PACTS;
+    protected readonly Factions $factions;
 
     function __construct(
         protected Game $game,
@@ -24,6 +27,7 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
 
         $this->pacts = new Pacts($this->game);
         $this->PACTS = $this->game->PACTS;
+        $this->factions = new Factions($this->game);
     }
 
     public function onEnteringState(): string
@@ -57,6 +61,12 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
                             "i18n" => ["pactLabel"],
                         ]
                     );
+
+                    $factionId = $this->factions->getPlayerFactionId($playerId);
+                    if ($factionId === fBanshees || true) {
+                        $Banshees = new Banshees($this->game, $playerId);
+                        $Banshees->passive($pactId);
+                    }
                 }
             }
         }

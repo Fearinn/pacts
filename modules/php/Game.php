@@ -37,6 +37,7 @@ define("gSavePoint", "gSavePoint");
 define("fKelpies", 1);
 define("fFirBolg", 3);
 define("fSluagh", 4);
+define("fBanshees", 6);
 define("fFormorians", 9);
 
 class Game extends \Bga\GameFramework\Table
