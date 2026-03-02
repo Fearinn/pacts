@@ -11,6 +11,7 @@ use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
+use Bga\Games\Pacts\components\factions\Dragons;
 use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\components\factions\Formorians;
 use Bga\Games\Pacts\components\factions\Kelpies;
@@ -145,8 +146,14 @@ class PlayerTurn extends GameState
 
         $pactId = $card["type_arg"];
         $moves = $this->PACTS[$pactId]["value"];
-        $this->globals->set(gMoves, $moves);
 
+        $factionId = $this->factions->getPlayerFactionId($activePlayerId);
+        if ($factionId === fDragons) {
+            $Dragons = new Dragons($this->game, $activePlayerId);
+            $moves = $Dragons->passive();
+        }
+
+        $this->globals->set(gMoves, $moves);
         return ChooseMoveOrigin::class;
     }
 
@@ -165,6 +172,9 @@ class PlayerTurn extends GameState
         $this->notify->all(
             "message",
             clienttranslate('${player_name} discards all his other Pacts'),
+            [
+                "playerId" => $activePlayerId,
+            ],
         );
 
         return PlayerTurn::class;

@@ -2,7 +2,6 @@
 
 namespace Bga\Games\Pacts\components\factions;
 
-use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\Game;
 
 class Sluagh extends Faction
