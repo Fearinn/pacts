@@ -14,8 +14,9 @@ use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\factions\CuSidhe;
 use Bga\Games\Pacts\components\factions\Dragons;
 use Bga\Games\Pacts\components\factions\Factions;
-use Bga\Games\Pacts\components\factions\Formorians;
+use Bga\Games\Pacts\components\factions\Fomorians;
 use Bga\Games\Pacts\components\factions\Kelpies;
+use Bga\Games\Pacts\components\factions\Selkies;
 use Bga\Games\Pacts\components\factions\Sluagh;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
@@ -68,9 +69,11 @@ class PlayerTurn extends GameState
     {
         $pile = $this->pacts->getPlayerPile($activePlayerId);
         $cardCount = $this->pacts->countCardsInLocation("pile{$pile}", $activePlayerId);
+        $factionId = $this->factions->getPlayerFactionId($activePlayerId);
 
         $args = [
             "pile" => $pile,
+            "factionId" => $factionId,
             "_no_notify" => $cardCount === 0,
         ];
 
@@ -117,9 +120,9 @@ class PlayerTurn extends GameState
             $Kelpies->passive($colorId, $regionId);
         }
 
-        if ($factionId === fFormorians) {
-            $Formorians = new Formorians($this->game, $activePlayerId);
-            $Formorians->passive($colorId, $regionId, $nbr);
+        if ($factionId === fFomorians) {
+            $Fomorians = new Fomorians($this->game, $activePlayerId);
+            $Fomorians->passive($colorId, $regionId, $nbr);
         }
 
         return PlayerTurn::class;
@@ -197,7 +200,7 @@ class PlayerTurn extends GameState
     {
         $card = $this->pacts->getCard($cardId);
         $this->validatePlayer($playerId, $card);
-        $this->validateEffect($card, $effectId);
+        $this->validateEffect($playerId, $card, $effectId);
         return $card;
     }
 
@@ -211,10 +214,19 @@ class PlayerTurn extends GameState
         }
     }
 
-    private function validateEffect(array $card, int $effectId): void
+    private function validateEffect(int $playerId, array $card, int $effectId): void
     {
         $pactId = (int) $card["type_arg"];
-        if ($this->PACTS[$pactId]["effectId"] !== $effectId) {
+        $PACT = (array) $this->PACTS[$pactId];
+
+        $factionId = $this->factions->getPlayerFactionId($playerId);
+        if (true || $factionId === fSelkies && $PACT["effectId"] === 3 && $effectId === 1) {
+            $Selkies = new Selkies($this->game, $playerId);
+            $Selkies->passive();
+            return;
+        }
+
+        if ($PACT["effectId"] !== $effectId) {
             throw new VisibleSystemException("Unexpected error. Please open a bug report (code 6)");
         }
     }

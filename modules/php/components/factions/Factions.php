@@ -39,6 +39,10 @@ class Factions extends Cards
     public function getPlayerFactionId(int $playerId): int
     {
         $card = $this->getAnyCard("board", $playerId);
+        if (!$card) {
+            return 0;
+        }
+
         return (int) $card["type_arg"];
     }
 }

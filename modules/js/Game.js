@@ -971,11 +971,11 @@ class PlayerTurn extends State {
         this.game.addUndo("actRestartTurn");
         const { gamedatas, pacts } = this.game;
         const { PACTS } = gamedatas;
-        const { pile } = args;
+        const { pile, factionId } = args;
         const pileStock = pacts.stocks[`pile${pile}`];
         pileStock.setSelectionMode("single");
         pileStock.onSelectionChange = (selection, pactCard) => {
-            this.game.removeConfirmation();
+            this.bga.statusBar.removeActionButtons();
             const { id: cardId, type_arg: pactId } = pactCard;
             if (selection.length === 0) {
                 return;
@@ -983,7 +983,7 @@ class PlayerTurn extends State {
             const { effectId } = PACTS[pactId];
             if (effectId === 1) {
                 this.bga.states.setClientState("ChooseRegionToPlace", {
-                    descriptionmyturn: _("${you} must place cubes on a region"),
+                    descriptionmyturn: _("${you} may place cubes in a region"),
                     args: { pactCard, pile },
                 });
                 return;
@@ -996,6 +996,16 @@ class PlayerTurn extends State {
                 this.game.addConfirmation(_("confirm"), () => {
                     this.game.performAction("actPoints", { cardId });
                 });
+                if (factionId === 8) {
+                    this.game.addButton(_("PLACE 4 WILD (Selkies)"), () => {
+                        this.bga.states.setClientState("ChooseRegionToPlace", {
+                            descriptionmyturn: _("Selkies: ${you} may place 4 cubes in a region"),
+                            args: { pactCard, pile },
+                        });
+                    }, {
+                        color: "secondary",
+                    });
+                }
                 return;
             }
         };

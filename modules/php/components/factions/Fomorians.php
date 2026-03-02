@@ -5,13 +5,13 @@ namespace Bga\Games\Pacts\components\factions;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\Game;
 
-class Formorians extends Faction
+class Fomorians extends Faction
 {
     private readonly Cubes $cubes;
 
     public function __construct(Game $game, int $playerId)
     {
-        parent::__construct($game, fFormorians, $playerId);
+        parent::__construct($game, fFomorians, $playerId);
         $this->cubes = new Cubes($this->game);
     }
 

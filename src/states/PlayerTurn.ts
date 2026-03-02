@@ -26,12 +26,12 @@ export class PlayerTurn extends State<Args> {
 
     const { gamedatas, pacts } = this.game;
     const { PACTS } = gamedatas;
-    const { pile } = args;
+    const { pile, factionId } = args;
     const pileStock = pacts.stocks[`pile${pile}`];
 
     pileStock.setSelectionMode("single");
     pileStock.onSelectionChange = (selection, pactCard) => {
-      this.game.removeConfirmation();
+      this.bga.statusBar.removeActionButtons();
 
       const { id: cardId, type_arg: pactId } = pactCard;
 
@@ -43,7 +43,7 @@ export class PlayerTurn extends State<Args> {
 
       if (effectId === 1) {
         this.bga.states.setClientState("ChooseRegionToPlace", {
-          descriptionmyturn: _("${you} must place cubes in a region"),
+          descriptionmyturn: _("${you} may place cubes in a region"),
           args: { pactCard, pile },
         });
         return;
@@ -58,6 +58,24 @@ export class PlayerTurn extends State<Args> {
         this.game.addConfirmation(_("confirm"), () => {
           this.game.performAction("actPoints", { cardId });
         });
+
+        if (factionId === 8) {
+          this.game.addButton(
+            _("PLACE 4 WILD (Selkies)"),
+            () => {
+              this.bga.states.setClientState("ChooseRegionToPlace", {
+                descriptionmyturn: _(
+                  "Selkies: ${you} may place 4 cubes in a region",
+                ),
+                args: { pactCard, pile },
+              });
+            },
+            {
+              color: "secondary",
+            },
+          );
+        }
+
         return;
       }
     };
@@ -75,4 +93,5 @@ export class PlayerTurn extends State<Args> {
 
 interface Args {
   pile: 1 | 2;
+  factionId: number;
 }

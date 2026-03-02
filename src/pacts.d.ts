@@ -20,6 +20,7 @@ export interface PactsGamedatas extends Gamedatas<PactsPlayer> {
   FACTIONS: Record<number, Faction>;
   factionHand: FactionCard[];
   factionBoard: FactionCard[];
+  factionId: number;
   cubeBoard: CubeCard[];
   cubeHandCounts: Record<number, number>;
   REGIONS: Record<number, REGION>;

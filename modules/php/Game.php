@@ -40,7 +40,8 @@ define("fSluagh", 4);
 define("fDragons", 5);
 define("fBanshees", 6);
 define("fCuSidhe", 7);
-define("fFormorians", 9);
+define("fSelkies", 8);
+define("fFomorians", 9);
 define("fTuathDe", 10);
 
 class Game extends \Bga\GameFramework\Table
@@ -114,6 +115,7 @@ class Game extends \Bga\GameFramework\Table
             "FACTIONS" => $this->FACTIONS,
             "factionHand" => $Factions->getHand($currentPlayerId),
             "factionBoard" => $Factions->getBoard(),
+            "factionId" => $Factions->getPlayerFactionId($currentPlayerId),
             "cubeBoard" => $Cubes->getBoard(),
             "cubeHandCounts" => $Cubes->getHandsCounts(),
             "REGIONS" => $this->REGIONS,
