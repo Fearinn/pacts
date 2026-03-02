@@ -64,4 +64,11 @@ $this->FACTIONS = [
         "activeAbility" => clienttranslate('Remove 1 point tile from play.'),
         "difficult" => 3,
     ],
+    10 => [
+        "label" => clienttranslate('Tuath Dé'),
+        "subtitle" => clienttranslate("divine descendents"),
+        "passiveAbility" => clienttranslate('You win tied regions'),
+        "activeAbility" => clienttranslate('Place 2 ${cubeIcon} in 1 region, then move 3 ${cubeIcon} out of 1 other region'),
+        "difficult" => 3,
+    ]
 ];

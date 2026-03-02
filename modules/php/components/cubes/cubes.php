@@ -79,7 +79,7 @@ class Cubes extends Cards
 
         $this->bga->notify->all(
             "placeCubes",
-            clienttranslate('${player_name} places ${nbr} ${cubeIcon} on a ${colorLabel} region'),
+            clienttranslate('${player_name} places ${nbr} ${cubeIcon} in a ${colorLabel} region'),
             [
                 "playerId" => $playerId,
                 "nbr" => count($cards),

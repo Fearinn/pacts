@@ -43,7 +43,7 @@ export class PlayerTurn extends State<Args> {
 
       if (effectId === 1) {
         this.bga.states.setClientState("ChooseRegionToPlace", {
-          descriptionmyturn: _("${you} must place cubes on a region"),
+          descriptionmyturn: _("${you} must place cubes in a region"),
           args: { pactCard, pile },
         });
         return;

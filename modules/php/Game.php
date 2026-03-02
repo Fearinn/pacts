@@ -39,6 +39,7 @@ define("fFirBolg", 3);
 define("fSluagh", 4);
 define("fBanshees", 6);
 define("fFormorians", 9);
+define("fTuathDe", 10);
 
 class Game extends \Bga\GameFramework\Table
 {
