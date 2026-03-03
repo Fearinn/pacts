@@ -20,16 +20,12 @@ export class NotifPacts extends NotifCommon {
       }
     });
 
-    courtHand.getCardElement(chosenCourt).onclick = (event: Event) => {
-      courtHand.flipCard(chosenCourt);
-
-      const elementId = (event.currentTarget as HTMLElement).id;
-      const cardId = Number(elementId.split("pact-")[1]);
-
-      if (cardId !== chosenCourt.id) {
+    courtHand.onCardClick = ({ id }) => {
+      if (id !== chosenCourt.id) {
         return;
       }
 
+      courtHand.flipCard(chosenCourt);
       courtHand.getCards().forEach((stockCard) => {
         if (chosenCourt.id !== stockCard.id) {
           courtHand.flipCard(stockCard);
@@ -50,7 +46,7 @@ export class NotifPacts extends NotifCommon {
     }
 
     const { courtHand } = this.pacts.stocks;
-    courtHand.getCardElement(card).onclick = null;
+    courtHand.onCardClick = null;
     courtHand.getCards().forEach((stockCard) => {
       courtHand.setCardVisible(stockCard, true);
     });
@@ -73,7 +69,6 @@ export class NotifPacts extends NotifCommon {
           ? undefined
           : this.bga.playerPanels.getElement(playerId),
     });
-    pileStock.getCardElement(card).onclick = null;
 
     const { courtHand } = stocks;
     courtHand.getCards().forEach((stockCard) => {

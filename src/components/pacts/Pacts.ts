@@ -19,6 +19,7 @@ export class Pacts extends Cards {
       type: "pac_pact",
       cardHeight: 278,
       cardWidth: 204,
+      cardClickEventFilter: "all",
       isCardVisible: ({ type_arg }): boolean => {
         return !!type_arg;
       },
@@ -156,16 +157,12 @@ export class Pacts extends Cards {
 
       courtHand.addCard(chosenCourt);
 
-      courtHand.getCardElement(chosenCourt).onclick = (event) => {
-        courtHand.flipCard(chosenCourt);
-
-        const elementId = (event.currentTarget as HTMLElement).id;
-        const cardId = Number(elementId.split("pact-")[1]);
-
-        if (cardId !== chosenCourt.id) {
+      courtHand.onCardClick = ({ id }) => {
+        if (id !== chosenCourt.id) {
           return;
         }
 
+        courtHand.flipCard(chosenCourt);
         courtHand.getCards().forEach((stockCard) => {
           if (chosenCourt.id !== stockCard.id) {
             courtHand.flipCard(stockCard);

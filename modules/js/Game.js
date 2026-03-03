@@ -375,13 +375,11 @@ class NotifPacts extends NotifCommon {
                 courtHand.flipCard(stockCard);
             }
         });
-        courtHand.getCardElement(chosenCourt).onclick = (event) => {
-            courtHand.flipCard(chosenCourt);
-            const elementId = event.currentTarget.id;
-            const cardId = Number(elementId.split("pact-")[1]);
-            if (cardId !== chosenCourt.id) {
+        courtHand.onCardClick = ({ id }) => {
+            if (id !== chosenCourt.id) {
                 return;
             }
+            courtHand.flipCard(chosenCourt);
             courtHand.getCards().forEach((stockCard) => {
                 if (chosenCourt.id !== stockCard.id) {
                     courtHand.flipCard(stockCard);
@@ -396,7 +394,7 @@ class NotifPacts extends NotifCommon {
             return;
         }
         const { courtHand } = this.pacts.stocks;
-        courtHand.getCardElement(card).onclick = null;
+        courtHand.onCardClick = null;
         courtHand.getCards().forEach((stockCard) => {
             courtHand.setCardVisible(stockCard, true);
         });
@@ -411,7 +409,6 @@ class NotifPacts extends NotifCommon {
                 ? undefined
                 : this.bga.playerPanels.getElement(playerId),
         });
-        pileStock.getCardElement(card).onclick = null;
         const { courtHand } = stocks;
         courtHand.getCards().forEach((stockCard) => {
             courtHand.setCardVisible(stockCard, true);
@@ -455,6 +452,7 @@ class Pacts extends Cards {
             type: "pac_pact",
             cardHeight: 278,
             cardWidth: 204,
+            cardClickEventFilter: "all",
             isCardVisible: ({ type_arg }) => {
                 return !!type_arg;
             },
@@ -554,13 +552,11 @@ class Pacts extends Cards {
                 courtHand.setCardVisible(stockCard, false);
             });
             courtHand.addCard(chosenCourt);
-            courtHand.getCardElement(chosenCourt).onclick = (event) => {
-                courtHand.flipCard(chosenCourt);
-                const elementId = event.currentTarget.id;
-                const cardId = Number(elementId.split("pact-")[1]);
-                if (cardId !== chosenCourt.id) {
+            courtHand.onCardClick = ({ id }) => {
+                if (id !== chosenCourt.id) {
                     return;
                 }
+                courtHand.flipCard(chosenCourt);
                 courtHand.getCards().forEach((stockCard) => {
                     if (chosenCourt.id !== stockCard.id) {
                         courtHand.flipCard(stockCard);
