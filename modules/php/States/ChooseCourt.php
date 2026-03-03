@@ -9,6 +9,7 @@ use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\components\factions\FirBolg;
@@ -51,7 +52,7 @@ class ChooseCourt extends GameState
                 $FirBolg->passive();
             }
 
-            if ($args[$playerId]["_no_notify"]) {
+            if ($args["_private"][$playerId]["_no_notify"]) {
                 $this->gamestate->setPlayerNonMultiactive($playerId, RevealPacts::class);
             }
         }
@@ -59,13 +60,15 @@ class ChooseCourt extends GameState
 
     public function getArgs(): array
     {
-        $args = [];
+        $args = [
+            "_private" => []
+        ];
 
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
-            $courtHand = $this->pacts->getCardsInLocation("courtHand", $playerId);
-            $args[$playerId] = [
-                "_no_notify" => count($courtHand) === 0,
+            $handCount = $this->pacts->countCardsInLocation("hand", $playerId);
+            $args["_private"][$playerId] = [
+                "_no_notify" => $handCount === 0
             ];
         }
 
@@ -75,9 +78,9 @@ class ChooseCourt extends GameState
     #[PossibleAction]
     public function actChooseCourt(int $currentPlayerId, #[IntParam(min: 1, max: 16)] int $cardId): void
     {
-        $courtHand = $this->pacts->getCardsInLocation("courtHand", $currentPlayerId, true);
+        $hand = $this->pacts->getHand($currentPlayerId, true);
 
-        if (!array_key_exists($cardId, $courtHand)) {
+        if (!array_key_exists($cardId, $hand)) {
             throw new VisibleSystemException("Unexpected error. Please open a bug report (code 2)");
         }
 
@@ -119,7 +122,7 @@ class ChooseCourt extends GameState
 
         $card = null;
         if ($this->pacts->countCardsInLocation("chosenCourt", $currentPlayerId) > 0) {
-            $card = $this->pacts->moveAnyCard("chosenCourt", "courtHand", $currentPlayerId, $currentPlayerId);
+            $card = $this->pacts->moveAnyCard("chosenCourt", "hand", $currentPlayerId, $currentPlayerId);
         }
 
         $this->notify->player(
@@ -137,8 +140,8 @@ class ChooseCourt extends GameState
 
     public function zombie(int $playerId): void
     {
-        $courtHand = $this->pacts->getCardsInLocation("courtHand", $playerId, true);
-        $cardsIds = array_keys($courtHand);
+        $hand = $this->pacts->getCardsInLocation("hand", $playerId, true);
+        $cardsIds = array_keys($hand);
         $cardId = $this->getRandomZombieChoice($cardsIds);
         $this->actChooseCourt($playerId, $cardId);
     }

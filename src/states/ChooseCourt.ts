@@ -24,10 +24,10 @@ export class ChooseCourt extends State<Args> {
       { id: "pac_skipButton", type: "alert" },
     );
 
-    const { courtHand } = this.game.pacts.stocks;
+    const { hand } = this.game.pacts.stocks;
 
-    courtHand.setSelectionMode("single");
-    courtHand.onSelectionChange = (selection, card) => {
+    hand.setSelectionMode("single");
+    hand.onSelectionChange = (selection, card) => {
       if (selection.length === 0) {
         this.game.removeConfirmation();
         return;
@@ -56,15 +56,15 @@ export class ChooseCourt extends State<Args> {
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     this.game.removeUndo();
 
-    const { courtHand } = this.game.pacts.stocks;
-    courtHand.setSelectionMode("none");
+    const { hand } = this.game.pacts.stocks;
+    hand.setSelectionMode("none");
   }
 
   protected onPlayerInactivation(args: Args): void {
     this.game.addUndo("actChooseCourtUndo");
 
-    const { courtHand } = this.game.pacts.stocks;
-    courtHand.setSelectionMode("none");
+    const { hand } = this.game.pacts.stocks;
+    hand.setSelectionMode("none");
   }
 }
 

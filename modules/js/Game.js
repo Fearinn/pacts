@@ -369,20 +369,20 @@ class NotifPacts extends NotifCommon {
     }
     async notif_chooseCourt(args) {
         const { card: chosenCourt } = args;
-        const { courtHand } = this.pacts.stocks;
-        courtHand.getCards().forEach((stockCard) => {
+        const { hand } = this.pacts.stocks;
+        hand.getCards().forEach((stockCard) => {
             if (chosenCourt.id !== stockCard.id) {
-                courtHand.flipCard(stockCard);
+                hand.flipCard(stockCard);
             }
         });
-        courtHand.onCardClick = ({ id }) => {
+        hand.onCardClick = ({ id }) => {
             if (id !== chosenCourt.id) {
                 return;
             }
-            courtHand.flipCard(chosenCourt);
-            courtHand.getCards().forEach((stockCard) => {
+            hand.flipCard(chosenCourt);
+            hand.getCards().forEach((stockCard) => {
                 if (chosenCourt.id !== stockCard.id) {
-                    courtHand.flipCard(stockCard);
+                    hand.flipCard(stockCard);
                 }
             });
         };
@@ -393,10 +393,10 @@ class NotifPacts extends NotifCommon {
         if (!card) {
             return;
         }
-        const { courtHand } = this.pacts.stocks;
-        courtHand.onCardClick = null;
-        courtHand.getCards().forEach((stockCard) => {
-            courtHand.setCardVisible(stockCard, true);
+        const { hand } = this.pacts.stocks;
+        hand.onCardClick = null;
+        hand.getCards().forEach((stockCard) => {
+            hand.setCardVisible(stockCard, true);
         });
         await this.bga.gameui.wait(500);
     }
@@ -409,9 +409,9 @@ class NotifPacts extends NotifCommon {
                 ? undefined
                 : this.bga.playerPanels.getElement(playerId),
         });
-        const { courtHand } = stocks;
-        courtHand.getCards().forEach((stockCard) => {
-            courtHand.setCardVisible(stockCard, true);
+        const { hand } = stocks;
+        hand.getCards().forEach((stockCard) => {
+            hand.setCardVisible(stockCard, true);
         });
     }
     async notif_revealPacts(args) {
@@ -507,9 +507,9 @@ class Pacts extends Cards {
                 },
                 cardNumber: specialDeckCount,
             }),
-            courtHand: new BgaCards.LineStock(manager, document.getElementById("pac_courtHand"), {
+            hand: new BgaCards.LineStock(manager, document.getElementById("pac_hand"), {
                 autoPlace: ({ location, location_arg }) => {
-                    return ((location === "courtHand" || location === "chosenCourt") &&
+                    return ((location === "hand" || location === "chosenCourt") &&
                         location_arg === this.bga.players.getCurrentPlayerId());
                 },
                 sort: BgaCards.sort("type_arg"),
@@ -543,23 +543,23 @@ class Pacts extends Cards {
     }
     setup() {
         this.build();
-        const { courtHand: hand, chosenCourt, publicPacts } = this.gamedatas;
+        const { hand: hand, chosenCourt, publicPacts } = this.gamedatas;
         const { manager, stocks } = this.game.pacts;
         manager.placeCards([...hand, ...publicPacts]);
         if (chosenCourt) {
-            const { courtHand } = stocks;
-            courtHand.getCards().forEach((stockCard) => {
-                courtHand.setCardVisible(stockCard, false);
+            const { hand } = stocks;
+            hand.getCards().forEach((stockCard) => {
+                hand.setCardVisible(stockCard, false);
             });
-            courtHand.addCard(chosenCourt);
-            courtHand.onCardClick = ({ id }) => {
+            hand.addCard(chosenCourt);
+            hand.onCardClick = ({ id }) => {
                 if (id !== chosenCourt.id) {
                     return;
                 }
-                courtHand.flipCard(chosenCourt);
-                courtHand.getCards().forEach((stockCard) => {
+                hand.flipCard(chosenCourt);
+                hand.getCards().forEach((stockCard) => {
                     if (chosenCourt.id !== stockCard.id) {
-                        courtHand.flipCard(stockCard);
+                        hand.flipCard(stockCard);
                     }
                 });
             };
@@ -775,9 +775,9 @@ class ChooseCourt extends State {
         this.game.addButton(_("skip"), () => {
             this.game.performAction("actSkipCourt");
         }, { id: "pac_skipButton", type: "alert" });
-        const { courtHand } = this.game.pacts.stocks;
-        courtHand.setSelectionMode("single");
-        courtHand.onSelectionChange = (selection, card) => {
+        const { hand } = this.game.pacts.stocks;
+        hand.setSelectionMode("single");
+        hand.onSelectionChange = (selection, card) => {
             if (selection.length === 0) {
                 this.game.removeConfirmation();
                 return;
@@ -798,13 +798,13 @@ class ChooseCourt extends State {
     }
     onLeavingState(args, isCurrentPlayerActive) {
         this.game.removeUndo();
-        const { courtHand } = this.game.pacts.stocks;
-        courtHand.setSelectionMode("none");
+        const { hand } = this.game.pacts.stocks;
+        hand.setSelectionMode("none");
     }
     onPlayerInactivation(args) {
         this.game.addUndo("actChooseCourtUndo");
-        const { courtHand } = this.game.pacts.stocks;
-        courtHand.setSelectionMode("none");
+        const { hand } = this.game.pacts.stocks;
+        hand.setSelectionMode("none");
     }
 }
 
@@ -1191,9 +1191,9 @@ class Game {
             <div id="pac_regions" class="pac_regions"></div>
           </div>
           <div id="pac_battleground" class="pac_battleground">
-            <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
-              <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("COURT cards")}</h3>
-              <div id="pac_courtHand" class="pac_courtHand"></div>
+            <div id="pac_handWrapper" class="pac_handWrapper pac_handWrapper">
+              <h3 id="pac_handTitle" class="pac_title pac_handTitle">${_("COURT cards")}</h3>
+              <div id="pac_hand" class="pac_hand"></div>
             </div>
             <div id="pac_pile-1" class="pac_pile" data-pile="1"></div>
             <div id="pac_pile-2" class="pac_pile" data-pile="2">
@@ -1211,7 +1211,7 @@ class Game {
         </div>
       </div>`);
         if (this.bga.players.isCurrentPlayerSpectator()) {
-            document.getElementById("pac_courtHandWrapper").style.display = "none";
+            document.getElementById("pac_handWrapper").style.display = "none";
         }
         this.bga.gameui.addTooltip("pac_pileMarker", _("2nd Player marker"), "");
         const { players } = this.gamedatas;

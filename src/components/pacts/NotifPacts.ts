@@ -12,23 +12,23 @@ export class NotifPacts extends NotifCommon {
 
   public async notif_chooseCourt(args: { card: PactCard }): Promise<void> {
     const { card: chosenCourt } = args;
-    const { courtHand } = this.pacts.stocks;
+    const { hand } = this.pacts.stocks;
 
-    courtHand.getCards().forEach((stockCard) => {
+    hand.getCards().forEach((stockCard) => {
       if (chosenCourt.id !== stockCard.id) {
-        courtHand.flipCard(stockCard);
+        hand.flipCard(stockCard);
       }
     });
 
-    courtHand.onCardClick = ({ id }) => {
+    hand.onCardClick = ({ id }) => {
       if (id !== chosenCourt.id) {
         return;
       }
 
-      courtHand.flipCard(chosenCourt);
-      courtHand.getCards().forEach((stockCard) => {
+      hand.flipCard(chosenCourt);
+      hand.getCards().forEach((stockCard) => {
         if (chosenCourt.id !== stockCard.id) {
-          courtHand.flipCard(stockCard);
+          hand.flipCard(stockCard);
         }
       });
     };
@@ -45,10 +45,10 @@ export class NotifPacts extends NotifCommon {
       return;
     }
 
-    const { courtHand } = this.pacts.stocks;
-    courtHand.onCardClick = null;
-    courtHand.getCards().forEach((stockCard) => {
-      courtHand.setCardVisible(stockCard, true);
+    const { hand } = this.pacts.stocks;
+    hand.onCardClick = null;
+    hand.getCards().forEach((stockCard) => {
+      hand.setCardVisible(stockCard, true);
     });
 
     await this.bga.gameui.wait(500);
@@ -70,9 +70,9 @@ export class NotifPacts extends NotifCommon {
           : this.bga.playerPanels.getElement(playerId),
     });
 
-    const { courtHand } = stocks;
-    courtHand.getCards().forEach((stockCard) => {
-      courtHand.setCardVisible(stockCard, true);
+    const { hand } = stocks;
+    hand.getCards().forEach((stockCard) => {
+      hand.setCardVisible(stockCard, true);
     });
   }
 

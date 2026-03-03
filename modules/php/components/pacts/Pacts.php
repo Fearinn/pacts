@@ -48,7 +48,7 @@ class Pacts extends Cards
 
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
-            $this->deck->createCards($courtCards, "courtHand", $playerId);
+            $this->deck->createCards($courtCards, "hand", $playerId);
         }
 
         $this->deck->createCards($regularCards, "regularDeck");
@@ -64,11 +64,6 @@ class Pacts extends Cards
         $cards = $this->game->getObjectListFromDB($sql);
         $this->castCards($cards);
         return $cards;
-    }
-
-    public function getHand(int $playerId, ?bool $includeKeys = false): array
-    {
-        return $this->getCardsInLocation("courtHand", $playerId, $includeKeys);
     }
 
     public function getPlayerPile(int $playerId): int

@@ -94,9 +94,9 @@ export class Game {
             <div id="pac_regions" class="pac_regions"></div>
           </div>
           <div id="pac_battleground" class="pac_battleground">
-            <div id="pac_courtHandWrapper" class="pac_handWrapper pac_courtHandWrapper">
-              <h3 id="pac_courtHandTitle" class="pac_title pac_courtHandTitle">${_("COURT cards")}</h3>
-              <div id="pac_courtHand" class="pac_courtHand"></div>
+            <div id="pac_handWrapper" class="pac_handWrapper pac_handWrapper">
+              <h3 id="pac_handTitle" class="pac_title pac_handTitle">${_("COURT cards")}</h3>
+              <div id="pac_hand" class="pac_hand"></div>
             </div>
             <div id="pac_pile-1" class="pac_pile" data-pile="1"></div>
             <div id="pac_pile-2" class="pac_pile" data-pile="2">
@@ -116,7 +116,7 @@ export class Game {
     );
 
     if (this.bga.players.isCurrentPlayerSpectator()) {
-      document.getElementById("pac_courtHandWrapper").style.display = "none";
+      document.getElementById("pac_handWrapper").style.display = "none";
     }
 
     this.bga.gameui.addTooltip("pac_pileMarker", _("2nd Player marker"), "");

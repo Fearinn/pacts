@@ -111,7 +111,7 @@ class Game extends \Bga\GameFramework\Table
             "PACTS" => $this->PACTS,
             "regularDeckCount" => $Pacts->countCardsInLocation("regularDeck"),
             "specialDeckCount" => $Pacts->countCardsInLocation("specialDeck"),
-            "courtHand" => $Pacts->getHand($currentPlayerId),
+            "hand" => $Pacts->getHand($currentPlayerId),
             "publicPacts" => $Pacts->getPublic(),
             "chosenCourt" => $Pacts->getAnyCard("chosenCourt", $currentPlayerId),
             "FACTIONS" => $this->FACTIONS,

@@ -22,7 +22,7 @@ class Banshees extends Faction
         $oppId = $this->game->getPlayerAfter($this->playerId);
 
         $sql = "SELECT `card_id` FROM `{$this->pacts->dbTable}`
-        WHERE `card_location`='courtHand' AND `card_location_arg`={$oppId} AND `card_type_arg`={$pactId}";
+        WHERE `card_location`='hand' AND `card_location_arg`={$oppId} AND `card_type_arg`={$pactId}";
         $pactCardId = (int) $this->game->getUniqueValueFromDB($sql);
 
         if (!$pactCardId) {

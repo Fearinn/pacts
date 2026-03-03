@@ -88,13 +88,13 @@ export class Pacts extends Cards {
           cardNumber: specialDeckCount,
         },
       ),
-      courtHand: new BgaCards.LineStock(
+      hand: new BgaCards.LineStock(
         manager,
-        document.getElementById("pac_courtHand"),
+        document.getElementById("pac_hand"),
         {
           autoPlace: ({ location, location_arg }) => {
             return (
-              (location === "courtHand" || location === "chosenCourt") &&
+              (location === "hand" || location === "chosenCourt") &&
               location_arg === this.bga.players.getCurrentPlayerId()
             );
           },
@@ -145,27 +145,27 @@ export class Pacts extends Cards {
 
   public setup(): void {
     this.build();
-    const { courtHand: hand, chosenCourt, publicPacts } = this.gamedatas;
+    const { hand: hand, chosenCourt, publicPacts } = this.gamedatas;
     const { manager, stocks } = this.game.pacts;
     manager.placeCards([...hand, ...publicPacts]);
 
     if (chosenCourt) {
-      const { courtHand } = stocks;
-      courtHand.getCards().forEach((stockCard) => {
-        courtHand.setCardVisible(stockCard, false);
+      const { hand } = stocks;
+      hand.getCards().forEach((stockCard) => {
+        hand.setCardVisible(stockCard, false);
       });
 
-      courtHand.addCard(chosenCourt);
+      hand.addCard(chosenCourt);
 
-      courtHand.onCardClick = ({ id }) => {
+      hand.onCardClick = ({ id }) => {
         if (id !== chosenCourt.id) {
           return;
         }
 
-        courtHand.flipCard(chosenCourt);
-        courtHand.getCards().forEach((stockCard) => {
+        hand.flipCard(chosenCourt);
+        hand.getCards().forEach((stockCard) => {
           if (chosenCourt.id !== stockCard.id) {
-            courtHand.flipCard(stockCard);
+            hand.flipCard(stockCard);
           }
         });
       };
