@@ -368,9 +368,21 @@ class NotifPacts extends NotifCommon {
         this.pacts = this.game.pacts;
     }
     async notif_chooseCourt(args) {
-        const { card } = args;
+        const { card: chosenCourt } = args;
         const { courtHand } = this.pacts.stocks;
-        courtHand.flipCard(card);
+        courtHand.flipCard(chosenCourt);
+        courtHand.getCardElement(chosenCourt).onclick = (event) => {
+            courtHand.flipCard(chosenCourt);
+            const id = Number(event.currentTarget.id.split("-")[1]);
+            if (id !== chosenCourt.id) {
+                return;
+            }
+            courtHand.getCards().forEach((stockCard) => {
+                if (chosenCourt.id !== stockCard.id) {
+                    courtHand.flipCard(stockCard);
+                }
+            });
+        };
         await this.bga.gameui.wait(500);
     }
     async notif_chooseCourtUndo(args) {
@@ -379,7 +391,10 @@ class NotifPacts extends NotifCommon {
             return;
         }
         const { courtHand } = this.pacts.stocks;
-        courtHand.flipCard(card);
+        courtHand.getCardElement(card).onclick = null;
+        courtHand.getCards().forEach((stockCard) => {
+            courtHand.setCardVisible(stockCard, true);
+        });
         await this.bga.gameui.wait(500);
     }
     async notif_revealPacts(args) {
@@ -406,6 +421,7 @@ class NotifPacts extends NotifCommon {
                 ? undefined
                 : this.bga.playerPanels.getElement(playerId),
         });
+        pileStock.getCardElement(card).onclick = null;
     }
     async notif_discardPact(args) {
         const { playerId, card, banshees } = args;
@@ -430,7 +446,7 @@ class Pacts extends Cards {
             cardHeight: 278,
             cardWidth: 204,
             isCardVisible: ({ type_arg, location }) => {
-                return !!type_arg || location === "chosenCourt";
+                return !!type_arg && location !== "chosenCourt";
             },
             setupDiv: ({ type_arg: pactId }, element) => {
                 element.classList.add("pac_card");
@@ -520,11 +536,23 @@ class Pacts extends Cards {
     setup() {
         this.build();
         const { courtHand, chosenCourt, publicPacts } = this.gamedatas;
-        const { manager } = this.game.pacts;
+        const { manager, stocks } = this.game.pacts;
         manager.placeCards([...courtHand, ...publicPacts]);
         if (chosenCourt) {
-            manager.placeCard(chosenCourt);
-            manager.setCardVisible(chosenCourt, false);
+            const { courtHand } = stocks;
+            courtHand.addCard(chosenCourt);
+            courtHand.getCardElement(chosenCourt).onclick = (event) => {
+                courtHand.flipCard(chosenCourt);
+                const id = Number(event.currentTarget.id.split("-")[1]);
+                if (id !== chosenCourt.id) {
+                    return;
+                }
+                courtHand.getCards().forEach((stockCard) => {
+                    if (chosenCourt.id !== stockCard.id) {
+                        courtHand.flipCard(stockCard);
+                    }
+                });
+            };
         }
     }
     async removeAllStocks() {
@@ -737,10 +765,8 @@ class ChooseCourt extends State {
         this.game.addButton(_("skip"), () => {
             this.game.performAction("actSkipCourt");
         }, { id: "pac_skipButton", type: "alert" });
-        const { courtHand: cards } = args._private;
         const { courtHand } = this.game.pacts.stocks;
         courtHand.setSelectionMode("single");
-        courtHand.setSelectableCards(cards);
         courtHand.onSelectionChange = (selection, card) => {
             if (selection.length === 0) {
                 this.game.removeConfirmation();

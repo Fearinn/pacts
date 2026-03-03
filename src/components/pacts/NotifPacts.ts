@@ -10,10 +10,25 @@ export class NotifPacts extends NotifCommon {
   }
 
   public async notif_chooseCourt(args: { card: PactCard }): Promise<void> {
-    const { card } = args;
+    const { card: chosenCourt } = args;
     const { courtHand } = this.pacts.stocks;
 
-    courtHand.flipCard(card);
+    courtHand.flipCard(chosenCourt);
+    courtHand.getCardElement(chosenCourt).onclick = (event) => {
+      courtHand.flipCard(chosenCourt);
+
+      const id = Number((event.currentTarget as HTMLElement).id.split("-")[1]);
+      if (id !== chosenCourt.id) {
+        return;
+      }
+
+      courtHand.getCards().forEach((stockCard) => {
+        if (chosenCourt.id !== stockCard.id) {
+          courtHand.flipCard(stockCard);
+        }
+      });
+    };
+
     await this.bga.gameui.wait(500);
   }
 
@@ -27,8 +42,11 @@ export class NotifPacts extends NotifCommon {
     }
 
     const { courtHand } = this.pacts.stocks;
+    courtHand.getCardElement(card).onclick = null;
+    courtHand.getCards().forEach((stockCard) => {
+      courtHand.setCardVisible(stockCard, true);
+    });
 
-    courtHand.flipCard(card);
     await this.bga.gameui.wait(500);
   }
 
@@ -61,6 +79,7 @@ export class NotifPacts extends NotifCommon {
     pile: 1 | 2;
   }): Promise<void> {
     const { playerId, card, pile } = args;
+    
     const pileStock = this.game.pacts.stocks[`pile${pile}`];
     pileStock.addCard(card, {
       fromElement:
@@ -68,6 +87,8 @@ export class NotifPacts extends NotifCommon {
           ? undefined
           : this.bga.playerPanels.getElement(playerId),
     });
+
+    pileStock.getCardElement(card).onclick = null;
   }
 
   public async notif_discardPact(args: {
@@ -77,7 +98,7 @@ export class NotifPacts extends NotifCommon {
   }): Promise<void> {
     const { playerId, card, banshees } = args;
     const { discard } = this.pacts.stocks;
-    
+
     await discard.addCard(card, {
       fromElement: banshees
         ? undefined

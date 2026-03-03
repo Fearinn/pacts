@@ -51,7 +51,7 @@ class ChooseCourt extends GameState
                 $FirBolg->passive();
             }
 
-            if ($args["_private"][$playerId]["_no_notify"]) {
+            if ($args[$playerId]["_no_notify"]) {
                 $this->gamestate->setPlayerNonMultiactive($playerId, RevealPacts::class);
             }
         }
@@ -59,15 +59,12 @@ class ChooseCourt extends GameState
 
     public function getArgs(): array
     {
-        $args = [
-            "_private" => [],
-        ];
+        $args = [];
 
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
             $courtHand = $this->pacts->getCardsInLocation("courtHand", $playerId);
-            $args["_private"][$playerId] = [
-                "courtHand" => $courtHand,
+            $args[$playerId] = [
                 "_no_notify" => count($courtHand) === 0,
             ];
         }

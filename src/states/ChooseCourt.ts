@@ -24,11 +24,9 @@ export class ChooseCourt extends State<Args> {
       { id: "pac_skipButton", type: "alert" },
     );
 
-    const { courtHand: cards } = args._private;
     const { courtHand } = this.game.pacts.stocks;
 
     courtHand.setSelectionMode("single");
-    courtHand.setSelectableCards(cards);
     courtHand.onSelectionChange = (selection, card) => {
       if (selection.length === 0) {
         this.game.removeConfirmation();
@@ -70,8 +68,4 @@ export class ChooseCourt extends State<Args> {
   }
 }
 
-interface Args {
-  _private: {
-    courtHand: PactCard[];
-  };
-}
+interface Args {}
