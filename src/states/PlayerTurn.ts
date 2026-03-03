@@ -94,7 +94,7 @@ export class PlayerTurn extends State<Args> {
         () => {
           this.bga.states.setClientState("ChangelingsPassive", {
             descriptionmyturn: _(
-              "Changelings: ${you} may place a ${cubeIcon} in a region",
+              "Changelings: ${you} may place 1 ${cubeIcon} in a region",
             ),
             args: { pile, cubeIcon: _("cube") },
           });

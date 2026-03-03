@@ -1050,7 +1050,7 @@ class PlayerTurn extends State {
         if (gChangelingsPassive) {
             this.game.addButton(_("PLACE 1 WILD (Changelings)"), () => {
                 this.bga.states.setClientState("ChangelingsPassive", {
-                    descriptionmyturn: _("Changelings: ${you} may place a ${cubeIcon} in a region"),
+                    descriptionmyturn: _("Changelings: ${you} may place 1 ${cubeIcon} in a region"),
                     args: { pile, cubeIcon: _("cube") },
                 });
             }, {
@@ -1286,8 +1286,9 @@ class Game {
                     args[key] =
                         /* html */ `<span class="pac_logHighlight">${_(args[key])}</span>`;
                 }
-                if ((key === "cubeIcon" || key === "oppCubeIcon") && args.playerId) {
-                    let { court } = this.bga.players.getPlayer(args.playerId);
+                if (key === "cubeIcon" || key === "oppCubeIcon") {
+                    const playerId = args.playerId || this.bga.players.getCurrentPlayerId();
+                    let { court } = this.bga.players.getPlayer(playerId);
                     if (key === "oppCubeIcon") {
                         court = court === "seelie" ? "unseelie" : "seelie";
                     }
