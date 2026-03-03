@@ -145,31 +145,48 @@ export class Pacts extends Cards {
 
   public setup(): void {
     this.build();
-    const { hand: hand, chosenCourt, publicPacts } = this.gamedatas;
-    const { manager, stocks } = this.game.pacts;
+    const { hand, publicPacts, chosenCourt } = this.gamedatas;
+    const { manager } = this.game.pacts;
     manager.placeCards([...hand, ...publicPacts]);
+    this.setupChosenCourt(chosenCourt);
+  }
 
-    if (chosenCourt) {
-      const { hand } = stocks;
-      hand.getCards().forEach((stockCard) => {
-        hand.setCardVisible(stockCard, false);
-      });
-
-      hand.addCard(chosenCourt);
-
-      hand.onCardClick = ({ id }) => {
-        if (id !== chosenCourt.id) {
-          return;
-        }
-
-        hand.flipCard(chosenCourt);
-        hand.getCards().forEach((stockCard) => {
-          if (chosenCourt.id !== stockCard.id) {
-            hand.flipCard(stockCard);
-          }
-        });
-      };
+  public setupChosenCourt(chosenCourt: PactCard): void {
+    if (!chosenCourt) {
+      return;
     }
+    const { manager, stocks } = this.game.pacts;
+    const { hand } = stocks;
+
+    hand.onCardAdded = (stockCard) => {
+      if (stockCard.location === "chosenCourt") {
+        manager.getCardElement(stockCard).classList.add("pac_pact-chosenCourt");
+      }
+    };
+
+    hand.onCardRemoved = (stockCard) => {
+      manager
+        .getCardElement(stockCard)
+        .classList.remove("pac_pact-chosenCourt");
+    };
+
+    hand.getCards().forEach((stockCard) => {
+      hand.setCardVisible(stockCard, false);
+    });
+    hand.addCard(chosenCourt);
+
+    hand.onCardClick = ({ id }) => {
+      if (id !== chosenCourt.id) {
+        return;
+      }
+
+      hand.flipCard(chosenCourt);
+      hand.getCards().forEach((stockCard) => {
+        if (chosenCourt.id !== stockCard.id) {
+          hand.flipCard(stockCard);
+        }
+      });
+    };
   }
 
   public async removeAllStocks(): Promise<void> {

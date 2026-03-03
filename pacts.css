@@ -138,6 +138,9 @@
   height: var(--pactHeight);
   width: var(--pactWidth);
 }
+.pac_pact-chosenCourt {
+  cursor: pointer;
+}
 .pac_pact:has(.bga-cards_selected-card) {
   z-index: 1;
 }

@@ -7,7 +7,6 @@ export class NotifTiles extends NotifCommon {
 
   constructor(game: Game) {
     super(game);
-
     this.tiles = this.game.tiles;
   }
 

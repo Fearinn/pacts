@@ -1,5 +1,6 @@
 import { NotifCommon } from "../../NotifCommon";
 import { Game } from "../../pacts";
+import { Pacts } from "./Pacts";
 import type { IPacts, PactCard } from "./types";
 
 export class NotifPacts extends NotifCommon {
@@ -14,24 +15,8 @@ export class NotifPacts extends NotifCommon {
     const { card: chosenCourt } = args;
     const { hand } = this.pacts.stocks;
 
-    hand.getCards().forEach((stockCard) => {
-      if (chosenCourt.id !== stockCard.id) {
-        hand.flipCard(stockCard);
-      }
-    });
-
-    hand.onCardClick = ({ id }) => {
-      if (id !== chosenCourt.id) {
-        return;
-      }
-
-      hand.flipCard(chosenCourt);
-      hand.getCards().forEach((stockCard) => {
-        if (chosenCourt.id !== stockCard.id) {
-          hand.flipCard(stockCard);
-        }
-      });
-    };
+    const _Pacts = new Pacts(this.game);
+    _Pacts.setupChosenCourt(chosenCourt);
 
     await this.bga.gameui.wait(500);
   }
