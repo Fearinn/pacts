@@ -771,15 +771,13 @@ class ChooseCourt extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
-        this.game.removeUndo();
-        this.game.addButton(_("skip"), () => {
-            this.game.performAction("actSkipCourt");
-        }, { id: "pac_skipButton", type: "alert" });
+        this.restoreButtons(args);
         const { hand } = this.game.pacts.stocks;
         hand.setSelectionMode("single");
         hand.onSelectionChange = (selection, card) => {
+            this.bga.statusBar.removeActionButtons();
             if (selection.length === 0) {
-                this.game.removeConfirmation();
+                this.restoreButtons(args);
                 return;
             }
             this.game.addConfirmation(_("confirm"), () => {
@@ -805,6 +803,11 @@ class ChooseCourt extends State {
         this.game.addUndo("actChooseCourtUndo");
         const { hand } = this.game.pacts.stocks;
         hand.setSelectionMode("none");
+    }
+    restoreButtons(args) {
+        this.game.addButton(_("skip"), () => {
+            this.game.performAction("actSkipCourt");
+        }, { id: "pac_skipButton", type: "alert" });
     }
 }
 

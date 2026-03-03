@@ -14,22 +14,16 @@ export class ChooseCourt extends State<Args> {
       return;
     }
 
-    this.game.removeUndo();
-
-    this.game.addButton(
-      _("skip"),
-      () => {
-        this.game.performAction("actSkipCourt");
-      },
-      { id: "pac_skipButton", type: "alert" },
-    );
+    this.restoreButtons(args);
 
     const { hand } = this.game.pacts.stocks;
 
     hand.setSelectionMode("single");
     hand.onSelectionChange = (selection, card) => {
+      this.bga.statusBar.removeActionButtons();
+
       if (selection.length === 0) {
-        this.game.removeConfirmation();
+        this.restoreButtons(args);
         return;
       }
 
@@ -60,11 +54,21 @@ export class ChooseCourt extends State<Args> {
     hand.setSelectionMode("none");
   }
 
-  protected onPlayerInactivation(args: Args): void {
+  private onPlayerInactivation(args: Args): void {
     this.game.addUndo("actChooseCourtUndo");
 
     const { hand } = this.game.pacts.stocks;
     hand.setSelectionMode("none");
+  }
+
+  private restoreButtons(args: Args): void {
+    this.game.addButton(
+      _("skip"),
+      () => {
+        this.game.performAction("actSkipCourt");
+      },
+      { id: "pac_skipButton", type: "alert" },
+    );
   }
 }
 
