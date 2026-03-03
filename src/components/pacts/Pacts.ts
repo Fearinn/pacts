@@ -19,8 +19,8 @@ export class Pacts extends Cards {
       type: "pac_pact",
       cardHeight: 278,
       cardWidth: 204,
-      isCardVisible: ({ type_arg, location }): boolean => {
-        return !!type_arg && location !== "chosenCourt";
+      isCardVisible: ({ type_arg }): boolean => {
+        return !!type_arg;
       },
       setupDiv: ({ type_arg: pactId }, element): void => {
         element.classList.add("pac_card");
@@ -144,20 +144,25 @@ export class Pacts extends Cards {
 
   public setup(): void {
     this.build();
-    const { courtHand, chosenCourt, publicPacts } = this.gamedatas;
+    const { courtHand: hand, chosenCourt, publicPacts } = this.gamedatas;
     const { manager, stocks } = this.game.pacts;
-    manager.placeCards([...courtHand, ...publicPacts]);
+    manager.placeCards([...hand, ...publicPacts]);
 
     if (chosenCourt) {
       const { courtHand } = stocks;
+      courtHand.getCards().forEach((stockCard) => {
+        courtHand.setCardVisible(stockCard, false);
+      });
+
       courtHand.addCard(chosenCourt);
+
       courtHand.getCardElement(chosenCourt).onclick = (event) => {
         courtHand.flipCard(chosenCourt);
 
-        const id = Number(
-          (event.currentTarget as HTMLElement).id.split("-")[1],
-        );
-        if (id !== chosenCourt.id) {
+        const elementId = (event.currentTarget as HTMLElement).id;
+        const cardId = Number(elementId.split("pact-")[1]);
+
+        if (cardId !== chosenCourt.id) {
           return;
         }
 

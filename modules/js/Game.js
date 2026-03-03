@@ -370,11 +370,16 @@ class NotifPacts extends NotifCommon {
     async notif_chooseCourt(args) {
         const { card: chosenCourt } = args;
         const { courtHand } = this.pacts.stocks;
-        courtHand.flipCard(chosenCourt);
+        courtHand.getCards().forEach((stockCard) => {
+            if (chosenCourt.id !== stockCard.id) {
+                courtHand.flipCard(stockCard);
+            }
+        });
         courtHand.getCardElement(chosenCourt).onclick = (event) => {
             courtHand.flipCard(chosenCourt);
-            const id = Number(event.currentTarget.id.split("-")[1]);
-            if (id !== chosenCourt.id) {
+            const elementId = event.currentTarget.id;
+            const cardId = Number(elementId.split("pact-")[1]);
+            if (cardId !== chosenCourt.id) {
                 return;
             }
             courtHand.getCards().forEach((stockCard) => {
@@ -397,6 +402,21 @@ class NotifPacts extends NotifCommon {
         });
         await this.bga.gameui.wait(500);
     }
+    async notif_revealCourt(args) {
+        const { playerId, card, pile } = args;
+        const { stocks } = this.game.pacts;
+        const pileStock = stocks[`pile${pile}`];
+        pileStock.addCard(card, {
+            fromElement: playerId === this.bga.players.getCurrentPlayerId()
+                ? undefined
+                : this.bga.playerPanels.getElement(playerId),
+        });
+        pileStock.getCardElement(card).onclick = null;
+        const { courtHand } = stocks;
+        courtHand.getCards().forEach((stockCard) => {
+            courtHand.setCardVisible(stockCard, true);
+        });
+    }
     async notif_revealPacts(args) {
         const { cards } = args;
         const { pile1, specialDeck, regularDeck } = this.pacts.stocks;
@@ -412,16 +432,6 @@ class NotifPacts extends NotifCommon {
         pileStock1.addCards(pile1);
         pileStock2.addCards(pile2);
         await this.bga.gameui.wait(1000);
-    }
-    async notif_revealCourt(args) {
-        const { playerId, card, pile } = args;
-        const pileStock = this.game.pacts.stocks[`pile${pile}`];
-        pileStock.addCard(card, {
-            fromElement: playerId === this.bga.players.getCurrentPlayerId()
-                ? undefined
-                : this.bga.playerPanels.getElement(playerId),
-        });
-        pileStock.getCardElement(card).onclick = null;
     }
     async notif_discardPact(args) {
         const { playerId, card, banshees } = args;
@@ -445,8 +455,8 @@ class Pacts extends Cards {
             type: "pac_pact",
             cardHeight: 278,
             cardWidth: 204,
-            isCardVisible: ({ type_arg, location }) => {
-                return !!type_arg && location !== "chosenCourt";
+            isCardVisible: ({ type_arg }) => {
+                return !!type_arg;
             },
             setupDiv: ({ type_arg: pactId }, element) => {
                 element.classList.add("pac_card");
@@ -535,16 +545,20 @@ class Pacts extends Cards {
     }
     setup() {
         this.build();
-        const { courtHand, chosenCourt, publicPacts } = this.gamedatas;
+        const { courtHand: hand, chosenCourt, publicPacts } = this.gamedatas;
         const { manager, stocks } = this.game.pacts;
-        manager.placeCards([...courtHand, ...publicPacts]);
+        manager.placeCards([...hand, ...publicPacts]);
         if (chosenCourt) {
             const { courtHand } = stocks;
+            courtHand.getCards().forEach((stockCard) => {
+                courtHand.setCardVisible(stockCard, false);
+            });
             courtHand.addCard(chosenCourt);
             courtHand.getCardElement(chosenCourt).onclick = (event) => {
                 courtHand.flipCard(chosenCourt);
-                const id = Number(event.currentTarget.id.split("-")[1]);
-                if (id !== chosenCourt.id) {
+                const elementId = event.currentTarget.id;
+                const cardId = Number(elementId.split("pact-")[1]);
+                if (cardId !== chosenCourt.id) {
                     return;
                 }
                 courtHand.getCards().forEach((stockCard) => {
