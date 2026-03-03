@@ -9,6 +9,7 @@ use Bga\GameFramework\NotificationMessage;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\factions\Changelings;
@@ -245,8 +246,33 @@ class PlayerTurn extends GameState
         }
     }
 
-    public function zombie(int $playerId): string
+    public function zombie(int $playerId, array $args): string
     {
+        $pile = $args["pile"];
+
+        $cards = $this->pacts->getCardsInLocation("pile{$pile}", $playerId);
+        $card = $this->getRandomZombieChoice($cards);
+        $cardId = (int) $card["id"];
+
+        $pactId = (int) $card["type_arg"];
+        $PACT = (array) $this->PACTS[$pactId];
+        $effectId = (int) $PACT["effectId"];
+
+        if ($effectId === 1) {
+            $colorId = (int) $PACT["colorId"];
+            $regionsIds = (array) $this->COLORS[$colorId]["regionsIds"];
+            $regionId = (int) $this->getRandomZombieChoice($regionsIds);
+            return $this->actPlace($playerId, $cardId, $regionId);
+        }
+
+        if ($effectId === 2) {
+            return $this->actStartMove($playerId, $cardId);
+        }
+
+        if ($effectId === 3) {
+            return $this->actPoints($playerId, $cardId);
+        }
+
         return $this->actSkipTurn($playerId);
     }
 }
