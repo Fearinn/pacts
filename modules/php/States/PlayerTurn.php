@@ -61,6 +61,7 @@ class PlayerTurn extends GameState
         }
 
         if ($args["_no_notify"]) {
+            $this->globals->set(gChangelingsPassive, false);
             $this->globals->inc(gPile, 1);
             $this->globals->set(gSavePoint, null);
             return RevealCourt::class;
@@ -191,7 +192,11 @@ class PlayerTurn extends GameState
             ],
         );
 
-        return PlayerTurn::class;
+        $this->globals->set(gChangelingsPassive, false);
+        $this->globals->inc(gPile, 1);
+        $this->globals->set(gSavePoint, null);
+
+        return RevealCourt::class;
     }
 
     #[PossibleAction]
@@ -248,6 +253,10 @@ class PlayerTurn extends GameState
 
     public function zombie(int $playerId, array $args): string
     {
+        if ($this->globals->get(gChangelingsPassive)) {
+            return $this->actChangelingsPassive($playerId, bga_rand(1, 6));
+        }
+
         $pile = $args["pile"];
 
         $cards = $this->pacts->getCardsInLocation("pile{$pile}", $playerId);

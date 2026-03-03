@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bga\Games\Pacts\States;
 
 use Bga\GameFramework\StateType;
+use Bga\GameFramework\UserException;
 use Bga\Games\Pacts\components\factions\Banshees;
 use Bga\Games\Pacts\components\factions\Changelings;
 use Bga\Games\Pacts\components\factions\Factions;
@@ -48,7 +49,7 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
                 $this->gamestate->changeActivePlayer($playerId);
                 $factionId = $this->factions->getPlayerFactionId($playerId);
 
-                if ($factionId === fChangelings || true) {
+                if ($factionId === fChangelings) {
                     $Changelings = new Changelings($this->game, $playerId);
                     $Changelings->setPassive();
                 }

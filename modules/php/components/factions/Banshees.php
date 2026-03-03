@@ -2,7 +2,6 @@
 
 namespace Bga\Games\Pacts\components\factions;
 
-use Bga\GameFramework\UserException;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
 
