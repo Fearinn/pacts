@@ -20,8 +20,10 @@ class Kelpies extends Faction
         if ($colorId !== 0) {
             return;
         }
-        
-        $this->notifyPassive();
-        $this->cubes->removeOpp($this->playerId, $regionId, 2);
+
+        $cards = $this->cubes->removeOpp($this->playerId, $regionId, 2);
+        if ($cards) {
+            $this->notifyPassive();
+        }
     }
 }

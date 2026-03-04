@@ -106,7 +106,6 @@ class PlayerTurn extends GameState
         }
 
         $factionId = $this->factions->getPlayerFactionId($activePlayerId);
-
         $nbr = (int) $PACT["value"];
 
         if ($factionId === fSluagh) {
@@ -119,7 +118,7 @@ class PlayerTurn extends GameState
             $nbr = $CuSidhe->passive($regionId, $nbr);
         }
 
-        $this->cubes->place($activePlayerId, $regionId, $nbr);
+        $cards = $this->cubes->place($activePlayerId, $regionId, $nbr);
 
         if ($factionId === fKelpies) {
             $Kelpies = new Kelpies($this->game, $activePlayerId);
@@ -128,7 +127,15 @@ class PlayerTurn extends GameState
 
         if ($factionId === fFomorians) {
             $Fomorians = new Fomorians($this->game, $activePlayerId);
-            $Fomorians->passive($colorId, $regionId, $nbr);
+            $cards += $Fomorians->passive($colorId, $regionId, $nbr);
+            $nbr *= 2;
+        }
+
+        $cardCount = count($cards);
+        if ($cardCount < $nbr || true) {
+            $this->globals->set(gTargetId, $regionId);
+            $this->globals->set(gMoves, $nbr - $cardCount + 1);
+            return RemoveCubes::class;
         }
 
         return PlayerTurn::class;

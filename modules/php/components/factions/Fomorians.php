@@ -15,13 +15,13 @@ class Fomorians extends Faction
         $this->cubes = new Cubes($this->game);
     }
 
-    public function passive(int $colorId, int $regionId, int $nbr): void
+    public function passive(int $colorId, int $regionId, int $nbr): array
     {
         if ($colorId !== 0) {
-            return;
+            return [];
         }
 
         $this->notifyPassive();
-        $this->cubes->place($this->playerId, $regionId, $nbr);
+        return $this->cubes->place($this->playerId, $regionId, $nbr);
     }
 }

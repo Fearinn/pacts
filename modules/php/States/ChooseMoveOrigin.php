@@ -44,15 +44,15 @@ class ChooseMoveOrigin extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        $occupiedRegions = $this->cubes->getOccupiedRegions($activePlayerId);
+        $occupiedRegionsIds = $this->cubes->getOccupiedRegionsIds($activePlayerId);
         $movesLeft = $this->globals->get(gMoves);
         $pactCard = $this->globals->get(gPactCard);
 
         $args = [
             "pactCard" => $pactCard,
-            "occupiedRegions" => $occupiedRegions,
+            "occupiedRegionsIds" => $occupiedRegionsIds,
             "movesLeft" => $movesLeft,
-            "_no_notify" => $movesLeft === 0 || !$occupiedRegions,
+            "_no_notify" => $movesLeft === 0 || !$occupiedRegionsIds,
         ];
 
         return $args;
@@ -93,8 +93,8 @@ class ChooseMoveOrigin extends GameState
 
     public function zombie(int $playerId, array $args): string
     {
-        $occupiedRegions = $args["occupiedRegions"];
-        $originId = $this->getRandomZombieChoice($occupiedRegions);
+        $occupiedRegionsIds = $args["occupiedRegionsIds"];
+        $originId = $this->getRandomZombieChoice($occupiedRegionsIds);
 
         $borders = $this->game->REGIONS[$originId]["borders"];
         $targetId = $this->getRandomZombieChoice($borders);

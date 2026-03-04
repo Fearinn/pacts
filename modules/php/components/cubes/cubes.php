@@ -46,18 +46,18 @@ class Cubes extends Cards
         return $cubeCount;
     }
 
-    public function getOccupiedRegions(int $playerId): array
+    public function getOccupiedRegionsIds(int $playerId): array
     {
-        $occupiedRegions = [];
+        $occupiedRegionsIds = [];
         foreach ($this->REGIONS as $regionId => $region) {
             $cubeCount = $this->countOnRegion($playerId, $regionId);
 
             if ($cubeCount > 0) {
-                $occupiedRegions[] = $regionId;
+                $occupiedRegionsIds[] = $regionId;
             }
         }
 
-        return $occupiedRegions;
+        return $occupiedRegionsIds;
     }
 
     public function getHandsCounts(): array

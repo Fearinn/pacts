@@ -866,10 +866,10 @@ class ChooseMoveOrigin extends State {
         this.game.addButton(_("finish"), () => {
             this.game.performAction("actFinishMove");
         }, { id: "pac_finishButton", type: "alert" });
-        const { occupiedRegions } = args;
+        const { occupiedRegionsIds } = args;
         const { board } = this.game.regions.stocks;
         board.setSelectionMode("single");
-        board.setSelectableCards(occupiedRegions.map((regionId) => {
+        board.setSelectableCards(occupiedRegionsIds.map((regionId) => {
             return { id: regionId };
         }));
         board.onSelectionChange = (selection, { id: regionId }) => {

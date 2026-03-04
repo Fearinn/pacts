@@ -22,12 +22,12 @@ export class ChooseMoveOrigin extends State<Args> {
       { id: "pac_finishButton", type: "alert" },
     );
 
-    const { occupiedRegions } = args;
+    const { occupiedRegionsIds } = args;
     const { board } = this.game.regions.stocks;
 
     board.setSelectionMode("single");
     board.setSelectableCards(
-      occupiedRegions.map((regionId) => {
+      occupiedRegionsIds.map((regionId) => {
         return { id: regionId };
       }),
     );
@@ -56,5 +56,5 @@ export class ChooseMoveOrigin extends State<Args> {
 }
 
 interface Args {
-  occupiedRegions: REGION["id"][];
+  occupiedRegionsIds: REGION["id"][];
 }

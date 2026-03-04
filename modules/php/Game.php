@@ -33,6 +33,7 @@ define("gMoves", "gMoves");
 define("gPile", "gPile");
 define("gRound", "gRound");
 define("gSavePoint", "gSavePoint");
+define("gTargetId", "gTargetId");
 define("gChangelingsPassive", "gChangelingsPassive");
 
 define("fKelpies", 1);
