@@ -64,8 +64,6 @@ class RemoveCubes extends GameState
             "occupiedRegionsIds" => array_values($occupiedRegionsIds),
             "nbr" => $movesLeft,
             "_no_notify" => $movesLeft === 0,
-            "cubeIcon" => clienttranslate('cube(s)'),
-            "i18n" => ["cubeIcon"],
         ];
 
         return $args;
@@ -98,9 +96,6 @@ class RemoveCubes extends GameState
             clienttranslate('${player_name} skips removing ${cubeIcon}'),
             [
                 "playerId" => $activePlayerId,
-                "cubeIcon" => clienttranslate('cube(s)'),
-                "i18n" => ["cubeIcon"],
-                "preserve" => ["playerId"],
             ]
         );
 

@@ -39,8 +39,6 @@ class KelpiesActive extends GameState
     {
         return [
             "playerId" => $activePlayerId,
-            "cubeIcon" => clienttranslate('cube(s)'),
-            "i18n" => ["cubeIcon"],
         ];
     }
 

@@ -138,8 +138,6 @@ class PlayerTurn extends GameState
                 clienttranslate('${player_name} is out of ${cubeIcon}'),
                 [
                     "playerId" => $activePlayerId,
-                    "cubeIcon" => clienttranslate('cube(s)'),
-                    "preserve" => ["playerId"],
                 ]
             );
 

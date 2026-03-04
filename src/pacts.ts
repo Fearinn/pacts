@@ -292,6 +292,9 @@ export class Game {
     args: Record<string, any>,
   ): { log: string; args: Record<string, any> } {
     try {
+      args.cubeIcon = _("cube(s)");
+      args.oppCubeIcon = _("opposing cube(s)");
+
       const keys = Object.keys(args);
       keys.forEach((key) => {
         if (key.includes("Label")) {

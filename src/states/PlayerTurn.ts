@@ -43,7 +43,7 @@ export class PlayerTurn extends State<Args> {
           descriptionmyturn: _(
             "${you} may place ${nbr} ${cubeIcon} in a region",
           ),
-          args: { pactCard, pile, nbr, cubeIcon: _("cube(s)") },
+          args: { pactCard, pile, nbr },
         });
         return;
       }
@@ -66,7 +66,7 @@ export class PlayerTurn extends State<Args> {
                 descriptionmyturn: _(
                   "Selkies: ${you} may place 4 ${cubeIcon} in a region",
                 ),
-                args: { pactCard, pile, cubeIcon: _("cube(s)") },
+                args: { pactCard, pile },
               });
             },
             {
@@ -104,9 +104,9 @@ export class PlayerTurn extends State<Args> {
         () => {
           this.bga.states.setClientState("ChangelingsPassive", {
             descriptionmyturn: _(
-              "Changelings: ${you} may place 1 ${cubeIcon} in a region",
+              "Changelings: ${you} may place 1 ${cubeIcon} in 1 region",
             ),
-            args: { pile, cubeIcon: _("cube") },
+            args: { pile },
           });
         },
         {

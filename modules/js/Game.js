@@ -231,13 +231,9 @@ class Factions extends Cards {
             <h5>~ ${_(subtitle)} ~</h5>
             <p><span>Passive:</span> ${this.bga.gameui.format_string_recursive(_(passiveAbility), {
                     playerId,
-                    cubeIcon: _("cubes"),
-                    oppCubeIcon: _("opposing cubes"),
                 })}</p>
             <p><span>Active:</span> ${this.bga.gameui.format_string_recursive(_(activeAbility), {
                     playerId,
-                    cubeIcon: _("cubes"),
-                    oppCubeIcon: _("opposing cubes"),
                 })}</p>
           </div>`);
             },
@@ -1085,7 +1081,7 @@ class PlayerTurn extends State {
             if (effectId === 1) {
                 this.bga.states.setClientState("ChooseRegionToPlace", {
                     descriptionmyturn: _("${you} may place ${nbr} ${cubeIcon} in a region"),
-                    args: { pactCard, pile, nbr, cubeIcon: _("cube(s)") },
+                    args: { pactCard, pile, nbr },
                 });
                 return;
             }
@@ -1101,7 +1097,7 @@ class PlayerTurn extends State {
                     this.game.addButton(_("PLACE 4 WILD (Selkies)"), () => {
                         this.bga.states.setClientState("ChooseRegionToPlace", {
                             descriptionmyturn: _("Selkies: ${you} may place 4 ${cubeIcon} in a region"),
-                            args: { pactCard, pile, cubeIcon: _("cube(s)") },
+                            args: { pactCard, pile },
                         });
                     }, {
                         color: "secondary",
@@ -1128,8 +1124,8 @@ class PlayerTurn extends State {
         if (gChangelingsPassive) {
             this.game.addButton(_("PLACE 1 WILD (Changelings)"), () => {
                 this.bga.states.setClientState("ChangelingsPassive", {
-                    descriptionmyturn: _("Changelings: ${you} may place 1 ${cubeIcon} in a region"),
-                    args: { pile, cubeIcon: _("cube") },
+                    descriptionmyturn: _("Changelings: ${you} may place 1 ${cubeIcon} in 1 region"),
+                    args: { pile },
                 });
             }, {
                 color: "secondary",
@@ -1401,6 +1397,8 @@ class Game {
     }
     bgaFormatText(log, args) {
         try {
+            args.cubeIcon = _("cube(s)");
+            args.oppCubeIcon = _("opposing cube(s)");
             const keys = Object.keys(args);
             keys.forEach((key) => {
                 if (key.includes("Label")) {

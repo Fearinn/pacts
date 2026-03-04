@@ -86,9 +86,7 @@ class Cubes extends Cards
                 "cards" => $cards,
                 "regionId" => $regionId,
                 "colorLabel" => $this->COLORS[$colorId]["label"],
-                "cubeIcon" => clienttranslate('cube(s)'),
-                "i18n" => ["colorLabel", "cubeIcon"],
-                "preserve" => ["playerId"],
+                "i18n" => ["colorLabel"],
             ]
         );
 
@@ -153,9 +151,7 @@ class Cubes extends Cards
                 "targetId" => $targetId,
                 "card" => $card,
                 "colorLabel" => $this->COLORS[$colorId]["label"],
-                "cubeIcon" => clienttranslate("cube(s)"),
-                "i18n" => ["colorLabel", "cubeIcon"],
-                "preserve" => ["playerId"],
+                "i18n" => ["colorLabel"],
             ]
         );
 
