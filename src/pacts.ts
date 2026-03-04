@@ -28,6 +28,7 @@ import { ChooseMoveTarget } from "./states/ChooseMoveTarget";
 import { ChoosePile } from "./states/ChoosePile";
 import { ChooseRegionToPlace } from "./states/ChooseRegionToPlace";
 import { PlayerTurn } from "./states/PlayerTurn";
+import { RemoveCubes } from "./states/RemoveCubes";
 import { SplitPacts } from "./states/SplitPacts";
 
 export class Game {
@@ -190,6 +191,7 @@ export class Game {
       ChooseMoveOrigin: new ChooseMoveOrigin(this),
       ChooseMoveTarget: new ChooseMoveTarget(this),
       ChangelingsPassive: new ChangelingsPassive(this),
+      RemoveCubes: new RemoveCubes(this),
     };
 
     for (const stateName in states) {

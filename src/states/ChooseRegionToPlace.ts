@@ -15,8 +15,8 @@ export class ChooseRegionToPlace extends State<Args> {
     this.game.addUndo("actRestartTurn");
 
     const { pacts, regions, gamedatas } = this.game;
-
     const { pactCard, pile } = args;
+
     const pileStock = pacts.stocks[`pile${pile}`];
     pileStock.setSelectionMode("single");
     pileStock.selectCard(pactCard, true);
@@ -27,6 +27,7 @@ export class ChooseRegionToPlace extends State<Args> {
 
     const { board } = regions.stocks;
     board.setSelectionMode("single");
+
     board.setSelectableCards(
       board.getCards().filter(({ id: regionId }) => {
         const { type_arg: pactId } = pactCard;

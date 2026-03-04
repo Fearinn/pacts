@@ -33,7 +33,9 @@ export class ChooseMoveTarget extends State<Args> {
       board.setCardVisible(card, true);
       return card;
     });
+
     board.setSelectableCards(selectableCards);
+
     board.onCardClick = ({ originId, targetId }) => {
       this.game.performAction("actMove", {
         originId,

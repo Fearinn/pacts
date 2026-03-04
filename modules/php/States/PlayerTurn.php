@@ -132,7 +132,17 @@ class PlayerTurn extends GameState
         }
 
         $cardCount = count($cards);
-        if ($cardCount < $nbr || true) {
+        if ($cardCount < $nbr) {
+            $this->notify->all(
+                "message",
+                clienttranslate('${player_name} is out of ${cubeIcon}'),
+                [
+                    "playerId" => $activePlayerId,
+                    "cubeIcon" => clienttranslate('cube(s)'),
+                    "preserve" => ["playerId"],
+                ]
+            );
+
             $this->globals->set(gTargetId, $regionId);
             $this->globals->set(gMoves, $nbr - $cardCount + 1);
             return RemoveCubes::class;

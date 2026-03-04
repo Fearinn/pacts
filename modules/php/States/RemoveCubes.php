@@ -8,6 +8,7 @@ use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\pacts\Pacts;
@@ -36,6 +37,8 @@ class RemoveCubes extends GameState
     public function onEnteringState(int $activePlayerId, array $args)
     {
         if ($args["_no_notify"]) {
+            $this->globals->set(gTargetId, 0);
+            $this->globals->set(gMoves, 0);
             return PlayerTurn::class;
         }
     }
@@ -58,7 +61,7 @@ class RemoveCubes extends GameState
             "playerId" => $activePlayerId,
             "targetId" => $targetId,
             "pactCard" => $pactCard,
-            "occupiedRegionsIds" => $occupiedRegionsIds,
+            "occupiedRegionsIds" => array_values($occupiedRegionsIds),
             "nbr" => $movesLeft,
             "_no_notify" => $movesLeft === 0,
             "cubeIcon" => clienttranslate('cube(s)'),
@@ -82,6 +85,7 @@ class RemoveCubes extends GameState
 
         $targetId = $args["targetId"];
         $this->cubes->move($activePlayerId, $originId, $targetId);
+        $this->globals->inc(gMoves, -1);
 
         return RemoveCubes::class;
     }
@@ -91,7 +95,7 @@ class RemoveCubes extends GameState
     {
         $this->notify->all(
             "message",
-            clienttranslate('${player_name} skips removing a ${cubeIcon}'),
+            clienttranslate('${player_name} skips removing ${cubeIcon}'),
             [
                 "playerId" => $activePlayerId,
                 "cubeIcon" => clienttranslate('cube(s)'),
@@ -100,6 +104,8 @@ class RemoveCubes extends GameState
             ]
         );
 
+        $this->globals->set(gTargetId, 0);
+        $this->globals->set(gMoves, 0);
         return PlayerTurn::class;
     }
 

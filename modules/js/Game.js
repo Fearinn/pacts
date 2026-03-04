@@ -1107,6 +1107,47 @@ class PlayerTurn extends State {
     }
 }
 
+class RemoveCubes extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.restoreButtons(args);
+        this.game.addUndo("actRestartTurn");
+        const { occupiedRegionsIds } = args;
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("single");
+        board.setSelectableCards(occupiedRegionsIds.map((id) => {
+            return { id };
+        }));
+        board.onSelectionChange = (selection, { id }) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                return;
+            }
+            this.game.addConfirmation(_("confirm"), () => {
+                this.game.performAction("actRemove", {
+                    originId: id,
+                });
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("none");
+    }
+    restoreButtons(args) {
+        this.game.addButton(_("skip"), () => {
+            this.game.performAction("actSkipRemoval");
+        }, { id: "pac_skipButton", type: "alert" });
+    }
+}
+
 class SplitPacts extends State {
     constructor(game) {
         super(game);
@@ -1269,6 +1310,7 @@ class Game {
             ChooseMoveOrigin: new ChooseMoveOrigin(this),
             ChooseMoveTarget: new ChooseMoveTarget(this),
             ChangelingsPassive: new ChangelingsPassive(this),
+            RemoveCubes: new RemoveCubes(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

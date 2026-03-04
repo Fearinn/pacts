@@ -1,4 +1,4 @@
-import { IPacts, PactCard } from "../components/pacts/types";
+import { IPacts } from "../components/pacts/types";
 import { Game } from "../pacts";
 import { State } from "./State";
 
@@ -15,7 +15,6 @@ export class ChooseCourt extends State<Args> {
     }
 
     this.restoreButtons(args);
-
     const { hand } = this.game.pacts.stocks;
 
     hand.setSelectionMode("single");
