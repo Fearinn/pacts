@@ -56,7 +56,7 @@ class Cubes extends Cards {
             handCounter.create(`pac_cubeHandCount-${playerId}`, {
                 value: cubeHandCounts[playerId],
             });
-            this.bga.gameui.addTooltip(`pac_cubeHandCounter-${playerId}`, _("cubes left"), "");
+            this.bga.gameui.addTooltip(`pac_cubeHandCounter-${playerId}`, _("cubes in hand"), "");
             counters[playerId] = {
                 hand: handCounter,
             };
@@ -734,36 +734,6 @@ class State {
     onLeavingState(args, isCurrentPlayerActive) { }
 }
 
-class ChangelingsPassive extends State {
-    constructor(game) {
-        super(game);
-    }
-    onEnteringState(args, isCurrentPlayerActive) {
-        if (!isCurrentPlayerActive) {
-            return;
-        }
-        this.game.addUndo("actRestartTurn");
-        const { board } = this.game.regions.stocks;
-        board.setSelectionMode("single");
-        board.onSelectionChange = (selection, { id: regionId }) => {
-            this.game.removeConfirmation();
-            if (selection.length === 0) {
-                return;
-            }
-            this.game.addConfirmation(_("confirm"), () => {
-                this.game.performAction("actChangelingsPassive", {
-                    regionId,
-                });
-            });
-        };
-    }
-    onLeavingState(args, isCurrentPlayerActive) {
-        this.game.removeUndo();
-        const { board } = this.game.regions.stocks;
-        board.setSelectionMode("none");
-    }
-}
-
 class ChooseCourt extends State {
     constructor(game) {
         super(game);
@@ -1027,6 +997,66 @@ class ChooseRegionToPlace extends State {
     }
 }
 
+class ChangelingsPassive extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.game.addUndo("actRestartTurn");
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("single");
+        board.onSelectionChange = (selection, { id: regionId }) => {
+            this.game.removeConfirmation();
+            if (selection.length === 0) {
+                return;
+            }
+            this.game.addConfirmation(_("confirm"), () => {
+                this.game.performAction("actChangelingsPassive", {
+                    regionId,
+                });
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("none");
+    }
+}
+
+class KelpiesActive extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.game.addUndo("actRestartTurn");
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("single");
+        board.onSelectionChange = (selection, { id: regionId }) => {
+            this.game.removeConfirmation();
+            if (selection.length === 0) {
+                return;
+            }
+            this.game.addConfirmation(_("confirm"), () => {
+                this.game.performAction("actKelpiesActive", {
+                    regionId,
+                });
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("none");
+    }
+}
+
 class PlayerTurn extends State {
     constructor(game) {
         super(game);
@@ -1078,6 +1108,11 @@ class PlayerTurn extends State {
                     });
                 }
                 return;
+            }
+            if (effectId === 4) {
+                this.game.addConfirmation(_("confirm"), () => {
+                    this.game.performAction("actAbility", { cardId });
+                });
             }
         };
     }
@@ -1309,8 +1344,9 @@ class Game {
             ChooseRegionToPlace: new ChooseRegionToPlace(this),
             ChooseMoveOrigin: new ChooseMoveOrigin(this),
             ChooseMoveTarget: new ChooseMoveTarget(this),
-            ChangelingsPassive: new ChangelingsPassive(this),
             RemoveCubes: new RemoveCubes(this),
+            KelpiesActive: new KelpiesActive(this),
+            ChangelingsPassive: new ChangelingsPassive(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

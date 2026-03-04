@@ -47,4 +47,6 @@ type ActionName =
   | "actRestartTurn"
   | "actChangelingsPassive"
   | "actRemove"
-  | "actSkipRemoval";
+  | "actSkipRemoval"
+  | "actAbility"
+  | "actKelpiesActive";

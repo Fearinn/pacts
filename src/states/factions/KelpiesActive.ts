@@ -1,8 +1,7 @@
-import { PactCard } from "../components/pacts/types";
-import { Game } from "../pacts";
-import { State } from "./State";
+import { Game } from "../../pacts";
+import { State } from "../State";
 
-export class ChangelingsPassive extends State<Args> {
+export class KelpiesActive extends State<Args> {
   constructor(game: Game) {
     super(game);
   }
@@ -25,7 +24,7 @@ export class ChangelingsPassive extends State<Args> {
       }
 
       this.game.addConfirmation(_("confirm"), () => {
-        this.game.performAction("actChangelingsPassive", {
+        this.game.performAction("actKelpiesActive", {
           regionId,
         });
       });

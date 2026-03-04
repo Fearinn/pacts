@@ -18,6 +18,7 @@ export class PlayerTurn extends State<Args> {
     if (pile === 0) {
       return;
     }
+
     this.restoreButtons(args);
 
     const { gamedatas, pacts } = this.game;
@@ -75,6 +76,12 @@ export class PlayerTurn extends State<Args> {
         }
 
         return;
+      }
+
+      if (effectId === 4) {
+        this.game.addConfirmation(_("confirm"), () => {
+          this.game.performAction("actAbility", { cardId });
+        });
       }
     };
   }

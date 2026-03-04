@@ -4,6 +4,7 @@ namespace Bga\Games\Pacts\components\factions;
 
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\PlayerTurn;
 
 class Kelpies extends Faction
 {
@@ -25,5 +26,11 @@ class Kelpies extends Faction
         if ($cards) {
             $this->notifyPassive();
         }
+    }
+
+    public function active(int $regionId): string
+    {
+        $this->cubes->place($this->playerId, $regionId, 3);
+        return PlayerTurn::class;
     }
 }

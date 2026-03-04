@@ -19,14 +19,15 @@ import { TimeMarker } from "./components/timeMarker/timeMarker";
 import type { ITimeMarker } from "./components/timeMarker/types";
 import { BgaAnimations, BgaZoom } from "./libs";
 import { NotifCommon } from "./NotifCommon";
-import type { ActionName, PactsPlayer, PactsGamedatas } from "./pacts.d";
-import { ChangelingsPassive } from "./states/ChangelingsPassive";
+import type { ActionName, PactsGamedatas, PactsPlayer } from "./pacts.d";
 import { ChooseCourt } from "./states/ChooseCourt";
 import { ChooseFaction } from "./states/ChooseFaction";
 import { ChooseMoveOrigin } from "./states/ChooseMoveOrigin";
 import { ChooseMoveTarget } from "./states/ChooseMoveTarget";
 import { ChoosePile } from "./states/ChoosePile";
 import { ChooseRegionToPlace } from "./states/ChooseRegionToPlace";
+import { ChangelingsPassive } from "./states/factions/ChangelingsPassive";
+import { KelpiesActive } from "./states/factions/KelpiesActive";
 import { PlayerTurn } from "./states/PlayerTurn";
 import { RemoveCubes } from "./states/RemoveCubes";
 import { SplitPacts } from "./states/SplitPacts";
@@ -190,8 +191,9 @@ export class Game {
       ChooseRegionToPlace: new ChooseRegionToPlace(this),
       ChooseMoveOrigin: new ChooseMoveOrigin(this),
       ChooseMoveTarget: new ChooseMoveTarget(this),
-      ChangelingsPassive: new ChangelingsPassive(this),
       RemoveCubes: new RemoveCubes(this),
+      KelpiesActive: new KelpiesActive(this),
+      ChangelingsPassive: new ChangelingsPassive(this),
     };
 
     for (const stateName in states) {
