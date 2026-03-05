@@ -199,6 +199,17 @@ class Game extends \Bga\GameFramework\Table
         return (int) $this->getUniqueValueFromDB("SELECT `player_id` FROM `player` WHERE court='{$court}'");
     }
 
+    public function checkPossibleAction(string $actionName): void
+    {
+        $this->gamestate->checkPossibleAction($actionName);
+        
+        if ($this->isSpectator() || $this->isCurrentPlayerZombie()) {
+            throw new \Bga\GameFramework\VisibleSystemException(
+                "Unexpected error. Please open a bug report (code 0)"
+            );
+        }
+    }
+
     public function debug_goToState(int $state = 3)
     {
         $this->gamestate->jumpToState($state);

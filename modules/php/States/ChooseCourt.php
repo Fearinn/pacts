@@ -118,7 +118,7 @@ class ChooseCourt extends GameState
     #[CheckAction(false)]
     public function actChooseCourtUndo(int $currentPlayerId): void
     {
-        $this->gamestate->checkPossibleAction("actChooseCourtUndo");
+        $this->game->checkPossibleAction("actChooseCourtUndo");
         
         $card = $this->pacts->moveAnyCard("chosenCourt", "hand", $currentPlayerId, $currentPlayerId);
         $this->notify->player(
