@@ -642,6 +642,11 @@ class NotifTiles extends NotifCommon {
             slideTo: this.bga.playerPanels.getElement(playerId),
         });
     }
+    async notif_swapTiles(args) {
+        const { cards } = args;
+        const { board } = this.game.tiles.stocks;
+        await board.swapCards(cards);
+    }
 }
 
 class Tiles extends Cards {
@@ -1025,6 +1030,46 @@ class ChangelingsPassive extends State {
             this.game.addConfirmation(_("confirm"), () => {
                 this.game.performAction("actChangelingsPassive", {
                     regionId,
+                });
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("none");
+    }
+}
+
+class CuSidheActive extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.game.addUndo("actRestartTurn");
+        const { board } = this.game.regions.stocks;
+        const { occupiedRegionsIds } = args;
+        board.setSelectionMode("multiple");
+        board.setSelectableCards(occupiedRegionsIds.map((id) => {
+            return { id };
+        }));
+        board.onSelectionChange = (selection, card) => {
+            this.game.removeConfirmation();
+            if (selection.length < 2) {
+                return;
+            }
+            if (selection.length > 2) {
+                this.bga.dialogs.showMessage(_("You must select exactly 2 regions"), "error");
+                board.unselectCard(card, true);
+                return;
+            }
+            this.game.addConfirmation(_("confirm"), () => {
+                this.game.performAction("actCuSidheActive", {
+                    regionId1: selection[0].id,
+                    regionId2: selection[1].id,
                 });
             });
         };
@@ -1423,6 +1468,7 @@ class Game {
             ChooseMoveTarget: new ChooseMoveTarget(this),
             RemoveCubes: new RemoveCubes(this),
             KelpiesActive: new KelpiesActive(this),
+            CuSidheActive: new CuSidheActive(this),
             DragonsActive: new DragonsActive(this),
             FomoriansActive: new FomoriansActive(this),
             ChangelingsPassive: new ChangelingsPassive(this),
@@ -1463,7 +1509,7 @@ class Game {
         document.getElementById("pac_confirmationBtn")?.remove();
     }
     addUndo(actionName) {
-        return this.addButton(`<i class="fa6 fa6-backward"></i>`, () => {
+        return this.addButton(`<i class="fa6 fa6-backward-fast"></i>`, () => {
             this.bga.states.restoreServerGameState();
             this.performAction(actionName, {}, { checkAction: false, checkPossibleActions: true });
         }, {

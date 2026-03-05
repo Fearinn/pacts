@@ -52,9 +52,8 @@ class Tiles extends Cards
         }
     }
 
-    public function getPublic(): array
+    public function hideCards($cards): array
     {
-        $cards = $this->getCardsInLocation("board");
         $cards = array_map(function ($card) {
             $side = $this->bga->globals->get(gRound) >= 3 ? "back" : "front";
             $card["type"] = $side;
@@ -71,6 +70,14 @@ class Tiles extends Cards
         return $cards;
     }
 
+    public function getPublic(): array
+    {
+        $cards = $this->getCardsInLocation("board");
+        $cards = $this->hideCards($cards);
+
+        return $cards;
+    }
+
     public function getOccupiedRegionsIds(): array
     {
         $occupiedRegionsIds = [];
@@ -82,5 +89,27 @@ class Tiles extends Cards
         }
 
         return $occupiedRegionsIds;
+    }
+
+    public function swap(int $playerId, int $regionId1, int $regionId2): array
+    {
+        $cardId1 = $this->getAnyCardId("board", $regionId1);
+        $cardId2 = $this->getAnyCardId("board", $regionId2);
+
+        $cards = [
+            $this->moveCard($cardId1, "board", $regionId2),
+            $this->moveCard($cardId2, "board", $regionId1)
+        ];
+
+        $this->bga->notify->all(
+            "swapTiles",
+            clienttranslate('${player_name} swaps point tiles between 2 regions'),
+            [
+                "playerId" => $playerId,
+                "cards" => $this->hideCards($cards),
+            ]
+        );
+
+        return $cards;
     }
 }

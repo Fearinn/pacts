@@ -32,4 +32,14 @@ export class NotifTiles extends NotifCommon {
       slideTo: this.bga.playerPanels.getElement(playerId),
     });
   }
+
+  public async notif_swapTiles(args: {
+    playerId: number;
+    cards: TileCard[];
+  }): Promise<void> {
+    const { cards } = args;
+    const { board } = this.game.tiles.stocks;
+
+    await board.swapCards(cards);
+  }
 }

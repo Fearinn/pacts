@@ -26,7 +26,7 @@ $this->FACTIONS = [
         "label" => clienttranslate('Sluagh'),
         "subtitle" => clienttranslate('flocks of unburied souls'),
         "passiveAbility" => clienttranslate('Your PLACE 2 cards become PLACE 4 cards.'),
-        "activeAbility" => clienttranslate('Remove 1 ${cubeIcon} each from 3 regions.'),
+        "activeAbility" => clienttranslate('Remove 1 ${oppCubeIcon} each from 3 regions.'),
         "difficult" => 1,
     ],
     5 => [
@@ -47,7 +47,7 @@ $this->FACTIONS = [
         "label" => clienttranslate('Cu Sidhe'),
         "subtitle" => clienttranslate('bounds of the dark moor'),
         "passiveAbility" => clienttranslate('When you place a ${cubeIcon} in a region with no ${cubeIcon}, place 2 more ${cubeIcon} in that region.'),
-        "activeAbility" => clienttranslate('Remove 3 ${oppCubeIcon} from regions of the same symbol.'),
+        "activeAbility" => clienttranslate('Swap point tiles between any 2 regions'),
         "difficult" => 2,
     ],
     8 => [

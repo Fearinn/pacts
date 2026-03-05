@@ -1,0 +1,88 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Bga\Games\Pacts\States;
+
+use Bga\GameFramework\Actions\Types\IntParam;
+use Bga\GameFramework\StateType;
+use Bga\GameFramework\States\GameState;
+use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\VisibleSystemException;
+use Bga\Games\Pacts\components\cubes\Cubes;
+use Bga\Games\Pacts\components\factions\Factions;
+use Bga\Games\Pacts\components\factions\CuSidhe;
+use Bga\Games\Pacts\Game;
+
+class CuSidheActive extends GameState
+{
+    protected readonly Factions $factions;
+    protected readonly Cubes $cubes;
+
+    function __construct(
+        protected Game $game,
+    ) {
+        parent::__construct(
+            $game,
+            id: 18,
+            type: StateType::ACTIVE_PLAYER,
+            descriptionMyTurn: clienttranslate('CuSidhe: ${you} may swap point tiles between 2 regions'),
+            description: clienttranslate('CuSidhe: ${actplayer} may swap point tiles between 2 regions'),
+        );
+
+        $this->factions = new Factions($this->game);
+        $this->cubes = new Cubes($this->game);
+    }
+
+    public function getArgs(int $activePlayerId): array
+    {
+        return [
+            "playerId" => $activePlayerId,
+            "occupiedRegionsIds" => $this->cubes->getOccupiedRegionsIds(null),
+        ];
+    }
+
+    #[PossibleAction]
+    public function actCuSidheActive(
+        int $activePlayerId,
+        array $args,
+        #[IntParam(min: 1, max: 6)] int $regionId1,
+        #[IntParam(min: 1, max: 6)] int $regionId2,
+    ): string {
+        if ($regionId1 === $regionId2) {
+            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 12)");
+        }
+
+        $occupiedRegionsIds = (array) $args["occupiedRegionsIds"];
+        if (!in_array($regionId1, $occupiedRegionsIds) || !in_array($regionId2, $occupiedRegionsIds)) {
+            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 13)");
+        }
+
+        $CuSidhe = new CuSidhe($this->game, $activePlayerId);
+        return $CuSidhe->active($regionId1, $regionId2);
+    }
+
+    #[PossibleAction]
+    public function actRestartTurn(): string
+    {
+        $this->notify->all("restartTurn");
+        $this->game->undoRestorePoint();
+        return PlayerTurn::class;
+    }
+
+    public function zombie(int $playerId, array $args): string
+    {
+        $occupiedRegionsIds = $args["occupiedRegionsIds"];
+        $regionId1 = $this->getRandomZombieChoice($occupiedRegionsIds);
+
+        $occupiedRegionsIds = array_filter(
+            $occupiedRegionsIds,
+            function ($regionId) use ($regionId1) {
+                return $regionId !== $regionId1;
+            }
+        );
+        $regionId2 = $this->getRandomZombieChoice($occupiedRegionsIds);
+
+        return $this->actCuSidheActive($playerId, $args, $regionId1, $regionId2);
+    }
+}

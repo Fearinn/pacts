@@ -27,6 +27,7 @@ import { ChooseMoveTarget } from "./states/ChooseMoveTarget";
 import { ChoosePile } from "./states/ChoosePile";
 import { ChooseRegionToPlace } from "./states/ChooseRegionToPlace";
 import { ChangelingsPassive } from "./states/factions/ChangelingsPassive";
+import { CuSidheActive } from "./states/factions/CuSidheActive";
 import { DragonsActive } from "./states/factions/DragonsActive";
 import { FomoriansActive } from "./states/factions/FomoriansActive";
 import { KelpiesActive } from "./states/factions/KelpiesActive";
@@ -195,6 +196,7 @@ export class Game {
       ChooseMoveTarget: new ChooseMoveTarget(this),
       RemoveCubes: new RemoveCubes(this),
       KelpiesActive: new KelpiesActive(this),
+      CuSidheActive: new CuSidheActive(this),
       DragonsActive: new DragonsActive(this),
       FomoriansActive: new FomoriansActive(this),
       ChangelingsPassive: new ChangelingsPassive(this),
@@ -233,8 +235,9 @@ export class Game {
       | "actSkipRemoval"
       | "actAbility"
       | "actKelpiesActive"
-      | "actFomoriansActive"
-      | "actDragonsActive",
+      | "actCuSidheActive"
+      | "actDragonsActive"
+      | "actFomoriansActive",
     args?: Record<string, any>,
     params?: {
       checkAction: boolean;
@@ -292,7 +295,7 @@ export class Game {
       | "actChooseFactionUndo",
   ): HTMLButtonElement {
     return this.addButton(
-      `<i class="fa6 fa6-backward"></i>`,
+      `<i class="fa6 fa6-backward-fast"></i>`,
       () => {
         this.bga.states.restoreServerGameState();
 

@@ -200,6 +200,10 @@ class PlayerTurn extends GameState
             return KelpiesActive::class;
         }
 
+        if ($factionId === fCuSidhe) {
+            return CuSidheActive::class;
+        }
+
         if ($factionId === fDragons) {
             return DragonsActive::class;
         }
