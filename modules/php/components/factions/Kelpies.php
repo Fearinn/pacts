@@ -30,7 +30,9 @@ class Kelpies extends Faction
 
     public function active(int $regionId): string
     {
+        $this->notifyActive();
         $this->cubes->place($this->playerId, $regionId, 3);
+        
         return PlayerTurn::class;
     }
 }

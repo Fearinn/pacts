@@ -49,4 +49,5 @@ type ActionName =
   | "actRemove"
   | "actSkipRemoval"
   | "actAbility"
-  | "actKelpiesActive";
+  | "actKelpiesActive"
+  | "actFomoriansActive";

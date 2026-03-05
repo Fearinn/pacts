@@ -15,8 +15,6 @@ use Bga\Games\Pacts\Game;
 
 class KelpiesActive extends GameState
 {
-    protected readonly Pacts $pacts;
-    protected readonly array $PACTS;
     protected readonly Factions $factions;
 
     function __construct(
@@ -30,8 +28,6 @@ class KelpiesActive extends GameState
             description: clienttranslate('Kelpies: ${actplayer} may place 3 ${cubeIcon} in 1 region'),
         );
 
-        $this->pacts = new Pacts($this->game);
-        $this->PACTS = $this->game->PACTS;
         $this->factions = new Factions($this->game);
     }
 
@@ -62,8 +58,6 @@ class KelpiesActive extends GameState
     public function zombie(int $playerId): string
     {
         $regionId = bga_rand(1, 6);
-
-        $Kelpies = new Kelpies($this->game, $playerId);
-        return $Kelpies->active($regionId);
+        return $this->actKelpiesActive($playerId, $regionId);
     }
 }

@@ -9,7 +9,6 @@ use Bga\GameFramework\NotificationMessage;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
-use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\factions\Changelings;
@@ -188,6 +187,27 @@ class PlayerTurn extends GameState
     }
 
     #[PossibleAction]
+    public function actAbility(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 49)] int $cardId,
+    ): string {
+        $this->validateCard($activePlayerId, $cardId, 4);
+        $this->pacts->discard($activePlayerId, $cardId);
+
+        $factionId = $this->factions->getPlayerFactionId($activePlayerId);
+
+        if ($factionId === 1) {
+            return KelpiesActive::class;
+        }
+
+        if ($factionId === 9 || true) {
+            return FomoriansActive::class;
+        }
+
+        return PlayerTurn::class;
+    }
+
+    #[PossibleAction]
     public function actSkipTurn(
         int $activePlayerId,
     ): string {
@@ -212,23 +232,6 @@ class PlayerTurn extends GameState
         $this->globals->set(gSavePoint, null);
 
         return RevealCourt::class;
-    }
-
-    #[PossibleAction]
-    public function actAbility(
-        int $activePlayerId,
-        #[IntParam(min: 1, max: 49)] int $cardId,
-    ): string {
-        $this->validateCard($activePlayerId, $cardId, 4);
-        $this->pacts->discard($activePlayerId, $cardId);
-
-        $factionId = $this->factions->getPlayerFactionId($activePlayerId);
-
-        if ($factionId === 1 || true) {
-            return KelpiesActive::class;
-        }
-
-        return PlayerTurn::class;
     }
 
     #[PossibleAction]

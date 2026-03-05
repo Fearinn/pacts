@@ -20,4 +20,16 @@ export class NotifTiles extends NotifCommon {
 
     await this.bga.gameui.wait(1000);
   }
+
+  public async notif_removeTile(args: {
+    playerId: number;
+    card: TileCard;
+  }): Promise<void> {
+    const { playerId, card } = args;
+    const { board } = this.game.tiles.stocks;
+
+    await board.removeCard(card, {
+      slideTo: this.bga.playerPanels.getElement(playerId),
+    });
+  }
 }

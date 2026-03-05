@@ -1,0 +1,68 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Bga\Games\Pacts\States;
+
+use Bga\GameFramework\Actions\Types\IntParam;
+use Bga\GameFramework\StateType;
+use Bga\GameFramework\States\GameState;
+use Bga\GameFramework\States\PossibleAction;
+use Bga\Games\Pacts\components\factions\Factions;
+use Bga\Games\Pacts\components\factions\Fomorians;
+use Bga\Games\Pacts\components\tiles\Tiles;
+use Bga\Games\Pacts\Game;
+
+class FomoriansActive extends GameState
+{
+    protected readonly Factions $factions;
+    protected readonly Tiles $tiles;
+
+    function __construct(
+        protected Game $game,
+    ) {
+        parent::__construct(
+            $game,
+            id: 16,
+            type: StateType::ACTIVE_PLAYER,
+            descriptionMyTurn: clienttranslate('Fomorians: ${you} may remove 1 region point tile from play'),
+            description: clienttranslate('Fomorians: ${actplayer} may remove 1 region point tile from play'),
+        );
+
+        $this->factions = new Factions($this->game);
+        $this->tiles = new Tiles($this->game);
+    }
+
+    public function getArgs(int $activePlayerId): array
+    {
+        return [
+            "playerId" => $activePlayerId,
+            "occupiedRegionsIds" => $this->tiles->getOccupiedRegionsIds(),
+        ];
+    }
+
+    #[PossibleAction]
+    public function actFomoriansActive(
+        int $activePlayerId,
+        #[IntParam(min: 1, max: 6)] int $regionId
+    ): string {
+        $Fomorians = new Fomorians($this->game, $activePlayerId);
+        return $Fomorians->active($regionId);
+    }
+
+    #[PossibleAction]
+    public function actRestartTurn(): string
+    {
+        $this->notify->all("restartTurn");
+        $this->game->undoRestorePoint();
+        return PlayerTurn::class;
+    }
+
+    public function zombie(int $playerId, array $args): string
+    {
+        $occupiedRegionsIds = $args["occupiedRegionsIds"];
+        $regionId = $this->getRandomZombieChoice($occupiedRegionsIds);
+
+        return $this->actFomoriansActive($playerId, $regionId);
+    }
+}

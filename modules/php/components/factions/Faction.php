@@ -32,4 +32,17 @@ class Faction extends Factions
             ]
         );
     }
+
+    public function notifyActive(): void
+    {
+        $this->bga->notify->all(
+            "message",
+            clienttranslate('${player_name} uses the active ability of ${factionLabel}'),
+            [
+                "playerId" => $this->playerId,
+                "factionLabel" => $this->label,
+                "i18n" => ["factionLabel"],
+            ]
+        );
+    }
 }

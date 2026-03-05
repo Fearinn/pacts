@@ -27,6 +27,7 @@ import { ChooseMoveTarget } from "./states/ChooseMoveTarget";
 import { ChoosePile } from "./states/ChoosePile";
 import { ChooseRegionToPlace } from "./states/ChooseRegionToPlace";
 import { ChangelingsPassive } from "./states/factions/ChangelingsPassive";
+import { FomoriansActive } from "./states/factions/FomoriansActive";
 import { KelpiesActive } from "./states/factions/KelpiesActive";
 import { PlayerTurn } from "./states/PlayerTurn";
 import { RemoveCubes } from "./states/RemoveCubes";
@@ -193,6 +194,7 @@ export class Game {
       ChooseMoveTarget: new ChooseMoveTarget(this),
       RemoveCubes: new RemoveCubes(this),
       KelpiesActive: new KelpiesActive(this),
+      FomoriansActive: new FomoriansActive(this),
       ChangelingsPassive: new ChangelingsPassive(this),
     };
 

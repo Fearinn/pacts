@@ -629,6 +629,13 @@ class NotifTiles extends NotifCommon {
         });
         await this.bga.gameui.wait(1000);
     }
+    async notif_removeTile(args) {
+        const { playerId, card } = args;
+        const { board } = this.game.tiles.stocks;
+        await board.removeCard(card, {
+            slideTo: this.bga.playerPanels.getElement(playerId),
+        });
+    }
 }
 
 class Tiles extends Cards {
@@ -1023,6 +1030,40 @@ class ChangelingsPassive extends State {
     }
 }
 
+class FomoriansActive extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.game.addUndo("actRestartTurn");
+        const { board } = this.game.regions.stocks;
+        const { occupiedRegionsIds } = args;
+        board.setSelectionMode("single");
+        board.setSelectableCards(occupiedRegionsIds.map((id) => {
+            return { id };
+        }));
+        board.onSelectionChange = (selection, { id: regionId }) => {
+            this.game.removeConfirmation();
+            if (selection.length === 0) {
+                return;
+            }
+            this.game.addConfirmation(_("confirm"), () => {
+                this.game.performAction("actFomoriansActive", {
+                    regionId,
+                });
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("none");
+    }
+}
+
 class KelpiesActive extends State {
     constructor(game) {
         super(game);
@@ -1342,6 +1383,7 @@ class Game {
             ChooseMoveTarget: new ChooseMoveTarget(this),
             RemoveCubes: new RemoveCubes(this),
             KelpiesActive: new KelpiesActive(this),
+            FomoriansActive: new FomoriansActive(this),
             ChangelingsPassive: new ChangelingsPassive(this),
         };
         for (const stateName in states) {

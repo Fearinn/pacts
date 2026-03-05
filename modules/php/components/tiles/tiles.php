@@ -70,4 +70,17 @@ class Tiles extends Cards
 
         return $cards;
     }
+
+    public function getOccupiedRegionsIds(): array
+    {
+        $occupiedRegionsIds = [];
+
+        foreach ($this->REGIONS as $regionId => $REGION) {
+            if ($this->countCardsInLocation("board", $regionId) > 0) {
+                $occupiedRegionsIds[] = $regionId;
+            }
+        }
+
+        return $occupiedRegionsIds;
+    }
 }
