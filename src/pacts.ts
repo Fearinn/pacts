@@ -237,7 +237,8 @@ export class Game {
       | "actKelpiesActive"
       | "actCuSidheActive"
       | "actDragonsActive"
-      | "actFomoriansActive",
+      | "actFomoriansActive"
+      | "actCancel",
     args?: Record<string, any>,
     params?: {
       checkAction: boolean;

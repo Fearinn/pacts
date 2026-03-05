@@ -63,6 +63,12 @@ class CuSidheActive extends GameState
     }
 
     #[PossibleAction]
+    public function actCancel(): string
+    {
+        return PlayerTurn::class;
+    }
+
+    #[PossibleAction]
     public function actRestartTurn(): string
     {
         $this->notify->all("restartTurn");

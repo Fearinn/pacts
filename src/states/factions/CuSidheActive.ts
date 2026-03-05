@@ -12,7 +12,7 @@ export class CuSidheActive extends State<Args> {
       return;
     }
 
-    this.game.addUndo("actRestartTurn");
+    this.restoreButtons();
 
     const { board } = this.game.regions.stocks;
     const { occupiedRegionsIds } = args;
@@ -25,7 +25,12 @@ export class CuSidheActive extends State<Args> {
     );
 
     board.onSelectionChange = (selection, card) => {
-      this.game.removeConfirmation();
+      this.bga.statusBar.removeActionButtons();
+
+      if (selection.length === 0) {
+        this.restoreButtons();
+        return;
+      }
 
       if (selection.length < 2) {
         return;
@@ -54,6 +59,19 @@ export class CuSidheActive extends State<Args> {
 
     const { board } = this.game.regions.stocks;
     board.setSelectionMode("none");
+  }
+
+  private restoreButtons(): void {
+    this.game.addUndo("actRestartTurn");
+    this.game.addButton(
+      _("cancel"),
+      () => {
+        this.game.performAction("actCancel");
+      },
+      {
+        type: "alert",
+      },
+    );
   }
 }
 

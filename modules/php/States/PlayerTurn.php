@@ -191,8 +191,8 @@ class PlayerTurn extends GameState
         int $activePlayerId,
         #[IntParam(min: 1, max: 49)] int $cardId,
     ): string {
-        $this->validateCard($activePlayerId, $cardId, 4);
-        $this->pacts->discard($activePlayerId, $cardId);
+        $card = $this->validateCard($activePlayerId, $cardId, 4);
+        $this->globals->set(gPactCard, $card);
 
         $factionId = $this->factions->getPlayerFactionId($activePlayerId);
 

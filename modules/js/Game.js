@@ -1049,7 +1049,7 @@ class CuSidheActive extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
-        this.game.addUndo("actRestartTurn");
+        this.restoreButtons();
         const { board } = this.game.regions.stocks;
         const { occupiedRegionsIds } = args;
         board.setSelectionMode("multiple");
@@ -1057,7 +1057,11 @@ class CuSidheActive extends State {
             return { id };
         }));
         board.onSelectionChange = (selection, card) => {
-            this.game.removeConfirmation();
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons();
+                return;
+            }
             if (selection.length < 2) {
                 return;
             }
@@ -1079,6 +1083,14 @@ class CuSidheActive extends State {
         const { board } = this.game.regions.stocks;
         board.setSelectionMode("none");
     }
+    restoreButtons() {
+        this.game.addUndo("actRestartTurn");
+        this.game.addButton(_("cancel"), () => {
+            this.game.performAction("actCancel");
+        }, {
+            type: "alert",
+        });
+    }
 }
 
 class DragonsActive extends State {
@@ -1089,7 +1101,7 @@ class DragonsActive extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
-        this.game.addUndo("actRestartTurn");
+        this.restoreButtons();
         const { board } = this.game.regions.stocks;
         const { occupiedRegionsIds } = args;
         board.setSelectionMode("single");
@@ -1097,8 +1109,9 @@ class DragonsActive extends State {
             return { id };
         }));
         board.onSelectionChange = (selection, { id: regionId }) => {
-            this.game.removeConfirmation();
+            this.bga.statusBar.removeActionButtons();
             if (selection.length === 0) {
+                this.restoreButtons();
                 return;
             }
             this.game.addConfirmation(_("confirm"), () => {
@@ -1113,6 +1126,14 @@ class DragonsActive extends State {
         const { board } = this.game.regions.stocks;
         board.setSelectionMode("none");
     }
+    restoreButtons() {
+        this.game.addUndo("actRestartTurn");
+        this.game.addButton(_("cancel"), () => {
+            this.game.performAction("actCancel");
+        }, {
+            type: "alert",
+        });
+    }
 }
 
 class FomoriansActive extends State {
@@ -1123,7 +1144,7 @@ class FomoriansActive extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
-        this.game.addUndo("actRestartTurn");
+        this.restoreButtons();
         const { board } = this.game.regions.stocks;
         const { occupiedRegionsIds } = args;
         board.setSelectionMode("single");
@@ -1131,8 +1152,9 @@ class FomoriansActive extends State {
             return { id };
         }));
         board.onSelectionChange = (selection, { id: regionId }) => {
-            this.game.removeConfirmation();
+            this.bga.statusBar.removeActionButtons();
             if (selection.length === 0) {
+                this.restoreButtons();
                 return;
             }
             this.game.addConfirmation(_("confirm"), () => {
@@ -1147,6 +1169,14 @@ class FomoriansActive extends State {
         const { board } = this.game.regions.stocks;
         board.setSelectionMode("none");
     }
+    restoreButtons() {
+        this.game.addUndo("actRestartTurn");
+        this.game.addButton(_("cancel"), () => {
+            this.game.performAction("actCancel");
+        }, {
+            type: "alert",
+        });
+    }
 }
 
 class KelpiesActive extends State {
@@ -1157,12 +1187,13 @@ class KelpiesActive extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
-        this.game.addUndo("actRestartTurn");
+        this.restoreButtons();
         const { board } = this.game.regions.stocks;
         board.setSelectionMode("single");
         board.onSelectionChange = (selection, { id: regionId }) => {
-            this.game.removeConfirmation();
+            this.bga.statusBar.removeActionButtons();
             if (selection.length === 0) {
+                this.restoreButtons();
                 return;
             }
             this.game.addConfirmation(_("confirm"), () => {
@@ -1176,6 +1207,14 @@ class KelpiesActive extends State {
         this.game.removeUndo();
         const { board } = this.game.regions.stocks;
         board.setSelectionMode("none");
+    }
+    restoreButtons() {
+        this.game.addUndo("actRestartTurn");
+        this.game.addButton(_("cancel"), () => {
+            this.game.performAction("actCancel");
+        }, {
+            type: "alert",
+        });
     }
 }
 

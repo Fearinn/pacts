@@ -2,6 +2,7 @@
 
 namespace Bga\Games\Pacts\components\factions;
 
+use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
 
 class Faction extends Factions
@@ -9,6 +10,7 @@ class Faction extends Factions
     protected readonly int $playerId;
     protected readonly int $id;
     protected readonly string $label;
+    protected readonly Pacts $pacts;
 
     public function __construct(Game $game, int $id, int $playerId)
     {
@@ -18,6 +20,8 @@ class Faction extends Factions
 
         $FACTION = $this->FACTIONS[$this->id];
         $this->label = $FACTION["label"];
+
+        $this->pacts = new Pacts($this->game);
     }
 
     public function notifyPassive(): void
@@ -35,6 +39,10 @@ class Faction extends Factions
 
     public function notifyActive(): void
     {
+        $pactCard = $this->bga->globals->get(gPactCard);
+        $cardId = (int) $pactCard["id"];
+        $this->pacts->discard($this->playerId, $cardId);
+
         $this->bga->notify->all(
             "message",
             clienttranslate('${player_name} uses the active ability of ${factionLabel}'),
