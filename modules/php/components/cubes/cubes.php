@@ -37,7 +37,18 @@ class Cubes extends Cards
         }
     }
 
-    public function countOnRegion(int $playerId, int $regionId): int
+    public function getInRegion(int $playerId, int $regionId, $includeKeys = false): array
+    {
+        $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` 
+        WHERE card_type_arg='{$playerId}' AND card_location='board' AND card_location_arg={$regionId}";
+
+        $cards = $includeKeys ? $this->game->getCollectionFromDB($sql) : $this->game->getObjectListFromDB($sql);
+        $this->castCards($cards);
+
+        return $cards;
+    }
+
+    public function countInRegion(int $playerId, int $regionId): int
     {
         $sql = "SELECT COUNT(card_id) FROM `{$this->dbTable}` 
         WHERE card_type_arg='{$playerId}' AND card_location='board' AND card_location_arg={$regionId}";
@@ -46,11 +57,12 @@ class Cubes extends Cards
         return $cubeCount;
     }
 
-    public function getOccupiedRegionsIds(int $playerId): array
+    public function getOccupiedRegionsIds(?int $playerId): array
     {
         $occupiedRegionsIds = [];
         foreach ($this->REGIONS as $regionId => $region) {
-            $cubeCount = $this->countOnRegion($playerId, $regionId);
+            $cubeCount = $playerId ?
+                $this->countInRegion($playerId, $regionId) : $this->countCardsInLocation("board", $regionId);
 
             if ($cubeCount > 0) {
                 $occupiedRegionsIds[] = $regionId;
@@ -93,13 +105,75 @@ class Cubes extends Cards
         return $cards;
     }
 
+    public function move(int $playerId, int $originId, int $targetId): array
+    {
+        $sql = "SELECT card_id FROM `{$this->dbTable}` WHERE 
+        card_type_arg={$playerId} AND card_location='board' AND card_location_arg={$originId} LIMIT 1";
+
+        $cardId = $this->game->getUniqueValueFromDB($sql);
+        $card = $this->moveCard($cardId, "board", $targetId);
+        $colorId = $this->REGIONS[$targetId]["colorId"];
+
+        $this->bga->notify->all(
+            "moveCube",
+            clienttranslate('${player_name} moves a ${cubeIcon} to a ${colorLabel} region'),
+            [
+                "playerId" => $playerId,
+                "targetId" => $targetId,
+                "card" => $card,
+                "colorLabel" => $this->COLORS[$colorId]["label"],
+                "i18n" => ["colorLabel"],
+            ]
+        );
+
+        return $card;
+    }
+
+    public function remove(int $playerId, int $regionId, int $nbr): array
+    {
+        $colorId = $this->REGIONS[$regionId]["colorId"];
+
+        $sql = "UPDATE `{$this->dbTable}` SET card_location='temp', card_location_arg={$playerId} 
+        WHERE card_type_arg={$playerId} AND card_location='board' AND card_location_arg={$regionId} LIMIT {$nbr}";
+        $this->game->DbQuery($sql);
+
+        $cards = $this->getCardsInLocation("temp");
+
+        if (!$cards) {
+            return [];
+        }
+
+        $this->moveAllCardsInLocation("temp", "hand", $playerId, $playerId);
+
+        $cards = array_map(function ($card) {
+            $card["location"] = "hand";
+            return $card;
+        }, $cards);
+
+        $this->bga->notify->all(
+            "removeCubes",
+            clienttranslate('${player_name} removes ${nbr} ${cubeIcon} from a ${colorLabel} region'),
+            [
+                "playerId" => $playerId,
+                "playerId2" => $playerId,
+                "nbr" => count($cards),
+                "cards" => $cards,
+                "regionId" => $regionId,
+                "colorLabel" => $this->COLORS[$colorId]["label"],
+                "i18n" => ["colorLabel"],
+            ]
+        );
+
+        return $cards;
+    }
+
     public function removeOpp(int $playerId, int $regionId, int $nbr): array
     {
         $oppId = $this->game->getPlayerAfter($playerId);
         $colorId = $this->REGIONS[$regionId]["colorId"];
 
-        $sql = "UPDATE `{$this->dbTable}` SET card_location='temp', card_location_arg={$oppId} WHERE 
-        card_type_arg={$oppId} AND card_location='board' AND card_location_arg={$regionId} LIMIT {$nbr}";
+        $sql = "UPDATE `{$this->dbTable}` SET card_location='temp', card_location_arg={$oppId} 
+        WHERE card_type_arg={$oppId} AND card_location='board' AND card_location_arg={$regionId} LIMIT {$nbr}";
         $this->game->DbQuery($sql);
 
         $cards = $this->getCardsInLocation("temp");
@@ -116,45 +190,31 @@ class Cubes extends Cards
         }, $cards);
 
         $this->bga->notify->all(
-            "removeOppCubes",
+            "removeCubes",
             clienttranslate('${player_name} removes ${nbr} ${oppCubeIcon} from a ${colorLabel} region'),
             [
                 "playerId" => $playerId,
-                "oppId" => $oppId,
+                "playerId2" => $oppId,
                 "nbr" => count($cards),
                 "cards" => $cards,
                 "regionId" => $regionId,
                 "colorLabel" => $this->COLORS[$colorId]["label"],
-                "oppCubeIcon" => clienttranslate("opposing cube(s)"),
-                "i18n" => ["colorLabel", "oppCubeIcon"],
+                "i18n" => ["colorLabel"],
             ]
         );
 
         return $cards;
     }
 
-    public function move(int $playerId, int $originId, int $targetId): array
+    public function removeAll(int $playerId, int $regionId): array
     {
-        $sql = "SELECT card_id FROM `{$this->dbTable}` WHERE 
-        card_type_arg={$playerId} AND card_location='board' AND card_location_arg={$originId} LIMIT 1";
+        $cubeCount = $this->countInRegion($playerId, $regionId);
+        $cards = $this->remove($playerId, $regionId, $cubeCount);
 
-        $cardId = $this->game->getUniqueValueFromDB($sql);
-        $card = $this->moveCard($cardId, "board", $targetId);
+        $oppId = $this->game->getPlayerAfter($playerId);
+        $cubeCount2 = $this->countInRegion($oppId, $regionId);
+        $cards += $this->removeOpp($playerId, $regionId, $cubeCount2);
 
-        $colorId = $this->REGIONS[$targetId]["colorId"];
-
-        $this->bga->notify->all(
-            "moveCube",
-            clienttranslate('${player_name} moves a ${cubeIcon} to a ${colorLabel} region'),
-            [
-                "playerId" => $playerId,
-                "targetId" => $targetId,
-                "card" => $card,
-                "colorLabel" => $this->COLORS[$colorId]["label"],
-                "i18n" => ["colorLabel"],
-            ]
-        );
-
-        return $card;
+        return $cards;
     }
 }

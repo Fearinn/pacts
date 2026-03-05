@@ -196,11 +196,15 @@ class PlayerTurn extends GameState
 
         $factionId = $this->factions->getPlayerFactionId($activePlayerId);
 
-        if ($factionId === 1) {
+        if ($factionId === fKelpies) {
             return KelpiesActive::class;
         }
 
-        if ($factionId === 9 || true) {
+        if ($factionId === fDragons) {
+            return DragonsActive::class;
+        }
+
+        if ($factionId === fFomorians) {
             return FomoriansActive::class;
         }
 

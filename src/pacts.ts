@@ -19,7 +19,7 @@ import { TimeMarker } from "./components/timeMarker/timeMarker";
 import type { ITimeMarker } from "./components/timeMarker/types";
 import { BgaAnimations, BgaZoom } from "./libs";
 import { NotifCommon } from "./NotifCommon";
-import type { ActionName, PactsGamedatas, PactsPlayer } from "./pacts.d";
+import type { PactsGamedatas, PactsPlayer } from "./pacts.d";
 import { ChooseCourt } from "./states/ChooseCourt";
 import { ChooseFaction } from "./states/ChooseFaction";
 import { ChooseMoveOrigin } from "./states/ChooseMoveOrigin";
@@ -27,6 +27,7 @@ import { ChooseMoveTarget } from "./states/ChooseMoveTarget";
 import { ChoosePile } from "./states/ChoosePile";
 import { ChooseRegionToPlace } from "./states/ChooseRegionToPlace";
 import { ChangelingsPassive } from "./states/factions/ChangelingsPassive";
+import { DragonsActive } from "./states/factions/DragonsActive";
 import { FomoriansActive } from "./states/factions/FomoriansActive";
 import { KelpiesActive } from "./states/factions/KelpiesActive";
 import { PlayerTurn } from "./states/PlayerTurn";
@@ -194,6 +195,7 @@ export class Game {
       ChooseMoveTarget: new ChooseMoveTarget(this),
       RemoveCubes: new RemoveCubes(this),
       KelpiesActive: new KelpiesActive(this),
+      DragonsActive: new DragonsActive(this),
       FomoriansActive: new FomoriansActive(this),
       ChangelingsPassive: new ChangelingsPassive(this),
     };
@@ -211,7 +213,28 @@ export class Game {
   }
 
   public async performAction(
-    actionName: ActionName,
+    actionName:
+      | "actSkipCourt"
+      | "actChooseCourt"
+      | "actChooseCourtUndo"
+      | "actChooseFaction"
+      | "actChooseFactionUndo"
+      | "actSplitPacts"
+      | "actChoosePile"
+      | "actPoints"
+      | "actPlace"
+      | "actStartMove"
+      | "actMove"
+      | "actFinishMove"
+      | "actSkipTurn"
+      | "actRestartTurn"
+      | "actChangelingsPassive"
+      | "actRemove"
+      | "actSkipRemoval"
+      | "actAbility"
+      | "actKelpiesActive"
+      | "actFomoriansActive"
+      | "actDragonsActive",
     args?: Record<string, any>,
     params?: {
       checkAction: boolean;
@@ -262,7 +285,12 @@ export class Game {
     document.getElementById("pac_confirmationBtn")?.remove();
   }
 
-  public addUndo(actionName: ActionName): HTMLButtonElement {
+  public addUndo(
+    actionName:
+      | "actRestartTurn"
+      | "actChooseCourtUndo"
+      | "actChooseFactionUndo",
+  ): HTMLButtonElement {
     return this.addButton(
       `<i class="fa6 fa6-backward"></i>`,
       () => {

@@ -21,7 +21,7 @@ class FirBolg extends Faction
     {
         $notified = false;
         foreach ($this->REGIONS as $regionId => $REGION) {
-            if ($this->cubes->countOnRegion($this->playerId, $regionId) > 0) {
+            if ($this->cubes->countInRegion($this->playerId, $regionId) > 0) {
                 continue;
             }
 

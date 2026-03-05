@@ -45,8 +45,8 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
             $playerId1 = $this->game->getPlayerIdByCourt("seelie");
             $playerId2 = $this->game->getPlayerIdByCourt("unseelie");
 
-            $cubeCount1 = $this->cubes->countOnRegion($playerId1, $regionId);
-            $cubeCount2 = $this->cubes->countOnRegion($playerId2, $regionId);
+            $cubeCount1 = $this->cubes->countInRegion($playerId1, $regionId);
+            $cubeCount2 = $this->cubes->countInRegion($playerId2, $regionId);
 
             $tileCard = $this->tiles->getAnyCard("board", $regionId);
             $tileId = (int) $tileCard["type_arg"];

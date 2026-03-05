@@ -184,14 +184,20 @@ class NotifCubes extends NotifCommon {
             fromElement: this.bga.playerPanels.getElement(playerId),
         });
     }
-    async notif_removeOppCubes(args) {
-        const { oppId: playerId, regionId, cards } = args;
+    async notif_removeCubes(args) {
+        const { regionId, cards } = args;
         const { stocks, counters } = this.cubes;
-        counters[playerId].hand.incValue(cards.length);
         const { board } = stocks;
-        await board[playerId][regionId].removeCards(cards, {
-            slideTo: this.bga.playerPanels.getElement(playerId),
+        const promises = [];
+        cards.forEach((card) => {
+            const playerId = card.location_arg;
+            counters[playerId].hand.incValue(1);
+            const promise = board[playerId][regionId].removeCards(cards, {
+                slideTo: this.bga.playerPanels.getElement(playerId),
+            });
+            promises.push(promise);
         });
+        await Promise.all(promises);
     }
     async notif_moveCube(args) {
         const { playerId, targetId, card } = args;
@@ -1030,6 +1036,40 @@ class ChangelingsPassive extends State {
     }
 }
 
+class DragonsActive extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.game.addUndo("actRestartTurn");
+        const { board } = this.game.regions.stocks;
+        const { occupiedRegionsIds } = args;
+        board.setSelectionMode("single");
+        board.setSelectableCards(occupiedRegionsIds.map((id) => {
+            return { id };
+        }));
+        board.onSelectionChange = (selection, { id: regionId }) => {
+            this.game.removeConfirmation();
+            if (selection.length === 0) {
+                return;
+            }
+            this.game.addConfirmation(_("confirm"), () => {
+                this.game.performAction("actDragonsActive", {
+                    regionId,
+                });
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("none");
+    }
+}
+
 class FomoriansActive extends State {
     constructor(game) {
         super(game);
@@ -1383,6 +1423,7 @@ class Game {
             ChooseMoveTarget: new ChooseMoveTarget(this),
             RemoveCubes: new RemoveCubes(this),
             KelpiesActive: new KelpiesActive(this),
+            DragonsActive: new DragonsActive(this),
             FomoriansActive: new FomoriansActive(this),
             ChangelingsPassive: new ChangelingsPassive(this),
         };

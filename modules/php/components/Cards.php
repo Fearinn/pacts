@@ -156,11 +156,7 @@ class Cards
             $sql .= " AND card_location_arg={$location_arg}";
         }
 
-        if ($includeKeys) {
-            $cards = $this->game->getCollectionFromDB($sql);
-        } else {
-            $cards = $this->game->getObjectListFromDB($sql);
-        }
+        $cards = $includeKeys ? $this->game->getCollectionFromDB($sql) : $this->game->getObjectListFromDB($sql);
 
         $this->castCards($cards);
         return $cards;

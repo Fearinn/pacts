@@ -8,6 +8,7 @@ use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\components\factions\Fomorians;
 use Bga\Games\Pacts\components\tiles\Tiles;
@@ -44,8 +45,14 @@ class FomoriansActive extends GameState
     #[PossibleAction]
     public function actFomoriansActive(
         int $activePlayerId,
+        array $args,
         #[IntParam(min: 1, max: 6)] int $regionId
     ): string {
+        $occupiedRegionsIds = (array) $args["occupiedRegionsIds"];
+        if (!in_array($regionId, $occupiedRegionsIds)) {
+            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 10)");
+        }
+
         $Fomorians = new Fomorians($this->game, $activePlayerId);
         return $Fomorians->active($regionId);
     }
@@ -63,6 +70,6 @@ class FomoriansActive extends GameState
         $occupiedRegionsIds = $args["occupiedRegionsIds"];
         $regionId = $this->getRandomZombieChoice($occupiedRegionsIds);
 
-        return $this->actFomoriansActive($playerId, $regionId);
+        return $this->actFomoriansActive($playerId, $args, $regionId);
     }
 }

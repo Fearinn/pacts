@@ -29,25 +29,3 @@ export interface PactsGamedatas extends Gamedatas<PactsPlayer> {
 interface PactsPlayer extends Player {
   court: "seelie" | "unseelie";
 }
-
-type ActionName =
-  | "actSkipCourt"
-  | "actChooseCourt"
-  | "actChooseCourtUndo"
-  | "actChooseFaction"
-  | "actChooseFactionUndo"
-  | "actSplitPacts"
-  | "actChoosePile"
-  | "actPoints"
-  | "actPlace"
-  | "actStartMove"
-  | "actMove"
-  | "actFinishMove"
-  | "actSkipTurn"
-  | "actRestartTurn"
-  | "actChangelingsPassive"
-  | "actRemove"
-  | "actSkipRemoval"
-  | "actAbility"
-  | "actKelpiesActive"
-  | "actFomoriansActive";
