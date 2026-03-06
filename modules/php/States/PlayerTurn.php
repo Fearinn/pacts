@@ -196,23 +196,14 @@ class PlayerTurn extends GameState
 
         $factionId = $this->factions->getPlayerFactionId($activePlayerId);
 
-        if ($factionId === fKelpies) {
-            return KelpiesActive::class;
-        }
-
-        if ($factionId === fCuSidhe) {
-            return CuSidheActive::class;
-        }
-
-        if ($factionId === fDragons) {
-            return DragonsActive::class;
-        }
-
-        if ($factionId === fFomorians) {
-            return FomoriansActive::class;
-        }
-
-        return PlayerTurn::class;
+        return match ($factionId) {
+            fKelpies => KelpiesActive::class,
+            fSluagh => SluaghActive::class,
+            fDragons => DragonsActive::class,
+            fCuSidhe => CuSidheActive::class,
+            fFomorians => FomoriansActive::class,
+            default => PlayerTurn::class,
+        };
     }
 
     #[PossibleAction]

@@ -1218,6 +1218,56 @@ class KelpiesActive extends State {
     }
 }
 
+class SluaghActive extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.restoreButtons();
+        const { board } = this.game.regions.stocks;
+        const { occupiedRegionsIds } = args;
+        board.setSelectionMode("multiple");
+        board.setSelectableCards(occupiedRegionsIds.map((id) => {
+            return { id };
+        }));
+        board.onSelectionChange = (selection, card) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons();
+                return;
+            }
+            if (selection.length > 3) {
+                this.bga.dialogs.showMessage(_("You must select up to 3 regions"), "error");
+                board.unselectCard(card, true);
+                return;
+            }
+            this.game.addConfirmation(_("confirm"), () => {
+                this.game.performAction("actSluaghActive", {
+                    regionsIds: selection.map(({ id: regionId }) => {
+                        return regionId;
+                    }),
+                });
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("none");
+    }
+    restoreButtons() {
+        this.game.addUndo("actRestartTurn");
+        this.game.addButton(_("cancel"), () => {
+            this.game.performAction("actCancel");
+        }, {
+            type: "alert",
+        });
+    }
+}
+
 class PlayerTurn extends State {
     constructor(game) {
         super(game);
@@ -1507,8 +1557,9 @@ class Game {
             ChooseMoveTarget: new ChooseMoveTarget(this),
             RemoveCubes: new RemoveCubes(this),
             KelpiesActive: new KelpiesActive(this),
-            CuSidheActive: new CuSidheActive(this),
+            SluaghActive: new SluaghActive(this),
             DragonsActive: new DragonsActive(this),
+            CuSidheActive: new CuSidheActive(this),
             FomoriansActive: new FomoriansActive(this),
             ChangelingsPassive: new ChangelingsPassive(this),
         };

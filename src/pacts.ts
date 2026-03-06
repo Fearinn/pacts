@@ -31,6 +31,7 @@ import { CuSidheActive } from "./states/factions/CuSidheActive";
 import { DragonsActive } from "./states/factions/DragonsActive";
 import { FomoriansActive } from "./states/factions/FomoriansActive";
 import { KelpiesActive } from "./states/factions/KelpiesActive";
+import { SluaghActive } from "./states/factions/SluaghActive";
 import { PlayerTurn } from "./states/PlayerTurn";
 import { RemoveCubes } from "./states/RemoveCubes";
 import { SplitPacts } from "./states/SplitPacts";
@@ -196,8 +197,9 @@ export class Game {
       ChooseMoveTarget: new ChooseMoveTarget(this),
       RemoveCubes: new RemoveCubes(this),
       KelpiesActive: new KelpiesActive(this),
-      CuSidheActive: new CuSidheActive(this),
+      SluaghActive: new SluaghActive(this),
       DragonsActive: new DragonsActive(this),
+      CuSidheActive: new CuSidheActive(this),
       FomoriansActive: new FomoriansActive(this),
       ChangelingsPassive: new ChangelingsPassive(this),
     };
@@ -235,8 +237,9 @@ export class Game {
       | "actSkipRemoval"
       | "actAbility"
       | "actKelpiesActive"
-      | "actCuSidheActive"
+      | "actSluaghActive"
       | "actDragonsActive"
+      | "actCuSidheActive"
       | "actFomoriansActive"
       | "actCancel",
     args?: Record<string, any>,
