@@ -26,6 +26,7 @@ import { ChooseMoveOrigin } from "./states/ChooseMoveOrigin";
 import { ChooseMoveTarget } from "./states/ChooseMoveTarget";
 import { ChoosePile } from "./states/ChoosePile";
 import { ChooseRegionToPlace } from "./states/ChooseRegionToPlace";
+import { ChangelingsActive } from "./states/factions/ChangelingsActive";
 import { ChangelingsPassive } from "./states/factions/ChangelingsPassive";
 import { CuSidheActive } from "./states/factions/CuSidheActive";
 import { DragonsActive } from "./states/factions/DragonsActive";
@@ -197,11 +198,12 @@ export class Game {
       ChooseMoveTarget: new ChooseMoveTarget(this),
       RemoveCubes: new RemoveCubes(this),
       KelpiesActive: new KelpiesActive(this),
+      ChangelingsActive: new ChangelingsActive(this),
+      ChangelingsPassive: new ChangelingsPassive(this),
       SluaghActive: new SluaghActive(this),
       DragonsActive: new DragonsActive(this),
       CuSidheActive: new CuSidheActive(this),
       FomoriansActive: new FomoriansActive(this),
-      ChangelingsPassive: new ChangelingsPassive(this),
     };
 
     for (const stateName in states) {
@@ -232,11 +234,12 @@ export class Game {
       | "actFinishMove"
       | "actSkipTurn"
       | "actRestartTurn"
-      | "actChangelingsPassive"
       | "actRemove"
       | "actSkipRemoval"
       | "actAbility"
       | "actKelpiesActive"
+      | "actChangelingsActive"
+      | "actChangelingsPassive"
       | "actSluaghActive"
       | "actDragonsActive"
       | "actCuSidheActive"

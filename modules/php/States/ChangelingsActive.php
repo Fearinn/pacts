@@ -1,0 +1,88 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Bga\Games\Pacts\States;
+
+use Bga\GameFramework\Actions\Types\IntArrayParam;
+use Bga\GameFramework\StateType;
+use Bga\GameFramework\States\GameState;
+use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\VisibleSystemException;
+use Bga\Games\Pacts\components\cubes\Cubes;
+use Bga\Games\Pacts\components\factions\Factions;
+use Bga\Games\Pacts\components\factions\Changelings;
+use Bga\Games\Pacts\Game;
+
+class ChangelingsActive extends GameState
+{
+    protected readonly Factions $factions;
+    protected readonly Cubes $cubes;
+
+    function __construct(
+        protected Game $game,
+    ) {
+        parent::__construct(
+            $game,
+            id: 20,
+            type: StateType::ACTIVE_PLAYER,
+            descriptionMyTurn: clienttranslate('Changelings: ${you} may replace any 2 ${oppCubeIcon} by 2 ${cubeIcon}'),
+            description: clienttranslate('Changelings: ${actplayer} may replace any 2 ${oppCubeIcon} by 2 ${cubeIcon}'),
+        );
+
+        $this->factions = new Factions($this->game);
+        $this->cubes = new Cubes($this->game);
+    }
+
+    public function getArgs(int $activePlayerId): array
+    {
+        $oppId = $this->game->getPlayerAfter($activePlayerId);
+        $occupiedRegionsIds = $this->cubes->getOccupiedRegionsIds($oppId);
+
+        return [
+            "playerId" => $activePlayerId,
+            "occupiedRegionsIds" => $occupiedRegionsIds,
+        ];
+    }
+
+    #[PossibleAction]
+    public function actChangelingsActive(
+        int $activePlayerId,
+        array $args,
+        #[IntArrayParam(min: 1, max: 2)] array $regionsIds,
+    ): string {
+        $occupiedRegionsIds = $args["occupiedRegionsIds"];
+
+        foreach ($regionsIds as $regionId) {
+            if (!in_array($regionId, $occupiedRegionsIds)) {
+                throw new VisibleSystemException("Unexpected error. Please open a bug report (code 15)");
+            }
+        }
+
+        $Changelings = new Changelings($this->game, $activePlayerId);
+        return $Changelings->active($regionsIds);
+    }
+
+    #[PossibleAction]
+    public function actCancel(): string
+    {
+        return PlayerTurn::class;
+    }
+
+    #[PossibleAction]
+    public function actRestartTurn(): string
+    {
+        $this->notify->all("restartTurn");
+        $this->game->undoRestorePoint();
+        return PlayerTurn::class;
+    }
+
+    public function zombie(int $playerId, array $args): string
+    {
+        $occupiedRegionsIds = (array) $args["occupiedRegionsIds"];
+        shuffle($occupiedRegionsIds);
+        $regionsIds = array_slice($occupiedRegionsIds, 0, 2);
+
+        return $this->actChangelingsActive($playerId, $args, $regionsIds);
+    }
+}

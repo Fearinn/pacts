@@ -36,7 +36,8 @@ class SluaghActive extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        $occupiedRegionsIds = $this->cubes->getOccupiedRegionsIds($activePlayerId);
+        $oppId = $this->game->getPlayerAfter($activePlayerId);
+        $occupiedRegionsIds = $this->cubes->getOccupiedRegionsIds($oppId);
 
         return [
             "playerId" => $activePlayerId,
@@ -48,7 +49,7 @@ class SluaghActive extends GameState
     public function actSluaghActive(
         int $activePlayerId,
         array $args,
-        #[IntArrayParam(min: 1, max: 3)] $regionsIds,
+        #[IntArrayParam(min: 1, max: 3)] array $regionsIds,
     ): string {
         $occupiedRegionsIds = $args["occupiedRegionsIds"];
 

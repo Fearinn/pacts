@@ -195,9 +195,9 @@ class PlayerTurn extends GameState
         $this->globals->set(gPactCard, $card);
 
         $factionId = $this->factions->getPlayerFactionId($activePlayerId);
-
         return match ($factionId) {
             fKelpies => KelpiesActive::class,
+            fChangelings => ChangelingsActive::class,
             fSluagh => SluaghActive::class,
             fDragons => DragonsActive::class,
             fCuSidhe => CuSidheActive::class,

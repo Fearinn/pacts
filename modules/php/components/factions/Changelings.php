@@ -4,6 +4,7 @@ namespace Bga\Games\Pacts\components\factions;
 
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\PlayerTurn;
 
 class Changelings extends Faction
 {
@@ -29,5 +30,16 @@ class Changelings extends Faction
         $this->notifyPassive();
         $this->cubes->place($this->playerId, $regionId, 1);
         $this->bga->globals->set(gChangelingsPassive, false);
+    }
+
+    public function active(array $regionsIds): string
+    {
+        foreach ($regionsIds as $regionId) {
+            $nbr  = count($regionsIds) === 1 ? 2 : 1;
+            $this->cubes->removeOpp($this->playerId, $regionId, $nbr);
+            $this->cubes->place($this->playerId, $regionId, $nbr);
+        }
+        
+        return PlayerTurn::class;
     }
 }
