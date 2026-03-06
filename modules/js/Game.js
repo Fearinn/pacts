@@ -1011,6 +1011,54 @@ class ChooseRegionToPlace extends State {
     }
 }
 
+class BansheesActive extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.restoreButtons();
+        const { board } = this.game.regions.stocks;
+        const { occupiedRegionsIds, stepsLeft } = args;
+        board.setSelectionMode("multiple");
+        board.setSelectableCards(occupiedRegionsIds.map((id) => {
+            return { id };
+        }));
+        board.onSelectionChange = (selection, { id: regionId }) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons();
+                return;
+            }
+            for (let nbr = 1; nbr <= stepsLeft; nbr++) {
+                this.game.addButton(this.bga.gameui.format_string_recursive(_("${nbr} ${oppCubeIcon}"), {
+                    nbr,
+                }), () => {
+                    this.game.performAction("actBansheesActive", {
+                        regionId,
+                        nbr,
+                    });
+                });
+            }
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("none");
+    }
+    restoreButtons() {
+        this.game.addUndo("actRestartTurn");
+        this.game.addButton(_("cancel"), () => {
+            this.game.performAction("actCancelAbility");
+        }, {
+            type: "alert",
+        });
+    }
+}
+
 class ChangelingsActive extends State {
     constructor(game) {
         super(game);
@@ -1057,7 +1105,7 @@ class ChangelingsActive extends State {
     restoreButtons() {
         this.game.addUndo("actRestartTurn");
         this.game.addButton(_("cancel"), () => {
-            this.game.performAction("actCancel");
+            this.game.performAction("actCancelAbility");
         }, {
             type: "alert",
         });
@@ -1139,7 +1187,7 @@ class CuSidheActive extends State {
     restoreButtons() {
         this.game.addUndo("actRestartTurn");
         this.game.addButton(_("cancel"), () => {
-            this.game.performAction("actCancel");
+            this.game.performAction("actCancelAbility");
         }, {
             type: "alert",
         });
@@ -1182,7 +1230,7 @@ class DragonsActive extends State {
     restoreButtons() {
         this.game.addUndo("actRestartTurn");
         this.game.addButton(_("cancel"), () => {
-            this.game.performAction("actCancel");
+            this.game.performAction("actCancelAbility");
         }, {
             type: "alert",
         });
@@ -1225,7 +1273,7 @@ class FomoriansActive extends State {
     restoreButtons() {
         this.game.addUndo("actRestartTurn");
         this.game.addButton(_("cancel"), () => {
-            this.game.performAction("actCancel");
+            this.game.performAction("actCancelAbility");
         }, {
             type: "alert",
         });
@@ -1264,7 +1312,7 @@ class KelpiesActive extends State {
     restoreButtons() {
         this.game.addUndo("actRestartTurn");
         this.game.addButton(_("cancel"), () => {
-            this.game.performAction("actCancel");
+            this.game.performAction("actCancelAbility");
         }, {
             type: "alert",
         });
@@ -1314,7 +1362,7 @@ class SluaghActive extends State {
     restoreButtons() {
         this.game.addUndo("actRestartTurn");
         this.game.addButton(_("cancel"), () => {
-            this.game.performAction("actCancel");
+            this.game.performAction("actCancelAbility");
         }, {
             type: "alert",
         });
@@ -1614,6 +1662,7 @@ class Game {
             ChangelingsPassive: new ChangelingsPassive(this),
             SluaghActive: new SluaghActive(this),
             DragonsActive: new DragonsActive(this),
+            BansheesActive: new BansheesActive(this),
             CuSidheActive: new CuSidheActive(this),
             FomoriansActive: new FomoriansActive(this),
         };

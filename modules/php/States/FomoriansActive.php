@@ -58,7 +58,7 @@ class FomoriansActive extends GameState
     }
 
     #[PossibleAction]
-    public function actCancel(): string
+    public function actCancelAbility(): string
     {
         return PlayerTurn::class;
     }

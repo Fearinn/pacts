@@ -29,7 +29,7 @@ use Bga\Games\Pacts\States\ChooseFaction;
 use Bga\Games\Pacts\States\ScoringPhase;
 
 define("gPactCard", "gPactCard");
-define("gMoves", "gMoves");
+define("gSteps", "gSteps");
 define("gPile", "gPile");
 define("gRound", "gRound");
 define("gSavePoint", "gSavePoint");
@@ -174,7 +174,7 @@ class Game extends \Bga\GameFramework\Table
         $Factions = new Factions($this);
         $Factions->setup();
 
-        $this->globals->set(gMoves, 0);
+        $this->globals->set(gSteps, 0);
         $this->globals->set(gPile, 1);
         $this->globals->set(gRound, 1);
 

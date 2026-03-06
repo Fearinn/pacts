@@ -45,7 +45,7 @@ class ChooseMoveOrigin extends GameState
     public function getArgs(int $activePlayerId): array
     {
         $occupiedRegionsIds = $this->cubes->getOccupiedRegionsIds($activePlayerId);
-        $movesLeft = $this->globals->get(gMoves);
+        $movesLeft = $this->globals->get(gSteps);
         $pactCard = $this->globals->get(gPactCard);
 
         $args = [
@@ -65,7 +65,7 @@ class ChooseMoveOrigin extends GameState
         #[IntParam(min: 1, max: 6)] int $targetId,
     ): string {
         $this->cubes->move($activePlayerId, $originId, $targetId);
-        $this->globals->inc(gMoves, -1);
+        $this->globals->inc(gSteps, -1);
         return ChooseMoveOrigin::class;
     }
 
@@ -80,7 +80,7 @@ class ChooseMoveOrigin extends GameState
             ],
         );
 
-        $this->globals->set(gMoves, 0);
+        $this->globals->set(gSteps, 0);
         return ChooseMoveOrigin::class;
     }
 

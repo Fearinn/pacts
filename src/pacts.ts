@@ -26,6 +26,7 @@ import { ChooseMoveOrigin } from "./states/ChooseMoveOrigin";
 import { ChooseMoveTarget } from "./states/ChooseMoveTarget";
 import { ChoosePile } from "./states/ChoosePile";
 import { ChooseRegionToPlace } from "./states/ChooseRegionToPlace";
+import { BansheesActive } from "./states/factions/BansheesActive";
 import { ChangelingsActive } from "./states/factions/ChangelingsActive";
 import { ChangelingsPassive } from "./states/factions/ChangelingsPassive";
 import { CuSidheActive } from "./states/factions/CuSidheActive";
@@ -202,6 +203,7 @@ export class Game {
       ChangelingsPassive: new ChangelingsPassive(this),
       SluaghActive: new SluaghActive(this),
       DragonsActive: new DragonsActive(this),
+      BansheesActive: new BansheesActive(this),
       CuSidheActive: new CuSidheActive(this),
       FomoriansActive: new FomoriansActive(this),
     };
@@ -242,9 +244,10 @@ export class Game {
       | "actChangelingsPassive"
       | "actSluaghActive"
       | "actDragonsActive"
+      | "actBansheesActive"
       | "actCuSidheActive"
       | "actFomoriansActive"
-      | "actCancel",
+      | "actCancelAbility",
     args?: Record<string, any>,
     params?: {
       checkAction: boolean;

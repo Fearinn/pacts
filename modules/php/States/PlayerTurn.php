@@ -141,7 +141,7 @@ class PlayerTurn extends GameState
             );
 
             $this->globals->set(gTargetId, $regionId);
-            $this->globals->set(gMoves, $nbr - $cardCount + 1);
+            $this->globals->set(gSteps, $nbr - $cardCount + 1);
             return RemoveCubes::class;
         }
 
@@ -182,7 +182,7 @@ class PlayerTurn extends GameState
             $moves = $Dragons->passive();
         }
 
-        $this->globals->set(gMoves, $moves);
+        $this->globals->set(gSteps, $moves);
         return ChooseMoveOrigin::class;
     }
 
@@ -195,6 +195,12 @@ class PlayerTurn extends GameState
         $this->globals->set(gPactCard, $card);
 
         $factionId = $this->factions->getPlayerFactionId($activePlayerId);
+
+        if ($factionId === fBanshees || true) {
+            $this->globals->set(gSteps, 3);
+            return BansheesActive::class;
+        }
+
         return match ($factionId) {
             fKelpies => KelpiesActive::class,
             fChangelings => ChangelingsActive::class,

@@ -67,7 +67,7 @@ export class ChangelingsActive extends State<Args> {
     this.game.addButton(
       _("cancel"),
       () => {
-        this.game.performAction("actCancel");
+        this.game.performAction("actCancelAbility");
       },
       {
         type: "alert",

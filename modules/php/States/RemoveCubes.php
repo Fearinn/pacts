@@ -26,8 +26,8 @@ class RemoveCubes extends GameState
             $game,
             id: 14,
             type: StateType::ACTIVE_PLAYER,
-            descriptionMyTurn: clienttranslate('${nbr} ${cubeIcon} missing: ${you} may remove a ${cubeIcon} from a region'),
-            description: clienttranslate('${nbr} ${cubeIcon} missing: ${actplayer} may remove a ${cubeIcon} from a region'),
+            descriptionMyTurn: clienttranslate('${movesLeft} ${cubeIcon} missing: ${you} may move a ${cubeIcon} from any region'),
+            description: clienttranslate('${movesLeft} ${cubeIcon} missing: ${actplayer} may move a ${cubeIcon} from any region'),
         );
 
         $this->cubes = new Cubes($this->game);
@@ -38,7 +38,7 @@ class RemoveCubes extends GameState
     {
         if ($args["_no_notify"]) {
             $this->globals->set(gTargetId, 0);
-            $this->globals->set(gMoves, 0);
+            $this->globals->set(gSteps, 0);
             return PlayerTurn::class;
         }
     }
@@ -46,7 +46,7 @@ class RemoveCubes extends GameState
     public function getArgs(int $activePlayerId): array
     {
         $occupiedRegionsIds = $this->cubes->getOccupiedRegionsIds($activePlayerId);
-        $movesLeft = $this->globals->get(gMoves);
+        $movesLeft = $this->globals->get(gSteps);
         $pactCard = $this->globals->get(gPactCard);
         $targetId = $this->globals->get(gTargetId);
 
@@ -62,7 +62,7 @@ class RemoveCubes extends GameState
             "targetId" => $targetId,
             "pactCard" => $pactCard,
             "occupiedRegionsIds" => array_values($occupiedRegionsIds),
-            "nbr" => $movesLeft,
+            "movesLeft" => $movesLeft,
             "_no_notify" => $movesLeft === 0,
         ];
 
@@ -83,7 +83,7 @@ class RemoveCubes extends GameState
 
         $targetId = $args["targetId"];
         $this->cubes->move($activePlayerId, $originId, $targetId);
-        $this->globals->inc(gMoves, -1);
+        $this->globals->inc(gSteps, -1);
 
         return RemoveCubes::class;
     }
@@ -100,7 +100,7 @@ class RemoveCubes extends GameState
         );
 
         $this->globals->set(gTargetId, 0);
-        $this->globals->set(gMoves, 0);
+        $this->globals->set(gSteps, 0);
         return PlayerTurn::class;
     }
 

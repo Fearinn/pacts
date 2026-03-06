@@ -2,29 +2,31 @@
 
 namespace Bga\Games\Pacts\components\factions;
 
+use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\BansheesActive;
+use Bga\Games\Pacts\States\PlayerTurn;
 
 class Banshees extends Faction
 {
-    private readonly Pacts $pacts;
-    private readonly array $PACTS;
+    protected readonly array $PACTS;
+    protected readonly Cubes $cubes;
 
     public function __construct(Game $game, int $playerId)
     {
         parent::__construct($game, fBanshees, $playerId);
-        $this->pacts = new Pacts($this->game);
         $this->PACTS = $this->game->PACTS;
+        $this->cubes = new Cubes($this->game);
     }
 
     public function passive(int $pactId): void
     {
         $oppId = $this->game->getPlayerAfter($this->playerId);
-
         $sql = "SELECT `card_id` FROM `{$this->pacts->dbTable}`
         WHERE `card_location`='hand' AND `card_location_arg`={$oppId} AND `card_type_arg`={$pactId}";
-        $pactCardId = (int) $this->game->getUniqueValueFromDB($sql);
 
+        $pactCardId = (int) $this->game->getUniqueValueFromDB($sql);
         if (!$pactCardId) {
             return;
         }
@@ -43,5 +45,12 @@ class Banshees extends Faction
                 "i18n" => ["pactLabel"],
             ]
         );
+    }
+
+    public function active(int $regionId, int $nbr): string
+    {
+        $this->bga->globals->inc(gSteps, -1);
+        $this->cubes->removeOpp($this->playerId, $regionId, $nbr);
+        return BansheesActive::class;
     }
 }
