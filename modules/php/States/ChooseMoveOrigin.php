@@ -16,6 +16,7 @@ class ChooseMoveOrigin extends GameState
 {
     protected readonly Cubes $cubes;
     protected readonly Pacts $pacts;
+    protected readonly array $PACTS;
 
     function __construct(
         protected Game $game,
@@ -24,12 +25,13 @@ class ChooseMoveOrigin extends GameState
             $game,
             id: 11,
             type: StateType::ACTIVE_PLAYER,
-            descriptionMyTurn: clienttranslate('${you} may move a cube from a region (${movesLeft} left)'),
-            description: clienttranslate('${actplayer} may move a cube from a region (${movesLeft} left)'),
+            descriptionMyTurn: clienttranslate('${you} may move a cube from a region (${movesDone}/${totalMoves})'),
+            description: clienttranslate('${actplayer} may move a cube from a region (${movesDone}/${totalMoves})'),
         );
 
         $this->cubes = new Cubes($this->game);
         $this->pacts = new Pacts($this->game);
+        $this->PACTS = $this->game->PACTS;
     }
 
     public function onEnteringState(int $activePlayerId, array $args)
@@ -37,7 +39,6 @@ class ChooseMoveOrigin extends GameState
         if ($args["_no_notify"]) {
             $pactCard = $args["pactCard"];
             $this->pacts->discard($activePlayerId, $pactCard["id"]);
-
             return PlayerTurn::class;
         }
     }
@@ -48,10 +49,15 @@ class ChooseMoveOrigin extends GameState
         $movesLeft = $this->globals->get(gSteps);
         $pactCard = $this->globals->get(gPactCard);
 
+        $pactId = (int) $pactCard["type_arg"];
+        $totalMoves = $this->game->PACTS[$pactId]["value"];
+
         $args = [
             "pactCard" => $pactCard,
             "occupiedRegionsIds" => $occupiedRegionsIds,
+            "totalMoves" => $totalMoves,
             "movesLeft" => $movesLeft,
+            "movesDone" => $totalMoves - $movesLeft,
             "_no_notify" => $movesLeft === 0 || !$occupiedRegionsIds,
         ];
 

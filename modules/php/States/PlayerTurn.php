@@ -11,6 +11,7 @@ use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
+use Bga\Games\Pacts\components\factions\Banshees;
 use Bga\Games\Pacts\components\factions\Changelings;
 use Bga\Games\Pacts\components\factions\CuSidhe;
 use Bga\Games\Pacts\components\factions\Dragons;
@@ -196,8 +197,9 @@ class PlayerTurn extends GameState
 
         $factionId = $this->factions->getPlayerFactionId($activePlayerId);
 
-        if ($factionId === fBanshees || true) {
-            $this->globals->set(gSteps, 3);
+        if ($factionId === fBanshees) {
+            $Banshees = new Banshees($this->game, $activePlayerId);
+            $Banshees->setActive();
             return BansheesActive::class;
         }
 

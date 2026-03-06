@@ -1019,29 +1019,24 @@ class BansheesActive extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
-        this.restoreButtons();
+        this.restoreButtons(args);
         const { board } = this.game.regions.stocks;
-        const { occupiedRegionsIds, stepsLeft } = args;
-        board.setSelectionMode("multiple");
+        const { occupiedRegionsIds } = args;
+        board.setSelectionMode("single");
         board.setSelectableCards(occupiedRegionsIds.map((id) => {
             return { id };
         }));
         board.onSelectionChange = (selection, { id: regionId }) => {
             this.bga.statusBar.removeActionButtons();
             if (selection.length === 0) {
-                this.restoreButtons();
+                this.restoreButtons(args);
                 return;
             }
-            for (let nbr = 1; nbr <= stepsLeft; nbr++) {
-                this.game.addButton(this.bga.gameui.format_string_recursive(_("${nbr} ${oppCubeIcon}"), {
-                    nbr,
-                }), () => {
-                    this.game.performAction("actBansheesActive", {
-                        regionId,
-                        nbr,
-                    });
+            this.game.addConfirmation(_("remove 1"), () => {
+                this.game.performAction("actBansheesActive", {
+                    regionId,
                 });
-            }
+            });
         };
     }
     onLeavingState(args, isCurrentPlayerActive) {
@@ -1049,9 +1044,11 @@ class BansheesActive extends State {
         const { board } = this.game.regions.stocks;
         board.setSelectionMode("none");
     }
-    restoreButtons() {
+    restoreButtons(args) {
         this.game.addUndo("actRestartTurn");
-        this.game.addButton(_("cancel"), () => {
+        const { stepsLeft } = args;
+        const title = stepsLeft === 3 ? _("cancel") : _("stop");
+        this.game.addButton(title, () => {
             this.game.performAction("actCancelAbility");
         }, {
             type: "alert",

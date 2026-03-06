@@ -27,8 +27,8 @@ class BansheesActive extends GameState
             $game,
             id: 21,
             type: StateType::ACTIVE_PLAYER,
-            descriptionMyTurn: clienttranslate('Banshees: ${you} may remove ${stepsLeft} ${oppCubeIcon} from regions of the same symbol'),
-            description: clienttranslate('Banshees: ${actplayer} may remove ${stepsLeft} ${oppCubeIcon} from regions of the same symbol'),
+            descriptionMyTurn: clienttranslate('Banshees: ${you} may remove 3 ${oppCubeIcon} from regions of the same symbol (${stepsDone}/3)'),
+            description: clienttranslate('Banshees: ${actplayer} may remove 3 ${oppCubeIcon} from regions of the same symbol (${stepsDone}/3)'),
         );
 
         $this->factions = new Factions($this->game);
@@ -52,6 +52,7 @@ class BansheesActive extends GameState
             "playerId" => $activePlayerId,
             "occupiedRegionsIds" => $occupiedRegionsIds,
             "stepsLeft" => $stepsLeft,
+            "stepsDone" => 3 - $stepsLeft,
             "_no_notify" => $stepsLeft === 0,
         ];
     }
@@ -61,7 +62,6 @@ class BansheesActive extends GameState
         int $activePlayerId,
         array $args,
         #[IntParam(min: 1, max: 6)] int $regionId,
-        #[IntParam(min: 1, max: 3)] int $nbr,
     ): string {
         $occupiedRegionsIds = $args["occupiedRegionsIds"];
 
@@ -69,12 +69,8 @@ class BansheesActive extends GameState
             throw new VisibleSystemException("Unexpected error. Please open a bug report (code 16)");
         }
 
-        if ($nbr > $this->globals->get(gSteps)) {
-            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 17)");
-        }
-
         $Banshees = new Banshees($this->game, $activePlayerId);
-        return $Banshees->active($regionId, $nbr);
+        return $Banshees->active($regionId);
     }
 
     #[PossibleAction]
@@ -96,8 +92,7 @@ class BansheesActive extends GameState
     {
         $occupiedRegionsIds = (array) $args["occupiedRegionsIds"];
         $regionId = (int) $this->getRandomZombieChoice($occupiedRegionsIds);
-        $nbr = bga_rand(1, $args["stepsLeft"]);
 
-        return $this->actBansheesActive($playerId, $args, $regionId, $nbr);
+        return $this->actBansheesActive($playerId, $args, $regionId);
     }
 }

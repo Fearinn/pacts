@@ -12,12 +12,12 @@ export class BansheesActive extends State<Args> {
       return;
     }
 
-    this.restoreButtons();
+    this.restoreButtons(args);
 
     const { board } = this.game.regions.stocks;
-    const { occupiedRegionsIds, stepsLeft } = args;
+    const { occupiedRegionsIds } = args;
 
-    board.setSelectionMode("multiple");
+    board.setSelectionMode("single");
     board.setSelectableCards(
       occupiedRegionsIds.map((id) => {
         return { id };
@@ -28,23 +28,15 @@ export class BansheesActive extends State<Args> {
       this.bga.statusBar.removeActionButtons();
 
       if (selection.length === 0) {
-        this.restoreButtons();
+        this.restoreButtons(args);
         return;
       }
 
-      for (let nbr = 1; nbr <= stepsLeft; nbr++) {
-        this.game.addButton(
-          this.bga.gameui.format_string_recursive(_("${nbr} ${oppCubeIcon}"), {
-            nbr,
-          }),
-          () => {
-            this.game.performAction("actBansheesActive", {
-              regionId,
-              nbr,
-            });
-          },
-        );
-      }
+      this.game.addConfirmation(_("remove 1"), () => {
+        this.game.performAction("actBansheesActive", {
+          regionId,
+        });
+      });
     };
   }
 
@@ -55,10 +47,14 @@ export class BansheesActive extends State<Args> {
     board.setSelectionMode("none");
   }
 
-  private restoreButtons(): void {
+  private restoreButtons(args: Args): void {
     this.game.addUndo("actRestartTurn");
+
+    const { stepsLeft } = args;
+    const title = stepsLeft === 3 ? _("cancel") : _("stop");
+
     this.game.addButton(
-      _("cancel"),
+      title,
       () => {
         this.game.performAction("actCancelAbility");
       },

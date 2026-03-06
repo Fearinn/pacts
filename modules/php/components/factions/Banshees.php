@@ -30,10 +30,10 @@ class Banshees extends Faction
         if (!$pactCardId) {
             return;
         }
-
+        
+        $pactCard = $this->pacts->moveCard($pactCardId, "discard", $oppId);
         $this->notifyPassive();
 
-        $pactCard = $this->pacts->moveCard($pactCardId, "discard", $oppId);
         $this->bga->notify->all(
             "discardPact",
             clienttranslate('${player_name} discards a Court card: ${pactLabel}'),
@@ -47,10 +47,16 @@ class Banshees extends Faction
         );
     }
 
-    public function active(int $regionId, int $nbr): string
+    public function setActive(): void
+    {
+        $this->notifyActive();
+        $this->bga->globals->set(gSteps, 3);
+    }
+
+    public function active(int $regionId): string
     {
         $this->bga->globals->inc(gSteps, -1);
-        $this->cubes->removeOpp($this->playerId, $regionId, $nbr);
+        $this->cubes->removeOpp($this->playerId, $regionId, 1);
         return BansheesActive::class;
     }
 }
