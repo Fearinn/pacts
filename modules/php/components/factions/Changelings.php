@@ -8,12 +8,12 @@ use Bga\Games\Pacts\States\PlayerTurn;
 
 class Changelings extends Faction
 {
-    private readonly Cubes $cubes;
+    private readonly Cubes $Cubes;
 
     public function __construct(Game $game, int $playerId)
     {
         parent::__construct($game, fChangelings, $playerId);
-        $this->cubes = new Cubes($this->game);
+        $this->Cubes = new Cubes($this->game);
     }
 
     public function setPassive(): void
@@ -28,7 +28,7 @@ class Changelings extends Faction
         }
 
         $this->notifyPassive();
-        $this->cubes->place($this->playerId, $regionId, 1);
+        $this->Cubes->place($this->playerId, $regionId, 1);
         $this->bga->globals->set(gChangelingsPassive, false);
     }
 
@@ -36,8 +36,8 @@ class Changelings extends Faction
     {
         foreach ($regionsIds as $regionId) {
             $nbr  = count($regionsIds) === 1 ? 2 : 1;
-            $this->cubes->removeOpp($this->playerId, $regionId, $nbr);
-            $this->cubes->place($this->playerId, $regionId, $nbr);
+            $this->Cubes->removeOpp($this->playerId, $regionId, $nbr);
+            $this->Cubes->place($this->playerId, $regionId, $nbr);
         }
         
         return PlayerTurn::class;

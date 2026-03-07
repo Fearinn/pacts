@@ -16,8 +16,8 @@ use Bga\Games\Pacts\Game;
 
 class SluaghActive extends GameState
 {
-    protected readonly Factions $factions;
-    protected readonly Cubes $cubes;
+    protected readonly Factions $Factions;
+    protected readonly Cubes $Cubes;
 
     function __construct(
         protected Game $game,
@@ -30,14 +30,14 @@ class SluaghActive extends GameState
             description: clienttranslate('Sluagh: ${actplayer} may remove 1 ${oppCubeIcon} each from 3 regions'),
         );
 
-        $this->factions = new Factions($this->game);
-        $this->cubes = new Cubes($this->game);
+        $this->Factions = new Factions($this->game);
+        $this->Cubes = new Cubes($this->game);
     }
 
     public function getArgs(int $activePlayerId): array
     {
         $oppId = $this->game->getPlayerAfter($activePlayerId);
-        $selectableRegionsIds = $this->cubes->getOccupiedRegionsIds($oppId);
+        $selectableRegionsIds = $this->Cubes->getOccupiedRegionsIds($oppId);
 
         return [
             "playerId" => $activePlayerId,

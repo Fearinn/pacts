@@ -8,11 +8,11 @@ use Bga\Games\Pacts\States\PlayerTurn;
 
 class Sluagh extends Faction
 {
-    protected readonly Cubes $cubes;
+    protected readonly Cubes $Cubes;
     public function __construct(Game $game, int $playerId)
     {
         parent::__construct($game, fSluagh, $playerId);
-        $this->cubes = new Cubes($this->game);
+        $this->Cubes = new Cubes($this->game);
     }
 
     public function passive(int $nbr): int
@@ -30,7 +30,7 @@ class Sluagh extends Faction
         $this->notifyActive();
 
         foreach ($regionsIds as $regionId) {
-            $this->cubes->removeOpp($this->playerId, $regionId, 1);
+            $this->Cubes->removeOpp($this->playerId, $regionId, 1);
         }
 
         return PlayerTurn::class;

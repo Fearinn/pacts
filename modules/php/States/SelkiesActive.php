@@ -15,7 +15,6 @@ use Bga\Games\Pacts\Game;
 
 class SelkiesActive extends GameState
 {
-    protected readonly Pacts $pacts;
     protected readonly PlayerTurn $PlayerTurn;
 
     function __construct(
@@ -29,7 +28,6 @@ class SelkiesActive extends GameState
             description: clienttranslate('Selkies: ${actplayer} may copy the effects of other card'),
         );
 
-        $this->pacts = new Pacts($this->game);
         $this->PlayerTurn = new PlayerTurn($this->game);
     }
 

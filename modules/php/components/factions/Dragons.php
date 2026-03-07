@@ -8,12 +8,12 @@ use Bga\Games\Pacts\States\PlayerTurn;
 
 class Dragons extends Faction
 {
-    protected readonly Cubes $cubes;
+    protected readonly Cubes $Cubes;
 
     public function __construct(Game $game, int $playerId)
     {
         parent::__construct($game, fDragons, $playerId);
-        $this->cubes = new Cubes($this->game);
+        $this->Cubes = new Cubes($this->game);
     }
 
     public function passive(): int
@@ -25,7 +25,7 @@ class Dragons extends Faction
     public function active(int $regionId): string
     {
         $this->notifyActive();
-        $this->cubes->removeAll($this->playerId, $regionId);
+        $this->Cubes->removeAll($this->playerId, $regionId);
 
         return PlayerTurn::class;
     }

@@ -16,8 +16,8 @@ use Bga\Games\Pacts\Game;
 
 class RemoveCubes extends GameState
 {
-    protected readonly Cubes $cubes;
-    protected readonly Pacts $pacts;
+    protected readonly Cubes $Cubes;
+    protected readonly Pacts $Pacts;
 
     function __construct(
         protected Game $game,
@@ -30,8 +30,8 @@ class RemoveCubes extends GameState
             description: clienttranslate('${movesLeft} ${cubeIcon} missing: ${actplayer} may move a ${cubeIcon} from any region'),
         );
 
-        $this->cubes = new Cubes($this->game);
-        $this->pacts = new Pacts($this->game);
+        $this->Cubes = new Cubes($this->game);
+        $this->Pacts = new Pacts($this->game);
     }
 
     public function onEnteringState(int $activePlayerId, array $args)
@@ -45,7 +45,7 @@ class RemoveCubes extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        $selectableRegionsIds = $this->cubes->getOccupiedRegionsIds($activePlayerId);
+        $selectableRegionsIds = $this->Cubes->getOccupiedRegionsIds($activePlayerId);
         $movesLeft = $this->globals->get(gSteps);
         $pactCard = $this->globals->get(gPactCard);
         $targetId = $this->globals->get(gTargetId);
@@ -82,7 +82,7 @@ class RemoveCubes extends GameState
         }
 
         $targetId = $args["targetId"];
-        $this->cubes->move($activePlayerId, $originId, $targetId);
+        $this->Cubes->move($activePlayerId, $originId, $targetId);
         $this->globals->inc(gSteps, -1);
 
         return RemoveCubes::class;

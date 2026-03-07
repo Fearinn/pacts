@@ -18,9 +18,9 @@ use Bga\Games\Pacts\Game;
 
 class ChooseCourt extends GameState
 {
-    protected readonly Pacts $pacts;
+    protected readonly Pacts $Pacts;
     protected readonly array $PACTS;
-    protected readonly Factions $factions;
+    protected readonly Factions $Factions;
 
     function __construct(
         protected Game $game,
@@ -34,9 +34,9 @@ class ChooseCourt extends GameState
             updateGameProgression: true,
         );
 
-        $this->pacts = new Pacts($this->game);
+        $this->Pacts = new Pacts($this->game);
         $this->PACTS = $this->game->PACTS;
-        $this->factions = new Factions($this->game);
+        $this->Factions = new Factions($this->game);
     }
 
     public function onEnteringState(array $args): void
@@ -45,7 +45,7 @@ class ChooseCourt extends GameState
 
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
-            $factionId = $this->factions->getPlayerFactionId($playerId);
+            $factionId = $this->Factions->getPlayerFactionId($playerId);
 
             if ($factionId === fFirBolg) {
                 $FirBolg = new FirBolg($this->game, $playerId);
@@ -66,7 +66,7 @@ class ChooseCourt extends GameState
 
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
-            $handCount = $this->pacts->countCardsInLocation("hand", $playerId);
+            $handCount = $this->Pacts->countCardsInLocation("hand", $playerId);
             $args["_private"][$playerId] = [
                 "_no_notify" => $handCount === 0
             ];
@@ -78,13 +78,13 @@ class ChooseCourt extends GameState
     #[PossibleAction]
     public function actChooseCourt(int $currentPlayerId, #[IntParam(min: 1, max: 16)] int $cardId): void
     {
-        $hand = $this->pacts->getHand($currentPlayerId, true);
+        $hand = $this->Pacts->getHand($currentPlayerId, true);
 
         if (!array_key_exists($cardId, $hand)) {
             throw new VisibleSystemException("Unexpected error. Please open a bug report (code 2)");
         }
 
-        $card = $this->pacts->moveCard($cardId, "chosenCourt", $currentPlayerId);
+        $card = $this->Pacts->moveCard($cardId, "chosenCourt", $currentPlayerId);
         $pactId = $card["type_arg"];
 
         $this->notify->player(
@@ -120,7 +120,7 @@ class ChooseCourt extends GameState
     {
         $this->game->checkPossibleAction("actChooseCourtUndo");
         
-        $card = $this->pacts->moveAnyCard("chosenCourt", "hand", $currentPlayerId, $currentPlayerId);
+        $card = $this->Pacts->moveAnyCard("chosenCourt", "hand", $currentPlayerId, $currentPlayerId);
         $this->notify->player(
             $currentPlayerId,
             "chooseCourtUndo",
@@ -136,7 +136,7 @@ class ChooseCourt extends GameState
 
     public function zombie(int $playerId): void
     {
-        $hand = $this->pacts->getCardsInLocation("hand", $playerId, true);
+        $hand = $this->Pacts->getCardsInLocation("hand", $playerId, true);
         $cardsIds = array_keys($hand);
         $cardId = $this->getRandomZombieChoice($cardsIds);
         $this->actChooseCourt($playerId, $cardId);

@@ -13,7 +13,7 @@ use Bga\Games\Pacts\Game;
 
 class ChoosePile extends GameState
 {
-    protected readonly Pacts $pacts;
+    protected readonly Pacts $Pacts;
     protected readonly array $PACTS;
 
     function __construct(
@@ -27,7 +27,7 @@ class ChoosePile extends GameState
             description: clienttranslate('${actplayer} must choose a pile'),
         );
 
-        $this->pacts = new Pacts($this->game);
+        $this->Pacts = new Pacts($this->game);
         $this->PACTS = $this->game->PACTS;
     }
 
@@ -36,11 +36,11 @@ class ChoosePile extends GameState
         int $activePlayerId,
         #[IntParam(min: 1, max: 2)] int $pile,
     ): string {
-        $cards = $this->pacts->moveAllCardsInLocation("pile{$pile}", "pile{$pile}", null, $activePlayerId);
+        $cards = $this->Pacts->moveAllCardsInLocation("pile{$pile}", "pile{$pile}", null, $activePlayerId);
 
         $oppPile = $pile === 1 ? 2 : 1;
         $oppId = $this->game->getPlayerAfter($activePlayerId);
-        $oppCards = $this->pacts->moveAllCardsInLocation("pile{$oppPile}", "pile{$oppPile}", null, $oppId);
+        $oppCards = $this->Pacts->moveAllCardsInLocation("pile{$oppPile}", "pile{$oppPile}", null, $oppId);
 
         $this->notify->all(
             "choosePile",

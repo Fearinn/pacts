@@ -16,9 +16,9 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
 {
     protected readonly array $REGIONS;
     protected readonly array $TILES;
-    protected readonly Cubes $cubes;
-    protected readonly Tiles $tiles;
-    protected readonly Factions $factions;
+    protected readonly Cubes $Cubes;
+    protected readonly Tiles $Tiles;
+    protected readonly Factions $Factions;
 
     function __construct(
         protected Game $game,
@@ -32,9 +32,9 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
 
         $this->REGIONS = $this->game->REGIONS;
         $this->TILES = $this->game->TILES;
-        $this->cubes = new Cubes($this->game);
-        $this->tiles = new Tiles($this->game);
-        $this->factions = new Factions($this->game);
+        $this->Cubes = new Cubes($this->game);
+        $this->Tiles = new Tiles($this->game);
+        $this->Factions = new Factions($this->game);
     }
 
     public function onEnteringState(): string
@@ -45,10 +45,10 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
             $playerId1 = $this->game->getPlayerIdByCourt("seelie");
             $playerId2 = $this->game->getPlayerIdByCourt("unseelie");
 
-            $cubeCount1 = $this->cubes->countInRegion($playerId1, $regionId);
-            $cubeCount2 = $this->cubes->countInRegion($playerId2, $regionId);
+            $cubeCount1 = $this->Cubes->countInRegion($playerId1, $regionId);
+            $cubeCount2 = $this->Cubes->countInRegion($playerId2, $regionId);
 
-            $tileCard = $this->tiles->getAnyCard("board", $regionId);
+            $tileCard = $this->Tiles->getAnyCard("board", $regionId);
             $tileId = (int) $tileCard["type_arg"];
 
             $side = $round >= 3 ? "back" : "front";
@@ -56,7 +56,7 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
 
             if ($cubeCount1 === $cubeCount2) {
                 foreach ([$playerId1, $playerId2] as $playerId) {
-                    $factionId = $this->factions->getPlayerFactionId($playerId);
+                    $factionId = $this->Factions->getPlayerFactionId($playerId);
                     if ($factionId === fTuathDe || $playerId === 2392034) {
                         $TuathDe = new TuathDe($this->game, $playerId);
                         $TuathDe->passive($points);
@@ -86,7 +86,7 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
             "flipTiles",
             clienttranslate('The Scoring Phase ends'),
             [
-                "cards" => $this->tiles->getPublic(),
+                "cards" => $this->Tiles->getPublic(),
             ]
         );
 

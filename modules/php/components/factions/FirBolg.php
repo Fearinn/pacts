@@ -7,13 +7,13 @@ use Bga\Games\Pacts\Game;
 
 class FirBolg extends Faction
 {
-    private readonly Cubes $cubes;
+    private readonly Cubes $Cubes;
     private readonly array $REGIONS;
 
     public function __construct(Game $game, int $playerId)
     {
         parent::__construct($game, fFirBolg, $playerId);
-        $this->cubes = new Cubes($this->game);
+        $this->Cubes = new Cubes($this->game);
         $this->REGIONS = $this->game->REGIONS;
     }
 
@@ -21,7 +21,7 @@ class FirBolg extends Faction
     {
         $notified = false;
         foreach ($this->REGIONS as $regionId => $REGION) {
-            if ($this->cubes->countInRegion($this->playerId, $regionId) > 0) {
+            if ($this->Cubes->countInRegion($this->playerId, $regionId) > 0) {
                 continue;
             }
 
@@ -30,7 +30,7 @@ class FirBolg extends Faction
                 $notified = true;
             }
 
-            $this->cubes->place($this->playerId, $regionId, 1);
+            $this->Cubes->place($this->playerId, $regionId, 1);
         }
     }
 }

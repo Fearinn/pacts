@@ -14,7 +14,7 @@ use Bga\Games\Pacts\Game;
 
 class SplitPacts extends GameState
 {
-    protected readonly Pacts $pacts;
+    protected readonly Pacts $Pacts;
     protected readonly array $PACTS;
 
     function __construct(
@@ -28,7 +28,7 @@ class SplitPacts extends GameState
             description: clienttranslate('${actplayer} must split the revealed Pacts'),
         );
 
-        $this->pacts = new Pacts($this->game);
+        $this->Pacts = new Pacts($this->game);
         $this->PACTS = $this->game->PACTS;
     }
 
@@ -42,7 +42,7 @@ class SplitPacts extends GameState
         $pile2Ids = $pile2Ids ? $pile2Ids : [];
 
         foreach ($pile1Ids as $cardId) {
-            $pile1 = $this->pacts->getCardsInLocation("pile1", null, true);
+            $pile1 = $this->Pacts->getCardsInLocation("pile1", null, true);
 
             if (!array_key_exists($cardId, $pile1)) {
                 throw new VisibleSystemException("Unexpected error. Please open a bug report (code 3)");
@@ -50,15 +50,15 @@ class SplitPacts extends GameState
         }
 
         foreach ($pile2Ids as $cardId) {
-            $pile2 = $this->pacts->getCardsInLocation("pile1", null, true);
+            $pile2 = $this->Pacts->getCardsInLocation("pile1", null, true);
 
             if (!array_key_exists($cardId, $pile2)) {
                 throw new VisibleSystemException("Unexpected error. Please open a bug report (code 4)");
             }
         }
 
-        $pile1 = $this->pacts->moveCards($pile1Ids, "pile1");
-        $pile2 = $this->pacts->moveCards($pile2Ids, "pile2");
+        $pile1 = $this->Pacts->moveCards($pile1Ids, "pile1");
+        $pile2 = $this->Pacts->moveCards($pile2Ids, "pile2");
 
         $this->notify->all(
             "splitPacts",
@@ -75,7 +75,7 @@ class SplitPacts extends GameState
 
     public function zombie(int $playerId): string
     {
-        $cards = $this->pacts->getCardsInLocation("pile1", 0, true);
+        $cards = $this->Pacts->getCardsInLocation("pile1", 0, true);
         $cardCount = count($cards);
         $cardsIds = array_keys($cards);
         shuffle($cardsIds);

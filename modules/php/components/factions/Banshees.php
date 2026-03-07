@@ -13,20 +13,20 @@ class Banshees extends Faction
 {
     protected readonly array $PACTS;
     protected readonly array $REGIONS;
-    protected readonly Cubes $cubes;
+    protected readonly Cubes $Cubes;
 
     public function __construct(Game $game, int $playerId)
     {
         parent::__construct($game, fBanshees, $playerId);
         $this->PACTS = $this->game->PACTS;
         $this->REGIONS = $this->game->REGIONS;
-        $this->cubes = new Cubes($this->game);
+        $this->Cubes = new Cubes($this->game);
     }
 
     public function passive(int $pactId): void
     {
         $oppId = $this->game->getPlayerAfter($this->playerId);
-        $sql = "SELECT `card_id` FROM `{$this->pacts->dbTable}`
+        $sql = "SELECT `card_id` FROM `{$this->Pacts->dbTable}`
         WHERE `card_location`='hand' AND `card_location_arg`={$oppId} AND `card_type_arg`={$pactId}";
 
         $pactCardId = (int) $this->game->getUniqueValueFromDB($sql);
@@ -34,7 +34,7 @@ class Banshees extends Faction
             return;
         }
 
-        $pactCard = $this->pacts->moveCard($pactCardId, "discard", $oppId);
+        $pactCard = $this->Pacts->moveCard($pactCardId, "discard", $oppId);
         $this->notifyPassive();
 
         $this->bga->notify->all(
@@ -65,7 +65,7 @@ class Banshees extends Faction
 
         if (!in_array($siblingId, $selectableRegionsIds)) {
             $this->bga->globals->set(gSteps, 0);
-            $this->cubes->removeOpp($this->playerId, $regionId, $stepsLeft);
+            $this->Cubes->removeOpp($this->playerId, $regionId, $stepsLeft);
             return BansheesActive::class;
         }
 
@@ -78,7 +78,7 @@ class Banshees extends Faction
         }
 
         $this->bga->globals->inc(gSteps, -1);
-        $this->cubes->removeOpp($this->playerId, $regionId, 1);
+        $this->Cubes->removeOpp($this->playerId, $regionId, 1);
 
         return BansheesActive::class;
     }

@@ -10,7 +10,7 @@ class Faction extends Factions
     protected readonly int $playerId;
     protected readonly int $id;
     protected readonly string $label;
-    protected readonly Pacts $pacts;
+    protected readonly Pacts $Pacts;
 
     public function __construct(Game $game, int $id, int $playerId)
     {
@@ -21,7 +21,7 @@ class Faction extends Factions
         $FACTION = $this->FACTIONS[$this->id];
         $this->label = $FACTION["label"];
 
-        $this->pacts = new Pacts($this->game);
+        $this->Pacts = new Pacts($this->game);
     }
 
     public function notifyPassive(): void
@@ -58,6 +58,6 @@ class Faction extends Factions
     {
         $pactCard = $this->bga->globals->get(gPactCard);
         $cardId = (int) $pactCard["id"];
-        $this->pacts->discard($this->playerId, $cardId);
+        $this->Pacts->discard($this->playerId, $cardId);
     }
 }

@@ -14,8 +14,8 @@ use Bga\Games\Pacts\Game;
 
 class ChooseMoveOrigin extends GameState
 {
-    protected readonly Cubes $cubes;
-    protected readonly Pacts $pacts;
+    protected readonly Cubes $Cubes;
+    protected readonly Pacts $Pacts;
     protected readonly array $PACTS;
 
     function __construct(
@@ -29,8 +29,8 @@ class ChooseMoveOrigin extends GameState
             description: clienttranslate('${actplayer} may move a cube from a region (${movesDone}/${totalMoves})'),
         );
 
-        $this->cubes = new Cubes($this->game);
-        $this->pacts = new Pacts($this->game);
+        $this->Cubes = new Cubes($this->game);
+        $this->Pacts = new Pacts($this->game);
         $this->PACTS = $this->game->PACTS;
     }
 
@@ -38,14 +38,14 @@ class ChooseMoveOrigin extends GameState
     {
         if ($args["_no_notify"]) {
             $pactCard = $args["pactCard"];
-            $this->pacts->discard($activePlayerId, $pactCard["id"]);
+            $this->Pacts->discard($activePlayerId, $pactCard["id"]);
             return PlayerTurn::class;
         }
     }
 
     public function getArgs(int $activePlayerId): array
     {
-        $selectableRegionsIds = $this->cubes->getOccupiedRegionsIds($activePlayerId);
+        $selectableRegionsIds = $this->Cubes->getOccupiedRegionsIds($activePlayerId);
         $movesLeft = $this->globals->get(gSteps);
         $pactCard = $this->globals->get(gPactCard);
 
@@ -70,7 +70,7 @@ class ChooseMoveOrigin extends GameState
         #[IntParam(min: 1, max: 6)] int $originId,
         #[IntParam(min: 1, max: 6)] int $targetId,
     ): string {
-        $this->cubes->move($activePlayerId, $originId, $targetId);
+        $this->Cubes->move($activePlayerId, $originId, $targetId);
         $this->globals->inc(gSteps, -1);
         return ChooseMoveOrigin::class;
     }

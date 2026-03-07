@@ -9,14 +9,14 @@ use Bga\Games\Pacts\States\PlayerTurn;
 
 class Fomorians extends Faction
 {
-    private readonly Cubes $cubes;
-    private readonly Tiles $tiles;
+    private readonly Cubes $Cubes;
+    private readonly Tiles $Tiles;
 
     public function __construct(Game $game, int $playerId)
     {
         parent::__construct($game, fFomorians, $playerId);
-        $this->cubes = new Cubes($this->game);
-        $this->tiles = new Tiles($this->game);
+        $this->Cubes = new Cubes($this->game);
+        $this->Tiles = new Tiles($this->game);
     }
 
     public function passive(int $colorId, int $regionId, int $nbr): array
@@ -26,13 +26,13 @@ class Fomorians extends Faction
         }
 
         $this->notifyPassive();
-        return $this->cubes->place($this->playerId, $regionId, $nbr);
+        return $this->Cubes->place($this->playerId, $regionId, $nbr);
     }
 
     public function active(int $regionId): string
     {
         $this->notifyActive();
-        $card = $this->tiles->moveAnyCard("board", "box", $regionId, $regionId);
+        $card = $this->Tiles->moveAnyCard("board", "box", $regionId, $regionId);
 
         $this->bga->notify->all(
             "removeTile",

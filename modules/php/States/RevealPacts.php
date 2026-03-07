@@ -11,7 +11,7 @@ use Bga\Games\Pacts\Game;
 
 class RevealPacts extends GameState
 {
-    protected readonly Pacts $pacts;
+    protected readonly Pacts $Pacts;
     protected readonly array $PACTS;
 
     function __construct(
@@ -24,14 +24,14 @@ class RevealPacts extends GameState
             description: clienttranslate("Revealing Pacts..."),
         );
 
-        $this->pacts = new Pacts($this->game);
+        $this->Pacts = new Pacts($this->game);
         $this->PACTS = $this->game->PACTS;
     }
 
     public function onEnteringState(): string
     {
-        $regularCards = $this->pacts->pickCardsForLocation(4, "regularDeck", "pile1");
-        $specialCard = $this->pacts->pickCardForLocation("specialDeck", "pile1");
+        $regularCards = $this->Pacts->pickCardsForLocation(4, "regularDeck", "pile1");
+        $specialCard = $this->Pacts->pickCardForLocation("specialDeck", "pile1");
 
         $this->notify->all(
             "revealPacts",

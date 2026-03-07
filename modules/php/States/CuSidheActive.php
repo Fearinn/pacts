@@ -16,8 +16,8 @@ use Bga\Games\Pacts\Game;
 
 class CuSidheActive extends GameState
 {
-    protected readonly Factions $factions;
-    protected readonly Cubes $cubes;
+    protected readonly Factions $Factions;
+    protected readonly Cubes $Cubes;
 
     function __construct(
         protected Game $game,
@@ -30,15 +30,15 @@ class CuSidheActive extends GameState
             description: clienttranslate('CuSidhe: ${actplayer} may swap point tiles between 2 regions'),
         );
 
-        $this->factions = new Factions($this->game);
-        $this->cubes = new Cubes($this->game);
+        $this->Factions = new Factions($this->game);
+        $this->Cubes = new Cubes($this->game);
     }
 
     public function getArgs(int $activePlayerId): array
     {
         return [
             "playerId" => $activePlayerId,
-            "selectableRegionsIds" => $this->cubes->getOccupiedRegionsIds(null),
+            "selectableRegionsIds" => $this->Cubes->getOccupiedRegionsIds(null),
         ];
     }
 

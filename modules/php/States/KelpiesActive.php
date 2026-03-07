@@ -14,7 +14,7 @@ use Bga\Games\Pacts\Game;
 
 class KelpiesActive extends GameState
 {
-    protected readonly Factions $factions;
+    protected readonly Factions $Factions;
 
     function __construct(
         protected Game $game,
@@ -27,7 +27,7 @@ class KelpiesActive extends GameState
             description: clienttranslate('Kelpies: ${actplayer} may place 3 ${cubeIcon} in 1 region'),
         );
 
-        $this->factions = new Factions($this->game);
+        $this->Factions = new Factions($this->game);
     }
 
     public function getArgs(int $activePlayerId): array

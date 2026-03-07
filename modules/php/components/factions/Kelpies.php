@@ -8,12 +8,12 @@ use Bga\Games\Pacts\States\PlayerTurn;
 
 class Kelpies extends Faction
 {
-    private readonly Cubes $cubes;
+    private readonly Cubes $Cubes;
 
     public function __construct(Game $game, int $playerId)
     {
         parent::__construct($game, fKelpies, $playerId);
-        $this->cubes = new Cubes($this->game);
+        $this->Cubes = new Cubes($this->game);
     }
 
     public function passive(int $colorId, int $regionId): void
@@ -22,7 +22,7 @@ class Kelpies extends Faction
             return;
         }
 
-        $cards = $this->cubes->removeOpp($this->playerId, $regionId, 2);
+        $cards = $this->Cubes->removeOpp($this->playerId, $regionId, 2);
         if ($cards) {
             $this->notifyPassive();
         }
@@ -31,7 +31,7 @@ class Kelpies extends Faction
     public function active(int $regionId): string
     {
         $this->notifyActive();
-        $this->cubes->place($this->playerId, $regionId, 3);
+        $this->Cubes->place($this->playerId, $regionId, 3);
         
         return PlayerTurn::class;
     }

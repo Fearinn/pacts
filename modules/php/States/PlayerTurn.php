@@ -25,9 +25,9 @@ use Bga\Games\Pacts\Game;
 
 class PlayerTurn extends GameState
 {
-    protected readonly Pacts $pacts;
-    protected readonly Cubes $cubes;
-    protected readonly Factions $factions;
+    protected readonly Pacts $Pacts;
+    protected readonly Cubes $Cubes;
+    protected readonly Factions $Factions;
     protected readonly array $PACTS;
     protected readonly array $REGIONS;
     protected readonly array $COLORS;
@@ -43,9 +43,9 @@ class PlayerTurn extends GameState
             description: clienttranslate('${actplayer} may play a Pact'),
         );
 
-        $this->pacts = new Pacts($this->game);
-        $this->cubes = new Cubes($this->game);
-        $this->factions = new Factions($this->game);
+        $this->Pacts = new Pacts($this->game);
+        $this->Cubes = new Cubes($this->game);
+        $this->Factions = new Factions($this->game);
         $this->PACTS = $this->game->PACTS;
         $this->REGIONS = $this->game->REGIONS;
         $this->COLORS = $this->game->COLORS;
@@ -70,9 +70,9 @@ class PlayerTurn extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        $pile = $this->pacts->getPlayerPile($activePlayerId);
-        $cardCount = $this->pacts->countCardsInLocation("pile{$pile}", $activePlayerId);
-        $factionId = $this->factions->getPlayerFactionId($activePlayerId);
+        $pile = $this->Pacts->getPlayerPile($activePlayerId);
+        $cardCount = $this->Pacts->countCardsInLocation("pile{$pile}", $activePlayerId);
+        $factionId = $this->Factions->getPlayerFactionId($activePlayerId);
         $gChangelingsPassive = $this->globals->get(gChangelingsPassive, false);
         $_no_notify = $cardCount === 0 && !$gChangelingsPassive;
 
@@ -94,7 +94,7 @@ class PlayerTurn extends GameState
     ): string {
         $this->validateCard($activePlayerId, $cardId, 1);
 
-        $card = $this->pacts->discard($activePlayerId, $cardId);
+        $card = $this->Pacts->discard($activePlayerId, $cardId);
         $pactId = $card["type_arg"];
         $PACT = $this->PACTS[$pactId];
 
@@ -105,7 +105,7 @@ class PlayerTurn extends GameState
             throw new VisibleSystemException("Unexpected error. Please open a bug report (code 7)");
         }
 
-        $factionId = $this->factions->getPlayerFactionId($activePlayerId);
+        $factionId = $this->Factions->getPlayerFactionId($activePlayerId);
         $nbr = (int) $PACT["value"];
 
         if ($factionId === fSluagh) {
@@ -118,7 +118,7 @@ class PlayerTurn extends GameState
             $nbr = $CuSidhe->passive($regionId, $nbr);
         }
 
-        $cards = $this->cubes->place($activePlayerId, $regionId, $nbr);
+        $cards = $this->Cubes->place($activePlayerId, $regionId, $nbr);
 
         if ($factionId === fKelpies) {
             $Kelpies = new Kelpies($this->game, $activePlayerId);
@@ -155,7 +155,7 @@ class PlayerTurn extends GameState
         #[IntParam(min: 1, max: 49)] int $cardId,
     ): string {
         $this->validateCard($activePlayerId, $cardId, 3);
-        $this->pacts->discard($activePlayerId, $cardId);
+        $this->Pacts->discard($activePlayerId, $cardId);
 
         $this->playerScore->inc(
             $activePlayerId,
@@ -177,7 +177,7 @@ class PlayerTurn extends GameState
         $pactId = $card["type_arg"];
         $moves = $this->PACTS[$pactId]["value"];
 
-        $factionId = $this->factions->getPlayerFactionId($activePlayerId);
+        $factionId = $this->Factions->getPlayerFactionId($activePlayerId);
         if ($factionId === fDragons) {
             $Dragons = new Dragons($this->game, $activePlayerId);
             $moves = $Dragons->passive();
@@ -195,7 +195,7 @@ class PlayerTurn extends GameState
         $card = $this->validateCard($activePlayerId, $cardId, 4);
         $this->globals->set(gPactCard, $card);
 
-        $factionId = $this->factions->getPlayerFactionId($activePlayerId);
+        $factionId = $this->Factions->getPlayerFactionId($activePlayerId);
 
         if ($factionId === fBanshees) {
             $Banshees = new Banshees($this->game, $activePlayerId);
@@ -224,12 +224,12 @@ class PlayerTurn extends GameState
     public function actSkipTurn(
         int $activePlayerId,
     ): string {
-        $pile = $this->pacts->getPlayerPile($activePlayerId);
-        $cards = $this->pacts->moveAllCardsInLocation("pile{$pile}", "discard", $activePlayerId, $activePlayerId);
+        $pile = $this->Pacts->getPlayerPile($activePlayerId);
+        $cards = $this->Pacts->moveAllCardsInLocation("pile{$pile}", "discard", $activePlayerId, $activePlayerId);
 
         foreach ($cards as $card) {
             $cardId = (int) $card["id"];
-            $this->pacts->discard($activePlayerId, $cardId);
+            $this->Pacts->discard($activePlayerId, $cardId);
         }
 
         $this->notify->all(
@@ -267,7 +267,7 @@ class PlayerTurn extends GameState
 
     private function validateCard(int $playerId, int $cardId, int $effectId): array
     {
-        $card = $this->pacts->getCard($cardId);
+        $card = $this->Pacts->getCard($cardId);
         $this->validatePlayer($playerId, $card);
         $this->validateEffect($playerId, $card, $effectId);
         return $card;
@@ -288,7 +288,7 @@ class PlayerTurn extends GameState
         $pactId = (int) $card["type_arg"];
         $PACT = (array) $this->PACTS[$pactId];
 
-        $factionId = $this->factions->getPlayerFactionId($playerId);
+        $factionId = $this->Factions->getPlayerFactionId($playerId);
         if ($factionId === fSelkies && $PACT["effectId"] === 3 && $effectId === 1) {
             $Selkies = new Selkies($this->game, $playerId);
             $Selkies->passive();
@@ -308,7 +308,7 @@ class PlayerTurn extends GameState
 
         $pile = $args["pile"];
 
-        $cards = $this->pacts->getCardsInLocation("pile{$pile}", $playerId);
+        $cards = $this->Pacts->getCardsInLocation("pile{$pile}", $playerId);
         $card = $this->getRandomZombieChoice($cards);
         $cardId = (int) $card["id"];
 

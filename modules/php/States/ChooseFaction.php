@@ -15,7 +15,7 @@ use Bga\Games\Pacts\Game;
 
 class ChooseFaction extends GameState
 {
-    protected readonly Factions $factions;
+    protected readonly Factions $Factions;
     protected readonly array $FACTIONS;
 
     function __construct(
@@ -29,7 +29,7 @@ class ChooseFaction extends GameState
             descriptionMyTurn: clienttranslate('${you} must choose a Faction to keep'),
         );
 
-        $this->factions = new Factions($this->game);
+        $this->Factions = new Factions($this->game);
         $this->FACTIONS = $this->game->FACTIONS;
     }
 
@@ -41,7 +41,7 @@ class ChooseFaction extends GameState
     #[PossibleAction]
     public function actChooseFaction(int $currentPlayerId, #[IntParam(min: 1, max: 10)] int $cardId): void
     {
-        $hand = $this->factions->getHand($currentPlayerId, true);
+        $hand = $this->Factions->getHand($currentPlayerId, true);
         $cardsIds = array_keys($hand);
 
         if (!in_array($cardId, $cardsIds)) {
@@ -51,9 +51,9 @@ class ChooseFaction extends GameState
         $cardId2 = array_find($cardsIds, function ($id) use ($cardId) {
             return $id !== $cardId;
         });
-        $this->factions->moveCard($cardId2, "box", $currentPlayerId);
+        $this->Factions->moveCard($cardId2, "box", $currentPlayerId);
 
-        $card = $this->factions->getCard($cardId);
+        $card = $this->Factions->getCard($cardId);
         $factionId = $card["type_arg"];
         $FACTION = $this->FACTIONS[$factionId];
 
@@ -78,11 +78,11 @@ class ChooseFaction extends GameState
     {
         $this->game->checkPossibleAction("actChooseFactionUndo");
         
-        if ($this->factions->countCardsInLocation("box", $currentPlayerId) === 0) {
+        if ($this->Factions->countCardsInLocation("box", $currentPlayerId) === 0) {
             throw new VisibleSystemException("Unexpected error. Please open a bug report (code 8)");
         }
 
-        $card = $this->factions->moveAnyCard("box", "hand", $currentPlayerId, $currentPlayerId);
+        $card = $this->Factions->moveAnyCard("box", "hand", $currentPlayerId, $currentPlayerId);
 
         $this->notify->player(
             $currentPlayerId,
@@ -99,7 +99,7 @@ class ChooseFaction extends GameState
 
     public function zombie(int $playerId): void
     {
-        $hand = $this->factions->getHand($playerId, true);
+        $hand = $this->Factions->getHand($playerId, true);
         $cardsIds = array_keys($hand);
         $cardId = $this->getRandomZombieChoice($cardsIds);
         $this->actChooseFaction($playerId, $cardId);

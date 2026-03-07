@@ -16,8 +16,8 @@ use Bga\Games\Pacts\Game;
 
 class FomoriansActive extends GameState
 {
-    protected readonly Factions $factions;
-    protected readonly Tiles $tiles;
+    protected readonly Factions $Factions;
+    protected readonly Tiles $Tiles;
 
     function __construct(
         protected Game $game,
@@ -30,15 +30,15 @@ class FomoriansActive extends GameState
             description: clienttranslate('Fomorians: ${actplayer} may remove 1 region point tile from play'),
         );
 
-        $this->factions = new Factions($this->game);
-        $this->tiles = new Tiles($this->game);
+        $this->Factions = new Factions($this->game);
+        $this->Tiles = new Tiles($this->game);
     }
 
     public function getArgs(int $activePlayerId): array
     {
         return [
             "playerId" => $activePlayerId,
-            "selectableRegionsIds" => $this->tiles->getOccupiedRegionsIds(),
+            "selectableRegionsIds" => $this->Tiles->getOccupiedRegionsIds(),
         ];
     }
 

@@ -16,8 +16,8 @@ use Bga\Games\Pacts\Game;
 
 class BansheesActive extends GameState
 {
-    protected readonly Factions $factions;
-    protected readonly Cubes $cubes;
+    protected readonly Factions $Factions;
+    protected readonly Cubes $Cubes;
 
     function __construct(
         protected Game $game,
@@ -30,8 +30,8 @@ class BansheesActive extends GameState
             description: clienttranslate('Banshees: ${actplayer} may remove 3 ${oppCubeIcon} from regions of the same symbol (${stepsDone}/3)'),
         );
 
-        $this->factions = new Factions($this->game);
-        $this->cubes = new Cubes($this->game);
+        $this->Factions = new Factions($this->game);
+        $this->Cubes = new Cubes($this->game);
     }
 
     public function onEnteringState(int $activePlayerId, array $args)
@@ -47,7 +47,7 @@ class BansheesActive extends GameState
     {
         $oppId = $this->game->getPlayerAfter($activePlayerId);
         $stepsLeft = (int) $this->globals->get(gSteps);
-        $occupiedRegionsIds = $this->cubes->getOccupiedRegionsIds($oppId);
+        $occupiedRegionsIds = $this->Cubes->getOccupiedRegionsIds($oppId);
 
         $selectableRegionsIds = array_filter($occupiedRegionsIds, function ($regionId) {
             $targetId = (int) $this->globals->get(gTargetId);

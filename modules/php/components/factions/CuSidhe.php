@@ -9,19 +9,19 @@ use Bga\Games\Pacts\States\PlayerTurn;
 
 class CuSidhe extends Faction
 {
-    private readonly Cubes $cubes;
-    private readonly Tiles $tiles;
+    private readonly Cubes $Cubes;
+    private readonly Tiles $Tiles;
 
     public function __construct(Game $game, int $playerId)
     {
         parent::__construct($game, fCuSidhe, $playerId);
-        $this->cubes = new Cubes($this->game);
-        $this->tiles = new Tiles($this->game);
+        $this->Cubes = new Cubes($this->game);
+        $this->Tiles = new Tiles($this->game);
     }
 
     public function passive(int $regionId, int $nbr): int
     {
-        if ($this->cubes->countInRegion($this->playerId, $regionId) > 0) {
+        if ($this->Cubes->countInRegion($this->playerId, $regionId) > 0) {
             return $nbr;
         }
 
@@ -32,7 +32,7 @@ class CuSidhe extends Faction
     public function active(int $regionId1, int $regionId2): string
     {
         $this->notifyActive();
-        $this->tiles->swap($this->playerId, $regionId1, $regionId2);
+        $this->Tiles->swap($this->playerId, $regionId1, $regionId2);
         return PlayerTurn::class;
     }
 }

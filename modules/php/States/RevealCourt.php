@@ -14,9 +14,9 @@ use Bga\Games\Pacts\Game;
 
 class RevealCourt extends \Bga\GameFramework\States\GameState
 {
-    protected readonly Pacts $pacts;
+    protected readonly Pacts $Pacts;
     protected readonly array $PACTS;
-    protected readonly Factions $factions;
+    protected readonly Factions $Factions;
 
     function __construct(
         protected Game $game,
@@ -27,9 +27,9 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
             type: StateType::GAME,
         );
 
-        $this->pacts = new Pacts($this->game);
+        $this->Pacts = new Pacts($this->game);
         $this->PACTS = $this->game->PACTS;
-        $this->factions = new Factions($this->game);
+        $this->Factions = new Factions($this->game);
     }
 
     public function onEnteringState(): string
@@ -42,12 +42,12 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
         }
 
         foreach ($players as $playerId => $player) {
-            $pile = $this->pacts->getPlayerPile($playerId);
-            $hasChosenCourt = $this->pacts->countCardsInLocation("chosenCourt", $playerId) > 0;
+            $pile = $this->Pacts->getPlayerPile($playerId);
+            $hasChosenCourt = $this->Pacts->countCardsInLocation("chosenCourt", $playerId) > 0;
 
             if ($pile === $currentPile) {
                 $this->gamestate->changeActivePlayer($playerId);
-                $factionId = $this->factions->getPlayerFactionId($playerId);
+                $factionId = $this->Factions->getPlayerFactionId($playerId);
 
                 if ($factionId === fChangelings) {
                     $Changelings = new Changelings($this->game, $playerId);
@@ -55,7 +55,7 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
                 }
 
                 if ($hasChosenCourt) {
-                    $card = $this->pacts->moveAnyCard("chosenCourt", "pile{$pile}", $playerId, $playerId);
+                    $card = $this->Pacts->moveAnyCard("chosenCourt", "pile{$pile}", $playerId, $playerId);
                     $pactId = (int) $card["type_arg"];
 
                     $this->notify->all(

@@ -11,7 +11,7 @@ use Bga\Games\Pacts\Game;
 
 class RevealFactions extends GameState
 {
-    protected readonly Factions $factions;
+    protected readonly Factions $Factions;
     protected readonly array $FACTIONS;
 
     function __construct(
@@ -24,7 +24,7 @@ class RevealFactions extends GameState
             description: clienttranslate("Revealing chosen Factions..."),
         );
 
-        $this->factions = new Factions($this->game);
+        $this->Factions = new Factions($this->game);
         $this->FACTIONS = $this->game->FACTIONS;
     }
 
@@ -32,7 +32,7 @@ class RevealFactions extends GameState
     {
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
-            $card = $this->factions->moveAnyCard("hand", "board", $playerId, $playerId);
+            $card = $this->Factions->moveAnyCard("hand", "board", $playerId, $playerId);
 
             $factionId = (int) $card["type_arg"];
             $FACTION = (array) $this->FACTIONS[$factionId];
