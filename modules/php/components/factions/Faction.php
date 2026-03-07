@@ -37,20 +37,27 @@ class Faction extends Factions
         );
     }
 
-    public function notifyActive(): void
+    public function notifyActive(bool $discardPact = true): void
     {
-        $pactCard = $this->bga->globals->get(gPactCard);
-        $cardId = (int) $pactCard["id"];
-        $this->pacts->discard($this->playerId, $cardId);
+        if ($discardPact) {
+            $this->discardAbilityPact();
+        }
 
         $this->bga->notify->all(
             "message",
-            clienttranslate('${player_name} uses the active ability of ${factionLabel}'),
+            clienttranslate('${player_name} activates the star ability of ${factionLabel}'),
             [
                 "playerId" => $this->playerId,
                 "factionLabel" => $this->label,
                 "i18n" => ["factionLabel"],
             ]
         );
+    }
+
+    public function discardAbilityPact(): void
+    {
+        $pactCard = $this->bga->globals->get(gPactCard);
+        $cardId = (int) $pactCard["id"];
+        $this->pacts->discard($this->playerId, $cardId);
     }
 }

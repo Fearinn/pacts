@@ -197,10 +197,16 @@ class PlayerTurn extends GameState
 
         $factionId = $this->factions->getPlayerFactionId($activePlayerId);
 
-        if ($factionId === fBanshees || true) {
+        if ($factionId === fBanshees) {
             $Banshees = new Banshees($this->game, $activePlayerId);
             $Banshees->setActive();
             return BansheesActive::class;
+        }
+
+        if ($factionId === fSelkies || true) {
+            $Selkies = new Selkies($this->game, $activePlayerId);
+            $Selkies->setActive();
+            return SelkiesActive::class;
         }
 
         return match ($factionId) {

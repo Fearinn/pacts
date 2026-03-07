@@ -34,9 +34,11 @@ class BansheesActive extends GameState
         $this->cubes = new Cubes($this->game);
     }
 
-    public function onEnteringState(array $args)
+    public function onEnteringState(int $activePlayerId, array $args)
     {
         if ($args["_no_notify"]) {
+            $Banshees = new Banshees($this->game, $activePlayerId);
+            $Banshees->discardAbilityPact();
             return PlayerTurn::class;
         }
     }
@@ -82,6 +84,7 @@ class BansheesActive extends GameState
     public function actCancelAbility(): string
     {
         $this->globals->set(gSteps, 0);
+        $this->globals->set(gTargetId, null);
         return PlayerTurn::class;
     }
 

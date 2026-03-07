@@ -52,7 +52,7 @@ class Banshees extends Faction
 
     public function setActive(): void
     {
-        $this->notifyActive();
+        $this->notifyActive(false);
         $this->bga->globals->set(gSteps, 3);
         $this->bga->globals->set(gTargetId, null);
     }

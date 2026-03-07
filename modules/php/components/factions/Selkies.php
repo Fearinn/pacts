@@ -2,19 +2,26 @@
 
 namespace Bga\Games\Pacts\components\factions;
 
-use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\Game;
 
 class Selkies extends Faction
 {
+    protected readonly array $PACTS;
+
     public function __construct(Game $game, int $playerId)
     {
         parent::__construct($game, fSelkies, $playerId);
+        $this->PACTS = $this->game->PACTS;
     }
 
     public function passive(): void
     {
         $this->notifyPassive();
         return;
+    }
+
+    public function setActive(): void
+    {
+        $this->notifyActive(false);
     }
 }
