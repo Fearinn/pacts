@@ -38,7 +38,7 @@ class DragonsActive extends GameState
     {
         return [
             "playerId" => $activePlayerId,
-            "occupiedRegionsIds" => $this->cubes->getOccupiedRegionsIds(null),
+            "selectableRegionsIds" => $this->cubes->getOccupiedRegionsIds(null),
         ];
     }
 
@@ -48,8 +48,8 @@ class DragonsActive extends GameState
         array $args,
         #[IntParam(min: 1, max: 6)] int $regionId,
     ): string {
-        $occupiedRegionsIds = $args["occupiedRegionsIds"];
-        if (!in_array($regionId, $occupiedRegionsIds)) {
+        $selectableRegionsIds = $args["selectableRegionsIds"];
+        if (!in_array($regionId, $selectableRegionsIds)) {
             throw new VisibleSystemException("Unexpected error. Please open a bug report (code 11)");
         }
 
@@ -73,8 +73,8 @@ class DragonsActive extends GameState
 
     public function zombie(int $playerId, array $args): string
     {
-        $occupiedRegionsIds = (array) $args["occcupiedRegionsIds"];
-        $regionId = $this->getRandomZombieChoice($occupiedRegionsIds);
+        $selectableRegionsIds = (array) $args["occcupiedRegionsIds"];
+        $regionId = $this->getRandomZombieChoice($selectableRegionsIds);
         
         return $this->actDragonsActive($playerId, $args, $regionId);
     }

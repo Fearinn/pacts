@@ -38,7 +38,7 @@ class FomoriansActive extends GameState
     {
         return [
             "playerId" => $activePlayerId,
-            "occupiedRegionsIds" => $this->tiles->getOccupiedRegionsIds(),
+            "selectableRegionsIds" => $this->tiles->getOccupiedRegionsIds(),
         ];
     }
 
@@ -48,8 +48,8 @@ class FomoriansActive extends GameState
         array $args,
         #[IntParam(min: 1, max: 6)] int $regionId
     ): string {
-        $occupiedRegionsIds = (array) $args["occupiedRegionsIds"];
-        if (!in_array($regionId, $occupiedRegionsIds)) {
+        $selectableRegionsIds = (array) $args["selectableRegionsIds"];
+        if (!in_array($regionId, $selectableRegionsIds)) {
             throw new VisibleSystemException("Unexpected error. Please open a bug report (code 10)");
         }
 
@@ -73,8 +73,8 @@ class FomoriansActive extends GameState
 
     public function zombie(int $playerId, array $args): string
     {
-        $occupiedRegionsIds = $args["occupiedRegionsIds"];
-        $regionId = $this->getRandomZombieChoice($occupiedRegionsIds);
+        $selectableRegionsIds = $args["selectableRegionsIds"];
+        $regionId = $this->getRandomZombieChoice($selectableRegionsIds);
 
         return $this->actFomoriansActive($playerId, $args, $regionId);
     }

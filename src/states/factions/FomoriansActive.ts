@@ -15,11 +15,11 @@ export class FomoriansActive extends State<Args> {
     this.restoreButtons();
 
     const { board } = this.game.regions.stocks;
-    const { occupiedRegionsIds } = args;
+    const { selectableRegionsIds } = args;
 
     board.setSelectionMode("single");
     board.setSelectableCards(
-      occupiedRegionsIds.map((id) => {
+      selectableRegionsIds.map((id) => {
         return { id };
       }),
     );
@@ -62,5 +62,5 @@ export class FomoriansActive extends State<Args> {
 }
 
 interface Args {
-  occupiedRegionsIds: REGION["id"][];
+  selectableRegionsIds: REGION["id"][];
 }

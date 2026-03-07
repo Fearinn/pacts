@@ -850,10 +850,10 @@ class ChooseMoveOrigin extends State {
         this.game.addButton(_("finish"), () => {
             this.game.performAction("actFinishMove");
         }, { id: "pac_finishButton", type: "alert" });
-        const { occupiedRegionsIds } = args;
+        const { selectableRegionsIds } = args;
         const { board } = this.game.regions.stocks;
         board.setSelectionMode("single");
-        board.setSelectableCards(occupiedRegionsIds.map((regionId) => {
+        board.setSelectableCards(selectableRegionsIds.map((regionId) => {
             return { id: regionId };
         }));
         board.onSelectionChange = (selection, { id: regionId }) => {
@@ -1021,9 +1021,9 @@ class BansheesActive extends State {
         }
         this.restoreButtons(args);
         const { board } = this.game.regions.stocks;
-        const { occupiedRegionsIds } = args;
+        const { selectableRegionsIds } = args;
         board.setSelectionMode("single");
-        board.setSelectableCards(occupiedRegionsIds.map((id) => {
+        board.setSelectableCards(selectableRegionsIds.map((id) => {
             return { id };
         }));
         board.onSelectionChange = (selection, { id: regionId }) => {
@@ -1032,7 +1032,7 @@ class BansheesActive extends State {
                 this.restoreButtons(args);
                 return;
             }
-            this.game.addConfirmation(_("remove 1"), () => {
+            this.game.addConfirmation(_("confirm"), () => {
                 this.game.performAction("actBansheesActive", {
                     regionId,
                 });
@@ -1066,9 +1066,9 @@ class ChangelingsActive extends State {
         }
         this.restoreButtons();
         const { board } = this.game.regions.stocks;
-        const { occupiedRegionsIds } = args;
+        const { selectableRegionsIds } = args;
         board.setSelectionMode("multiple");
-        board.setSelectableCards(occupiedRegionsIds.map((id) => {
+        board.setSelectableCards(selectableRegionsIds.map((id) => {
             return { id };
         }));
         board.onSelectionChange = (selection, card) => {
@@ -1149,9 +1149,9 @@ class CuSidheActive extends State {
         }
         this.restoreButtons();
         const { board } = this.game.regions.stocks;
-        const { occupiedRegionsIds } = args;
+        const { selectableRegionsIds } = args;
         board.setSelectionMode("multiple");
-        board.setSelectableCards(occupiedRegionsIds.map((id) => {
+        board.setSelectableCards(selectableRegionsIds.map((id) => {
             return { id };
         }));
         board.onSelectionChange = (selection, card) => {
@@ -1201,9 +1201,9 @@ class DragonsActive extends State {
         }
         this.restoreButtons();
         const { board } = this.game.regions.stocks;
-        const { occupiedRegionsIds } = args;
+        const { selectableRegionsIds } = args;
         board.setSelectionMode("single");
-        board.setSelectableCards(occupiedRegionsIds.map((id) => {
+        board.setSelectableCards(selectableRegionsIds.map((id) => {
             return { id };
         }));
         board.onSelectionChange = (selection, { id: regionId }) => {
@@ -1244,9 +1244,9 @@ class FomoriansActive extends State {
         }
         this.restoreButtons();
         const { board } = this.game.regions.stocks;
-        const { occupiedRegionsIds } = args;
+        const { selectableRegionsIds } = args;
         board.setSelectionMode("single");
-        board.setSelectableCards(occupiedRegionsIds.map((id) => {
+        board.setSelectableCards(selectableRegionsIds.map((id) => {
             return { id };
         }));
         board.onSelectionChange = (selection, { id: regionId }) => {
@@ -1326,9 +1326,9 @@ class SluaghActive extends State {
         }
         this.restoreButtons();
         const { board } = this.game.regions.stocks;
-        const { occupiedRegionsIds } = args;
+        const { selectableRegionsIds } = args;
         board.setSelectionMode("multiple");
-        board.setSelectableCards(occupiedRegionsIds.map((id) => {
+        board.setSelectableCards(selectableRegionsIds.map((id) => {
             return { id };
         }));
         board.onSelectionChange = (selection, card) => {
@@ -1461,10 +1461,10 @@ class RemoveCubes extends State {
         }
         this.restoreButtons(args);
         this.game.addUndo("actRestartTurn");
-        const { occupiedRegionsIds } = args;
+        const { selectableRegionsIds } = args;
         const { board } = this.game.regions.stocks;
         board.setSelectionMode("single");
-        board.setSelectableCards(occupiedRegionsIds.map((id) => {
+        board.setSelectableCards(selectableRegionsIds.map((id) => {
             return { id };
         }));
         board.onSelectionChange = (selection, { id }) => {

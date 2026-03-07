@@ -15,11 +15,11 @@ export class BansheesActive extends State<Args> {
     this.restoreButtons(args);
 
     const { board } = this.game.regions.stocks;
-    const { occupiedRegionsIds } = args;
+    const { selectableRegionsIds } = args;
 
     board.setSelectionMode("single");
     board.setSelectableCards(
-      occupiedRegionsIds.map((id) => {
+      selectableRegionsIds.map((id) => {
         return { id };
       }),
     );
@@ -32,7 +32,7 @@ export class BansheesActive extends State<Args> {
         return;
       }
 
-      this.game.addConfirmation(_("remove 1"), () => {
+      this.game.addConfirmation(_("confirm"), () => {
         this.game.performAction("actBansheesActive", {
           regionId,
         });
@@ -66,6 +66,6 @@ export class BansheesActive extends State<Args> {
 }
 
 interface Args {
-  occupiedRegionsIds: REGION["id"][];
+  selectableRegionsIds: REGION["id"][];
   stepsLeft: number;
 }

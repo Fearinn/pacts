@@ -38,7 +38,7 @@ class CuSidheActive extends GameState
     {
         return [
             "playerId" => $activePlayerId,
-            "occupiedRegionsIds" => $this->cubes->getOccupiedRegionsIds(null),
+            "selectableRegionsIds" => $this->cubes->getOccupiedRegionsIds(null),
         ];
     }
 
@@ -53,8 +53,8 @@ class CuSidheActive extends GameState
             throw new VisibleSystemException("Unexpected error. Please open a bug report (code 12)");
         }
 
-        $occupiedRegionsIds = (array) $args["occupiedRegionsIds"];
-        if (!in_array($regionId1, $occupiedRegionsIds) || !in_array($regionId2, $occupiedRegionsIds)) {
+        $selectableRegionsIds = (array) $args["selectableRegionsIds"];
+        if (!in_array($regionId1, $selectableRegionsIds) || !in_array($regionId2, $selectableRegionsIds)) {
             throw new VisibleSystemException("Unexpected error. Please open a bug report (code 13)");
         }
 
@@ -78,16 +78,16 @@ class CuSidheActive extends GameState
 
     public function zombie(int $playerId, array $args): string
     {
-        $occupiedRegionsIds = $args["occupiedRegionsIds"];
-        $regionId1 = $this->getRandomZombieChoice($occupiedRegionsIds);
+        $selectableRegionsIds = $args["selectableRegionsIds"];
+        $regionId1 = $this->getRandomZombieChoice($selectableRegionsIds);
 
-        $occupiedRegionsIds = array_filter(
-            $occupiedRegionsIds,
+        $selectableRegionsIds = array_filter(
+            $selectableRegionsIds,
             function ($regionId) use ($regionId1) {
                 return $regionId !== $regionId1;
             }
         );
-        $regionId2 = $this->getRandomZombieChoice($occupiedRegionsIds);
+        $regionId2 = $this->getRandomZombieChoice($selectableRegionsIds);
 
         return $this->actCuSidheActive($playerId, $args, $regionId1, $regionId2);
     }

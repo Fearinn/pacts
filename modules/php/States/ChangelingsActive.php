@@ -37,11 +37,11 @@ class ChangelingsActive extends GameState
     public function getArgs(int $activePlayerId): array
     {
         $oppId = $this->game->getPlayerAfter($activePlayerId);
-        $occupiedRegionsIds = $this->cubes->getOccupiedRegionsIds($oppId);
+        $selectableRegionsIds = $this->cubes->getOccupiedRegionsIds($oppId);
 
         return [
             "playerId" => $activePlayerId,
-            "occupiedRegionsIds" => $occupiedRegionsIds,
+            "selectableRegionsIds" => $selectableRegionsIds,
         ];
     }
 
@@ -51,10 +51,10 @@ class ChangelingsActive extends GameState
         array $args,
         #[IntArrayParam(min: 1, max: 2)] array $regionsIds,
     ): string {
-        $occupiedRegionsIds = $args["occupiedRegionsIds"];
+        $selectableRegionsIds = $args["selectableRegionsIds"];
 
         foreach ($regionsIds as $regionId) {
-            if (!in_array($regionId, $occupiedRegionsIds)) {
+            if (!in_array($regionId, $selectableRegionsIds)) {
                 throw new VisibleSystemException("Unexpected error. Please open a bug report (code 15)");
             }
         }
@@ -79,9 +79,9 @@ class ChangelingsActive extends GameState
 
     public function zombie(int $playerId, array $args): string
     {
-        $occupiedRegionsIds = (array) $args["occupiedRegionsIds"];
-        shuffle($occupiedRegionsIds);
-        $regionsIds = array_slice($occupiedRegionsIds, 0, 2);
+        $selectableRegionsIds = (array) $args["selectableRegionsIds"];
+        shuffle($selectableRegionsIds);
+        $regionsIds = array_slice($selectableRegionsIds, 0, 2);
 
         return $this->actChangelingsActive($playerId, $args, $regionsIds);
     }

@@ -80,15 +80,15 @@ class Tiles extends Cards
 
     public function getOccupiedRegionsIds(): array
     {
-        $occupiedRegionsIds = [];
+        $regionsIds = [];
 
         foreach ($this->REGIONS as $regionId => $REGION) {
             if ($this->countCardsInLocation("board", $regionId) > 0) {
-                $occupiedRegionsIds[] = $regionId;
+                $regionsIds[] = $regionId;
             }
         }
 
-        return $occupiedRegionsIds;
+        return $regionsIds;
     }
 
     public function swap(int $playerId, int $regionId1, int $regionId2): array

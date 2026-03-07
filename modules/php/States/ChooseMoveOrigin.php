@@ -45,7 +45,7 @@ class ChooseMoveOrigin extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        $occupiedRegionsIds = $this->cubes->getOccupiedRegionsIds($activePlayerId);
+        $selectableRegionsIds = $this->cubes->getOccupiedRegionsIds($activePlayerId);
         $movesLeft = $this->globals->get(gSteps);
         $pactCard = $this->globals->get(gPactCard);
 
@@ -54,11 +54,11 @@ class ChooseMoveOrigin extends GameState
 
         $args = [
             "pactCard" => $pactCard,
-            "occupiedRegionsIds" => $occupiedRegionsIds,
+            "selectableRegionsIds" => $selectableRegionsIds,
             "totalMoves" => $totalMoves,
             "movesLeft" => $movesLeft,
             "movesDone" => $totalMoves - $movesLeft,
-            "_no_notify" => $movesLeft === 0 || !$occupiedRegionsIds,
+            "_no_notify" => $movesLeft === 0 || !$selectableRegionsIds,
         ];
 
         return $args;
@@ -91,16 +91,17 @@ class ChooseMoveOrigin extends GameState
     }
 
     #[PossibleAction]
-    public function actRestartTurn(): void
+    public function actRestartTurn(): string
     {
         $this->notify->all("restartTurn");
         $this->game->undoRestorePoint();
+        return PlayerTurn::class;
     }
 
     public function zombie(int $playerId, array $args): string
     {
-        $occupiedRegionsIds = $args["occupiedRegionsIds"];
-        $originId = $this->getRandomZombieChoice($occupiedRegionsIds);
+        $selectableRegionsIds = $args["selectableRegionsIds"];
+        $originId = $this->getRandomZombieChoice($selectableRegionsIds);
 
         $borders = $this->game->REGIONS[$originId]["borders"];
         $targetId = $this->getRandomZombieChoice($borders);

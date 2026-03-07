@@ -59,17 +59,18 @@ class Cubes extends Cards
 
     public function getOccupiedRegionsIds(?int $playerId): array
     {
-        $occupiedRegionsIds = [];
+        $regionsIds = [];
+
         foreach ($this->REGIONS as $regionId => $region) {
             $cubeCount = $playerId ?
                 $this->countInRegion($playerId, $regionId) : $this->countCardsInLocation("board", $regionId);
 
             if ($cubeCount > 0) {
-                $occupiedRegionsIds[] = $regionId;
+                $regionsIds[] = $regionId;
             }
         }
 
-        return $occupiedRegionsIds;
+        return $regionsIds;
     }
 
     public function getHandsCounts(): array

@@ -45,13 +45,13 @@ class RemoveCubes extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        $occupiedRegionsIds = $this->cubes->getOccupiedRegionsIds($activePlayerId);
+        $selectableRegionsIds = $this->cubes->getOccupiedRegionsIds($activePlayerId);
         $movesLeft = $this->globals->get(gSteps);
         $pactCard = $this->globals->get(gPactCard);
         $targetId = $this->globals->get(gTargetId);
 
-        $occupiedRegionsIds = array_filter(
-            $occupiedRegionsIds,
+        $selectableRegionsIds = array_filter(
+            $selectableRegionsIds,
             function ($regionId) use ($targetId) {
                 return $regionId !== $targetId;
             }
@@ -61,7 +61,7 @@ class RemoveCubes extends GameState
             "playerId" => $activePlayerId,
             "targetId" => $targetId,
             "pactCard" => $pactCard,
-            "occupiedRegionsIds" => array_values($occupiedRegionsIds),
+            "selectableRegionsIds" => array_values($selectableRegionsIds),
             "movesLeft" => $movesLeft,
             "_no_notify" => $movesLeft === 0,
         ];
@@ -75,9 +75,9 @@ class RemoveCubes extends GameState
         array $args,
         #[IntParam(min: 1, max: 6)] int $originId,
     ): string {
-        $occupiedRegionsIds = $args["occupiedRegionsIds"];
+        $selectableRegionsIds = $args["selectableRegionsIds"];
 
-        if (!in_array($originId, $occupiedRegionsIds)) {
+        if (!in_array($originId, $selectableRegionsIds)) {
             throw new VisibleSystemException("Unexpected error. Please open a bug report (code 9)");
         }
 

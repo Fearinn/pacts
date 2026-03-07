@@ -18,13 +18,13 @@ export class RemoveCubes extends State<Args> {
     this.restoreButtons(args);
     this.game.addUndo("actRestartTurn");
 
-    const { occupiedRegionsIds } = args;
+    const { selectableRegionsIds } = args;
 
     const { board } = this.game.regions.stocks;
     board.setSelectionMode("single");
 
     board.setSelectableCards(
-      occupiedRegionsIds.map((id) => {
+      selectableRegionsIds.map((id) => {
         return { id };
       }),
     );
@@ -64,5 +64,5 @@ export class RemoveCubes extends State<Args> {
 }
 
 interface Args {
-  occupiedRegionsIds: REGION["id"][];
+  selectableRegionsIds: REGION["id"][];
 }
