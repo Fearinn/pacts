@@ -8,7 +8,6 @@ use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
-use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\pacts\Pacts;

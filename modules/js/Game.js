@@ -1487,9 +1487,7 @@ class PlayerTurn extends State {
                 return;
             }
             if (effectId === 4) {
-                this.game.addConfirmation(_("confirm"), () => {
-                    this.game.performAction("actAbility", { cardId });
-                });
+                this.game.performAction("actAbility", { cardId });
             }
         };
     }

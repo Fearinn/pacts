@@ -79,9 +79,7 @@ export class PlayerTurn extends State<Args> {
       }
 
       if (effectId === 4) {
-        this.game.addConfirmation(_("confirm"), () => {
-          this.game.performAction("actAbility", { cardId });
-        });
+        this.game.performAction("actAbility", { cardId });
       }
     };
   }
