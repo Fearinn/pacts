@@ -60,9 +60,12 @@ class Pacts extends Cards
 
     public function getPublic(): array
     {
-        $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_location IN ('pile1', 'pile2', 'discard')";
+        $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` 
+        WHERE card_location IN ('pile1', 'pile2', 'discard')";
+
         $cards = $this->game->getObjectListFromDB($sql);
         $this->castCards($cards);
+
         return $cards;
     }
 
@@ -77,6 +80,12 @@ class Pacts extends Cards
         }
 
         return 0;
+    }
+
+    public function getPlayerPile(int $playerId): array
+    {
+        $pileId = $this->getPlayerPileId($playerId);
+        return $this->getCardsInLocation("pile{$pileId}", $playerId);
     }
 
     public function discard(int $playerId, int $cardId): array

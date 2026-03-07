@@ -970,9 +970,10 @@ class ChooseRegionToPlace extends State {
         }
         this.game.addUndo("actRestartTurn");
         const { pacts, regions, gamedatas } = this.game;
-        const { pactCard, pileId } = args;
+        const { pactCard, pileId, selectableCards } = args;
         const pile = pacts.stocks[`pile${pileId}`];
         pile.setSelectionMode("single");
+        pile.setSelectableCards(selectableCards);
         pile.selectCard(pactCard, true);
         pile.onSelectionChange = (selection, card) => {
             this.bga.states.restoreServerGameState();
@@ -1327,9 +1328,10 @@ class SelkiesActive extends State {
         this.restoreButtons(args);
         const { gamedatas, pacts } = this.game;
         const { PACTS } = gamedatas;
-        const { pileId } = args;
+        const { pileId, selectableCards } = args;
         const pile = pacts.stocks[`pile${pileId}`];
         pile.setSelectionMode("single");
+        pile.setSelectableCards(selectableCards);
         pile.onSelectionChange = (selection, pactCard) => {
             this.bga.statusBar.removeActionButtons();
             const { id: cardId, type_arg: pactId } = pactCard;
@@ -1341,7 +1343,7 @@ class SelkiesActive extends State {
             if (effectId === 1) {
                 this.bga.states.setClientState("ChooseRegionToPlace", {
                     descriptionmyturn: _("${you} may place ${nbr} ${cubeIcon} in a region"),
-                    args: { pactCard, pileId, nbr },
+                    args: { pactCard, pileId, nbr, selectableCards },
                 });
                 return;
             }

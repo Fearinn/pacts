@@ -37,8 +37,11 @@ class ChooseMoveOrigin extends GameState
     public function onEnteringState(int $activePlayerId, array $args)
     {
         if ($args["_no_notify"]) {
-            $pactCard = $args["pactCard"];
-            $this->Pacts->discard($activePlayerId, $pactCard["id"]);
+            if (!$this->globals->get(gSelkiesActive)) {
+                $pactCardId = (int) $args["pactCard"]["id"];
+                $this->Pacts->discard($activePlayerId, $pactCardId);
+            }
+
             return PlayerTurn::class;
         }
     }
@@ -50,7 +53,7 @@ class ChooseMoveOrigin extends GameState
         $pactCard = $this->globals->get(gPactCard);
 
         $pactId = (int) $pactCard["type_arg"];
-        $totalMoves = $this->game->PACTS[$pactId]["value"];
+        $totalMoves = $this->PACTS[$pactId]["value"];
 
         $args = [
             "pactCard" => $pactCard,

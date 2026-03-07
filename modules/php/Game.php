@@ -35,6 +35,7 @@ define("gRound", "gRound");
 define("gSavePoint", "gSavePoint");
 define("gTargetId", "gTargetId");
 define("gChangelingsPassive", "gChangelingsPassive");
+define("gSelkiesActive", "gSelkiesActive");
 
 define("fKelpies", 1);
 define("fChangelings", 2);
@@ -202,7 +203,7 @@ class Game extends \Bga\GameFramework\Table
     public function checkPossibleAction(string $actionName): void
     {
         $this->gamestate->checkPossibleAction($actionName);
-        
+
         if ($this->isSpectator() || $this->isCurrentPlayerZombie()) {
             throw new \Bga\GameFramework\VisibleSystemException(
                 "Unexpected error. Please open a bug report (code 0)"

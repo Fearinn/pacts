@@ -15,10 +15,11 @@ export class ChooseRegionToPlace extends State<Args> {
     this.game.addUndo("actRestartTurn");
 
     const { pacts, regions, gamedatas } = this.game;
-    const { pactCard, pileId } = args;
+    const { pactCard, pileId, selectableCards } = args;
 
     const pile = pacts.stocks[`pile${pileId}`];
     pile.setSelectionMode("single");
+    pile.setSelectableCards(selectableCards);
     pile.selectCard(pactCard, true);
 
     pile.onSelectionChange = (selection, card) => {
@@ -73,4 +74,5 @@ export class ChooseRegionToPlace extends State<Args> {
 interface Args {
   pactCard: PactCard;
   pileId: 1 | 2;
+  selectableCards?: PactCard[];
 }

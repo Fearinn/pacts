@@ -92,11 +92,10 @@ class PlayerTurn extends GameState
         int $activePlayerId,
         #[IntParam(min: 1, max: 49)] int $cardId,
         #[IntParam(min: 1, max: 6)] int $regionId,
-        ?bool $selkies = false,
     ): string {
         $this->validateCard($activePlayerId, $cardId, 1);
 
-        if (!$selkies) {
+        if (!$this->globals->get(gSelkiesActive)) {
             $this->Pacts->discard($activePlayerId, $cardId);
         }
 
@@ -159,11 +158,10 @@ class PlayerTurn extends GameState
     public function actPoints(
         int $activePlayerId,
         #[IntParam(min: 1, max: 49)] int $cardId,
-        ?bool $selkies = false,
     ): string {
         $this->validateCard($activePlayerId, $cardId, 3);
 
-        if (!$selkies) {
+        if (!$this->globals->get(gSelkiesActive)) {
             $this->Pacts->discard($activePlayerId, $cardId);
         }
 
@@ -180,7 +178,6 @@ class PlayerTurn extends GameState
     public function actStartMove(
         int $activePlayerId,
         #[IntParam(min: 1, max: 49)] int $cardId,
-        ?bool $selkies = false,
     ): string {
         $card = $this->validateCard($activePlayerId, $cardId, 2);
         $this->globals->set(gPactCard, $card);
@@ -214,7 +211,7 @@ class PlayerTurn extends GameState
             return BansheesActive::class;
         }
 
-        if ($factionId === fSelkies || true) {
+        if ($factionId === fSelkies) {
             $Selkies = new Selkies($this->game, $activePlayerId);
             $Selkies->setActive();
             return SelkiesActive::class;

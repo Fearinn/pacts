@@ -1,3 +1,4 @@
+import { PactCard } from "../../components/pacts/types";
 import { Game } from "../../pacts";
 import { PlayerTurn } from "../PlayerTurn";
 import { State } from "../State";
@@ -16,13 +17,14 @@ export class SelkiesActive extends State<Args> {
 
     const { gamedatas, pacts } = this.game;
     const { PACTS } = gamedatas;
-    const { pileId } = args;
-    const pile = pacts.stocks[`pile${pileId}`];
+    const { pileId, selectableCards } = args;
 
+    const pile = pacts.stocks[`pile${pileId}`];
     pile.setSelectionMode("single");
+    pile.setSelectableCards(selectableCards);
+
     pile.onSelectionChange = (selection, pactCard) => {
       this.bga.statusBar.removeActionButtons();
-
       const { id: cardId, type_arg: pactId } = pactCard;
 
       if (selection.length === 0) {
@@ -37,7 +39,7 @@ export class SelkiesActive extends State<Args> {
           descriptionmyturn: _(
             "${you} may place ${nbr} ${cubeIcon} in a region",
           ),
-          args: { pactCard, pileId, nbr },
+          args: { pactCard, pileId, nbr, selectableCards },
         });
         return;
       }
@@ -100,4 +102,5 @@ export class SelkiesActive extends State<Args> {
 interface Args {
   pileId: 1 | 2;
   stepsLeft: number;
+  selectableCards: PactCard[];
 }
