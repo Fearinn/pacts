@@ -66,7 +66,7 @@ class Pacts extends Cards
         return $cards;
     }
 
-    public function getPlayerPile(int $playerId): int
+    public function getPlayerPileId(int $playerId): int
     {
         if ($this->countCardsInLocation("pile1", $playerId)) {
             return 1;

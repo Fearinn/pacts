@@ -42,7 +42,7 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
         }
 
         foreach ($players as $playerId => $player) {
-            $pileId = $this->Pacts->getPlayerPile($playerId);
+            $pileId = $this->Pacts->getPlayerPileId($playerId);
             $hasChosenCourt = $this->Pacts->countCardsInLocation("chosenCourt", $playerId) > 0;
 
             if ($pileId === $currentPile) {

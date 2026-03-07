@@ -5,11 +5,9 @@ declare(strict_types=1);
 namespace Bga\Games\Pacts\States;
 
 use Bga\GameFramework\Actions\Types\IntParam;
-use Bga\GameFramework\GameResult\Player;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
-use Bga\Games\Pacts\components\factions\Selkies;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
 
@@ -33,6 +31,14 @@ class SelkiesActive extends GameState
         $this->Pacts = new Pacts($this->game);
     }
 
+    public function onEnteringState(array $args)
+    {
+        if ($args["_no_notify"]) {
+            $this->bga->globals->set(gTargetId, null);
+            return PlayerTurn::class;
+        }
+    }
+
     public function getArgs(int $activePlayerId): array
     {
         $stepsLeft = $this->globals->get(gSteps);
@@ -41,7 +47,8 @@ class SelkiesActive extends GameState
             "playerId" => $activePlayerId,
             "stepsLeft" => $stepsLeft,
             "stepsDone" => 2 - $stepsLeft,
-            "pileId" => $this->Pacts->getPlayerPile($activePlayerId),
+            "pileId" => $this->Pacts->getPlayerPileId($activePlayerId),
+            "_no_notify" => $stepsLeft === 0,
         ];
     }
 
@@ -51,7 +58,8 @@ class SelkiesActive extends GameState
         #[IntParam(min: 1, max: 49)] int $cardId,
         #[IntParam(min: 1, max: 6)] int $regionId,
     ): string {
-        $this->PlayerTurn->actPlace($activePlayerId, $cardId, $regionId);
+        $this->PlayerTurn->actPlace($activePlayerId, $cardId, $regionId, true);
+        $this->globals->inc(gSteps, -1);
         return SelkiesActive::class;
     }
 
@@ -60,7 +68,8 @@ class SelkiesActive extends GameState
         int $activePlayerId,
         #[IntParam(min: 1, max: 49)] int $cardId,
     ): string {
-        $this->PlayerTurn->actPoints($activePlayerId, $cardId);
+        $this->PlayerTurn->actPoints($activePlayerId, $cardId, true);
+        $this->globals->inc(gSteps, -1);
         return SelkiesActive::class;
     }
 
@@ -69,7 +78,8 @@ class SelkiesActive extends GameState
         int $activePlayerId,
         #[IntParam(min: 1, max: 49)] int $cardId,
     ): string {
-        $this->PlayerTurn->actStartMove($activePlayerId, $cardId);
+        $this->PlayerTurn->actStartMove($activePlayerId, $cardId, true);
+        $this->globals->inc(gSteps, -1);
         return SelkiesActive::class;
     }
 

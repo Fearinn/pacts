@@ -9,6 +9,7 @@ use Bga\GameFramework\NotificationMessage;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\UserException;
 use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\factions\Banshees;
@@ -70,7 +71,7 @@ class PlayerTurn extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        $pileId = $this->Pacts->getPlayerPile($activePlayerId);
+        $pileId = $this->Pacts->getPlayerPileId($activePlayerId);
         $cardCount = $this->Pacts->countCardsInLocation("pile{$pileId}", $activePlayerId);
         $factionId = $this->Factions->getPlayerFactionId($activePlayerId);
         $gChangelingsPassive = $this->globals->get(gChangelingsPassive, false);
@@ -91,10 +92,15 @@ class PlayerTurn extends GameState
         int $activePlayerId,
         #[IntParam(min: 1, max: 49)] int $cardId,
         #[IntParam(min: 1, max: 6)] int $regionId,
+        ?bool $selkies = false,
     ): string {
         $this->validateCard($activePlayerId, $cardId, 1);
 
-        $card = $this->Pacts->discard($activePlayerId, $cardId);
+        if (!$selkies) {
+            $this->Pacts->discard($activePlayerId, $cardId);
+        }
+
+        $card = $this->Pacts->getCard($cardId);
         $pactId = $card["type_arg"];
         $PACT = $this->PACTS[$pactId];
 
@@ -153,9 +159,13 @@ class PlayerTurn extends GameState
     public function actPoints(
         int $activePlayerId,
         #[IntParam(min: 1, max: 49)] int $cardId,
+        ?bool $selkies = false,
     ): string {
         $this->validateCard($activePlayerId, $cardId, 3);
-        $this->Pacts->discard($activePlayerId, $cardId);
+
+        if (!$selkies) {
+            $this->Pacts->discard($activePlayerId, $cardId);
+        }
 
         $this->playerScore->inc(
             $activePlayerId,
@@ -170,6 +180,7 @@ class PlayerTurn extends GameState
     public function actStartMove(
         int $activePlayerId,
         #[IntParam(min: 1, max: 49)] int $cardId,
+        ?bool $selkies = false,
     ): string {
         $card = $this->validateCard($activePlayerId, $cardId, 2);
         $this->globals->set(gPactCard, $card);
@@ -224,8 +235,13 @@ class PlayerTurn extends GameState
     public function actSkipTurn(
         int $activePlayerId,
     ): string {
-        $pileId = $this->Pacts->getPlayerPile($activePlayerId);
-        $cards = $this->Pacts->moveAllCardsInLocation("pile{$pileId}", "discard", $activePlayerId, $activePlayerId);
+        $pileId = $this->Pacts->getPlayerPileId($activePlayerId);
+        $cards = $this->Pacts->moveAllCardsInLocation(
+            "pile{$pileId}",
+            "discard",
+            $activePlayerId,
+            $activePlayerId
+        );
 
         foreach ($cards as $card) {
             $cardId = (int) $card["id"];
@@ -287,8 +303,8 @@ class PlayerTurn extends GameState
     {
         $pactId = (int) $card["type_arg"];
         $PACT = (array) $this->PACTS[$pactId];
-
         $factionId = $this->Factions->getPlayerFactionId($playerId);
+
         if ($factionId === fSelkies && $PACT["effectId"] === 3 && $effectId === 1) {
             $Selkies = new Selkies($this->game, $playerId);
             $Selkies->passive();
