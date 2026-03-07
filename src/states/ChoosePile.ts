@@ -36,7 +36,7 @@ export class ChoosePile extends State<Args> {
           ),
           () => {
             this.game.performAction("actChoosePile", {
-              pile,
+              pileId: pile,
             });
           },
         );

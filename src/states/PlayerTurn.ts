@@ -14,8 +14,8 @@ export class PlayerTurn extends State<Args> {
       return;
     }
 
-    const { pile, factionId } = args;
-    if (pile === 0) {
+    const { pileId, factionId } = args;
+    if (pileId === 0) {
       return;
     }
 
@@ -23,10 +23,10 @@ export class PlayerTurn extends State<Args> {
 
     const { gamedatas, pacts } = this.game;
     const { PACTS } = gamedatas;
-    const pileStock = pacts.stocks[`pile${pile}`];
+    const pile = pacts.stocks[`pile${pileId}`];
 
-    pileStock.setSelectionMode("single");
-    pileStock.onSelectionChange = (selection, pactCard) => {
+    pile.setSelectionMode("single");
+    pile.onSelectionChange = (selection, pactCard) => {
       this.bga.statusBar.removeActionButtons();
 
       const { id: cardId, type_arg: pactId } = pactCard;
@@ -43,7 +43,7 @@ export class PlayerTurn extends State<Args> {
           descriptionmyturn: _(
             "${you} may place ${nbr} ${cubeIcon} in a region",
           ),
-          args: { pactCard, pile, nbr },
+          args: { pactCard, pileId, nbr },
         });
         return;
       }
@@ -66,7 +66,7 @@ export class PlayerTurn extends State<Args> {
                 descriptionmyturn: _(
                   "Selkies: ${you} may place 4 ${cubeIcon} in a region",
                 ),
-                args: { pactCard, pile },
+                args: { pactCard, pileId },
               });
             },
             {
@@ -89,14 +89,14 @@ export class PlayerTurn extends State<Args> {
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     this.game.removeUndo();
 
-    const { pile } = args;
-    const pileStock = this.game.pacts.stocks[`pile${pile}`];
-    pileStock.setSelectionMode("none");
-    pileStock.onSelectionChange = null;
+    const { pileId } = args;
+    const pile = this.game.pacts.stocks[`pile${pileId}`];
+    pile.setSelectionMode("none");
+    pile.onSelectionChange = null;
   }
 
   private restoreButtons(args: Args): void {
-    const { pile, gChangelingsPassive } = args;
+    const { pileId, gChangelingsPassive } = args;
 
     if (gChangelingsPassive) {
       this.game.addButton(
@@ -106,7 +106,7 @@ export class PlayerTurn extends State<Args> {
             descriptionmyturn: _(
               "Changelings: ${you} may place 1 ${cubeIcon} in 1 region",
             ),
-            args: { pile },
+            args: { pileId },
           });
         },
         {
@@ -128,7 +128,7 @@ export class PlayerTurn extends State<Args> {
 }
 
 interface Args {
-  pile: 0 | 1 | 2;
+  pileId: 0 | 1 | 2;
   factionId: number;
   gChangelingsPassive: boolean;
 }

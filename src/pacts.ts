@@ -33,6 +33,7 @@ import { CuSidheActive } from "./states/factions/CuSidheActive";
 import { DragonsActive } from "./states/factions/DragonsActive";
 import { FomoriansActive } from "./states/factions/FomoriansActive";
 import { KelpiesActive } from "./states/factions/KelpiesActive";
+import { SelkiesActive } from "./states/factions/SelkiesActive";
 import { SluaghActive } from "./states/factions/SluaghActive";
 import { PlayerTurn } from "./states/PlayerTurn";
 import { RemoveCubes } from "./states/RemoveCubes";
@@ -205,6 +206,7 @@ export class Game {
       DragonsActive: new DragonsActive(this),
       BansheesActive: new BansheesActive(this),
       CuSidheActive: new CuSidheActive(this),
+      SelkiesActive: new SelkiesActive(this),
       FomoriansActive: new FomoriansActive(this),
     };
 

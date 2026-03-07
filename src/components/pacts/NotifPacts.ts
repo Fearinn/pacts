@@ -42,13 +42,13 @@ export class NotifPacts extends NotifCommon {
   public async notif_revealCourt(args: {
     playerId: number;
     card: PactCard;
-    pile: 1 | 2;
+    pileId: 1 | 2;
   }): Promise<void> {
-    const { playerId, card, pile } = args;
+    const { playerId, card, pileId } = args;
     const { stocks } = this.game.pacts;
 
-    const pileStock = stocks[`pile${pile}`];
-    pileStock.addCard(card, {
+    const pile = stocks[`pile${pileId}`];
+    pile.addCard(card, {
       fromElement:
         playerId === this.bga.players.getCurrentPlayerId()
           ? undefined

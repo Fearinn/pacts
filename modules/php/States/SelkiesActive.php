@@ -16,6 +16,7 @@ use Bga\Games\Pacts\Game;
 class SelkiesActive extends GameState
 {
     protected readonly PlayerTurn $PlayerTurn;
+    protected readonly Pacts $Pacts;
 
     function __construct(
         protected Game $game,
@@ -24,17 +25,23 @@ class SelkiesActive extends GameState
             $game,
             id: 22,
             type: StateType::ACTIVE_PLAYER,
-            descriptionMyTurn: clienttranslate('Selkies: ${you} may copy the effects of other card'),
-            description: clienttranslate('Selkies: ${actplayer} may copy the effects of other card'),
+            descriptionMyTurn: clienttranslate('Selkies: ${you} may copy the effects of other card (${stepsDone}/2)'),
+            description: clienttranslate('Selkies: ${actplayer} may copy the effects of other card (${stepsDone}/2)'),
         );
 
         $this->PlayerTurn = new PlayerTurn($this->game);
+        $this->Pacts = new Pacts($this->game);
     }
 
     public function getArgs(int $activePlayerId): array
     {
+        $stepsLeft = $this->globals->get(gSteps);
+
         return [
             "playerId" => $activePlayerId,
+            "stepsLeft" => $stepsLeft,
+            "stepsDone" => 2 - $stepsLeft,
+            "pileId" => $this->Pacts->getPlayerPile($activePlayerId),
         ];
     }
 
@@ -67,8 +74,20 @@ class SelkiesActive extends GameState
     }
 
     #[PossibleAction]
-    public function actCancelAbility(): string
+    public function actCancelAbility(int $activePlayerId): string
     {
+        $stepsLeft = $this->globals->get(gSteps);
+
+        $this->bga->notify->all(
+            "message",
+            clienttranslate('${player_name} ${cancels} the star ability'),
+            [
+                "playerId" => $activePlayerId,
+                "cancels" => $stepsLeft === 2 ? clienttranslate('cancels') : clienttranslate('stops'),
+                "i18n" => ["cancels"],
+            ]
+        );
+
         $this->bga->globals->set(gTargetId, null);
         return PlayerTurn::class;
     }

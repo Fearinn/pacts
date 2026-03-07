@@ -70,14 +70,14 @@ class PlayerTurn extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        $pile = $this->Pacts->getPlayerPile($activePlayerId);
-        $cardCount = $this->Pacts->countCardsInLocation("pile{$pile}", $activePlayerId);
+        $pileId = $this->Pacts->getPlayerPile($activePlayerId);
+        $cardCount = $this->Pacts->countCardsInLocation("pile{$pileId}", $activePlayerId);
         $factionId = $this->Factions->getPlayerFactionId($activePlayerId);
         $gChangelingsPassive = $this->globals->get(gChangelingsPassive, false);
         $_no_notify = $cardCount === 0 && !$gChangelingsPassive;
 
         $args = [
-            "pile" => $pile,
+            "pileId" => $pileId,
             "factionId" => $factionId,
             "gChangelingsPassive" => $gChangelingsPassive,
             "_no_notify" => $_no_notify,
@@ -224,8 +224,8 @@ class PlayerTurn extends GameState
     public function actSkipTurn(
         int $activePlayerId,
     ): string {
-        $pile = $this->Pacts->getPlayerPile($activePlayerId);
-        $cards = $this->Pacts->moveAllCardsInLocation("pile{$pile}", "discard", $activePlayerId, $activePlayerId);
+        $pileId = $this->Pacts->getPlayerPile($activePlayerId);
+        $cards = $this->Pacts->moveAllCardsInLocation("pile{$pileId}", "discard", $activePlayerId, $activePlayerId);
 
         foreach ($cards as $card) {
             $cardId = (int) $card["id"];
@@ -306,9 +306,9 @@ class PlayerTurn extends GameState
             return $this->actChangelingsPassive($playerId, bga_rand(1, 6));
         }
 
-        $pile = $args["pile"];
+        $pileId = $args["pileId"];
 
-        $cards = $this->Pacts->getCardsInLocation("pile{$pile}", $playerId);
+        $cards = $this->Pacts->getCardsInLocation("pile{$pileId}", $playerId);
         $card = $this->getRandomZombieChoice($cards);
         $cardId = (int) $card["id"];
 

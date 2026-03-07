@@ -81,8 +81,20 @@ class BansheesActive extends GameState
     }
 
     #[PossibleAction]
-    public function actCancelAbility(): string
+    public function actCancelAbility(int $activePlayerId): string
     {
+        $stepsLeft = $this->globals->get(gSteps);
+
+        $this->bga->notify->all(
+            "message",
+            clienttranslate('${player_name} ${cancels} the star ability'),
+            [
+                "playerId" => $activePlayerId,
+                "cancels" => $stepsLeft === 3 ? clienttranslate('cancels') : clienttranslate('stops'),
+                "i18n" => ["cancels"],
+            ]
+        );
+
         $this->globals->set(gSteps, 0);
         $this->globals->set(gTargetId, null);
         return PlayerTurn::class;

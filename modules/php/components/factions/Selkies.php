@@ -22,6 +22,8 @@ class Selkies extends Faction
 
     public function setActive(): void
     {
+        $this->bga->globals->set(gSteps, 2);
+        $this->bga->globals->set(gTargetId, null);
         $this->notifyActive(false);
     }
 }

@@ -42,10 +42,10 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
         }
 
         foreach ($players as $playerId => $player) {
-            $pile = $this->Pacts->getPlayerPile($playerId);
+            $pileId = $this->Pacts->getPlayerPile($playerId);
             $hasChosenCourt = $this->Pacts->countCardsInLocation("chosenCourt", $playerId) > 0;
 
-            if ($pile === $currentPile) {
+            if ($pileId === $currentPile) {
                 $this->gamestate->changeActivePlayer($playerId);
                 $factionId = $this->Factions->getPlayerFactionId($playerId);
 
@@ -55,7 +55,7 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
                 }
 
                 if ($hasChosenCourt) {
-                    $card = $this->Pacts->moveAnyCard("chosenCourt", "pile{$pile}", $playerId, $playerId);
+                    $card = $this->Pacts->moveAnyCard("chosenCourt", "pile{$pileId}", $playerId, $playerId);
                     $pactId = (int) $card["type_arg"];
 
                     $this->notify->all(
@@ -64,7 +64,7 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
                         [
                             "playerId" => $playerId,
                             "card" => $card,
-                            "pile" => $pile,
+                            "pileId" => $pileId,
                             "pactLabel" => $this->PACTS[$pactId]["label"],
                             "i18n" => ["pactLabel"],
                         ]

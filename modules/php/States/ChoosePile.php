@@ -34,22 +34,22 @@ class ChoosePile extends GameState
     #[PossibleAction]
     public function actChoosePile(
         int $activePlayerId,
-        #[IntParam(min: 1, max: 2)] int $pile,
+        #[IntParam(min: 1, max: 2)] int $pileId,
     ): string {
-        $cards = $this->Pacts->moveAllCardsInLocation("pile{$pile}", "pile{$pile}", null, $activePlayerId);
+        $cards = $this->Pacts->moveAllCardsInLocation("pile{$pileId}", "pile{$pileId}", null, $activePlayerId);
 
-        $oppPile = $pile === 1 ? 2 : 1;
+        $oppPileId = $pileId === 1 ? 2 : 1;
         $oppId = $this->game->getPlayerAfter($activePlayerId);
-        $oppCards = $this->Pacts->moveAllCardsInLocation("pile{$oppPile}", "pile{$oppPile}", null, $oppId);
+        $oppCards = $this->Pacts->moveAllCardsInLocation("pile{$oppPileId}", "pile{$oppPileId}", null, $oppId);
 
         $this->notify->all(
             "choosePile",
             clienttranslate('${player_name} chooses to play ${firstOrSecond}'),
             [
                 "playerId" => $activePlayerId,
-                "firstOrSecond" => $pile === 1 ? clienttranslate("first") : clienttranslate("second"),
+                "firstOrSecond" => $pileId === 1 ? clienttranslate("first") : clienttranslate("second"),
                 "cards" => $cards,
-                "pile" => $pile,
+                "pileId" => $pileId,
             ]
         );
 
@@ -58,9 +58,9 @@ class ChoosePile extends GameState
             clienttranslate('${player_name} plays ${firstOrSecond}'),
             [
                 "playerId" => $oppId,
-                "firstOrSecond" => $oppPile === 1 ? clienttranslate("first") : clienttranslate("second"),
+                "firstOrSecond" => $oppPileId === 1 ? clienttranslate("first") : clienttranslate("second"),
                 "cards" => $oppCards,
-                "pile" => $oppPile,
+                "pileId" => $oppPileId,
             ]
         );
 
@@ -69,7 +69,7 @@ class ChoosePile extends GameState
 
     public function zombie(int $playerId): string
     {
-        $pile = bga_rand(1, 2);
-        return $this->actChoosePile($playerId, $pile);
+        $pileId = bga_rand(1, 2);
+        return $this->actChoosePile($playerId, $pileId);
     }
 }

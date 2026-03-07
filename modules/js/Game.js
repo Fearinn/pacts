@@ -538,10 +538,10 @@ class NotifPacts extends NotifCommon {
         await this.bga.gameui.wait(500);
     }
     async notif_revealCourt(args) {
-        const { playerId, card, pile } = args;
+        const { playerId, card, pileId } = args;
         const { stocks } = this.game.pacts;
-        const pileStock = stocks[`pile${pile}`];
-        pileStock.addCard(card, {
+        const pile = stocks[`pile${pileId}`];
+        pile.addCard(card, {
             fromElement: playerId === this.bga.players.getCurrentPlayerId()
                 ? undefined
                 : this.bga.playerPanels.getElement(playerId),
@@ -940,7 +940,7 @@ class ChoosePile extends State {
                     firstOrSecond: pile === 1 ? _("first") : _("second"),
                 }), () => {
                     this.game.performAction("actChoosePile", {
-                        pile,
+                        pileId: pile,
                     });
                 });
                 document.querySelectorAll(`.${className}`).forEach((element) => {
@@ -970,11 +970,11 @@ class ChooseRegionToPlace extends State {
         }
         this.game.addUndo("actRestartTurn");
         const { pacts, regions, gamedatas } = this.game;
-        const { pactCard, pile } = args;
-        const pileStock = pacts.stocks[`pile${pile}`];
-        pileStock.setSelectionMode("single");
-        pileStock.selectCard(pactCard, true);
-        pileStock.onSelectionChange = (selection, card) => {
+        const { pactCard, pileId } = args;
+        const pile = pacts.stocks[`pile${pileId}`];
+        pile.setSelectionMode("single");
+        pile.selectCard(pactCard, true);
+        pile.onSelectionChange = (selection, card) => {
             this.bga.states.restoreServerGameState();
         };
         const { board } = regions.stocks;
@@ -1003,9 +1003,9 @@ class ChooseRegionToPlace extends State {
     }
     onLeavingState(args, isCurrentPlayerActive) {
         this.game.removeUndo();
-        const { pile } = args;
-        const pileStock = this.game.pacts.stocks[`pile${pile}`];
-        pileStock.setSelectionMode("none");
+        const { pileId } = args;
+        const pile = this.game.pacts.stocks[`pile${pileId}`];
+        pile.setSelectionMode("none");
         const { board } = this.game.regions.stocks;
         board.setSelectionMode("none");
     }
@@ -1316,6 +1316,72 @@ class KelpiesActive extends State {
     }
 }
 
+class SelkiesActive extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.restoreButtons(args);
+        const { gamedatas, pacts } = this.game;
+        const { PACTS } = gamedatas;
+        const { pileId } = args;
+        const pile = pacts.stocks[`pile${pileId}`];
+        pile.setSelectionMode("single");
+        pile.onSelectionChange = (selection, pactCard) => {
+            this.bga.statusBar.removeActionButtons();
+            const { id: cardId, type_arg: pactId } = pactCard;
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                return;
+            }
+            const { effectId, value: nbr } = PACTS[pactId];
+            if (effectId === 1) {
+                this.bga.states.setClientState("ChooseRegionToPlace", {
+                    descriptionmyturn: _("${you} may place ${nbr} ${cubeIcon} in a region"),
+                    args: { pactCard, pileId, nbr },
+                });
+                return;
+            }
+            if (effectId === 2) {
+                this.game.performAction("actStartMove", { cardId });
+                return;
+            }
+            if (effectId === 3) {
+                this.game.addConfirmation(_("confirm"), () => {
+                    this.game.performAction("actPoints", { cardId });
+                });
+                this.game.addButton(_("PLACE 4 WILD (Selkies)"), () => {
+                    this.bga.states.setClientState("ChooseRegionToPlace", {
+                        descriptionmyturn: _("Selkies: ${you} may place 4 ${cubeIcon} in a region"),
+                        args: { pactCard, pileId },
+                    });
+                }, {
+                    color: "secondary",
+                });
+                return;
+            }
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("none");
+    }
+    restoreButtons(args) {
+        this.game.addUndo("actRestartTurn");
+        const { stepsLeft } = args;
+        const title = stepsLeft === 2 ? _("cancel") : _("stop");
+        this.game.addButton(title, () => {
+            this.game.performAction("actCancelAbility");
+        }, {
+            type: "alert",
+        });
+    }
+}
+
 class SluaghActive extends State {
     constructor(game) {
         super(game);
@@ -1374,16 +1440,16 @@ class PlayerTurn extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
-        const { pile, factionId } = args;
-        if (pile === 0) {
+        const { pileId, factionId } = args;
+        if (pileId === 0) {
             return;
         }
         this.restoreButtons(args);
         const { gamedatas, pacts } = this.game;
         const { PACTS } = gamedatas;
-        const pileStock = pacts.stocks[`pile${pile}`];
-        pileStock.setSelectionMode("single");
-        pileStock.onSelectionChange = (selection, pactCard) => {
+        const pile = pacts.stocks[`pile${pileId}`];
+        pile.setSelectionMode("single");
+        pile.onSelectionChange = (selection, pactCard) => {
             this.bga.statusBar.removeActionButtons();
             const { id: cardId, type_arg: pactId } = pactCard;
             if (selection.length === 0) {
@@ -1394,7 +1460,7 @@ class PlayerTurn extends State {
             if (effectId === 1) {
                 this.bga.states.setClientState("ChooseRegionToPlace", {
                     descriptionmyturn: _("${you} may place ${nbr} ${cubeIcon} in a region"),
-                    args: { pactCard, pile, nbr },
+                    args: { pactCard, pileId, nbr },
                 });
                 return;
             }
@@ -1410,7 +1476,7 @@ class PlayerTurn extends State {
                     this.game.addButton(_("PLACE 4 WILD (Selkies)"), () => {
                         this.bga.states.setClientState("ChooseRegionToPlace", {
                             descriptionmyturn: _("Selkies: ${you} may place 4 ${cubeIcon} in a region"),
-                            args: { pactCard, pile },
+                            args: { pactCard, pileId },
                         });
                     }, {
                         color: "secondary",
@@ -1427,18 +1493,18 @@ class PlayerTurn extends State {
     }
     onLeavingState(args, isCurrentPlayerActive) {
         this.game.removeUndo();
-        const { pile } = args;
-        const pileStock = this.game.pacts.stocks[`pile${pile}`];
-        pileStock.setSelectionMode("none");
-        pileStock.onSelectionChange = null;
+        const { pileId } = args;
+        const pile = this.game.pacts.stocks[`pile${pileId}`];
+        pile.setSelectionMode("none");
+        pile.onSelectionChange = null;
     }
     restoreButtons(args) {
-        const { pile, gChangelingsPassive } = args;
+        const { pileId, gChangelingsPassive } = args;
         if (gChangelingsPassive) {
             this.game.addButton(_("PLACE 1 WILD (Changelings)"), () => {
                 this.bga.states.setClientState("ChangelingsPassive", {
                     descriptionmyturn: _("Changelings: ${you} may place 1 ${cubeIcon} in 1 region"),
-                    args: { pile },
+                    args: { pileId },
                 });
             }, {
                 color: "secondary",
@@ -1661,6 +1727,7 @@ class Game {
             DragonsActive: new DragonsActive(this),
             BansheesActive: new BansheesActive(this),
             CuSidheActive: new CuSidheActive(this),
+            SelkiesActive: new SelkiesActive(this),
             FomoriansActive: new FomoriansActive(this),
         };
         for (const stateName in states) {

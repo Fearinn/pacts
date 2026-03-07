@@ -15,13 +15,13 @@ export class ChooseRegionToPlace extends State<Args> {
     this.game.addUndo("actRestartTurn");
 
     const { pacts, regions, gamedatas } = this.game;
-    const { pactCard, pile } = args;
+    const { pactCard, pileId } = args;
 
-    const pileStock = pacts.stocks[`pile${pile}`];
-    pileStock.setSelectionMode("single");
-    pileStock.selectCard(pactCard, true);
+    const pile = pacts.stocks[`pile${pileId}`];
+    pile.setSelectionMode("single");
+    pile.selectCard(pactCard, true);
 
-    pileStock.onSelectionChange = (selection, card) => {
+    pile.onSelectionChange = (selection, card) => {
       this.bga.states.restoreServerGameState();
     };
 
@@ -61,9 +61,9 @@ export class ChooseRegionToPlace extends State<Args> {
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     this.game.removeUndo();
 
-    const { pile } = args;
-    const pileStock = this.game.pacts.stocks[`pile${pile}`];
-    pileStock.setSelectionMode("none");
+    const { pileId } = args;
+    const pile = this.game.pacts.stocks[`pile${pileId}`];
+    pile.setSelectionMode("none");
 
     const { board } = this.game.regions.stocks;
     board.setSelectionMode("none");
@@ -72,5 +72,5 @@ export class ChooseRegionToPlace extends State<Args> {
 
 interface Args {
   pactCard: PactCard;
-  pile: 1 | 2;
+  pileId: 1 | 2;
 }
