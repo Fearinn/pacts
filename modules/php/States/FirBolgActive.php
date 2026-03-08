@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bga\Games\Pacts\States;
 
 use Bga\GameFramework\Actions\Types\IntParam;
+use Bga\GameFramework\Actions\Types\StringParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
@@ -36,6 +37,15 @@ class FirBolgActive extends GameState
         $this->REGIONS = $this->game->REGIONS;
     }
 
+    public function onEnteringState(int $activePlayerId, array $args)
+    {
+        if ($args["_no_notify"]) {
+            $FirBolg = new FirBolg($this->game, $activePlayerId);
+            $FirBolg->finishActive();
+            return PlayerTurn::class;
+        };
+    }
+
     public function getArgs(int $activePlayerId): array
     {
         $movesLeft = $this->globals->get(gSteps);
@@ -46,6 +56,7 @@ class FirBolgActive extends GameState
             "movesLeft" => $movesLeft,
             "movesDone" => 3 - $movesLeft,
             "selectableRegionsIds" => $selectableRegionsIds,
+            "_no_notify" => $movesLeft === 0,
         ];
     }
 
@@ -55,6 +66,7 @@ class FirBolgActive extends GameState
         array $args,
         #[IntParam(min: 1, max: 6)] int $originId,
         #[IntParam(min: 1, max: 6)] int $targetId,
+        #[StringParam(enum: ["seelie", "unseelie"])] string $court,
     ): string {
         $selectableRegionsIds = $args["selectableRegionsIds"];
 
@@ -63,14 +75,30 @@ class FirBolgActive extends GameState
         }
 
         $FirBolg = new FirBolg($this->game, $activePlayerId);
-        return $FirBolg->active($originId);
+        return $FirBolg->active($originId, $targetId, $court);
     }
 
     #[PossibleAction]
-    public function actCancelAbility(): string
+    public function actCancelAbility(int $activePlayerId, array $args): string
     {
+        $FirBolg = new FirBolg($this->game, $activePlayerId);
+
+        if ($args["movesLeft"] < 3) {
+            return $FirBolg->finishActive();
+        }
+
+        $this->bga->notify->all(
+            "message",
+            clienttranslate('${player_name} cancels the star ability'),
+            [
+                "playerId" => $activePlayerId,
+            ]
+        );
+
+        $FirBolg->resetGlobals();
         return PlayerTurn::class;
     }
+
 
     #[PossibleAction]
     public function actRestartTurn(): string
@@ -82,12 +110,22 @@ class FirBolgActive extends GameState
 
     public function zombie(int $playerId, array $args): string
     {
-        $selectableRegionsIds = (array) $args["occcupiedRegionsIds"];
+        $selectableRegionsIds = (array) $args["selectableRegionsIds"];
         $originId = (int) $this->getRandomZombieChoice($selectableRegionsIds);
 
         $borders = (array) $this->REGIONS[$originId]["borders"];
         $targetId = (int) $this->getRandomZombieChoice($borders);
 
-        return $this->actFirBolgActive($playerId, $args, $originId, $targetId);
+        $oppId = $this->game->getPlayerAfter($playerId);
+        $court = $this->Cubes->countCardsInRegion($playerId, $originId) > 0
+            ? $this->game->getPlayerCourt($playerId) : $this->game->getPlayerCourt($oppId);
+
+        return $this->actFirBolgActive(
+            $playerId,
+            $args,
+            $originId,
+            $targetId,
+            $court
+        );
     }
 }

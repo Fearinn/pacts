@@ -73,7 +73,7 @@ class DragonsActive extends GameState
 
     public function zombie(int $playerId, array $args): string
     {
-        $selectableRegionsIds = (array) $args["occcupiedRegionsIds"];
+        $selectableRegionsIds = (array) $args["selectableRegionsIds"];
         $regionId = $this->getRandomZombieChoice($selectableRegionsIds);
         
         return $this->actDragonsActive($playerId, $args, $regionId);

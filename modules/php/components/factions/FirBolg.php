@@ -4,6 +4,8 @@ namespace Bga\Games\Pacts\components\factions;
 
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\FirBolgActive;
+use Bga\Games\Pacts\States\PlayerTurn;
 
 class FirBolg extends Faction
 {
@@ -21,7 +23,7 @@ class FirBolg extends Faction
     {
         $notified = false;
         foreach ($this->REGIONS as $regionId => $REGION) {
-            if ($this->Cubes->countInRegion($this->playerId, $regionId) > 0) {
+            if ($this->Cubes->countCardsInRegion($this->playerId, $regionId) > 0) {
                 continue;
             }
 
@@ -36,11 +38,31 @@ class FirBolg extends Faction
 
     public function setActive(): void
     {
+        $this->notifyActive();
         $this->bga->globals->set(gSteps, 3);
     }
 
-    public function active(): string
+    public function active(int $originId, int $targetId, string $court): string
     {
-        return FirBolg::class;
+        if ($court === $this->game->getPlayerCourt($this->playerId)) {
+            $this->Cubes->move($this->playerId, $originId, $targetId);
+        } else {
+            $this->Cubes->moveOpp($this->playerId, $originId, $targetId);
+        }
+
+        $this->bga->globals->inc(gSteps, -1);
+        return FirBolgActive::class;
+    }
+
+    public function finishActive(): string
+    {
+        $this->discardAbilityPact();
+        $this->resetGlobals();
+        return PlayerTurn::class;
+    }
+
+    public function resetGlobals(): void
+    {
+        $this->bga->globals->set(gSteps, 0);
     }
 }

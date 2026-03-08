@@ -107,12 +107,11 @@ class SelkiesActive extends GameState
     }
 
     #[PossibleAction]
-    public function actCancelAbility(int $activePlayerId): string
+    public function actCancelAbility(int $activePlayerId, array $args): string
     {
-        $stepsLeft = $this->globals->get(gSteps);
         $Selkies = new Selkies($this->game, $activePlayerId);
 
-        if ($stepsLeft < 2) {
+        if ($args["stepsLeft"] < $args["totalSteps"]) {
             return $Selkies->finishActive();
         }
 

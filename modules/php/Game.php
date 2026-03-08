@@ -189,7 +189,7 @@ class Game extends \Bga\GameFramework\Table
 
     public function upgradeTableDb($from_version): void {}
 
-    public function getCourt(int $playerId): string
+    public function getPlayerCourt(int $playerId): string
     {
         return $this->getUniqueValueFromDB("SELECT `court` FROM `player` WHERE player_id={$playerId}");
     }

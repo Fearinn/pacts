@@ -21,7 +21,7 @@ class CuSidhe extends Faction
 
     public function passive(int $regionId, int $nbr): int
     {
-        if ($this->Cubes->countInRegion($this->playerId, $regionId) > 0) {
+        if ($this->Cubes->countCardsInRegion($this->playerId, $regionId) > 0) {
             return $nbr;
         }
 
