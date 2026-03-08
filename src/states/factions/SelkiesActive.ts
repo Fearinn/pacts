@@ -85,7 +85,7 @@ export class SelkiesActive extends State<Args> {
     this.game.addUndo("actRestartTurn");
 
     const { stepsLeft } = args;
-    const title = stepsLeft === 2 ? _("cancel") : _("stop");
+    const title = stepsLeft === 2 ? _("cancel") : _("finish");
 
     this.game.addButton(
       title,

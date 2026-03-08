@@ -88,6 +88,16 @@ class Pacts extends Cards
         return $this->getCardsInLocation("pile{$pileId}", $playerId);
     }
 
+    public function countCardsInPile(int $playerId): int
+    {
+        $pileId = $this->getPlayerPileId($playerId);
+
+        $sql = "SELECT COUNT(`card_id`) FROM `{$this->dbTable}` 
+        WHERE `card_location`='pile{$pileId}' AND `card_location_arg`={$playerId}";
+
+        return (int) $this->game->getUniqueValueFromDB($sql);
+    }
+
     public function discard(int $playerId, int $cardId): array
     {
         $card = $this->moveCard($cardId, "discard", $playerId);

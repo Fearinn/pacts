@@ -24,8 +24,11 @@ class Selkies extends Faction
     public function setActive(int $cardId): void
     {
         $this->bga->globals->set(gSelkiesActive, $cardId);
-        $this->bga->globals->set(gSteps, 2);
         $this->bga->globals->set(gTargetId, null);
+
+        $totalSteps = $this->Pacts->countCardsInPile($this->playerId) > 2 ? 2 : 1;
+        $this->bga->globals->set(gSteps, $totalSteps);
+
         $this->notifyActive(false);
     }
 

@@ -114,7 +114,7 @@ export class PlayerTurn extends State<Args> {
     }
 
     this.game.addButton(
-      _("skip"),
+      _("finish"),
       () => {
         this.game.performAction("actSkipTurn");
       },

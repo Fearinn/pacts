@@ -1048,7 +1048,7 @@ class BansheesActive extends State {
     restoreButtons(args) {
         this.game.addUndo("actRestartTurn");
         const { stepsLeft } = args;
-        const title = stepsLeft === 3 ? _("cancel") : _("stop");
+        const title = stepsLeft === 3 ? _("cancel") : _("finish");
         this.game.addButton(title, () => {
             this.game.performAction("actCancelAbility");
         }, {
@@ -1375,7 +1375,7 @@ class SelkiesActive extends State {
     restoreButtons(args) {
         this.game.addUndo("actRestartTurn");
         const { stepsLeft } = args;
-        const title = stepsLeft === 2 ? _("cancel") : _("stop");
+        const title = stepsLeft === 2 ? _("cancel") : _("finish");
         this.game.addButton(title, () => {
             this.game.performAction("actCancelAbility");
         }, {
@@ -1510,7 +1510,7 @@ class PlayerTurn extends State {
                 color: "secondary",
             });
         }
-        this.game.addButton(_("skip"), () => {
+        this.game.addButton(_("finish"), () => {
             this.game.performAction("actSkipTurn");
         }, { type: "alert" });
         this.game.addUndo("actRestartTurn");
@@ -1552,7 +1552,7 @@ class RemoveCubes extends State {
         board.setSelectionMode("none");
     }
     restoreButtons(args) {
-        this.game.addButton(_("skip"), () => {
+        this.game.addButton(_("finish"), () => {
             this.game.performAction("actSkipRemoval");
         }, { id: "pac_skipButton", type: "alert" });
     }
@@ -1741,7 +1741,11 @@ class Game {
         });
     }
     async performAction(actionName, args, params) {
-        await this.bga.actions.performAction(actionName, args, params);
+        await this.bga.actions
+            .performAction(actionName, args, params)
+            .catch(() => {
+            this.bga.states.restoreServerGameState();
+        });
     }
     addButton(label, callback, params = {}) {
         let { type = "general" } = params;

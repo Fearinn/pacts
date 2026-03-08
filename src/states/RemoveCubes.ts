@@ -54,7 +54,7 @@ export class RemoveCubes extends State<Args> {
 
   private restoreButtons(args: Args): void {
     this.game.addButton(
-      _("skip"),
+      _("finish"),
       () => {
         this.game.performAction("actSkipRemoval");
       },

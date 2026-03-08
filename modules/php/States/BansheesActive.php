@@ -90,7 +90,7 @@ class BansheesActive extends GameState
             clienttranslate('${player_name} ${cancels} the star ability'),
             [
                 "playerId" => $activePlayerId,
-                "cancels" => $stepsLeft === 3 ? clienttranslate('cancels') : clienttranslate('stops'),
+                "cancels" => $stepsLeft === 3 ? clienttranslate('cancels') : clienttranslate('finishes'),
                 "i18n" => ["cancels"],
             ]
         );

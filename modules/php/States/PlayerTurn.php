@@ -72,16 +72,16 @@ class PlayerTurn extends GameState
     public function getArgs(int $activePlayerId): array
     {
         $pileId = $this->Pacts->getPlayerPileId($activePlayerId);
-        $cardCount = $this->Pacts->countCardsInLocation("pile{$pileId}", $activePlayerId);
+        $cardCount = $this->Pacts->countCardsInPile($activePlayerId);
+
         $factionId = $this->Factions->getPlayerFactionId($activePlayerId);
         $gChangelingsPassive = $this->globals->get(gChangelingsPassive, false);
-        $_no_notify = $cardCount === 0 && !$gChangelingsPassive;
 
         $args = [
             "pileId" => $pileId,
             "factionId" => $factionId,
             "gChangelingsPassive" => $gChangelingsPassive,
-            "_no_notify" => $_no_notify,
+            "_no_notify" => $cardCount === 0 && !$gChangelingsPassive,
         ];
 
         return $args;
@@ -211,7 +211,13 @@ class PlayerTurn extends GameState
             return BansheesActive::class;
         }
 
-        if ($factionId === fSelkies) {
+        if ($factionId === fSelkies || true) {
+            if ($this->Pacts->countCardsInPile($activePlayerId) === 1) {
+                throw new UserException(
+                    clienttranslate("There are no cards in the pile to copy. Restart or finish your turn")
+                );
+            }
+
             $Selkies = new Selkies($this->game, $activePlayerId);
             $Selkies->setActive($cardId);
             return SelkiesActive::class;

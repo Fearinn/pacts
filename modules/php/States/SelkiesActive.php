@@ -24,8 +24,8 @@ class SelkiesActive extends GameState
             $game,
             id: 22,
             type: StateType::ACTIVE_PLAYER,
-            descriptionMyTurn: clienttranslate('Selkies: ${you} may copy the effects of other card (${stepsDone}/2)'),
-            description: clienttranslate('Selkies: ${actplayer} may copy the effects of other card (${stepsDone}/2)'),
+            descriptionMyTurn: clienttranslate('Selkies: ${you} may copy the effects of other card (${stepsDone}/${totalSteps})'),
+            description: clienttranslate('Selkies: ${actplayer} may copy the effects of other card (${stepsDone}/${totalSteps})'),
         );
 
         $this->PlayerTurn = new PlayerTurn($this->game);
@@ -42,6 +42,7 @@ class SelkiesActive extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
+        $totalSteps = $this->Pacts->countCardsInPile($activePlayerId) > 2 ? 2 : 1;
         $stepsLeft = $this->globals->get(gSteps);
         $pileId = $this->Pacts->getPlayerPileId($activePlayerId);
 
@@ -54,10 +55,12 @@ class SelkiesActive extends GameState
                 && $cardId !== $this->globals->get(gTargetId);
         });
 
+
         return [
             "playerId" => $activePlayerId,
+            "totalSteps" => $totalSteps,
             "stepsLeft" => $stepsLeft,
-            "stepsDone" => 2 - $stepsLeft,
+            "stepsDone" => $totalSteps - $stepsLeft,
             "pileId" => $pileId,
             "selectableCards" => array_values($selectableCards),
             "_no_notify" => $stepsLeft === 0,
