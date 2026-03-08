@@ -33,4 +33,14 @@ class FirBolg extends Faction
             $this->Cubes->place($this->playerId, $regionId, 1);
         }
     }
+
+    public function setActive(): void
+    {
+        $this->bga->globals->set(gSteps, 3);
+    }
+
+    public function active(): string
+    {
+        return FirBolg::class;
+    }
 }

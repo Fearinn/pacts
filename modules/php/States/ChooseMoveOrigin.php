@@ -17,6 +17,7 @@ class ChooseMoveOrigin extends GameState
     protected readonly Cubes $Cubes;
     protected readonly Pacts $Pacts;
     protected readonly array $PACTS;
+    protected readonly array $REGIONS;
 
     function __construct(
         protected Game $game,
@@ -32,6 +33,7 @@ class ChooseMoveOrigin extends GameState
         $this->Cubes = new Cubes($this->game);
         $this->Pacts = new Pacts($this->game);
         $this->PACTS = $this->game->PACTS;
+        $this->REGIONS = $this->game->REGIONS;
     }
 
     public function onEnteringState(int $activePlayerId, array $args)
@@ -103,11 +105,11 @@ class ChooseMoveOrigin extends GameState
 
     public function zombie(int $playerId, array $args): string
     {
-        $selectableRegionsIds = $args["selectableRegionsIds"];
-        $originId = $this->getRandomZombieChoice($selectableRegionsIds);
+        $selectableRegionsIds = (array) $args["selectableRegionsIds"];
+        $originId = (int) $this->getRandomZombieChoice($selectableRegionsIds);
 
-        $borders = $this->game->REGIONS[$originId]["borders"];
-        $targetId = $this->getRandomZombieChoice($borders);
+        $borders = (array) $this->REGIONS[$originId]["borders"];
+        $targetId = (int) $this->getRandomZombieChoice($borders);
 
         return $this->actMove($playerId, $originId, $targetId);
     }

@@ -17,6 +17,7 @@ use Bga\Games\Pacts\components\factions\Changelings;
 use Bga\Games\Pacts\components\factions\CuSidhe;
 use Bga\Games\Pacts\components\factions\Dragons;
 use Bga\Games\Pacts\components\factions\Factions;
+use Bga\Games\Pacts\components\factions\FirBolg;
 use Bga\Games\Pacts\components\factions\Fomorians;
 use Bga\Games\Pacts\components\factions\Kelpies;
 use Bga\Games\Pacts\components\factions\Selkies;
@@ -205,13 +206,19 @@ class PlayerTurn extends GameState
 
         $factionId = $this->Factions->getPlayerFactionId($activePlayerId);
 
+        if ($factionId === fFirBolg) {
+            $FirBolg = new FirBolg($this->game, $activePlayerId);
+            $FirBolg->setActive();
+            return FirBolgActive::class;
+        }
+
         if ($factionId === fBanshees) {
             $Banshees = new Banshees($this->game, $activePlayerId);
             $Banshees->setActive();
             return BansheesActive::class;
         }
 
-        if ($factionId === fSelkies || true) {
+        if ($factionId === fSelkies) {
             if ($this->Pacts->countCardsInPile($activePlayerId) === 1) {
                 throw new UserException(
                     clienttranslate("There are no cards in the pile to copy. Restart or finish your turn")
