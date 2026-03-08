@@ -21,9 +21,9 @@ class Selkies extends Faction
         return;
     }
 
-    public function setActive(): void
+    public function setActive(int $cardId): void
     {
-        $this->bga->globals->set(gSelkiesActive, true);
+        $this->bga->globals->set(gSelkiesActive, $cardId);
         $this->bga->globals->set(gSteps, 2);
         $this->bga->globals->set(gTargetId, null);
         $this->notifyActive(false);
@@ -54,9 +54,8 @@ class Selkies extends Faction
 
     public function resetGlobals(): void
     {
-        $this->bga->globals->set(gSelkiesActive, false);
+        $this->bga->globals->set(gSelkiesActive, null);
         $this->bga->globals->set(gTargetId, null);
-        $this->bga->globals->set(gPactCard, null);
         $this->bga->globals->set(gSteps, 0);
     }
 }

@@ -72,7 +72,12 @@ class SelkiesActive extends GameState
     ): string {
         $Selkies = new Selkies($this->game, $activePlayerId);
         $Selkies->active($cardId);
-        $this->PlayerTurn->actPlace($activePlayerId, $cardId, $regionId);
+
+        $transition = $this->PlayerTurn->actPlace($activePlayerId, $cardId, $regionId);
+        if ($transition === RemoveCubes::class) {
+            return RemoveCubes::class;
+        }
+
         return SelkiesActive::class;
     }
 

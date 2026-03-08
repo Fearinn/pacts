@@ -146,8 +146,8 @@ class PlayerTurn extends GameState
                 ]
             );
 
-            $this->globals->set(gTargetId, $regionId);
-            $this->globals->set(gSteps, $nbr - $cardCount + 1);
+            $this->globals->set(gRegionId, $regionId);
+            $this->globals->set(gMissingCubes, $nbr - $cardCount);
             return RemoveCubes::class;
         }
 
@@ -213,7 +213,7 @@ class PlayerTurn extends GameState
 
         if ($factionId === fSelkies) {
             $Selkies = new Selkies($this->game, $activePlayerId);
-            $Selkies->setActive();
+            $Selkies->setActive($cardId);
             return SelkiesActive::class;
         }
 

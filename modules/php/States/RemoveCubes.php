@@ -17,6 +17,7 @@ class RemoveCubes extends GameState
 {
     protected readonly Cubes $Cubes;
     protected readonly Pacts $Pacts;
+    protected readonly string $nextState;
 
     function __construct(
         protected Game $game,
@@ -25,29 +26,30 @@ class RemoveCubes extends GameState
             $game,
             id: 14,
             type: StateType::ACTIVE_PLAYER,
-            descriptionMyTurn: clienttranslate('${movesLeft} ${cubeIcon} missing: ${you} may move a ${cubeIcon} from any region'),
-            description: clienttranslate('${movesLeft} ${cubeIcon} missing: ${actplayer} may move a ${cubeIcon} from any region'),
+            descriptionMyTurn: clienttranslate('${missingCubes} ${cubeIcon} missing: ${you} may move a ${cubeIcon} from other region'),
+            description: clienttranslate('${missingCubes} ${cubeIcon} missing: ${actplayer} may move a ${cubeIcon} from other region'),
         );
 
         $this->Cubes = new Cubes($this->game);
         $this->Pacts = new Pacts($this->game);
+        $this->nextState = !!$this->globals->get(gSelkiesActive) ? SelkiesActive::class : PlayerTurn::class;
     }
 
     public function onEnteringState(int $activePlayerId, array $args)
     {
         if ($args["_no_notify"]) {
-            $this->globals->set(gTargetId, 0);
-            $this->globals->set(gSteps, 0);
-            return PlayerTurn::class;
+            $this->globals->set(gRegionId, 0);
+            $this->globals->set(gMissingCubes, 0);
+            return $this->nextState;
         }
     }
 
     public function getArgs(int $activePlayerId): array
     {
         $selectableRegionsIds = $this->Cubes->getOccupiedRegionsIds($activePlayerId);
-        $movesLeft = $this->globals->get(gSteps);
+        $missingCubes = $this->globals->get(gMissingCubes);
         $pactCard = $this->globals->get(gPactCard);
-        $targetId = $this->globals->get(gTargetId);
+        $targetId = $this->globals->get(gRegionId);
 
         $selectableRegionsIds = array_filter(
             $selectableRegionsIds,
@@ -61,8 +63,8 @@ class RemoveCubes extends GameState
             "targetId" => $targetId,
             "pactCard" => $pactCard,
             "selectableRegionsIds" => array_values($selectableRegionsIds),
-            "movesLeft" => $movesLeft,
-            "_no_notify" => $movesLeft === 0,
+            "missingCubes" => $missingCubes,
+            "_no_notify" => $missingCubes === 0,
         ];
 
         return $args;
@@ -82,7 +84,7 @@ class RemoveCubes extends GameState
 
         $targetId = $args["targetId"];
         $this->Cubes->move($activePlayerId, $originId, $targetId);
-        $this->globals->inc(gSteps, -1);
+        $this->globals->inc(gMissingCubes, -1);
 
         return RemoveCubes::class;
     }
@@ -98,9 +100,9 @@ class RemoveCubes extends GameState
             ]
         );
 
-        $this->globals->set(gTargetId, 0);
-        $this->globals->set(gSteps, 0);
-        return PlayerTurn::class;
+        $this->globals->set(gRegionId, 0);
+        $this->globals->set(gMissingCubes, 0);
+        return $this->nextState;
     }
 
     #[PossibleAction]
@@ -108,7 +110,7 @@ class RemoveCubes extends GameState
     {
         $this->notify->all("restartTurn");
         $this->game->undoRestorePoint();
-        return PlayerTurn::class;
+        return $this->nextState;
     }
 
     public function zombie(int $playerId, array $args): string

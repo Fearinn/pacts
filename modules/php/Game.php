@@ -36,6 +36,9 @@ define("gSavePoint", "gSavePoint");
 define("gTargetId", "gTargetId");
 define("gChangelingsPassive", "gChangelingsPassive");
 define("gSelkiesActive", "gSelkiesActive");
+define("gSelkiesCard", "gSelkiesCard");
+define("gMissingCubes", "gMissingCubes");
+define("gRegionId", "gRegionId");
 
 define("fKelpies", 1);
 define("fChangelings", 2);
