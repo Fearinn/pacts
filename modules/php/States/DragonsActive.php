@@ -50,7 +50,7 @@ class DragonsActive extends GameState
     ): string {
         $selectableRegionsIds = $args["selectableRegionsIds"];
         if (!in_array($regionId, $selectableRegionsIds)) {
-            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 11)");
+            throw new VisibleSystemException(cErrorMessage . "(code 11)");
         }
 
         $Dragons = new Dragons($this->game, $activePlayerId);

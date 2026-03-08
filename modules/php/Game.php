@@ -51,6 +51,8 @@ define("fSelkies", 8);
 define("fFomorians", 9);
 define("fTuathDe", 10);
 
+define("cErrorMessage", "cErrorMessage");
+
 class Game extends \Bga\GameFramework\Table
 {
     public readonly array $PACTS;
@@ -208,9 +210,7 @@ class Game extends \Bga\GameFramework\Table
         $this->gamestate->checkPossibleAction($actionName);
 
         if ($this->isSpectator() || $this->isCurrentPlayerZombie()) {
-            throw new \Bga\GameFramework\VisibleSystemException(
-                "Unexpected error. Please open a bug report (code 0)"
-            );
+            throw new \Bga\GameFramework\VisibleSystemException(cErrorMessage . "(code 0)");
         }
     }
 

@@ -79,7 +79,7 @@ class RemoveCubes extends GameState
         $selectableRegionsIds = $args["selectableRegionsIds"];
 
         if (!in_array($originId, $selectableRegionsIds)) {
-            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 9)");
+            throw new VisibleSystemException(cErrorMessage . "(code 9)");
         }
 
         $targetId = $args["targetId"];

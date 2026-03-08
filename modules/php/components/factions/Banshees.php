@@ -74,7 +74,7 @@ class Banshees extends Faction
         if (!$targetId) {
             $this->bga->globals->set(gTargetId, $colorId);
         } else if ($colorId !== $targetId) {
-            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 17)");
+            throw new VisibleSystemException(cErrorMessage . "(code 17)");
         }
 
         $this->bga->globals->inc(gSteps, -1);

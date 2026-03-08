@@ -81,7 +81,7 @@ class ChooseCourt extends GameState
         $hand = $this->Pacts->getHand($currentPlayerId, true);
 
         if (!array_key_exists($cardId, $hand)) {
-            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 2)");
+            throw new VisibleSystemException(cErrorMessage . "(code 2)");
         }
 
         $card = $this->Pacts->moveCard($cardId, "chosenCourt", $currentPlayerId);

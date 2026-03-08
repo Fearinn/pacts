@@ -73,7 +73,7 @@ class BansheesActive extends GameState
         $stepsLeft = (int) $args["stepsLeft"];
 
         if (!in_array($regionId, $selectableRegionsIds)) {
-            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 16)");
+            throw new VisibleSystemException(cErrorMessage . "(code 16)");
         }
 
         $Banshees = new Banshees($this->game, $activePlayerId);

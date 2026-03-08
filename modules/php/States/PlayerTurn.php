@@ -107,7 +107,7 @@ class PlayerTurn extends GameState
         $colorId = $PACT["colorId"];
 
         if ($colorId !== 0 && $colorId !== $REGION["colorId"]) {
-            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 7)");
+            throw new VisibleSystemException(cErrorMessage . "(code 7)");
         }
 
         $factionId = $this->Factions->getPlayerFactionId($activePlayerId);
@@ -298,7 +298,7 @@ class PlayerTurn extends GameState
             ($card["location"] !== "pile1" && $card["location"] !== "pile2")
             || $card["location_arg"] !== $playerId
         ) {
-            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 5)");
+            throw new VisibleSystemException(cErrorMessage . "(code 5)");
         }
     }
 
@@ -315,7 +315,7 @@ class PlayerTurn extends GameState
         }
 
         if ($PACT["effectId"] !== $effectId) {
-            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 6)");
+            throw new VisibleSystemException(cErrorMessage . "(code 6)");
         }
     }
 

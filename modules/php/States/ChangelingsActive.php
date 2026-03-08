@@ -55,7 +55,7 @@ class ChangelingsActive extends GameState
 
         foreach ($regionsIds as $regionId) {
             if (!in_array($regionId, $selectableRegionsIds)) {
-                throw new VisibleSystemException("Unexpected error. Please open a bug report (code 15)");
+                throw new VisibleSystemException(cErrorMessage . "(code 15)");
             }
         }
 

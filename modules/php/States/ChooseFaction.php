@@ -45,7 +45,7 @@ class ChooseFaction extends GameState
         $cardsIds = array_keys($hand);
 
         if (!in_array($cardId, $cardsIds)) {
-            throw new VisibleSystemException('Unexpected error. Please open a bug report (code 1)');
+            throw new VisibleSystemException(cErrorMessage . "(code 1)");
         }
 
         $cardId2 = array_find($cardsIds, function ($id) use ($cardId) {
@@ -77,9 +77,9 @@ class ChooseFaction extends GameState
     public function actChooseFactionUndo(int $currentPlayerId): void
     {
         $this->game->checkPossibleAction("actChooseFactionUndo");
-        
+
         if ($this->Factions->countCardsInLocation("box", $currentPlayerId) === 0) {
-            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 8)");
+            throw new VisibleSystemException(cErrorMessage . "(code 8)");
         }
 
         $card = $this->Factions->moveAnyCard("box", "hand", $currentPlayerId, $currentPlayerId);

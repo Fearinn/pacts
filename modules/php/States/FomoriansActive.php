@@ -50,7 +50,7 @@ class FomoriansActive extends GameState
     ): string {
         $selectableRegionsIds = (array) $args["selectableRegionsIds"];
         if (!in_array($regionId, $selectableRegionsIds)) {
-            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 10)");
+            throw new VisibleSystemException(cErrorMessage . "(code 10)");
         }
 
         $Fomorians = new Fomorians($this->game, $activePlayerId);

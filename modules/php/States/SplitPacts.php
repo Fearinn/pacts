@@ -45,7 +45,7 @@ class SplitPacts extends GameState
             $pile1 = $this->Pacts->getCardsInLocation("pile1", null, true);
 
             if (!array_key_exists($cardId, $pile1)) {
-                throw new VisibleSystemException("Unexpected error. Please open a bug report (code 3)");
+                throw new VisibleSystemException(cErrorMessage . "(code 3)");
             }
         }
 
@@ -53,7 +53,7 @@ class SplitPacts extends GameState
             $pile2 = $this->Pacts->getCardsInLocation("pile1", null, true);
 
             if (!array_key_exists($cardId, $pile2)) {
-                throw new VisibleSystemException("Unexpected error. Please open a bug report (code 4)");
+                throw new VisibleSystemException(cErrorMessage . "(code 4)");
             }
         }
 

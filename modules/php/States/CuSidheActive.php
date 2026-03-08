@@ -50,12 +50,12 @@ class CuSidheActive extends GameState
         #[IntParam(min: 1, max: 6)] int $regionId2,
     ): string {
         if ($regionId1 === $regionId2) {
-            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 12)");
+            throw new VisibleSystemException(cErrorMessage . "(code 12)");
         }
 
         $selectableRegionsIds = (array) $args["selectableRegionsIds"];
         if (!in_array($regionId1, $selectableRegionsIds) || !in_array($regionId2, $selectableRegionsIds)) {
-            throw new VisibleSystemException("Unexpected error. Please open a bug report (code 13)");
+            throw new VisibleSystemException(cErrorMessage . "(code 13)");
         }
 
         $CuSidhe = new CuSidhe($this->game, $activePlayerId);
