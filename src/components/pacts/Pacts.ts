@@ -161,6 +161,7 @@ export class Pacts extends Cards {
     if (!chosenCourt) {
       return;
     }
+
     const { manager, stocks } = this.game.pacts;
     const { hand } = stocks;
 
