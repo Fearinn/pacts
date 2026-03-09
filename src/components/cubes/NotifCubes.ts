@@ -50,13 +50,13 @@ export class NotifCubes extends NotifCommon {
     await Promise.all(promises);
   }
 
-  public async notif_moveCube(args: {
+  public async notif_moveCubes(args: {
     playerId: number;
     targetId: number;
-    card: CubeCard;
+    cards: CubeCard[];
   }): Promise<void> {
-    const { playerId, targetId, card } = args;
+    const { playerId, targetId, cards } = args;
     const { board } = this.cubes.stocks;
-    await board[playerId][targetId].addCard(card);
+    await board[playerId][targetId].addCards(cards);
   }
 }

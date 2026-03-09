@@ -5,7 +5,8 @@ namespace Bga\Games\Pacts\components\factions;
 use Bga\GameFramework\NotificationMessage;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\Game;
-use Bga\Games\Pacts\States\TuathDeActive;
+use Bga\Games\Pacts\States\PlayerTurn;
+use Bga\Games\Pacts\States\TuathDeActive2;
 
 class TuathDe extends Faction
 {
@@ -37,6 +38,14 @@ class TuathDe extends Faction
     {
         $this->notifyActive(false);
         $this->Cubes->place($this->playerId, $regionId, 2);
-        return TuathDeActive::class;
+        $this->bga->globals->set(gRegionId, $regionId);
+        return TuathDeActive2::class;
+    }
+
+    public function active2(int $targetId): string
+    {
+        $originId = (int) $this->bga->globals->get(gRegionId);
+        $this->Cubes->move($this->playerId, $originId, $targetId, 3);
+        return PlayerTurn::class;
     }
 }

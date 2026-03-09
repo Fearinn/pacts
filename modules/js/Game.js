@@ -199,10 +199,10 @@ class NotifCubes extends NotifCommon {
         });
         await Promise.all(promises);
     }
-    async notif_moveCube(args) {
-        const { playerId, targetId, card } = args;
+    async notif_moveCubes(args) {
+        const { playerId, targetId, cards } = args;
         const { board } = this.cubes.stocks;
-        await board[playerId][targetId].addCard(card);
+        await board[playerId][targetId].addCards(cards);
     }
 }
 
@@ -1603,6 +1603,46 @@ class TuathDeActive extends State {
     }
 }
 
+class TuathDeActive2 extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.game.addUndo("actRestartTurn");
+        this.game.addButton("cancel", () => {
+            this.bga.states.restoreServerGameState();
+        }, { id: "pac_cancelButton", type: "alert" });
+        const { originId } = args;
+        const { moves, gamedatas } = this.game;
+        const { board } = moves.stocks;
+        const { borders } = gamedatas.REGIONS[originId];
+        board.setSelectionMode("single");
+        const selectableCards = borders.map((targetId) => {
+            const card = { originId, targetId };
+            board.setCardVisible(card, true);
+            return card;
+        });
+        board.setSelectableCards(selectableCards);
+        board.onCardClick = ({ originId, targetId }) => {
+            this.game.performAction("actTuathDeActive2", {
+                originId,
+                targetId,
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
+        const { board } = this.game.moves.stocks;
+        board.setSelectionMode("none");
+        board.getCards().forEach((card) => {
+            board.setCardVisible(card, false);
+        });
+    }
+}
+
 class PlayerTurn extends State {
     constructor(game) {
         super(game);
@@ -1901,6 +1941,7 @@ class Game {
             SelkiesActive: new SelkiesActive(this),
             FomoriansActive: new FomoriansActive(this),
             TuathDeActive: new TuathDeActive(this),
+            TuathDeActive2: new TuathDeActive2(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

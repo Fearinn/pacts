@@ -38,6 +38,7 @@ import { KelpiesActive } from "./states/factions/KelpiesActive";
 import { SelkiesActive } from "./states/factions/SelkiesActive";
 import { SluaghActive } from "./states/factions/SluaghActive";
 import { TuathDeActive } from "./states/factions/TuathDeActive";
+import { TuathDeActive2 } from "./states/factions/TuathDeActive2";
 import { PlayerTurn } from "./states/PlayerTurn";
 import { RemoveCubes } from "./states/RemoveCubes";
 import { SplitPacts } from "./states/SplitPacts";
@@ -214,6 +215,7 @@ export class Game {
       SelkiesActive: new SelkiesActive(this),
       FomoriansActive: new FomoriansActive(this),
       TuathDeActive: new TuathDeActive(this),
+      TuathDeActive2: new TuathDeActive2(this),
     };
 
     for (const stateName in states) {
@@ -257,6 +259,7 @@ export class Game {
       | "actCuSidheActive"
       | "actFomoriansActive"
       | "actTuathDeActive"
+      | "actTuathDeActive2"
       | "actCancelAbility",
     args?: Record<string, any>,
     params?: {

@@ -106,28 +106,29 @@ class Cubes extends Cards
         return $cards;
     }
 
-    public function move(int $playerId, int $originId, int $targetId): array
+    public function move(int $playerId, int $originId, int $targetId, int $nbr = 1): array
     {
         $sql = "SELECT card_id FROM `{$this->dbTable}` WHERE 
-        card_type_arg={$playerId} AND card_location='board' AND card_location_arg={$originId} LIMIT 1";
+        card_type_arg={$playerId} AND card_location='board' AND card_location_arg={$originId} LIMIT {$nbr}";
 
-        $cardId = $this->game->getUniqueValueFromDB($sql);
-        $card = $this->moveCard($cardId, "board", $targetId);
+        $cardsIds = $this->game->getObjectListFromDB($sql, true);
+        $cards = $this->moveCards($cardsIds, "board", $targetId);
         $colorId = $this->REGIONS[$targetId]["colorId"];
 
         $this->bga->notify->all(
-            "moveCube",
-            clienttranslate('${player_name} moves a ${cubeIcon} to a ${colorLabel} region'),
+            "moveCubes",
+            clienttranslate('${player_name} moves ${nbr} ${cubeIcon} to a ${colorLabel} region'),
             [
                 "playerId" => $playerId,
                 "targetId" => $targetId,
-                "card" => $card,
+                "cards" => $cards,
+                "nbr" => count($cards),
                 "colorLabel" => $this->COLORS[$colorId]["label"],
                 "i18n" => ["colorLabel"],
             ]
         );
 
-        return $card;
+        return $cards;
     }
 
     public function moveOpp(int $playerId, int $originId, int $targetId): array
