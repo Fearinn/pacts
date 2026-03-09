@@ -17,6 +17,12 @@ export class Regions extends Cards {
       isCardVisible: (card): boolean => {
         return true;
       },
+      selectableCardStyle: {
+        outlineColor: "black",
+      },
+      selectedCardStyle: {
+        outlineColor: "black",
+      },
       setupDiv: ({ id: regionId }, element): void => {
         element.classList.add("pac_card");
         element.dataset.region = `${regionId}`;

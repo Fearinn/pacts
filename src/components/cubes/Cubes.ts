@@ -49,7 +49,7 @@ export class Cubes extends Cards {
 
       this.bga.gameui.addTooltip(
         `pac_cubeHandCounter-${playerId}`,
-        _("cubes in hand"),
+        _("cube supply"),
         "",
       );
 

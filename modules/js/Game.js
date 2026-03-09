@@ -56,7 +56,7 @@ class Cubes extends Cards {
             handCounter.create(`pac_cubeHandCount-${playerId}`, {
                 value: cubeHandCounts[playerId],
             });
-            this.bga.gameui.addTooltip(`pac_cubeHandCounter-${playerId}`, _("cubes in hand"), "");
+            this.bga.gameui.addTooltip(`pac_cubeHandCounter-${playerId}`, _("cube supply"), "");
             counters[playerId] = {
                 hand: handCounter,
             };
@@ -376,6 +376,12 @@ class Pacts extends Cards {
             cardHeight: 278,
             cardWidth: 204,
             cardClickEventFilter: "all",
+            selectableCardStyle: {
+                outlineColor: "black",
+            },
+            selectedCardStyle: {
+                outlineColor: "black",
+            },
             isCardVisible: ({ type_arg }) => {
                 return !!type_arg;
             },
@@ -590,6 +596,12 @@ class Regions extends Cards {
             cardWidth: 70,
             isCardVisible: (card) => {
                 return true;
+            },
+            selectableCardStyle: {
+                outlineColor: "black",
+            },
+            selectedCardStyle: {
+                outlineColor: "black",
             },
             setupDiv: ({ id: regionId }, element) => {
                 element.classList.add("pac_card");

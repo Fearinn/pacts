@@ -20,6 +20,12 @@ export class Pacts extends Cards {
       cardHeight: 278,
       cardWidth: 204,
       cardClickEventFilter: "all",
+      selectableCardStyle: {
+        outlineColor: "black",
+      },
+      selectedCardStyle: {
+        outlineColor: "black",
+      },
       isCardVisible: ({ type_arg }): boolean => {
         return !!type_arg;
       },
