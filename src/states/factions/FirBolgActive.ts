@@ -1,0 +1,108 @@
+import { REGION } from "../../components/regions/types";
+import { Game } from "../../pacts";
+import { State } from "../State";
+
+export class FirBolgActive extends State<Args> {
+  constructor(game: Game) {
+    super(game);
+  }
+
+  protected onEnteringState(args: Args, isCurrentPlayerActive: boolean): void {
+    if (!isCurrentPlayerActive) {
+      return;
+    }
+
+    this.restoreButtons();
+
+    const { regions, gamedatas } = this.game;
+    const { board } = regions.stocks;
+    const { selectableRegionsIds, selectableCourts } = args;
+
+    board.setSelectionMode("single");
+    board.setSelectableCards(
+      selectableRegionsIds.map((id) => {
+        return { id };
+      }),
+    );
+
+    board.onSelectionChange = (selection, { id: regionId }) => {
+      this.bga.statusBar.removeActionButtons();
+
+      if (selection.length === 0) {
+        this.bga.states.restoreServerGameState();
+        return;
+      }
+
+      const playerId = this.bga.players.getActivePlayerId();
+      const { court } = gamedatas.players[playerId];
+
+      const button1 = this.game.addButton(
+        this.bga.gameui.format_string_recursive(_("${court} ${cubeIcon}"), {
+          playerId,
+          court: court === "seelie" ? _("Seelie") : _("Unseelie"),
+        }),
+        () => {
+          this.bga.states.setClientState("FirBolgTarget", {
+            descriptionmyturn: _("${you} may move a ${cubeIcon}"),
+            args: {
+              playerId,
+              originId: regionId,
+              court,
+            },
+          });
+        },
+      );
+
+      const button2 = this.game.addButton(
+        this.bga.gameui.format_string_recursive(_("${court} ${oppCubeIcon}"), {
+          playerId,
+          court: court === "seelie" ? _("Unseelie") : _("Seelie"),
+        }),
+        () => {
+          this.bga.states.setClientState("FirBolgTarget", {
+            descriptionmyturn: _("${you} may move a ${oppCubeIcon}"),
+            args: {
+              playerId,
+              originId: regionId,
+              court,
+            },
+          });
+        },
+      );
+
+      const courts = selectableCourts[regionId];
+      if (courts.length === 1) {
+        if (courts.includes(court)) {
+          button1.click();
+        } else {
+          button2.click();
+        }
+      }
+    };
+  }
+
+  protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
+    this.game.removeUndo();
+
+    const { board } = this.game.regions.stocks;
+    board.setSelectionMode("none");
+  }
+
+  private restoreButtons(): void {
+    this.game.addUndo("actRestartTurn");
+    this.game.addButton(
+      _("cancel"),
+      () => {
+        this.game.performAction("actCancelAbility");
+      },
+      {
+        type: "alert",
+      },
+    );
+  }
+}
+
+interface Args {
+  selectableRegionsIds: REGION["id"][];
+  selectableCourts: Record<number, ("seelie" | "unseelie")[]>;
+}

@@ -56,6 +56,14 @@ class FirBolg extends Faction
 
     public function finishActive(): string
     {
+        $this->bga->notify->all(
+            "message",
+            clienttranslate('${player_name} finishes moving ${cubeIcon}/${oppCubeIcon}'),
+            [
+                "playerId" => $this->playerId,
+            ],
+        );
+
         $this->discardAbilityPact();
         $this->resetGlobals();
         return PlayerTurn::class;

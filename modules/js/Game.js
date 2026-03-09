@@ -1235,6 +1235,120 @@ class DragonsActive extends State {
     }
 }
 
+class FirBolgActive extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.restoreButtons();
+        const { regions, gamedatas } = this.game;
+        const { board } = regions.stocks;
+        const { selectableRegionsIds, selectableCourts } = args;
+        board.setSelectionMode("single");
+        board.setSelectableCards(selectableRegionsIds.map((id) => {
+            return { id };
+        }));
+        board.onSelectionChange = (selection, { id: regionId }) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.bga.states.restoreServerGameState();
+                return;
+            }
+            const playerId = this.bga.players.getActivePlayerId();
+            const { court } = gamedatas.players[playerId];
+            const button1 = this.game.addButton(this.bga.gameui.format_string_recursive(_("${court} ${cubeIcon}"), {
+                playerId,
+                court: court === "seelie" ? _("Seelie") : _("Unseelie"),
+            }), () => {
+                this.bga.states.setClientState("FirBolgTarget", {
+                    descriptionmyturn: _("${you} may move a ${cubeIcon}"),
+                    args: {
+                        playerId,
+                        originId: regionId,
+                        court,
+                    },
+                });
+            });
+            const button2 = this.game.addButton(this.bga.gameui.format_string_recursive(_("${court} ${oppCubeIcon}"), {
+                playerId,
+                court: court === "seelie" ? _("Unseelie") : _("Seelie"),
+            }), () => {
+                this.bga.states.setClientState("FirBolgTarget", {
+                    descriptionmyturn: _("${you} may move a ${oppCubeIcon}"),
+                    args: {
+                        playerId,
+                        originId: regionId,
+                        court,
+                    },
+                });
+            });
+            const courts = selectableCourts[regionId];
+            if (courts.length === 1) {
+                if (courts.includes(court)) {
+                    button1.click();
+                }
+                else {
+                    button2.click();
+                }
+            }
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("none");
+    }
+    restoreButtons() {
+        this.game.addUndo("actRestartTurn");
+        this.game.addButton(_("cancel"), () => {
+            this.game.performAction("actCancelAbility");
+        }, {
+            type: "alert",
+        });
+    }
+}
+
+class FirBolgTarget extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.game.addUndo("actRestartTurn");
+        const { originId, court } = args;
+        const { moves, gamedatas } = this.game;
+        const { board } = moves.stocks;
+        const { borders } = gamedatas.REGIONS[originId];
+        board.setSelectionMode("single");
+        const selectableCards = borders.map((targetId) => {
+            const card = { originId, targetId };
+            board.setCardVisible(card, true);
+            return card;
+        });
+        board.setSelectableCards(selectableCards);
+        board.onCardClick = ({ originId, targetId }) => {
+            this.game.performAction("actFirBolgActive", {
+                originId,
+                targetId,
+                court,
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
+        const { board } = this.game.moves.stocks;
+        board.setSelectionMode("none");
+        board.getCards().forEach((card) => {
+            board.setCardVisible(card, false);
+        });
+    }
+}
+
 class FomoriansActive extends State {
     constructor(game) {
         super(game);
@@ -1722,6 +1836,8 @@ class Game {
             RemoveCubes: new RemoveCubes(this),
             KelpiesActive: new KelpiesActive(this),
             ChangelingsActive: new ChangelingsActive(this),
+            FirBolgActive: new FirBolgActive(this),
+            FirBolgTarget: new FirBolgTarget(this),
             ChangelingsPassive: new ChangelingsPassive(this),
             SluaghActive: new SluaghActive(this),
             DragonsActive: new DragonsActive(this),
@@ -1741,9 +1857,7 @@ class Game {
         });
     }
     async performAction(actionName, args, params) {
-        await this.bga.actions
-            .performAction(actionName, args, params)
-            .catch(() => {
+        await this.bga.actions.performAction(actionName, args, params).catch(() => {
             this.bga.states.restoreServerGameState();
         });
     }

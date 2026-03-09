@@ -31,6 +31,8 @@ import { ChangelingsActive } from "./states/factions/ChangelingsActive";
 import { ChangelingsPassive } from "./states/factions/ChangelingsPassive";
 import { CuSidheActive } from "./states/factions/CuSidheActive";
 import { DragonsActive } from "./states/factions/DragonsActive";
+import { FirBolgActive } from "./states/factions/FirBolgActive";
+import { FirBolgTarget } from "./states/factions/FirBolgTarget";
 import { FomoriansActive } from "./states/factions/FomoriansActive";
 import { KelpiesActive } from "./states/factions/KelpiesActive";
 import { SelkiesActive } from "./states/factions/SelkiesActive";
@@ -201,6 +203,8 @@ export class Game {
       RemoveCubes: new RemoveCubes(this),
       KelpiesActive: new KelpiesActive(this),
       ChangelingsActive: new ChangelingsActive(this),
+      FirBolgActive: new FirBolgActive(this),
+      FirBolgTarget: new FirBolgTarget(this),
       ChangelingsPassive: new ChangelingsPassive(this),
       SluaghActive: new SluaghActive(this),
       DragonsActive: new DragonsActive(this),
@@ -244,6 +248,7 @@ export class Game {
       | "actKelpiesActive"
       | "actChangelingsActive"
       | "actChangelingsPassive"
+      | "actFirBolgActive"
       | "actSluaghActive"
       | "actDragonsActive"
       | "actBansheesActive"
@@ -256,11 +261,9 @@ export class Game {
       checkPossibleActions: boolean;
     },
   ): Promise<void> {
-    await this.bga.actions
-      .performAction(actionName, args, params)
-      .catch(() => {
-        this.bga.states.restoreServerGameState();
-      });
+    await this.bga.actions.performAction(actionName, args, params).catch(() => {
+      this.bga.states.restoreServerGameState();
+    });
   }
 
   public addButton(

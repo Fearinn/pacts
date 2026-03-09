@@ -48,9 +48,7 @@ class Selkies extends Faction
             ],
         );
 
-        $pactCardId = (int) $this->bga->globals->get(gPactCard)["id"];
-        $this->Pacts->discard($this->playerId, $pactCardId);
-
+        $this->discardAbilityPact();
         $this->resetGlobals();
         return PlayerTurn::class;
     }

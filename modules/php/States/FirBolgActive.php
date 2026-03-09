@@ -51,11 +51,28 @@ class FirBolgActive extends GameState
         $movesLeft = $this->globals->get(gSteps);
         $selectableRegionsIds = $this->Cubes->getOccupiedRegionsIds(null);
 
+        $selectableCourts = [];
+        foreach ($selectableRegionsIds as $regionId) {
+            $selectableCourts[$regionId] = [];
+
+            if ($this->Cubes->countCardsInRegion($activePlayerId, $regionId)) {
+                $court = $this->game->getPlayerCourt($activePlayerId);
+                $selectableCourts[$regionId][] = $court;
+            }
+
+            $oppId = $this->game->getPlayerAfter($activePlayerId);
+            if ($this->Cubes->countCardsInRegion($oppId, $regionId)) {
+                $court = $this->game->getPlayerCourt($oppId);
+                $selectableCourts[$regionId][] = $court;
+            }
+        }
+
         return [
             "playerId" => $activePlayerId,
             "movesLeft" => $movesLeft,
             "movesDone" => 3 - $movesLeft,
             "selectableRegionsIds" => $selectableRegionsIds,
+            "selectableCourts" => $selectableCourts,
             "_no_notify" => $movesLeft === 0,
         ];
     }
@@ -111,14 +128,13 @@ class FirBolgActive extends GameState
     public function zombie(int $playerId, array $args): string
     {
         $selectableRegionsIds = (array) $args["selectableRegionsIds"];
+        $selectableCourts = (array) $args["selectableCourts"];
         $originId = (int) $this->getRandomZombieChoice($selectableRegionsIds);
 
         $borders = (array) $this->REGIONS[$originId]["borders"];
         $targetId = (int) $this->getRandomZombieChoice($borders);
 
-        $oppId = $this->game->getPlayerAfter($playerId);
-        $court = $this->Cubes->countCardsInRegion($playerId, $originId) > 0
-            ? $this->game->getPlayerCourt($playerId) : $this->game->getPlayerCourt($oppId);
+        $court = (string) $this->getRandomZombieChoice($selectableCourts[$originId]);
 
         return $this->actFirBolgActive(
             $playerId,
