@@ -1564,6 +1564,45 @@ class SluaghActive extends State {
     }
 }
 
+class TuathDeActive extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.restoreButtons();
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("single");
+        board.onSelectionChange = (selection, { id: regionId }) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons();
+                return;
+            }
+            this.game.addConfirmation(_("confirm"), () => {
+                this.game.performAction("actTuathDeActive", {
+                    regionId,
+                });
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("none");
+    }
+    restoreButtons() {
+        this.game.addUndo("actRestartTurn");
+        this.game.addButton(_("cancel"), () => {
+            this.game.performAction("actCancelAbility");
+        }, {
+            type: "alert",
+        });
+    }
+}
+
 class PlayerTurn extends State {
     constructor(game) {
         super(game);
@@ -1861,6 +1900,7 @@ class Game {
             CuSidheActive: new CuSidheActive(this),
             SelkiesActive: new SelkiesActive(this),
             FomoriansActive: new FomoriansActive(this),
+            TuathDeActive: new TuathDeActive(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

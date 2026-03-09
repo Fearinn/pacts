@@ -233,6 +233,7 @@ class PlayerTurn extends GameState
         return match ($factionId) {
             fKelpies => KelpiesActive::class,
             fChangelings => ChangelingsActive::class,
+            fFirBolg => TuathDeActive::class,
             fSluagh => SluaghActive::class,
             fDragons => DragonsActive::class,
             fCuSidhe => CuSidheActive::class,
