@@ -82,12 +82,17 @@ class ChooseFaction extends GameState
             throw new VisibleSystemException(cErrorMessage . "(code 8)");
         }
 
-        $card = $this->Factions->moveAnyCard("box", "hand", $currentPlayerId, $currentPlayerId);
+        $card = $this->Factions->moveAnyCard(
+            "box",
+            "hand",
+            $currentPlayerId,
+            $currentPlayerId
+        );
 
         $this->notify->player(
             $currentPlayerId,
             "chooseFactionUndo",
-            clienttranslate('You restart your turn'),
+            clienttranslate('You take back your move'),
             [
                 "playerId" => $currentPlayerId,
                 "card" => $card,

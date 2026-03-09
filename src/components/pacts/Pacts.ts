@@ -194,6 +194,11 @@ export class Pacts extends Cards {
         }
       });
     };
+
+    const cardElement = hand.getCardElement(chosenCourt);
+    if (cardElement) {
+      cardElement.classList.add("pac_pact-chosenCourt");
+    }
   }
 
   public async removeAllStocks(): Promise<void> {

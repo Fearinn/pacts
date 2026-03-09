@@ -508,6 +508,10 @@ class Pacts extends Cards {
                 }
             });
         };
+        const cardElement = hand.getCardElement(chosenCourt);
+        if (cardElement) {
+            cardElement.classList.add("pac_pact-chosenCourt");
+        }
     }
     async removeAllStocks() {
         const { pacts } = this.game;
