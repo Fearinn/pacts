@@ -52,7 +52,18 @@ define("fSelkies", 8);
 define("fFomorians", 9);
 define("fTuathDe", 10);
 
-define("cErrorMessage", "cErrorMessage");
+define("sCubesPlaced", "sCubesPlaced");
+define("sCubesPlaced1", "sCubesPlaced1");
+define("sCubesPlaced2", "sCubesPlaced2");
+define("sCubesPlaced3", "sCubesPlaced3");
+define("sCubesMoved", "sCubesMoved");
+define("sCubesRemoved", "sCubesRemoved");
+define("sCardsReceived", "sCardsReceived");
+define("sSecondTokenReceived", "sSecondTokenReceived");
+define("sAbilityCardsPlayed", "sAbilityCardsPlayed");
+define("sRegionsTied", "sRegionsTied");
+
+define("cErrorMessage", "Unexpected error. Please open a bug report ");
 
 class Game extends \Bga\GameFramework\Table
 {
@@ -184,6 +195,18 @@ class Game extends \Bga\GameFramework\Table
         $this->globals->set(gSteps, 0);
         $this->globals->set(gPile, 1);
         $this->globals->set(gRound, 1);
+
+        $this->playerStats->init([
+            sCubesPlaced,
+            sCubesPlaced1,
+            sCubesPlaced2,
+            sCubesPlaced3,
+            sCubesMoved,
+            sCubesRemoved,
+            sCardsReceived,
+            sSecondTokenReceived,
+            sAbilityCardsPlayed,
+        ], 0);
 
         return ChooseFaction::class;
     }

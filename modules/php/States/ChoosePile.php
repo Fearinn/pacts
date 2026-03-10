@@ -64,6 +64,14 @@ class ChoosePile extends GameState
             ]
         );
 
+        if ($pileId === 2) {
+            $this->playerStats->inc(sSecondTokenReceived, 1, $activePlayerId);
+            $this->playerStats->inc(sCardsReceived, count($cards), $activePlayerId);
+        } else {
+            $this->playerStats->inc(sSecondTokenReceived, 1, $oppId);
+            $this->playerStats->inc(sCardsReceived, count($oppCards), $oppId);
+        };
+
         return RevealCourt::class;
     }
 

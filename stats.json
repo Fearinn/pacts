@@ -1,1 +1,55 @@
-{}
+{
+  "table": {},
+  "player": {
+    "sCubesPlaced": {
+      "id": 10,
+      "name": "Cubes Placed",
+      "type": "int"
+    },
+    "sCubesPlaced1": {
+      "id": 11,
+      "name": "Cubes Placed (on Red)",
+      "type": "int"
+    },
+    "sCubesPlaced2": {
+      "id": 12,
+      "name": "Cubes Placed (on Blue)",
+      "type": "int"
+    },
+    "sCubesPlaced3": {
+      "id": 13,
+      "name": "Cubes Placed (on Purple)",
+      "type": "int"
+    },
+    "sCubesMoved": {
+      "id": 14,
+      "name": "Cubes Moved",
+      "type": "int"
+    },
+    "sCubesRemoved": {
+      "id": 15,
+      "name": "Cubes Removed",
+      "type": "int"
+    },
+    "sCardsReceived": {
+      "id": 16,
+      "name": "Cards Received",
+      "type": "int"
+    },
+    "sSecondTokenReceived": {
+      "id": 17,
+      "name": "2nd Token Received",
+      "type": "int"
+    },
+    "sAbilityCardsPlayed": {
+      "id": 18,
+      "name": "Star/Ability Cards Played",
+      "type": "int"
+    },
+    "sRegionsTied": {
+      "id": 19,
+      "name": "Regions Tied",
+      "type": "int"
+    }
+  }
+}

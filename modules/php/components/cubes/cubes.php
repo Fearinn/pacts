@@ -88,6 +88,7 @@ class Cubes extends Cards
     public function place(int $playerId, int $regionId, int $nbr): array
     {
         $cards = $this->moveAnyCards($nbr, "hand", "board", $playerId, $regionId);
+        $cardCount = count($cards);
         $colorId = $this->REGIONS[$regionId]["colorId"];
 
         $this->bga->notify->all(
@@ -103,6 +104,8 @@ class Cubes extends Cards
             ]
         );
 
+        $this->bga->playerStats->inc(sCubesPlaced, $cardCount, $playerId);
+        $this->bga->playerStats->inc("sCubesPlaced{$colorId}", $cardCount, $playerId);
         return $cards;
     }
 
@@ -113,6 +116,7 @@ class Cubes extends Cards
 
         $cardsIds = $this->game->getObjectListFromDB($sql, true);
         $cards = $this->moveCards($cardsIds, "board", $targetId);
+        $cardCount = count($cards);
         $colorId = $this->REGIONS[$targetId]["colorId"];
 
         $this->bga->notify->all(
@@ -128,6 +132,7 @@ class Cubes extends Cards
             ]
         );
 
+        $this->bga->playerStats->inc(sCubesMoved, $cardCount, $playerId);
         return $cards;
     }
 
@@ -144,7 +149,7 @@ class Cubes extends Cards
 
         $this->bga->notify->all(
             "moveCube",
-            clienttranslate('${player_name} moves a ${oppCubeIcon} to a ${colorLabel} region'),
+            clienttranslate('${player_name} moves 1 ${oppCubeIcon} to a ${colorLabel} region'),
             [
                 "playerId" => $playerId,
                 "targetId" => $targetId,
@@ -154,6 +159,7 @@ class Cubes extends Cards
             ]
         );
 
+        $this->bga->playerStats->inc(sCubesMoved, 1, $playerId);
         return $card;
     }
 
@@ -177,6 +183,7 @@ class Cubes extends Cards
             $card["location"] = "hand";
             return $card;
         }, $cards);
+        $cardCount = count($cards);
 
         $this->bga->notify->all(
             "removeCubes",
@@ -184,14 +191,15 @@ class Cubes extends Cards
             [
                 "playerId" => $playerId,
                 "playerId2" => $playerId,
-                "nbr" => count($cards),
                 "cards" => $cards,
+                "nbr" => $cardCount,
                 "regionId" => $regionId,
                 "colorLabel" => $this->COLORS[$colorId]["label"],
                 "i18n" => ["colorLabel"],
             ]
         );
 
+        $this->bga->playerStats->inc(sCubesRemoved, $cardCount, $playerId);
         return $cards;
     }
 
@@ -216,6 +224,7 @@ class Cubes extends Cards
             $card["location"] = "hand";
             return $card;
         }, $cards);
+        $cardCount = count($cards);
 
         $this->bga->notify->all(
             "removeCubes",
@@ -223,7 +232,7 @@ class Cubes extends Cards
             [
                 "playerId" => $playerId,
                 "playerId2" => $oppId,
-                "nbr" => count($cards),
+                "nbr" => $cardCount,
                 "cards" => $cards,
                 "regionId" => $regionId,
                 "colorLabel" => $this->COLORS[$colorId]["label"],
@@ -231,6 +240,7 @@ class Cubes extends Cards
             ]
         );
 
+        $this->bga->playerStats->inc(sCubesRemoved, $cardCount, $playerId);
         return $cards;
     }
 

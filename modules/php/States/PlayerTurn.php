@@ -203,6 +203,7 @@ class PlayerTurn extends GameState
     ): string {
         $card = $this->validateCard($activePlayerId, $cardId, 4);
         $this->globals->set(gPactCard, $card);
+        $this->playerStats->inc(sAbilityCardsPlayed, 1, $activePlayerId);
 
         $factionId = $this->Factions->getPlayerFactionId($activePlayerId);
 
