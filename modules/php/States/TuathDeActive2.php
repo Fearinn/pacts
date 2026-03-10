@@ -44,18 +44,34 @@ class TuathDeActive2 extends GameState
 
         return [
             "playerId" => $activePlayerId,
-            "selectableRegionsIds" => $selectableRegionsIds,
-            "originId" => $this->globals->get(gRegionId),
+            "selectableRegionsIds" => array_values($selectableRegionsIds),
         ];
     }
 
     #[PossibleAction]
     public function actTuathDeActive2(
         int $activePlayerId,
-        #[IntParam(min: 1, max: 6)] int $targetId
+        #[IntParam(min: 1, max: 6)] int $originId,
+        #[IntParam(min: 1, max: 6)] int $targetId,
+        #[IntParam(min: 1, max: 3)] int $nbr,
     ): string {
         $TuathDe = new TuathDe($this->game, $activePlayerId);
-        return $TuathDe->active2($targetId);
+        return $TuathDe->active2($originId, $targetId, $nbr);
+    }
+
+    #[PossibleAction]
+    public function actCancelAbility(int $activePlayerId): string
+    {
+        $this->notify->all(
+            "message",
+            clienttranslate('${player_name} opts to not move any ${cubeIcon}'),
+            [
+                "playerId" => $activePlayerId,
+            ]
+        );
+
+        $TuathDe = new TuathDe($this->game, $activePlayerId);
+        return $TuathDe->finishActive2();
     }
 
     #[PossibleAction]
@@ -66,10 +82,14 @@ class TuathDeActive2 extends GameState
         return PlayerTurn::class;
     }
 
-    public function zombie(int $playerId, int $originId): string
+    public function zombie(int $playerId, array $args): string
     {
+        $selectableRegionsIds = (array) $args["selectableRegionsIds"];
+        $originId = (int) $this->getRandomZombieChoice($selectableRegionsIds);
+
         $borders = (array) $this->REGIONS[$originId]["borders"];
         $targetId = (int) $this->getRandomZombieChoice($borders);
-        return $this->actTuathDeActive2($playerId, $targetId);
+
+        return $this->actTuathDeActive2($playerId, $originId, $targetId, bga_rand(1, 3));
     }
 }

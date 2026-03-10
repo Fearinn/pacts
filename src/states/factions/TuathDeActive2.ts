@@ -12,41 +12,62 @@ export class TuathDeActive2 extends State<Args> {
       return;
     }
 
-    this.game.addUndo("actRestartTurn");
+    this.restoreButtons(args);
 
-    const { originId } = args;
-    const { moves, gamedatas } = this.game;
-    const { board } = moves.stocks;
-    const { borders } = gamedatas.REGIONS[originId];
+    const { selectableRegionsIds, playerId } = args;
+    const { regions, cubes } = this.game;
+    const { board } = regions.stocks;
 
-    board.setSelectionMode("single");
-    const selectableCards = borders.map((targetId) => {
-      const card = { originId, targetId };
-      board.setCardVisible(card, true);
-      return card;
+    const selectableCards = selectableRegionsIds.map((id) => {
+      return { id };
     });
 
+    board.setSelectionMode("single");
     board.setSelectableCards(selectableCards);
 
-    board.onCardClick = ({ originId, targetId }) => {
-      this.game.performAction("actTuathDeActive2", {
-        originId,
-        targetId,
-      });
+    board.onSelectionChange = (selection, { id: regionId }) => {
+      this.bga.statusBar.removeActionButtons();
+
+      if (selection.length === 0) {
+        this.restoreButtons(args);
+        return;
+      }
+
+      const cubeCount = cubes.stocks.board[playerId][regionId].getCardCount();
+
+      for (let nbr = 1; nbr <= cubeCount; nbr++) {
+        this.game.addButton(`${nbr}`, () => {
+          this.bga.states.setClientState("TuathDeTarget", {
+            descriptionmyturn: _("You may move up to ${nbr} ${cubeIcon}"),
+            args: { originId: regionId, nbr },
+          });
+        });
+      }
     };
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     this.game.removeUndo();
 
-    const { board } = this.game.moves.stocks;
+    const { board } = this.game.regions.stocks;
     board.setSelectionMode("none");
-    board.getCards().forEach((card) => {
-      board.setCardVisible(card, false);
-    });
+  }
+
+  protected restoreButtons(args: Args): void {
+    this.game.addUndo("actRestartTurn");
+    this.game.addButton(
+      _("skip"),
+      () => {
+        this.game.performAction("actCancelAbility");
+      },
+      {
+        type: "alert",
+      },
+    );
   }
 }
 
 interface Args {
-  originId: REGION["id"];
+  playerId: number;
+  selectableRegionsIds: REGION["id"][];
 }

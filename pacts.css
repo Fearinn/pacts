@@ -455,13 +455,13 @@
   transform: rotate(-45deg);
 }
 .pac_move[data-origin="4"][data-target="6"] {
-  top: 58%;
-  left: 68%;
+  top: 55%;
+  left: 65%;
   transform: rotate(130deg);
 }
 .pac_move[data-origin="6"][data-target="4"] {
-  top: 58%;
-  left: 68%;
+  top: 55%;
+  left: 65%;
   transform: rotate(-50deg);
 }
 .pac_move[data-origin="5"][data-target="6"] {

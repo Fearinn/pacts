@@ -1611,8 +1611,57 @@ class TuathDeActive2 extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
+        this.restoreButtons(args);
+        const { selectableRegionsIds, playerId } = args;
+        const { regions, cubes } = this.game;
+        const { board } = regions.stocks;
+        const selectableCards = selectableRegionsIds.map((id) => {
+            return { id };
+        });
+        board.setSelectionMode("single");
+        board.setSelectableCards(selectableCards);
+        board.onSelectionChange = (selection, { id: regionId }) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons(args);
+                return;
+            }
+            const cubeCount = cubes.stocks.board[playerId][regionId].getCardCount();
+            for (let nbr = 1; nbr <= cubeCount; nbr++) {
+                this.game.addButton(`${nbr}`, () => {
+                    this.bga.states.setClientState("TuathDeTarget", {
+                        descriptionmyturn: _("You may move up to ${nbr} ${cubeIcon}"),
+                        args: { originId: regionId, nbr },
+                    });
+                });
+            }
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("none");
+    }
+    restoreButtons(args) {
         this.game.addUndo("actRestartTurn");
-        const { originId } = args;
+        this.game.addButton(_("skip"), () => {
+            this.game.performAction("actCancelAbility");
+        }, {
+            type: "alert",
+        });
+    }
+}
+
+class TuathDeTarget extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.restoreButtons(args);
+        const { originId, nbr } = args;
         const { moves, gamedatas } = this.game;
         const { board } = moves.stocks;
         const { borders } = gamedatas.REGIONS[originId];
@@ -1627,6 +1676,7 @@ class TuathDeActive2 extends State {
             this.game.performAction("actTuathDeActive2", {
                 originId,
                 targetId,
+                nbr,
             });
         };
     }
@@ -1636,6 +1686,14 @@ class TuathDeActive2 extends State {
         board.setSelectionMode("none");
         board.getCards().forEach((card) => {
             board.setCardVisible(card, false);
+        });
+    }
+    restoreButtons(args) {
+        this.game.addUndo("actRestartTurn");
+        this.game.addButton(_("cancel"), () => {
+            this.bga.states.restoreServerGameState();
+        }, {
+            type: "alert",
         });
     }
 }
@@ -1939,6 +1997,7 @@ class Game {
             FomoriansActive: new FomoriansActive(this),
             TuathDeActive: new TuathDeActive(this),
             TuathDeActive2: new TuathDeActive2(this),
+            TuathDeTarget: new TuathDeTarget(this),
         };
         for (const stateName in states) {
             const stateClass = states[stateName];

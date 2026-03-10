@@ -39,6 +39,7 @@ import { SelkiesActive } from "./states/factions/SelkiesActive";
 import { SluaghActive } from "./states/factions/SluaghActive";
 import { TuathDeActive } from "./states/factions/TuathDeActive";
 import { TuathDeActive2 } from "./states/factions/TuathDeActive2";
+import { TuathDeTarget } from "./states/factions/TuathDeTarget";
 import { PlayerTurn } from "./states/PlayerTurn";
 import { RemoveCubes } from "./states/RemoveCubes";
 import { SplitPacts } from "./states/SplitPacts";
@@ -216,6 +217,7 @@ export class Game {
       FomoriansActive: new FomoriansActive(this),
       TuathDeActive: new TuathDeActive(this),
       TuathDeActive2: new TuathDeActive2(this),
+      TuathDeTarget: new TuathDeTarget(this),
     };
 
     for (const stateName in states) {

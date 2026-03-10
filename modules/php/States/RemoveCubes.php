@@ -108,6 +108,7 @@ class RemoveCubes extends GameState
             ]
         );
 
+        $this->globals->set(gRegionId, 0);
         $this->globals->set(gMissingCubes, 0);
         return $this->nextState;
     }
