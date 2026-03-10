@@ -37,6 +37,7 @@ define("gTargetId", "gTargetId");
 define("gChangelingsPassive", "gChangelingsPassive");
 define("gSelkiesActive", "gSelkiesActive");
 define("gSelkiesCard", "gSelkiesCard");
+define("gTuathDeActive", "gTuathDeActive");
 define("gMissingCubes", "gMissingCubes");
 define("gRegionId", "gRegionId");
 

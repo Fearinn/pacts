@@ -6,6 +6,7 @@ use Bga\GameFramework\NotificationMessage;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\Game;
 use Bga\Games\Pacts\States\PlayerTurn;
+use Bga\Games\Pacts\States\RemoveCubes;
 use Bga\Games\Pacts\States\TuathDeActive2;
 
 class TuathDe extends Faction
@@ -37,8 +38,26 @@ class TuathDe extends Faction
     public function active(int $regionId): string
     {
         $this->notifyActive(false);
-        $this->Cubes->place($this->playerId, $regionId, 2);
         $this->bga->globals->set(gRegionId, $regionId);
+        $cards = $this->Cubes->place($this->playerId, $regionId, 2);
+
+        $cardCount = count($cards);
+        if ($cardCount < 3) {
+            $this->bga->notify->all(
+                "message",
+                clienttranslate('${player_name} is out of ${cubeIcon}'),
+                [
+                    "playerId" => $this->playerId,
+                ]
+            );
+
+            $this->bga->globals->set(gRegionId, $regionId);
+            $this->bga->globals->set(gMissingCubes, 3 - $cardCount);
+            $this->bga->globals->set(gTuathDeActive, true);
+
+            return RemoveCubes::class;
+        }
+
         return TuathDeActive2::class;
     }
 
@@ -46,6 +65,10 @@ class TuathDe extends Faction
     {
         $originId = (int) $this->bga->globals->get(gRegionId);
         $this->Cubes->move($this->playerId, $originId, $targetId, 3);
+
+        $this->bga->globals->set(gTuathDeActive, false);
+        $this->discardAbilityPact();
+
         return PlayerTurn::class;
     }
 }

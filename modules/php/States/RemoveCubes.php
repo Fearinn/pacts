@@ -17,7 +17,7 @@ class RemoveCubes extends GameState
 {
     protected readonly Cubes $Cubes;
     protected readonly Pacts $Pacts;
-    protected readonly string $nextState;
+    protected string $nextState;
 
     function __construct(
         protected Game $game,
@@ -32,7 +32,15 @@ class RemoveCubes extends GameState
 
         $this->Cubes = new Cubes($this->game);
         $this->Pacts = new Pacts($this->game);
-        $this->nextState = !!$this->globals->get(gSelkiesActive) ? SelkiesActive::class : PlayerTurn::class;
+        $this->nextState = PlayerTurn::class;
+
+        if ($this->globals->get(gSelkiesActive)) {
+            $this->nextState = SelkiesActive::class;
+        }
+
+        if ($this->globals->get(gTuathDeActive)) {
+            $this->nextState = TuathDeActive2::class;
+        }
     }
 
     public function onEnteringState(int $activePlayerId, array $args)
@@ -100,7 +108,6 @@ class RemoveCubes extends GameState
             ]
         );
 
-        $this->globals->set(gRegionId, 0);
         $this->globals->set(gMissingCubes, 0);
         return $this->nextState;
     }

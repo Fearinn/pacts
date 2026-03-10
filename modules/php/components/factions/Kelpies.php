@@ -5,6 +5,7 @@ namespace Bga\Games\Pacts\components\factions;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\Game;
 use Bga\Games\Pacts\States\PlayerTurn;
+use Bga\Games\Pacts\States\RemoveCubes;
 
 class Kelpies extends Faction
 {
@@ -31,8 +32,23 @@ class Kelpies extends Faction
     public function active(int $regionId): string
     {
         $this->notifyActive();
-        $this->Cubes->place($this->playerId, $regionId, 3);
-        
+        $cards = $this->Cubes->place($this->playerId, $regionId, 3);
+
+        $cardCount = count($cards);
+        if ($cardCount < 3) {
+            $this->bga->notify->all(
+                "message",
+                clienttranslate('${player_name} is out of ${cubeIcon}'),
+                [
+                    "playerId" => $this->playerId,
+                ]
+            );
+
+            $this->bga->globals->set(gRegionId, $regionId);
+            $this->bga->globals->set(gMissingCubes, 3 - $cardCount);
+            return RemoveCubes::class;
+        }
+
         return PlayerTurn::class;
     }
 }
