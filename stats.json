@@ -1,5 +1,111 @@
 {
-  "table": {},
+  "table": {
+    "sRegionsTied": {
+      "id": 19,
+      "name": "Regions Tied",
+      "type": "int"
+    },
+    "sFactionWinRate1_seelie": {
+      "id": 20,
+      "name": "Win% of Kelpies (Seelie)",
+      "type": "float"
+    },
+    "sFactionWinRate2_seelie": {
+      "id": 21,
+      "name": "Win% of Changelings (Seelie)",
+      "type": "float"
+    },
+    "sFactionWinRate3_seelie": {
+      "id": 22,
+      "name": "Win% of Fir Bolg (Seelie)",
+      "type": "float"
+    },
+    "sFactionWinRate4_seelie": {
+      "id": 23,
+      "name": "Win% of Sluagh (Seelie)",
+      "type": "float"
+    },
+    "sFactionWinRate5_seelie": {
+      "id": 24,
+      "name": "Win% of Dragons (Seelie)",
+      "type": "float"
+    },
+    "sFactionWinRate6_seelie": {
+      "id": 25,
+      "name": "Win% of Banshees (Seelie)",
+      "type": "float"
+    },
+    "sFactionWinRate7_seelie": {
+      "id": 26,
+      "name": "Win% of Cu Sidhe (Seelie)",
+      "type": "float"
+    },
+    "sFactionWinRate8_seelie": {
+      "id": 27,
+      "name": "Win% of Selkies (Seelie)",
+      "type": "float"
+    },
+    "sFactionWinRate9_seelie": {
+      "id": 28,
+      "name": "Win% of Fomorians (Seelie)",
+      "type": "float"
+    },
+    "sFactionWinRate10_seelie": {
+      "id": 29,
+      "name": "Win% of Tuath Dé (Seelie)",
+      "type": "float"
+    },
+    "sFactionWinRate1_unseelie": {
+      "id": 30,
+      "name": "Win% of Kelpies (Unseelie)",
+      "type": "float"
+    },
+    "sFactionWinRate2_unseelie": {
+      "id": 31,
+      "name": "Win% of Changelings (Unseelie)",
+      "type": "float"
+    },
+    "sFactionWinRate3_unseelie": {
+      "id": 32,
+      "name": "Win% of Fir Bolg (Unseelie)",
+      "type": "float"
+    },
+    "sFactionWinRate4_unseelie": {
+      "id": 33,
+      "name": "Win% of Sluagh (Unseelie)",
+      "type": "float"
+    },
+    "sFactionWinRate5_unseelie": {
+      "id": 34,
+      "name": "Win% of Dragons (Unseelie)",
+      "type": "float"
+    },
+    "sFactionWinRate6_unseelie": {
+      "id": 35,
+      "name": "Win% of Banshees (Unseelie)",
+      "type": "float"
+    },
+    "sFactionWinRate7_unseelie": {
+      "id": 36,
+      "name": "Win% of Cu Sidhe (Unseelie)",
+      "type": "float"
+    },
+    "sFactionWinRate8_unseelie": {
+      "id": 37,
+      "name": "Win% of Selkies (Unseelie)",
+      "type": "float"
+    },
+    "sFactionWinRate9_unseelie": {
+      "id": 38,
+      "name": "Win% of Fomorians (Unseelie)",
+      "type": "float"
+    },
+    "sFactionWinRate10_unseelie": {
+      "id": 39,
+      "name": "Win% of Tuath Dé (Unseelie)",
+      "type": "float"
+    }
+  },
   "player": {
     "sCubesPlaced": {
       "id": 10,
@@ -44,11 +150,6 @@
     "sAbilityCardsPlayed": {
       "id": 18,
       "name": "Star/Ability Cards Played",
-      "type": "int"
-    },
-    "sRegionsTied": {
-      "id": 19,
-      "name": "Regions Tied",
       "type": "int"
     }
   }

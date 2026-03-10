@@ -55,9 +55,11 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
             $points = $this->TILES[$tileId][$side];
 
             if ($cubeCount1 === $cubeCount2) {
+                $this->tableStats->inc(sRegionsTied, 1);
+
                 foreach ([$playerId1, $playerId2] as $playerId) {
                     $factionId = $this->Factions->getPlayerFactionId($playerId);
-                    if ($factionId === fTuathDe || $playerId === 2392034) {
+                    if ($factionId === fTuathDe) {
                         $TuathDe = new TuathDe($this->game, $playerId);
                         $TuathDe->passive($points);
                     }

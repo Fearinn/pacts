@@ -196,6 +196,7 @@ class Game extends \Bga\GameFramework\Table
         $this->globals->set(gPile, 1);
         $this->globals->set(gRound, 1);
 
+        $this->tableStats->init(sRegionsTied, 0);
         $this->playerStats->init([
             sCubesPlaced,
             sCubesPlaced1,
