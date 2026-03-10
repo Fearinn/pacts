@@ -26,8 +26,8 @@ class RemoveCubes extends GameState
             $game,
             id: 14,
             type: StateType::ACTIVE_PLAYER,
-            descriptionMyTurn: clienttranslate('${missingCubes} ${cubeIcon} missing: ${you} may move a ${cubeIcon} from other region'),
-            description: clienttranslate('${missingCubes} ${cubeIcon} missing: ${actplayer} may move a ${cubeIcon} from other region'),
+            descriptionMyTurn: clienttranslate('${missingCubes} ${cubeIcon} missing: ${you} may place a ${cubeIcon} from other region'),
+            description: clienttranslate('${missingCubes} ${cubeIcon} missing: ${actplayer} may place a ${cubeIcon} from other region'),
         );
 
         $this->Cubes = new Cubes($this->game);
@@ -91,7 +91,7 @@ class RemoveCubes extends GameState
         }
 
         $targetId = $args["targetId"];
-        $this->Cubes->move($activePlayerId, $originId, $targetId);
+        $this->Cubes->removeAndPlace($activePlayerId, $originId, $targetId);
         $this->globals->inc(gMissingCubes, -1);
 
         return RemoveCubes::class;

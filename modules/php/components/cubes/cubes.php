@@ -163,6 +163,32 @@ class Cubes extends Cards
         return $card;
     }
 
+    public function removeAndPlace(int $playerId, int $originId, int $targetId): array
+    {
+        $sql = "SELECT card_id FROM `{$this->dbTable}` WHERE 
+        card_type_arg={$playerId} AND card_location='board' AND card_location_arg={$originId} LIMIT 1";
+
+        $cardId = $this->game->getUniqueValueFromDB($sql);
+        $card = $this->moveCard($cardId, "board", $targetId);
+
+        $colorId = $this->REGIONS[$targetId]["colorId"];
+
+        $this->bga->notify->all(
+            "moveCubes",
+            clienttranslate('${player_name} places 1 ${cubeIcon} in a ${colorLabel} region'),
+            [
+                "playerId" => $playerId,
+                "targetId" => $targetId,
+                "cards" => [$card],
+                "colorLabel" => $this->COLORS[$colorId]["label"],
+                "i18n" => ["colorLabel"],
+            ]
+        );
+
+        $this->bga->playerStats->inc(sCubesPlaced, 1, $playerId);
+        return $card;
+    }
+
     public function remove(int $playerId, int $regionId, int $nbr): array
     {
         $colorId = $this->REGIONS[$regionId]["colorId"];
