@@ -84,7 +84,6 @@ class Game extends \Bga\GameFramework\Table
         require "_material/material.inc.php";
 
         parent::__construct();
-        $this->initGameStateLabels([]);
 
         $this->pact_cards = $this->bga->deckFactory->createDeck("pact");
         $this->cube_cards = $this->bga->deckFactory->createDeck("cubes");

@@ -2,17 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\Pacts\States;
+namespace Bga\Games\Pacts\States\factions;
 
 use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\Games\Pacts\components\factions\Factions;
-use Bga\Games\Pacts\components\factions\TuathDe;
+use Bga\Games\Pacts\components\factions\Kelpies;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\PlayerTurn;
 
-class TuathDeActive extends GameState
+class KelpiesActive extends GameState
 {
     protected readonly Factions $Factions;
 
@@ -21,10 +22,10 @@ class TuathDeActive extends GameState
     ) {
         parent::__construct(
             $game,
-            id: 24,
+            id: 15,
             type: StateType::ACTIVE_PLAYER,
-            descriptionMyTurn: clienttranslate('Tuath Dé: ${you} may place 2 ${cubeIcon} in 1 region'),
-            description: clienttranslate('Tuath Dé: ${actplayer} may place 2 ${cubeIcon} in 1 region'),
+            descriptionMyTurn: clienttranslate('Kelpies: ${you} may place 3 ${cubeIcon} in 1 region'),
+            description: clienttranslate('Kelpies: ${actplayer} may place 3 ${cubeIcon} in 1 region'),
         );
 
         $this->Factions = new Factions($this->game);
@@ -38,12 +39,12 @@ class TuathDeActive extends GameState
     }
 
     #[PossibleAction]
-    public function actTuathDeActive(
+    public function actKelpiesActive(
         int $activePlayerId,
         #[IntParam(min: 1, max: 6)] int $regionId
     ): string {
-        $TuathDe = new TuathDe($this->game, $activePlayerId);
-        return $TuathDe->active($regionId);
+        $Kelpies = new Kelpies($this->game, $activePlayerId);
+        return $Kelpies->active($regionId);
     }
 
     #[PossibleAction]
@@ -63,6 +64,6 @@ class TuathDeActive extends GameState
     public function zombie(int $playerId): string
     {
         $regionId = bga_rand(1, 6);
-        return $this->actTuathDeActive($playerId, $regionId);
+        return $this->actKelpiesActive($playerId, $regionId);
     }
 }

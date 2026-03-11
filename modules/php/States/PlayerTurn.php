@@ -24,6 +24,16 @@ use Bga\Games\Pacts\components\factions\Selkies;
 use Bga\Games\Pacts\components\factions\Sluagh;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\factions\BansheesActive;
+use Bga\Games\Pacts\States\factions\ChangelingsActive;
+use Bga\Games\Pacts\States\factions\CuSidheActive;
+use Bga\Games\Pacts\States\factions\DragonsActive;
+use Bga\Games\Pacts\States\factions\FirBolgActive;
+use Bga\Games\Pacts\States\factions\FomoriansActive;
+use Bga\Games\Pacts\States\factions\KelpiesActive;
+use Bga\Games\Pacts\States\factions\SelkiesActive;
+use Bga\Games\Pacts\States\factions\SluaghActive;
+use Bga\Games\Pacts\States\factions\TuathDeActive;
 
 class PlayerTurn extends GameState
 {

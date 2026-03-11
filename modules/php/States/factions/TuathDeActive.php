@@ -2,17 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\Pacts\States;
+namespace Bga\Games\Pacts\States\factions;
 
 use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\Games\Pacts\components\factions\Factions;
-use Bga\Games\Pacts\components\factions\Kelpies;
+use Bga\Games\Pacts\components\factions\TuathDe;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\PlayerTurn;
 
-class KelpiesActive extends GameState
+class TuathDeActive extends GameState
 {
     protected readonly Factions $Factions;
 
@@ -21,10 +22,10 @@ class KelpiesActive extends GameState
     ) {
         parent::__construct(
             $game,
-            id: 15,
+            id: 24,
             type: StateType::ACTIVE_PLAYER,
-            descriptionMyTurn: clienttranslate('Kelpies: ${you} may place 3 ${cubeIcon} in 1 region'),
-            description: clienttranslate('Kelpies: ${actplayer} may place 3 ${cubeIcon} in 1 region'),
+            descriptionMyTurn: clienttranslate('Tuath Dé: ${you} may place 2 ${cubeIcon} in 1 region'),
+            description: clienttranslate('Tuath Dé: ${actplayer} may place 2 ${cubeIcon} in 1 region'),
         );
 
         $this->Factions = new Factions($this->game);
@@ -38,12 +39,12 @@ class KelpiesActive extends GameState
     }
 
     #[PossibleAction]
-    public function actKelpiesActive(
+    public function actTuathDeActive(
         int $activePlayerId,
         #[IntParam(min: 1, max: 6)] int $regionId
     ): string {
-        $Kelpies = new Kelpies($this->game, $activePlayerId);
-        return $Kelpies->active($regionId);
+        $TuathDe = new TuathDe($this->game, $activePlayerId);
+        return $TuathDe->active($regionId);
     }
 
     #[PossibleAction]
@@ -63,6 +64,6 @@ class KelpiesActive extends GameState
     public function zombie(int $playerId): string
     {
         $regionId = bga_rand(1, 6);
-        return $this->actKelpiesActive($playerId, $regionId);
+        return $this->actTuathDeActive($playerId, $regionId);
     }
 }

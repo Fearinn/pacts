@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\Pacts\States;
+namespace Bga\Games\Pacts\States\factions;
 
 use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
@@ -13,6 +13,7 @@ use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\components\factions\Fomorians;
 use Bga\Games\Pacts\components\tiles\Tiles;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\PlayerTurn;
 
 class FomoriansActive extends GameState
 {

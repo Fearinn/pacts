@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\Pacts\States;
+namespace Bga\Games\Pacts\States\factions;
 
 use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
@@ -12,6 +12,7 @@ use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\components\factions\TuathDe;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\PlayerTurn;
 
 class TuathDeActive2 extends GameState
 {

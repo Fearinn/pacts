@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\Pacts\States;
+namespace Bga\Games\Pacts\States\factions;
 
 use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
@@ -11,6 +11,8 @@ use Bga\GameFramework\States\PossibleAction;
 use Bga\Games\Pacts\components\factions\Selkies;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\PlayerTurn;
+use Bga\Games\Pacts\States\RemoveCubes;
 
 class SelkiesActive extends GameState
 {
