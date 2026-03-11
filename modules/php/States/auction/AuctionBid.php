@@ -82,7 +82,7 @@ class AuctionBid extends GameState
 
         if ($bid > 0) {
             $this->notify->all(
-                "winAuction",
+                "message",
                 clienttranslate('${player_name} is the highest bidder (${bid} ${cubeIcon})'),
                 [
                     "playerId" => $oppId,

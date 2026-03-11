@@ -16,20 +16,31 @@ export class ChooseFaction extends State<Args> {
 
     this.game.removeUndo();
 
-    const { hand } = this.game.factions.stocks;
+    const { factions, gamedatas } = this.game;
+    const { hand } = factions.stocks;
+    const { FACTIONS } = gamedatas;
 
     hand.setSelectionMode("single");
-    hand.onSelectionChange = (selection, card) => {
+    hand.onSelectionChange = (
+      selection,
+      { id: cardId, type_arg: factionId },
+    ) => {
+      this.game.removeConfirmation();
+
       if (selection.length === 0) {
-        this.game.removeConfirmation();
         return;
       }
 
-      this.game.addConfirmation(_("confirm"), () => {
-        this.game.performAction("actChooseFaction", {
-          cardId: card.id,
-        });
-      });
+      this.game.addConfirmation(
+        this.bga.gameui.format_string_recursive(_("keep ${factionLabel}"), {
+          factionLabel: _(FACTIONS[factionId].label),
+        }),
+        () => {
+          this.game.performAction("actChooseFaction", {
+            cardId: cardId,
+          });
+        },
+      );
     };
   }
 

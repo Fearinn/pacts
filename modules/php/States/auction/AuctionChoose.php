@@ -8,11 +8,13 @@ use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
+use Bga\GameFramework\UserException;
 use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\Game;
 
 class AuctionChoose extends GameState
 {
+    protected readonly array $FACTIONS;
     protected readonly Factions $Factions;
 
     function __construct(
@@ -26,6 +28,7 @@ class AuctionChoose extends GameState
             description: clienttranslate('${actplayer} must choose a side (court and faction)'),
         );
 
+        $this->FACTIONS = $this->game->FACTIONS;
         $this->Factions = new Factions($this->game);
     }
 
@@ -35,6 +38,29 @@ class AuctionChoose extends GameState
         int $activePlayerId,
         #[IntParam(min: 1, max: 10)] int $cardId
     ): string {
+        $card = $this->Factions->getCard($cardId);
+        $playerId = (int) $card["location_arg"];
+
+        $court = $this->game->getPlayerCourt($playerId);
+        $color = $this->game->getPlayerColorById($playerId);
+        $factionId = $this->Factions->getPlayerFactionId($playerId);
+
+        $sql = "UPDATE `player` SET `court`='{$court}', player_color='{$color}' 
+        WHERE `player_id`={$activePlayerId}";
+        $this->game->DbQuery($sql);
+
+        $this->notify->all(
+            "auctionChoose",
+            clienttranslate('${player_name} choose to play as ${court} ${factionLabel}'),
+            [
+                "playerId" => $activePlayerId,
+                "players" => $this->game->getPlayersData(),
+                "court" => $court === "seelie" ? clienttranslate('Seelie') : clienttranslate('Unseelie'),
+                "factionLabel" => $this->FACTIONS[$factionId]["label"],
+                "i18n" => ["court", "factionLabel"],
+            ]
+        );
+
         return AuctionPlace::class;
     }
 

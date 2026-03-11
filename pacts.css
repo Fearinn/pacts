@@ -522,7 +522,7 @@
 
 .pac_main {
   display: flex;
-  align-items: start;
+  align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: 16px;

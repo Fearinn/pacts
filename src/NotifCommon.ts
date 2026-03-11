@@ -1,3 +1,4 @@
+import type { PactsPlayer } from "./pacts.d";
 import { Game } from "./pacts";
 
 export class NotifCommon {
@@ -22,5 +23,15 @@ export class NotifCommon {
     );
 
     window.location.reload();
+  }
+
+  public async notif_auctionChoose(args: {
+    players: Record<number, PactsPlayer>;
+  }): Promise<void> {
+    const { players } = args;
+    this.game.gamedatas.players = players;
+
+    const { board, hand } = this.game.factions.stocks;
+    await board.addCards(hand.getCards());
   }
 }

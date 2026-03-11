@@ -19,7 +19,7 @@ export class AuctionChoose extends State<Args> {
 
     hand.onSelectionChange = (
       selection,
-      { type_arg: factionId, location_arg: playerId },
+      { id: cardId, type_arg: factionId, location_arg: playerId },
     ) => {
       this.game.removeConfirmation();
 
@@ -38,7 +38,9 @@ export class AuctionChoose extends State<Args> {
           },
         ),
         () => {
-          this.game.performAction("actBidChoose");
+          this.game.performAction("actAuctionChoose", {
+            cardId,
+          });
         },
       );
     };

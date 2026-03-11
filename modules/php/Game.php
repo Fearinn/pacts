@@ -130,9 +130,7 @@ class Game extends \Bga\GameFramework\Table
         $Cubes = new Cubes($this);
 
         $gamedatas = [
-            "players" => $this->getCollectionFromDb(
-                "SELECT `player_id` `id`, `player_score` `score`, `court` FROM `player`"
-            ),
+            "players" => $this->getPlayersData(),
             "TILES" => $this->TILES,
             "tileCards" => $Tiles->getPublic(),
             "round" => $this->globals->get(gRound),
@@ -157,29 +155,27 @@ class Game extends \Bga\GameFramework\Table
 
     protected function setupNewGame($players, $options = []): string
     {
-        $gameinfos = $this->getGameinfos();
-        $default_colors = $gameinfos['player_colors'];
-
         $courts = ["seelie", "unseelie"];
         shuffle($courts);
 
         foreach ($players as $player_id => $player) {
+            $court = array_shift($courts);
+
             $query_values[] = vsprintf("('%s', '%s', '%s', '%s')", [
                 $player_id,
-                array_shift($default_colors),
+                $court === "seelie" ? "ffffff" : "000000",
                 addslashes($player["player_name"]),
-                array_shift($courts),
+                $court,
             ]);
         }
 
         static::DbQuery(
             sprintf(
-                "INSERT INTO player (player_id, player_color, player_name, court) VALUES %s",
+                "INSERT INTO `player` (`player_id`, `player_color`, `player_name`, `court`) VALUES %s",
                 implode(",", $query_values)
             )
         );
 
-        $this->reattributeColorsBasedOnPreferences($players, $gameinfos["player_colors"]);
         $this->reloadPlayersBasicInfos();
         $this->activeNextPlayer();
 
@@ -218,9 +214,15 @@ class Game extends \Bga\GameFramework\Table
 
     public function upgradeTableDb($from_version): void {}
 
+    public function getPlayersData(): array
+    {
+        return $this->getCollectionFromDb("SELECT `player_id` `id`, `player_score` `score`, `player_color` `color`, 
+       `court` FROM `player`");
+    }
+
     public function getPlayerCourt(int $playerId): string
     {
-        return $this->getUniqueValueFromDB("SELECT `court` FROM `player` WHERE player_id={$playerId}");
+        return $this->getUniqueValueFromDB("SELECT `court` FROM `player` WHERE `player_id`={$playerId}");
     }
 
     public function getActiveCourt(): string
@@ -231,7 +233,7 @@ class Game extends \Bga\GameFramework\Table
 
     public function getPlayerIdByCourt(string $court): int
     {
-        return (int) $this->getUniqueValueFromDB("SELECT `player_id` FROM `player` WHERE court='{$court}'");
+        return (int) $this->getUniqueValueFromDB("SELECT `player_id` FROM `player` WHERE `court`='{$court}'");
     }
 
     public function checkPossibleAction(string $actionName): void

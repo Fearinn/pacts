@@ -168,6 +168,12 @@ class NotifCommon {
         this.bga.dialogs.showMessage(_("Undo triggered. Reload in progress..."), "info");
         window.location.reload();
     }
+    async notif_auctionChoose(args) {
+        const { players } = args;
+        this.game.gamedatas.players = players;
+        const { board, hand } = this.game.factions.stocks;
+        await board.addCards(hand.getCards());
+    }
 }
 
 class NotifCubes extends NotifCommon {
@@ -795,7 +801,7 @@ class AuctionChoose extends State {
         const { FACTIONS, players } = gamedatas;
         const { hand } = factions.stocks;
         hand.setSelectionMode("single");
-        hand.onSelectionChange = (selection, { type_arg: factionId, location_arg: playerId }) => {
+        hand.onSelectionChange = (selection, { id: cardId, type_arg: factionId, location_arg: playerId }) => {
             this.game.removeConfirmation();
             if (selection.length === 0) {
                 return;
@@ -805,7 +811,9 @@ class AuctionChoose extends State {
                 court: court === "seelie" ? _("Seelie") : _("Unseelie"),
                 factionLabel: _(FACTIONS[factionId].label),
             }), () => {
-                this.game.performAction("actBidChoose");
+                this.game.performAction("actAuctionChoose", {
+                    cardId,
+                });
             });
         };
     }
@@ -881,16 +889,20 @@ class ChooseFaction extends State {
             return;
         }
         this.game.removeUndo();
-        const { hand } = this.game.factions.stocks;
+        const { factions, gamedatas } = this.game;
+        const { hand } = factions.stocks;
+        const { FACTIONS } = gamedatas;
         hand.setSelectionMode("single");
-        hand.onSelectionChange = (selection, card) => {
+        hand.onSelectionChange = (selection, { id: cardId, type_arg: factionId }) => {
+            this.game.removeConfirmation();
             if (selection.length === 0) {
-                this.game.removeConfirmation();
                 return;
             }
-            this.game.addConfirmation(_("confirm"), () => {
+            this.game.addConfirmation(this.bga.gameui.format_string_recursive(_("keep ${factionLabel}"), {
+                factionLabel: _(FACTIONS[factionId].label),
+            }), () => {
                 this.game.performAction("actChooseFaction", {
-                    cardId: card.id,
+                    cardId: cardId,
                 });
             });
         };
