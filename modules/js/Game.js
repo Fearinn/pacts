@@ -775,6 +775,9 @@ class AuctionBid extends State {
         this.game.addButton(_("bid"), () => {
             this.game.performAction("actBid");
         });
+        this.game.addButton(_("decline"), () => {
+            this.game.performAction("actDeclineBid");
+        }, { type: "alert" });
     }
     onLeavingState(args, isCurrentPlayerActive) { }
 }
@@ -2089,7 +2092,7 @@ class Game {
                     }
                     const backgroundImage = `url(${g_gamethemeurl}img/cubes/${court}Cube.png)`;
                     args[key] =
-                        /* html */ `<span class="pac_cubeIcon pac_card" style="background-image: ${backgroundImage};"></span>`;
+                        /* html */ `<span class="pac_cubeIcon pac_logIcon pac_card" style="background-image: ${backgroundImage};"></span>`;
                 }
             });
         }

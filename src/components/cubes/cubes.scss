@@ -67,6 +67,10 @@
   filter: drop-shadow(0 0 1px black);
 }
 
+:not(#pagemaintitletext) > .pac_cubeIcon.pac_logIcon {
+  --cubeWidth: 20px;
+}
+
 .pac_cubeHandCounter {
   display: flex;
   flex-direction: column;

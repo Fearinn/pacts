@@ -22,12 +22,17 @@ class AfterBid extends \Bga\GameFramework\States\GameState
 
     public function onEnteringState(int $activePlayerId): string
     {
-        if ($this->globals->get(gSteps)) {
-            return AuctionPlace::class;
+        $bid = (int) $this->globals->get(gBid);
+        $oppId = $this->game->getPlayerAfter($activePlayerId);
+        $this->gamestate->changeActivePlayer($oppId);
+
+        if ($bid === 0 && (int) $this->game->getPlayerNoById($activePlayerId) === 2) {
+            return ChooseCourt::class;
         }
 
-        $playerId = $this->game->getPlayerAfter($activePlayerId);
-        $this->gamestate->changeActivePlayer($playerId);
+        if ($bid > 0 && $this->globals->get(gSteps)) {
+            return AuctionPlace::class;
+        }
 
         return AuctionBid::class;
     }

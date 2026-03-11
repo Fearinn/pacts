@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bga\Games\Pacts\States;
 
+use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
@@ -22,15 +23,15 @@ class AuctionBid extends GameState
             $game,
             id: 26,
             type: StateType::ACTIVE_PLAYER,
-            descriptionMyTurn: clienttranslate('${you} may bid ${bid} ${oppCubeIcon}'),
-            description: clienttranslate('${actplayer} may bid ${bid} ${oppCubeIcon}'),
+            descriptionMyTurn: clienttranslate('Auction Start: ${you} may bid ${bid} ${cubeIcon} to choose which side to play'),
+            description: clienttranslate('Auction Start: ${actplayer} may bid ${bid} ${cubeIcon} to choose which side to play'),
         );
     }
 
     public function onEnteringState(int $activePlayerId, array $args)
     {
         if ($args["_no_notify"]) {
-            return $this->actAcceptAuction($activePlayerId);
+            return $this->actDeclineBid($activePlayerId);
         }
     }
 
@@ -53,7 +54,7 @@ class AuctionBid extends GameState
 
         $this->notify->all(
             "message",
-            clienttranslate('${player_name} bids ${bid} ${oppCubeIcon}'),
+            clienttranslate('${player_name} bids ${bid} ${cubeIcon}'),
             [
                 "playerId" => $activePlayerId,
                 "bid" => $bid,
@@ -64,20 +65,31 @@ class AuctionBid extends GameState
     }
 
     #[PossibleAction]
-    public function actAcceptAuction(
+    public function actDeclineBid(
         int $activePlayerId,
     ): string {
         $oppId = $this->game->getPlayerAfter($activePlayerId);
         $bid = $this->globals->get(gBid);
 
         $this->notify->all(
-            "acceptAuction",
-            clienttranslate('${player_name} wins the auction for ${bid} ${oppCubeIcon}'),
+            "message",
+            clienttranslate('${player_name} declines to bid'),
             [
                 "playerId" => $oppId,
                 "bid" => $bid,
             ]
         );
+
+        if ($bid > 0) {
+            $this->notify->all(
+                "winAuction",
+                clienttranslate('${player_name} is the highest bidder (${bid} ${cubeIcon})'),
+                [
+                    "playerId" => $oppId,
+                    "bid" => $bid,
+                ]
+            );
+        }
 
         $this->globals->set(gSteps, $bid);
         return AfterBid::class;
@@ -89,6 +101,6 @@ class AuctionBid extends GameState
             return $this->actBid($playerId);
         }
 
-        return $this->actAcceptAuction($playerId);
+        return $this->actDeclineBid($playerId);
     }
 }

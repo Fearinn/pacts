@@ -14,6 +14,14 @@ export class AuctionBid extends State<Args> {
     this.game.addButton(_("bid"), () => {
       this.game.performAction("actBid");
     });
+
+    this.game.addButton(
+      _("decline"),
+      () => {
+        this.game.performAction("actDeclineBid");
+      },
+      { type: "alert" },
+    );
   }
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {}
