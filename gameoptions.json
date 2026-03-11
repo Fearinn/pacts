@@ -13,5 +13,20 @@
         "description": "Random Point tiles"
       }
     }
+  },
+  "101": {
+    "name": "Auction Start",
+    "nobegginer": true,
+    "values": {
+      "0": {
+        "name": "Off",
+        "tmdisplay": "Off"
+      },
+      "1": {
+        "name": "On",
+        "tmdisplay": "On",
+        "description": "Players may bid cubes to swap Factions"
+      }
+    }
   }
 }

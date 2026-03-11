@@ -40,6 +40,7 @@ define("gSelkiesCard", "gSelkiesCard");
 define("gTuathDeActive", "gTuathDeActive");
 define("gMissingCubes", "gMissingCubes");
 define("gRegionId", "gRegionId");
+define("gBid", "gBid");
 
 define("fKelpies", 1);
 define("fChangelings", 2);
@@ -62,6 +63,7 @@ define("sCardsReceived", "sCardsReceived");
 define("sSecondTokenReceived", "sSecondTokenReceived");
 define("sAbilityCardsPlayed", "sAbilityCardsPlayed");
 define("sRegionsTied", "sRegionsTied");
+define("sAuctionBid", "sAuctionBid");
 
 define("cErrorMessage", "Unexpected error. Please open a bug report ");
 
@@ -179,6 +181,7 @@ class Game extends \Bga\GameFramework\Table
 
         $this->reattributeColorsBasedOnPreferences($players, $gameinfos["player_colors"]);
         $this->reloadPlayersBasicInfos();
+        $this->activeNextPlayer();
 
         $Pacts = new Pacts($this);
         $Pacts->setup();
@@ -195,6 +198,7 @@ class Game extends \Bga\GameFramework\Table
         $this->globals->set(gSteps, 0);
         $this->globals->set(gPile, 1);
         $this->globals->set(gRound, 1);
+        $this->globals->set(gBid, 0);
 
         $this->tableStats->init(sRegionsTied, 0);
         $this->playerStats->init([

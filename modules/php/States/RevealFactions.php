@@ -51,6 +51,10 @@ class RevealFactions extends GameState
             );
         }
 
+        if ($this->tableOptions->get(101) === 1) {
+            return AuctionBid::class;
+        }
+
         return ChooseCourt::class;
     }
 }

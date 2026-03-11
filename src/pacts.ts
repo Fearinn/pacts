@@ -20,6 +20,7 @@ import type { ITimeMarker } from "./components/timeMarker/types";
 import { BgaAnimations, BgaZoom } from "./libs";
 import { NotifCommon } from "./NotifCommon";
 import type { PactsGamedatas, PactsPlayer } from "./pacts.d";
+import { AuctionBid } from "./states/AuctionBid";
 import { ChooseCourt } from "./states/ChooseCourt";
 import { ChooseFaction } from "./states/ChooseFaction";
 import { ChooseMoveOrigin } from "./states/ChooseMoveOrigin";
@@ -196,6 +197,7 @@ export class Game {
   private registerStates(): void {
     const states = {
       ChooseFaction: new ChooseFaction(this),
+      AuctionBid: new AuctionBid(this),
       ChooseCourt: new ChooseCourt(this),
       SplitPacts: new SplitPacts(this),
       ChoosePile: new ChoosePile(this),
@@ -239,6 +241,7 @@ export class Game {
       | "actChooseCourtUndo"
       | "actChooseFaction"
       | "actChooseFactionUndo"
+      | "actBid"
       | "actSplitPacts"
       | "actChoosePile"
       | "actPoints"

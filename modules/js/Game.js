@@ -764,6 +764,21 @@ class State {
     onLeavingState(args, isCurrentPlayerActive) { }
 }
 
+class AuctionBid extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.game.addButton(_("bid"), () => {
+            this.game.performAction("actBid");
+        });
+    }
+    onLeavingState(args, isCurrentPlayerActive) { }
+}
+
 class ChooseCourt extends State {
     constructor(game) {
         super(game);
@@ -1976,6 +1991,7 @@ class Game {
     registerStates() {
         const states = {
             ChooseFaction: new ChooseFaction(this),
+            AuctionBid: new AuctionBid(this),
             ChooseCourt: new ChooseCourt(this),
             SplitPacts: new SplitPacts(this),
             ChoosePile: new ChoosePile(this),
