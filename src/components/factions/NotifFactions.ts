@@ -36,11 +36,14 @@ export class NotifFactions extends NotifCommon {
   public async notif_revealFaction(args: {
     playerId: number;
     card: FactionCard;
+    hasAuction: boolean;
   }): Promise<void> {
-    const { playerId, card } = args;
+    const { playerId, card, hasAuction } = args;
 
-    const { board } = this.game.factions.stocks;
-    await board.addCard(card, {
+    const { board, hand } = this.game.factions.stocks;
+    const stock = hasAuction ? hand : board;
+
+    await stock.addCard(card, {
       fromElement: this.bga.playerPanels.getElement(playerId),
     });
   }

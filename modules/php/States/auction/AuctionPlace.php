@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\Pacts\States;
+namespace Bga\Games\Pacts\States\auction;
 
 use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
@@ -10,6 +10,7 @@ use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\ChooseCourt;
 
 class AuctionPlace extends GameState
 {

@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\Pacts\States;
+namespace Bga\Games\Pacts\States\auction;
 
-use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
@@ -68,17 +67,18 @@ class AuctionBid extends GameState
     public function actDeclineBid(
         int $activePlayerId,
     ): string {
-        $oppId = $this->game->getPlayerAfter($activePlayerId);
         $bid = $this->globals->get(gBid);
 
         $this->notify->all(
             "message",
             clienttranslate('${player_name} declines to bid'),
             [
-                "playerId" => $oppId,
+                "playerId" => $activePlayerId,
                 "bid" => $bid,
             ]
         );
+
+        $oppId = $this->game->getPlayerAfter($activePlayerId);
 
         if ($bid > 0) {
             $this->notify->all(

@@ -1,5 +1,5 @@
-import { Game } from "../pacts";
-import { State } from "./State";
+import { Game } from "../../pacts";
+import { State } from "../State";
 
 export class AuctionBid extends State<Args> {
   constructor(game: Game) {

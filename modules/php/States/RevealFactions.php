@@ -8,6 +8,7 @@ use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\auction\AuctionBid;
 
 class RevealFactions extends GameState
 {
@@ -42,6 +43,7 @@ class RevealFactions extends GameState
                 clienttranslate('${player_name} reveals ${factionLabel} as his Faction'),
                 [
                     "playerId" => $playerId,
+                    "hasAuction" => $this->tableOptions->get(101) === 1,
                     "card" => $card,
                     "factionId" => $factionId,
                     "factionLabel" => $FACTION["label"],

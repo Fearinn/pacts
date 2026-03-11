@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Bga\Games\Pacts\States;
+namespace Bga\Games\Pacts\States\auction;
 
 use Bga\GameFramework\StateType;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\ChooseCourt;
 
 class AfterBid extends \Bga\GameFramework\States\GameState
 {
@@ -31,7 +32,7 @@ class AfterBid extends \Bga\GameFramework\States\GameState
         }
 
         if ($bid > 0 && $this->globals->get(gSteps)) {
-            return AuctionPlace::class;
+            return AuctionChoose::class;
         }
 
         return AuctionBid::class;

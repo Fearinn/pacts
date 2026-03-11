@@ -248,8 +248,8 @@ class Factions extends Cards {
             hand: new BgaCards.LineStock(manager, document.getElementById("pac_factionHand"), {
                 gap: "16px",
                 autoPlace: ({ location, location_arg }) => {
-                    return (location === "hand" &&
-                        location_arg === this.bga.players.getCurrentPlayerId());
+                    return (location === "hand" ||
+                        (location === "board" && this.gamedatas.hasAuction));
                 },
             }),
             board: new BgaCards.LineStock(manager, document.getElementById("pac_factionBoard"), {
@@ -301,9 +301,10 @@ class NotifFactions extends NotifCommon {
         });
     }
     async notif_revealFaction(args) {
-        const { playerId, card } = args;
-        const { board } = this.game.factions.stocks;
-        await board.addCard(card, {
+        const { playerId, card, hasAuction } = args;
+        const { board, hand } = this.game.factions.stocks;
+        const stock = hasAuction ? hand : board;
+        await stock.addCard(card, {
             fromElement: this.bga.playerPanels.getElement(playerId),
         });
     }
@@ -778,6 +779,47 @@ class AuctionBid extends State {
         this.game.addButton(_("decline"), () => {
             this.game.performAction("actDeclineBid");
         }, { type: "alert" });
+    }
+    onLeavingState(args, isCurrentPlayerActive) { }
+}
+
+class AuctionChoose extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        const { gamedatas, factions } = this.game;
+        const { FACTIONS, players } = gamedatas;
+        const { hand } = factions.stocks;
+        hand.setSelectionMode("single");
+        hand.onSelectionChange = (selection, { type_arg: factionId, location_arg: playerId }) => {
+            this.game.removeConfirmation();
+            if (selection.length === 0) {
+                return;
+            }
+            const { court } = players[playerId];
+            this.game.addConfirmation(this.bga.gameui.format_string_recursive(_("play as ${court} ${factionLabel}"), {
+                court: court === "seelie" ? _("Seelie") : _("Unseelie"),
+                factionLabel: _(FACTIONS[factionId].label),
+            }), () => {
+                this.game.performAction("actBidChoose");
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) { }
+}
+
+class AuctionPlace extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
     }
     onLeavingState(args, isCurrentPlayerActive) { }
 }
@@ -1998,6 +2040,8 @@ class Game {
         const states = {
             ChooseFaction: new ChooseFaction(this),
             AuctionBid: new AuctionBid(this),
+            AuctionPlace: new AuctionPlace(this),
+            AuctionChoose: new AuctionChoose(this),
             ChooseCourt: new ChooseCourt(this),
             SplitPacts: new SplitPacts(this),
             ChoosePile: new ChoosePile(this),

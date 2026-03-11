@@ -68,8 +68,8 @@ export class Factions extends Cards {
           gap: "16px",
           autoPlace: ({ location, location_arg }) => {
             return (
-              location === "hand" &&
-              location_arg === this.bga.players.getCurrentPlayerId()
+              location === "hand" ||
+              (location === "board" && this.gamedatas.hasAuction)
             );
           },
         },
