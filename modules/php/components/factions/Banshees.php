@@ -6,7 +6,7 @@ use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
-use Bga\Games\Pacts\States\BansheesActive;
+use Bga\Games\Pacts\States\factions\BansheesActive;
 use Bga\Games\Pacts\States\PlayerTurn;
 
 class Banshees extends Faction
@@ -70,7 +70,7 @@ class Banshees extends Faction
         }
 
         $targetId = $this->bga->globals->get(gTargetId);
-        
+
         if (!$targetId) {
             $this->bga->globals->set(gTargetId, $colorId);
         } else if ($colorId !== $targetId) {

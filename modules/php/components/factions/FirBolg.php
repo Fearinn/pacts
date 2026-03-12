@@ -4,7 +4,7 @@ namespace Bga\Games\Pacts\components\factions;
 
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\Game;
-use Bga\Games\Pacts\States\FirBolgActive;
+use Bga\Games\Pacts\States\factions\FirBolgActive;
 use Bga\Games\Pacts\States\PlayerTurn;
 
 class FirBolg extends Faction

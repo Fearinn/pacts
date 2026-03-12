@@ -5,9 +5,9 @@ namespace Bga\Games\Pacts\components\factions;
 use Bga\GameFramework\NotificationMessage;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\factions\TuathDeActive2;
 use Bga\Games\Pacts\States\PlayerTurn;
 use Bga\Games\Pacts\States\RemoveCubes;
-use Bga\Games\Pacts\States\TuathDeActive2;
 
 class TuathDe extends Faction
 {
