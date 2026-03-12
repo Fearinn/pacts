@@ -40,7 +40,7 @@ class NextRound extends \Bga\GameFramework\States\GameState
             $this->game->giveExtraTime($playerId);
         }
 
-        if ($round % 3 === 0) {
+        if ($round % 3 === 1) {
             return ScoringPhase::class;
         }
 

@@ -728,13 +728,11 @@ class Tiles extends Cards {
             setupDiv: (card, element) => {
                 element.classList.add("pac_card");
             },
-            setupFrontDiv: (card, element) => {
-                const { value } = card;
-                element.style.backgroundImage = `url(${g_gamethemeurl}img/tiles/tileFront-${value}.jpg)`;
-            },
-            setupBackDiv: (card, element) => {
-                const { value } = card;
+            setupFrontDiv: ({ value }, element) => {
                 element.style.backgroundImage = `url(${g_gamethemeurl}img/tiles/tileBack-${value}.jpg)`;
+            },
+            setupBackDiv: ({ value }, element) => {
+                element.style.backgroundImage = `url(${g_gamethemeurl}img/tiles/tileFront-${value}.jpg)`;
             },
         });
         const stocks = {
