@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Bga\Games\Pacts\States;
 
+use Bga\Games\Pacts\Game;
 use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\NotificationMessage;
 use Bga\GameFramework\StateType;
@@ -23,7 +24,6 @@ use Bga\Games\Pacts\components\factions\Kelpies;
 use Bga\Games\Pacts\components\factions\Selkies;
 use Bga\Games\Pacts\components\factions\Sluagh;
 use Bga\Games\Pacts\components\pacts\Pacts;
-use Bga\Games\Pacts\Game;
 use Bga\Games\Pacts\States\factions\BansheesActive;
 use Bga\Games\Pacts\States\factions\ChangelingsActive;
 use Bga\Games\Pacts\States\factions\CuSidheActive;
@@ -67,16 +67,16 @@ class PlayerTurn extends GameState
     {
         $this->globals->set(gPactCard, null);
 
-        if (!$this->globals->get(gSavePoint)) {
-            $this->game->undoSavepoint();
-            $this->globals->set(gSavePoint, $activePlayerId);
-        }
-
         if ($args["_no_notify"]) {
             $this->globals->set(gChangelingsPassive, false);
             $this->globals->inc(gPile, 1);
             $this->globals->set(gSavePoint, null);
             return RevealCourt::class;
+        }
+
+        if (!$this->globals->get(gSavePoint)) {
+            $this->game->undoSavepoint();
+            $this->globals->set(gSavePoint, $activePlayerId);
         }
     }
 
