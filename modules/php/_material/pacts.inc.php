@@ -161,11 +161,11 @@ $this->SPECIAL_PACTS = [
     ],
     20 => [
         "colorId" => 0,
-        "effectId" => 3,
-        "value" => 4,
+        "effectId" => 4,
+        "value" => 0,
         "nbr" => 5,
         "type" => "special",
-        "label" => clienttranslate("POINTS"),
+        "label" => clienttranslate("ABILITY"),
     ]
 ];
 
