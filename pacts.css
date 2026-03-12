@@ -110,11 +110,11 @@
   padding: 8px 16px;
 }
 .pac_pile-selectable {
-  border: 6px dashed orange;
+  border: 6px dashed black;
   cursor: pointer;
 }
 .pac_pile-selected {
-  border: 6px solid #8a2be2;
+  border: 6px solid black;
 }
 .pac_pile .pac_pileMarker {
   position: absolute;

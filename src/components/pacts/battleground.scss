@@ -34,12 +34,12 @@
   padding: 8px 16px;
 
   &-selectable {
-    border: 6px dashed orange;
+    border: 6px dashed black;
     cursor: pointer;
   }
 
   &-selected {
-    border: 6px solid #8a2be2;
+    border: 6px solid black;
   }
 
   .pac_pileMarker {

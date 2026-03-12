@@ -66,7 +66,7 @@ export class Factions extends Cards {
         document.getElementById("pac_factionHand"),
         {
           gap: "16px",
-          autoPlace: ({ location, location_arg }) => {
+          autoPlace: ({ location }) => {
             return (
               location === "hand" ||
               (location === "board" && this.gamedatas.hasAuction)
