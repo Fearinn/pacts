@@ -43,7 +43,7 @@ class RevealFactions extends GameState
                 clienttranslate('${player_name} reveals ${factionLabel} as his Faction'),
                 [
                     "playerId" => $playerId,
-                    "hasAuction" => $this->tableOptions->get(101) === 1,
+                    "hasAuction" => $this->tableOptions->get(oAuctionStart) === 1,
                     "card" => $card,
                     "factionId" => $factionId,
                     "factionLabel" => $FACTION["label"],
@@ -53,7 +53,7 @@ class RevealFactions extends GameState
             );
         }
 
-        if ($this->tableOptions->get(101) === 1) {
+        if ($this->tableOptions->get(oAuctionStart) === 1) {
             return AuctionBid::class;
         }
 

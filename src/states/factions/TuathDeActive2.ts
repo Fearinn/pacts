@@ -15,7 +15,7 @@ export class TuathDeActive2 extends State<Args> {
     this.restoreButtons(args);
 
     const { selectableRegionsIds, playerId } = args;
-    const { regions, cubes } = this.game;
+    const { regions, cubes, gamedatas } = this.game;
     const { board } = regions.stocks;
 
     const selectableCards = selectableRegionsIds.map((id) => {
@@ -33,7 +33,8 @@ export class TuathDeActive2 extends State<Args> {
         return;
       }
 
-      const cubeCount = cubes.stocks.board[playerId][regionId].getCardCount();
+      const { court } = gamedatas.players[playerId];
+      const cubeCount = cubes.stocks.board[court][regionId].getCardCount();
 
       for (let nbr = 1; nbr <= cubeCount; nbr++) {
         this.game.addButton(`${nbr}`, () => {

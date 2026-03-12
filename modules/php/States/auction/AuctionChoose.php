@@ -8,14 +8,17 @@ use Bga\GameFramework\Actions\Types\IntParam;
 use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
-use Bga\GameFramework\UserException;
+use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\factions\Factions;
+use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
 
 class AuctionChoose extends GameState
 {
     protected readonly array $FACTIONS;
     protected readonly Factions $Factions;
+    protected readonly Cubes $Cubes;
+    protected readonly Pacts $Pacts;
 
     function __construct(
         protected Game $game,
@@ -30,6 +33,8 @@ class AuctionChoose extends GameState
 
         $this->FACTIONS = $this->game->FACTIONS;
         $this->Factions = new Factions($this->game);
+        $this->Cubes = new Cubes($this->game);
+        $this->Pacts = new Pacts($this->game);
     }
 
 
@@ -38,23 +43,41 @@ class AuctionChoose extends GameState
         int $activePlayerId,
         #[IntParam(min: 1, max: 10)] int $cardId
     ): string {
+        $oppId = $this->game->getPlayerAfter($activePlayerId);
         $card = $this->Factions->getCard($cardId);
-        $playerId = (int) $card["location_arg"];
 
+        $this->Pacts->moveAllCardsInLocation("box", "hand", $activePlayerId, $activePlayerId);
+        $this->Pacts->moveAllCardsInLocation("box", "hand", $oppId, $oppId);
+
+        $playerId = (int) $card["location_arg"];
         $court = $this->game->getPlayerCourt($playerId);
         $color = $this->game->getPlayerColorById($playerId);
         $factionId = $this->Factions->getPlayerFactionId($playerId);
 
-        $sql = "UPDATE `player` SET `court`='{$court}', player_color='{$color}' 
-        WHERE `player_id`={$activePlayerId}";
-        $this->game->DbQuery($sql);
+        if ($activePlayerId !== $playerId) {
+            $court2 = $this->game->getPlayerCourt($activePlayerId);
+            $color2 = $this->game->getPlayerColorById($activePlayerId);
+
+            $this->game->DbQuery("UPDATE `player` SET `court`='{$court}', player_color='{$color}'
+            WHERE `player_id`={$activePlayerId}");
+
+            $this->game->DbQuery("UPDATE `player` SET `court`='{$court2}', player_color='{$color2}' 
+            WHERE `player_id`={$oppId}");
+
+            $this->Cubes->moveAllCardsInLocation("hand", "temp", $activePlayerId, $oppId);
+            $this->Cubes->moveAllCardsInLocation("hand", "hand", $oppId, $activePlayerId);
+            $this->Cubes->moveAllCardsInLocation("temp", "hand", $oppId, $oppId);
+
+            $this->game->reloadPlayersBasicInfos();
+        }
 
         $this->notify->all(
             "auctionChoose",
-            clienttranslate('${player_name} choose to play as ${court} ${factionLabel}'),
+            clienttranslate('${player_name} chooses to play as ${court} ${factionLabel}'),
             [
                 "playerId" => $activePlayerId,
                 "players" => $this->game->getPlayersData(),
+                "courtCards" => $this->Pacts->getCourtCards(),
                 "court" => $court === "seelie" ? clienttranslate('Seelie') : clienttranslate('Unseelie'),
                 "factionLabel" => $this->FACTIONS[$factionId]["label"],
                 "i18n" => ["court", "factionLabel"],

@@ -48,7 +48,8 @@ class Pacts extends Cards
 
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
-            $this->deck->createCards($courtCards, "hand", $playerId);
+            $location = $this->game->tableOptions->get(oAuctionStart) === 1 ? "box" : "hand";
+            $this->deck->createCards($courtCards, $location, $playerId);
         }
 
         $this->deck->createCards($regularCards, "regularDeck");
@@ -62,6 +63,16 @@ class Pacts extends Cards
     {
         $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` 
         WHERE card_location IN ('pile1', 'pile2', 'discard')";
+
+        $cards = $this->game->getObjectListFromDB($sql);
+        $this->castCards($cards);
+
+        return $cards;
+    }
+
+    public function getCourtCards(): array
+    {
+        $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` WHERE card_type='court'";
 
         $cards = $this->game->getObjectListFromDB($sql);
         $this->castCards($cards);

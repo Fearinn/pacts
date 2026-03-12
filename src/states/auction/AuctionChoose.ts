@@ -46,7 +46,10 @@ export class AuctionChoose extends State<Args> {
     };
   }
 
-  protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {}
+  protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
+    const { hand } = this.game.factions.stocks;
+    hand.setSelectionMode("none");
+  }
 }
 
 interface Args {}

@@ -387,7 +387,7 @@ export class Game {
 
           const backgroundImage = `url(${g_gamethemeurl}img/cubes/${court}Cube.png)`;
           args[key] =
-            /* html */ `<span class="pac_cubeIcon pac_logIcon pac_card" style="background-image: ${backgroundImage};"></span>`;
+            /* html */ `<span class="pac_cubeIcon pac_card" style="background-image: ${backgroundImage};"></span>`;
         }
       });
     } catch (error) {

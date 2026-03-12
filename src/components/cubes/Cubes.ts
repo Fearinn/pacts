@@ -31,13 +31,13 @@ export class Cubes extends Cards {
     const { players, cubeHandCounts } = this.gamedatas;
     this.game.keysToNumbers(players).forEach((playerId) => {
       const { court } = players[playerId];
-      board[playerId] = {};
+      board[court] = {};
 
       this.bga.playerPanels.getElement(playerId).insertAdjacentHTML(
         "beforeend",
         /* html */
         `<div id="pac_cubeHandCounter-${playerId}" class="pac_cubeHandCounter">
-          <i class="pac_cubeIcon pac_card" style="background-image: url(${g_gamethemeurl}/img/cubes/${court}Cube.png);"></i>
+          <i class="pac_cubeIcon pac_card" data-court="${court}"></i>
           <span id="pac_cubeHandCount-${playerId}"></span>
         </div>`,
       );
@@ -58,7 +58,7 @@ export class Cubes extends Cards {
       };
 
       [1, 2, 3, 4, 5, 6].forEach((regionId) => {
-        board[playerId][regionId] = new BgaCards.ManualPositionStock(
+        board[court][regionId] = new BgaCards.ManualPositionStock(
           manager,
           document.getElementById(`pac_cubeSlot-${regionId}-${court}`),
           {
@@ -143,7 +143,7 @@ export class Cubes extends Cards {
         counter.create(`pac_cubeCounter-${regionId}-${court}`);
         counters[playerId][regionId] = counter;
 
-        board[playerId][regionId].onCardCountChange = (cardCount) => {
+        board[court][regionId].onCardCountChange = (cardCount) => {
           counter.toValue(cardCount);
         };
       });
@@ -171,9 +171,9 @@ export class Cubes extends Cards {
     const { stocks } = this.game.cubes;
     const { board } = stocks;
 
-    this.game.keysToNumbers(board).forEach((playerId) => {
-      this.game.keysToNumbers(board[playerId]).forEach((regionId) => {
-        const stock = board[playerId][regionId];
+    ["seelie", "unseelie"].forEach((court) => {
+      this.game.keysToNumbers(board[court]).forEach((regionId) => {
+        const stock = board[court][regionId];
         stock.removeAll();
         stock.remove();
       });

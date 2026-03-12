@@ -1,5 +1,6 @@
 import type { PactsPlayer } from "./pacts.d";
 import { Game } from "./pacts";
+import { PactCard } from "./components/pacts/types";
 
 export class NotifCommon {
   protected readonly game: Game;
@@ -27,11 +28,65 @@ export class NotifCommon {
 
   public async notif_auctionChoose(args: {
     players: Record<number, PactsPlayer>;
+    courtCards: PactCard[];
   }): Promise<void> {
-    const { players } = args;
-    this.game.gamedatas.players = players;
+    let oldPlayers = this.game.gamedatas.players;
+    const { players, courtCards } = args;
 
-    const { board, hand } = this.game.factions.stocks;
-    await board.addCards(hand.getCards());
+    this.game.keysToNumbers(oldPlayers).forEach((playerId) => {
+      const player = players[playerId];
+
+      oldPlayers[playerId] = {
+        ...oldPlayers[playerId],
+        ...player,
+      };
+
+      const { court, color, name } = player;
+
+      document
+        .querySelectorAll(".playername, .name_span")
+        .forEach((element: HTMLElement) => {
+          if (element.textContent !== name) {
+            return;
+          }
+
+          element.style.color = `#${color}`;
+
+          if (court === "seelie") {
+            element.style.background = "#bbbbbb";
+          } else {
+            element.style.removeProperty("background");
+          }
+        });
+
+      (
+        document.getElementById(`player_name_${playerId}`)
+          .firstElementChild as HTMLElement
+      ).style.color = `#${color}`;
+
+      (
+        document.querySelector(
+          `#pac_cubeHandCounter-${playerId} i[data-court]`,
+        ) as HTMLElement
+      ).dataset.court = court;
+    });
+
+    const { board, hand: factionHand } = this.game.factions.stocks;
+    await board.addCards(factionHand.getCards());
+
+    const promises = [];
+    const { hand: courtHand } = this.game.pacts.stocks;
+    courtCards.forEach((card) => {
+      const playerId = this.bga.players.getCurrentPlayerId();
+      if (card.location_arg === playerId) {
+        promises.push(
+          courtHand.addCard(card, {
+            fromElement: this.bga.playerPanels.getElement(playerId),
+          }),
+        );
+      }
+    });
+
+    await Promise.all(promises);
   }
 }

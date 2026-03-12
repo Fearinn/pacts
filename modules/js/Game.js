@@ -45,11 +45,11 @@ class Cubes extends Cards {
         const { players, cubeHandCounts } = this.gamedatas;
         this.game.keysToNumbers(players).forEach((playerId) => {
             const { court } = players[playerId];
-            board[playerId] = {};
+            board[court] = {};
             this.bga.playerPanels.getElement(playerId).insertAdjacentHTML("beforeend", 
             /* html */
             `<div id="pac_cubeHandCounter-${playerId}" class="pac_cubeHandCounter">
-          <i class="pac_cubeIcon pac_card" style="background-image: url(${g_gamethemeurl}/img/cubes/${court}Cube.png);"></i>
+          <i class="pac_cubeIcon pac_card" data-court="${court}"></i>
           <span id="pac_cubeHandCount-${playerId}"></span>
         </div>`);
             const handCounter = new ebg.counter();
@@ -61,7 +61,7 @@ class Cubes extends Cards {
                 hand: handCounter,
             };
             [1, 2, 3, 4, 5, 6].forEach((regionId) => {
-                board[playerId][regionId] = new BgaCards.ManualPositionStock(manager, document.getElementById(`pac_cubeSlot-${regionId}-${court}`), {
+                board[court][regionId] = new BgaCards.ManualPositionStock(manager, document.getElementById(`pac_cubeSlot-${regionId}-${court}`), {
                     autoPlace: ({ type_arg, location, location_arg }) => {
                         return (location === "board" &&
                             type_arg === playerId &&
@@ -121,7 +121,7 @@ class Cubes extends Cards {
                 const counter = new ebg.counter();
                 counter.create(`pac_cubeCounter-${regionId}-${court}`);
                 counters[playerId][regionId] = counter;
-                board[playerId][regionId].onCardCountChange = (cardCount) => {
+                board[court][regionId].onCardCountChange = (cardCount) => {
                     counter.toValue(cardCount);
                 };
             });
@@ -144,9 +144,9 @@ class Cubes extends Cards {
     async removeAllStocks() {
         const { stocks } = this.game.cubes;
         const { board } = stocks;
-        this.game.keysToNumbers(board).forEach((playerId) => {
-            this.game.keysToNumbers(board[playerId]).forEach((regionId) => {
-                const stock = board[playerId][regionId];
+        ["seelie", "unseelie"].forEach((court) => {
+            this.game.keysToNumbers(board[court]).forEach((regionId) => {
+                const stock = board[court][regionId];
                 stock.removeAll();
                 stock.remove();
             });
@@ -169,10 +169,46 @@ class NotifCommon {
         window.location.reload();
     }
     async notif_auctionChoose(args) {
-        const { players } = args;
-        this.game.gamedatas.players = players;
-        const { board, hand } = this.game.factions.stocks;
-        await board.addCards(hand.getCards());
+        let oldPlayers = this.game.gamedatas.players;
+        const { players, courtCards } = args;
+        this.game.keysToNumbers(oldPlayers).forEach((playerId) => {
+            const player = players[playerId];
+            oldPlayers[playerId] = {
+                ...oldPlayers[playerId],
+                ...player,
+            };
+            const { court, color, name } = player;
+            document
+                .querySelectorAll(".playername, .name_span")
+                .forEach((element) => {
+                if (element.textContent !== name) {
+                    return;
+                }
+                element.style.color = `#${color}`;
+                if (court === "seelie") {
+                    element.style.background = "#bbbbbb";
+                }
+                else {
+                    element.style.removeProperty("background");
+                }
+            });
+            document.getElementById(`player_name_${playerId}`)
+                .firstElementChild.style.color = `#${color}`;
+            document.querySelector(`#pac_cubeHandCounter-${playerId} i[data-court]`).dataset.court = court;
+        });
+        const { board, hand: factionHand } = this.game.factions.stocks;
+        await board.addCards(factionHand.getCards());
+        const promises = [];
+        const { hand: courtHand } = this.game.pacts.stocks;
+        courtCards.forEach((card) => {
+            const playerId = this.bga.players.getCurrentPlayerId();
+            if (card.location_arg === playerId) {
+                promises.push(courtHand.addCard(card, {
+                    fromElement: this.bga.playerPanels.getElement(playerId),
+                }));
+            }
+        });
+        await Promise.all(promises);
     }
 }
 
@@ -184,9 +220,10 @@ class NotifCubes extends NotifCommon {
     async notif_placeCubes(args) {
         const { playerId, regionId, cards } = args;
         const { stocks, counters } = this.cubes;
-        counters[playerId].hand.incValue(-cards.length);
         const { board } = stocks;
-        await board[playerId][regionId].addCards(cards, {
+        const { court } = this.game.gamedatas.players[playerId];
+        counters[playerId].hand.incValue(-cards.length);
+        await board[court][regionId].addCards(cards, {
             fromElement: this.bga.playerPanels.getElement(playerId),
         });
     }
@@ -197,8 +234,9 @@ class NotifCubes extends NotifCommon {
         const promises = [];
         cards.forEach((card) => {
             const playerId = card.location_arg;
+            const { court } = this.game.gamedatas.players[playerId];
             counters[playerId].hand.incValue(1);
-            const promise = board[playerId][regionId].removeCards(cards, {
+            const promise = board[court][regionId].removeCards(cards, {
                 slideTo: this.bga.playerPanels.getElement(playerId),
             });
             promises.push(promise);
@@ -208,7 +246,8 @@ class NotifCubes extends NotifCommon {
     async notif_moveCubes(args) {
         const { playerId, targetId, cards } = args;
         const { board } = this.cubes.stocks;
-        await board[playerId][targetId].addCards(cards);
+        const { court } = this.game.gamedatas.players[playerId];
+        await board[court][targetId].addCards(cards);
     }
 }
 
@@ -817,7 +856,10 @@ class AuctionChoose extends State {
             });
         };
     }
-    onLeavingState(args, isCurrentPlayerActive) { }
+    onLeavingState(args, isCurrentPlayerActive) {
+        const { hand } = this.game.factions.stocks;
+        hand.setSelectionMode("none");
+    }
 }
 
 class AuctionPlace extends State {
@@ -828,8 +870,24 @@ class AuctionPlace extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("single");
+        board.onSelectionChange = (selection, { id: regionId }) => {
+            this.game.removeConfirmation();
+            if (selection.length === 0) {
+                return;
+            }
+            this.game.addConfirmation(_("confirm"), () => {
+                this.game.performAction("actAuctionPlace", {
+                    regionId,
+                });
+            });
+        };
     }
-    onLeavingState(args, isCurrentPlayerActive) { }
+    onLeavingState(args, isCurrentPlayerActive) {
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("none");
+    }
 }
 
 class ChooseCourt extends State {
@@ -1685,7 +1743,7 @@ class TuathDeActive2 extends State {
         }
         this.restoreButtons(args);
         const { selectableRegionsIds, playerId } = args;
-        const { regions, cubes } = this.game;
+        const { regions, cubes, gamedatas } = this.game;
         const { board } = regions.stocks;
         const selectableCards = selectableRegionsIds.map((id) => {
             return { id };
@@ -1698,7 +1756,8 @@ class TuathDeActive2 extends State {
                 this.restoreButtons(args);
                 return;
             }
-            const cubeCount = cubes.stocks.board[playerId][regionId].getCardCount();
+            const { court } = gamedatas.players[playerId];
+            const cubeCount = cubes.stocks.board[court][regionId].getCardCount();
             for (let nbr = 1; nbr <= cubeCount; nbr++) {
                 this.game.addButton(`${nbr}`, () => {
                     this.bga.states.setClientState("TuathDeTarget", {
@@ -2148,7 +2207,7 @@ class Game {
                     }
                     const backgroundImage = `url(${g_gamethemeurl}img/cubes/${court}Cube.png)`;
                     args[key] =
-                        /* html */ `<span class="pac_cubeIcon pac_logIcon pac_card" style="background-image: ${backgroundImage};"></span>`;
+                        /* html */ `<span class="pac_cubeIcon pac_card" style="background-image: ${backgroundImage};"></span>`;
                 }
             });
         }

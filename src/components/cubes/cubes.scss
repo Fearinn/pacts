@@ -67,7 +67,7 @@
   filter: drop-shadow(0 0 1px black);
 }
 
-:not(#pagemaintitletext) > .pac_cubeIcon.pac_logIcon {
+.log .pac_cubeIcon {
   --cubeWidth: 20px;
 }
 
@@ -77,4 +77,12 @@
   align-items: center;
   gap: 4px;
   width: fit-content;
+
+  i {
+    background-image: url("img/cubes/seelieCube.png");
+
+    &[data-court="unseelie"] {
+      background-image: url("img/cubes/unseelieCube.png");
+    }
+  }
 }

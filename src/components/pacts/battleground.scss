@@ -1,5 +1,7 @@
 .pac_battleground {
   --handWidth: calc(var(--matWidth) * 1.2);
+  --handHeight: calc(var(--pactHeight) + (6px + 8px) * 1.5);
+
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -18,14 +20,16 @@
 }
 
 .pac_hand {
+  height: calc(var(--handHeight));
   row-gap: 16px !important;
 }
 
 .pac_pile {
   background-color: #ffffff80;
-  min-height: calc(var(--pactHeight) + (6px + 8px) * 2);
+  height: calc(var(--handHeight));
   border: 6px double var(--themedGreen);
   box-shadow: 0 0 8px black;
+  height: var(--handHeight);
   width: var(--handWidth);
   padding: 8px 16px;
 

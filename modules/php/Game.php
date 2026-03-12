@@ -65,6 +65,7 @@ define("sAbilityCardsPlayed", "sAbilityCardsPlayed");
 define("sRegionsTied", "sRegionsTied");
 define("sAuctionBid", "sAuctionBid");
 
+define("oAuctionStart", 101);
 define("cErrorMessage", "Unexpected error. Please open a bug report ");
 
 class Game extends \Bga\GameFramework\Table
@@ -147,7 +148,7 @@ class Game extends \Bga\GameFramework\Table
             "cubeBoard" => $Cubes->getBoard(),
             "cubeHandCounts" => $Cubes->getHandsCounts(),
             "REGIONS" => $this->REGIONS,
-            "hasAuction" => $this->tableOptions->get(101) === 1,
+            "hasAuction" => $this->tableOptions->get(oAuctionStart) === 1,
         ];
 
         return $gamedatas;
@@ -217,7 +218,7 @@ class Game extends \Bga\GameFramework\Table
     public function getPlayersData(): array
     {
         return $this->getCollectionFromDb("SELECT `player_id` `id`, `player_score` `score`, `player_color` `color`, 
-       `court` FROM `player`");
+        `player_name` `name`, `court`, IF(`player_color`='ffffff', 'bbbbbb', NULL) AS color_back FROM `player`");
     }
 
     public function getPlayerCourt(int $playerId): string

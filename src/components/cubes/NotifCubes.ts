@@ -17,11 +17,12 @@ export class NotifCubes extends NotifCommon {
   }): Promise<void> {
     const { playerId, regionId, cards } = args;
     const { stocks, counters } = this.cubes;
+    const { board } = stocks;
+    const { court } = this.game.gamedatas.players[playerId];
 
     counters[playerId].hand.incValue(-cards.length);
 
-    const { board } = stocks;
-    await board[playerId][regionId].addCards(cards, {
+    await board[court][regionId].addCards(cards, {
       fromElement: this.bga.playerPanels.getElement(playerId),
     });
   }
@@ -38,9 +39,11 @@ export class NotifCubes extends NotifCommon {
 
     cards.forEach((card) => {
       const playerId = card.location_arg;
+      const { court } = this.game.gamedatas.players[playerId];
+
       counters[playerId].hand.incValue(1);
 
-      const promise = board[playerId][regionId].removeCards(cards, {
+      const promise = board[court][regionId].removeCards(cards, {
         slideTo: this.bga.playerPanels.getElement(playerId),
       });
 
@@ -57,6 +60,7 @@ export class NotifCubes extends NotifCommon {
   }): Promise<void> {
     const { playerId, targetId, cards } = args;
     const { board } = this.cubes.stocks;
-    await board[playerId][targetId].addCards(cards);
+    const { court } = this.game.gamedatas.players[playerId];
+    await board[court][targetId].addCards(cards);
   }
 }
