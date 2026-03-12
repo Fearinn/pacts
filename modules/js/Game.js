@@ -62,9 +62,9 @@ class Cubes extends Cards {
             };
             [1, 2, 3, 4, 5, 6].forEach((regionId) => {
                 board[court][regionId] = new BgaCards.ManualPositionStock(manager, document.getElementById(`pac_cubeSlot-${regionId}-${court}`), {
-                    autoPlace: ({ type_arg, location, location_arg }) => {
+                    autoPlace: ({ type, location, location_arg }) => {
                         return (location === "board" &&
-                            type_arg === playerId &&
+                            type === court &&
                             location_arg === regionId);
                     },
                 }, (container, cards, lastCard, stock) => {

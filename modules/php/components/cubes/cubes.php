@@ -22,16 +22,18 @@ class Cubes extends Cards
     {
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
+            $court = $this->game->getPlayerCourt($playerId);
+
             $cards = [[
-                "type" => $this->game->getPlayerCourt($playerId),
-                "type_arg" => $playerId,
+                "type" => $court,
+                "type_arg" => 0,
                 "nbr" => 34
             ]];
             $this->deck->createCards($cards, "hand", $playerId);
 
             foreach ([2, 6] as $regionId) {
-                $sql = "UPDATE `{$this->dbTable}` SET card_location='board', card_location_arg={$regionId}
-                WHERE card_location='hand' AND card_type_arg={$playerId} LIMIT 3";
+                $sql = "UPDATE `{$this->dbTable}` SET `card_location`='board', `card_location_arg`={$regionId}
+                WHERE `card_location`='hand' AND `card_type`='{$court}' LIMIT 3";
                 $this->game->DbQuery($sql);
             }
         }
@@ -39,8 +41,10 @@ class Cubes extends Cards
 
     public function getInRegion(int $playerId, int $regionId, $includeKeys = false): array
     {
+        $court = $this->game->getPlayerCourt($playerId);
+
         $sql = "SELECT {$this->cardFields} FROM `{$this->dbTable}` 
-        WHERE card_type_arg='{$playerId}' AND card_location='board' AND card_location_arg={$regionId}";
+        WHERE `card_type`='{$court}' AND `card_location`='board' AND `card_location_arg`={$regionId}";
 
         $cards = $includeKeys ? $this->game->getCollectionFromDB($sql) : $this->game->getObjectListFromDB($sql);
         $this->castCards($cards);
@@ -50,11 +54,12 @@ class Cubes extends Cards
 
     public function countCardsInRegion(int $playerId, int $regionId): int
     {
-        $sql = "SELECT COUNT(card_id) FROM `{$this->dbTable}` 
-        WHERE card_type_arg='{$playerId}' AND card_location='board' AND card_location_arg={$regionId}";
-        $cubeCount = (int) $this->game->getUniqueValueFromDB($sql);
+        $court = $this->game->getPlayerCourt($playerId);
 
-        return $cubeCount;
+        $sql = "SELECT COUNT(`card_id`) FROM `{$this->dbTable}` 
+        WHERE `card_type`='{$court}' AND `card_location`='board' AND `card_location_arg`={$regionId}";
+
+        return (int) $this->game->getUniqueValueFromDB($sql);
     }
 
     public function getOccupiedRegionsIds(?int $playerId): array
@@ -111,8 +116,10 @@ class Cubes extends Cards
 
     public function move(int $playerId, int $originId, int $targetId, int $nbr = 1): array
     {
-        $sql = "SELECT card_id FROM `{$this->dbTable}` WHERE 
-        card_type_arg={$playerId} AND card_location='board' AND card_location_arg={$originId} LIMIT {$nbr}";
+        $court = $this->game->getPlayerCourt($playerId);
+
+        $sql = "SELECT `card_id` FROM `{$this->dbTable}` WHERE 
+        `card_type`='{$court}' AND `card_location`='board' AND `card_location_arg`={$originId} LIMIT {$nbr}";
 
         $cardsIds = $this->game->getObjectListFromDB($sql, true);
         $cards = $this->moveCards($cardsIds, "board", $targetId);
@@ -139,9 +146,10 @@ class Cubes extends Cards
     public function moveOpp(int $playerId, int $originId, int $targetId): array
     {
         $oppId = $this->game->getPlayerAfter($playerId);
+        $court = $this->game->getPlayerCourt($playerId);
 
-        $sql = "SELECT card_id FROM `{$this->dbTable}` WHERE 
-        card_type_arg={$oppId} AND card_location='board' AND card_location_arg={$originId} LIMIT 1";
+        $sql = "SELECT `card_id` FROM `{$this->dbTable}` WHERE 
+        `card_type`='{$court}' AND `card_location`='board' AND `card_location_arg`={$originId} LIMIT 1";
 
         $cardId = $this->game->getUniqueValueFromDB($sql);
         $card = $this->moveCard($cardId, "board", $targetId);
@@ -165,8 +173,10 @@ class Cubes extends Cards
 
     public function removeAndPlace(int $playerId, int $originId, int $targetId): array
     {
-        $sql = "SELECT card_id FROM `{$this->dbTable}` WHERE 
-        card_type_arg={$playerId} AND card_location='board' AND card_location_arg={$originId} LIMIT 1";
+        $court = $this->game->getPlayerCourt($playerId);
+
+        $sql = "SELECT `card_id` FROM `{$this->dbTable}` WHERE 
+        `card_type`='{$court}' AND `card_location`='board' AND `card_location_arg`={$originId} LIMIT 1";
 
         $cardId = $this->game->getUniqueValueFromDB($sql);
         $card = $this->moveCard($cardId, "board", $targetId);
@@ -191,10 +201,11 @@ class Cubes extends Cards
 
     public function remove(int $playerId, int $regionId, int $nbr): array
     {
+        $court = $this->game->getPlayerCourt($playerId);
         $colorId = $this->REGIONS[$regionId]["colorId"];
 
-        $sql = "UPDATE `{$this->dbTable}` SET card_location='temp', card_location_arg={$playerId} 
-        WHERE card_type_arg={$playerId} AND card_location='board' AND card_location_arg={$regionId} LIMIT {$nbr}";
+        $sql = "UPDATE `{$this->dbTable}` SET `card_location`='temp', `card_location_arg`={$playerId} 
+        WHERE `card_type`='{$court}' AND `card_location`='board' AND `card_location_arg`={$regionId} LIMIT {$nbr}";
         $this->game->DbQuery($sql);
 
         $cards = $this->getCardsInLocation("temp");
@@ -232,10 +243,11 @@ class Cubes extends Cards
     public function removeOpp(int $playerId, int $regionId, int $nbr): array
     {
         $oppId = $this->game->getPlayerAfter($playerId);
+        $court = $this->game->getPlayerCourt($oppId);
         $colorId = $this->REGIONS[$regionId]["colorId"];
 
-        $sql = "UPDATE `{$this->dbTable}` SET card_location='temp', card_location_arg={$oppId} 
-        WHERE card_type_arg={$oppId} AND card_location='board' AND card_location_arg={$regionId} LIMIT {$nbr}";
+        $sql = "UPDATE `{$this->dbTable}` SET `card_location`='temp', `card_location_arg`={$oppId} 
+        WHERE `card_type`='{$court}' AND `card_location`='board' AND `card_location_arg`={$regionId} LIMIT {$nbr}";
         $this->game->DbQuery($sql);
 
         $cards = $this->getCardsInLocation("temp");

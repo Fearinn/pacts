@@ -62,10 +62,10 @@ export class Cubes extends Cards {
           manager,
           document.getElementById(`pac_cubeSlot-${regionId}-${court}`),
           {
-            autoPlace: ({ type_arg, location, location_arg }) => {
+            autoPlace: ({ type, location, location_arg }) => {
               return (
                 location === "board" &&
-                type_arg === playerId &&
+                type === court &&
                 location_arg === regionId
               );
             },
