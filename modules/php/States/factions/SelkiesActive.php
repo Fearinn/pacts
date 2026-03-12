@@ -18,6 +18,7 @@ class SelkiesActive extends GameState
 {
     protected readonly PlayerTurn $PlayerTurn;
     protected readonly Pacts $Pacts;
+    protected readonly array $PACTS;
 
     function __construct(
         protected Game $game,
@@ -32,6 +33,7 @@ class SelkiesActive extends GameState
 
         $this->PlayerTurn = new PlayerTurn($this->game);
         $this->Pacts = new Pacts($this->game);
+        $this->PACTS = $this->game->PACTS;
     }
 
     public function onEnteringState(int $activePlayerId, array $args)
@@ -44,19 +46,24 @@ class SelkiesActive extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        $totalSteps = $this->Pacts->countCardsInPile($activePlayerId) > 2 ? 2 : 1;
-        $stepsLeft = $this->globals->get(gSteps);
-        $pileId = $this->Pacts->getPlayerPileId($activePlayerId);
-
         $selectableCards = $this->Pacts->getPlayerPile($activePlayerId);
         $selectableCards = array_filter($selectableCards, function ($card): bool {
             $cardId = (int) $card["id"];
-            $pactCard = (array) $this->globals->get(gPactCard);
+            $pactId = (int) $card["type_arg"];
 
-            return $cardId !== (int) $pactCard["id"]
+            if ($this->PACTS[$pactId]["effectId"] === 4) {
+                return false;
+            }
+
+            $abilityCard = (array) $this->globals->get(gPactCard);
+
+            return $cardId !== (int) $abilityCard["id"]
                 && $cardId !== $this->globals->get(gTargetId);
         });
 
+        $totalSteps = count($selectableCards) > 2 ? 2 : 1;
+        $stepsLeft = $this->globals->get(gSteps);
+        $pileId = $this->Pacts->getPlayerPileId($activePlayerId);
 
         return [
             "playerId" => $activePlayerId,
