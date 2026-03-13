@@ -9,15 +9,19 @@ use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\Games\Pacts\components\cubes\Cubes;
+use Bga\Games\Pacts\components\factions\Dragons;
+use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
 
 class ChooseMoveOrigin extends GameState
 {
+    protected readonly array $REGIONS;
     protected readonly Cubes $Cubes;
     protected readonly Pacts $Pacts;
     protected readonly array $PACTS;
-    protected readonly array $REGIONS;
+    protected readonly Factions $Factions;
+
 
     function __construct(
         protected Game $game,
@@ -30,10 +34,11 @@ class ChooseMoveOrigin extends GameState
             description: clienttranslate('${actplayer} may move a ${cubeIcon} a region (${movesDone}/${totalMoves})'),
         );
 
+        $this->REGIONS = $this->game->REGIONS;
         $this->Cubes = new Cubes($this->game);
         $this->Pacts = new Pacts($this->game);
         $this->PACTS = $this->game->PACTS;
-        $this->REGIONS = $this->game->REGIONS;
+        $this->Factions = new Factions($this->game);
     }
 
     public function onEnteringState(int $activePlayerId, array $args)
@@ -56,6 +61,12 @@ class ChooseMoveOrigin extends GameState
 
         $pactId = (int) $pactCard["type_arg"];
         $totalMoves = $this->PACTS[$pactId]["value"];
+
+        $factionId = $this->Factions->getPlayerFactionId($activePlayerId);
+        if ($factionId === fDragons) {
+            $Dragons = new Dragons($this->game, $activePlayerId);
+            $totalMoves = $Dragons->passive();
+        }
 
         $args = [
             "playerId" => $activePlayerId,
