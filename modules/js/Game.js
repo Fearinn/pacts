@@ -1905,7 +1905,12 @@ class PlayerTurn extends State {
         }
         this.game.addButton(_("finish"), () => {
             this.game.performAction("actSkipTurn");
-        }, { type: "alert" });
+        }, {
+            type: "alert",
+            confirm: () => {
+                return _("Your remaining cards will be discarded");
+            },
+        });
         this.game.addUndo("actRestartTurn");
     }
 }

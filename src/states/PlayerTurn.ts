@@ -118,7 +118,12 @@ export class PlayerTurn extends State<Args> {
       () => {
         this.game.performAction("actSkipTurn");
       },
-      { type: "alert" },
+      {
+        type: "alert",
+        confirm: () => {
+          return _("Your remaining cards will be discarded");
+        },
+      },
     );
 
     this.game.addUndo("actRestartTurn");
