@@ -143,8 +143,12 @@ class PlayerTurn extends GameState
 
         if ($factionId === fFomorians) {
             $Fomorians = new Fomorians($this->game, $activePlayerId);
-            $cards = array_merge($cards, $Fomorians->passive($colorId, $regionId, $nbr));
-            $nbr *= 2;
+            $fomorianCards = $Fomorians->passive($colorId, $regionId, $nbr);
+
+            if ($fomorianCards) {
+                $nbr *= 2;
+                $cards = array_merge($cards, $fomorianCards);
+            }
         }
 
         $cardCount = count($cards);
