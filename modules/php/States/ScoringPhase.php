@@ -49,6 +49,10 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
             $cubeCount2 = $this->Cubes->countCardsInRegion($playerId2, $regionId);
 
             $tileCard = $this->Tiles->getAnyCard("board", $regionId);
+            if (!$tileCard) {
+                continue;
+            }
+
             $tileId = (int) $tileCard["type_arg"];
 
             $side = $round >= 3 ? "back" : "front";
@@ -72,7 +76,7 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
                 $winnerId,
                 $points,
                 new NotificationMessage(
-                    '${player_name} wins a region scores ${points} point(s)',
+                    '${player_name} wins a region and scores ${points} point(s)',
                     [
                         "points" => $points,
                     ]
