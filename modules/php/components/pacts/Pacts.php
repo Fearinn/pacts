@@ -93,20 +93,25 @@ class Pacts extends Cards
         return 0;
     }
 
-    public function getPlayerPile(int $playerId): array
+    public function getPlayerPile(int $playerId, ?bool $excludeAbilities = false): array
     {
         $pileId = $this->getPlayerPileId($playerId);
-        return $this->getCardsInLocation("pile{$pileId}", $playerId);
+        $pile = $this->getCardsInLocation("pile{$pileId}", $playerId);
+
+        if ($excludeAbilities) {
+            $pile = array_filter($pile, function ($card) {
+                $pactId = (int) $card["type_arg"];
+                return $this->PACTS[$pactId]["effectId"] !== 4;
+            });
+        }
+
+        return array_values($pile);
     }
 
-    public function countCardsInPile(int $playerId): int
+    public function countCardsInPile(int $playerId, ?bool $excludeAbilities = false): int
     {
-        $pileId = $this->getPlayerPileId($playerId);
-
-        $sql = "SELECT COUNT(`card_id`) FROM `{$this->dbTable}` 
-        WHERE `card_location`='pile{$pileId}' AND `card_location_arg`={$playerId}";
-
-        return (int) $this->game->getUniqueValueFromDB($sql);
+        $pile = $this->getPlayerPile($playerId, $excludeAbilities);
+        return count($pile);
     }
 
     public function discard(int $playerId, int $cardId): array

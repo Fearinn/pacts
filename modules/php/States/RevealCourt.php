@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Bga\Games\Pacts\States;
 
 use Bga\GameFramework\StateType;
-use Bga\GameFramework\UserException;
 use Bga\Games\Pacts\components\factions\Banshees;
 use Bga\Games\Pacts\components\factions\Changelings;
 use Bga\Games\Pacts\components\factions\Factions;

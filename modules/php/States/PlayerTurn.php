@@ -234,7 +234,7 @@ class PlayerTurn extends GameState
         }
 
         if ($factionId === fSelkies) {
-            if ($this->Pacts->countCardsInPile($activePlayerId) === 1) {
+            if ($this->Pacts->countCardsInPile($activePlayerId, true) === 0) {
                 throw new UserException(
                     clienttranslate("There are no cards in the pile to copy. Restart or finish your turn")
                 );

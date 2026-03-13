@@ -46,22 +46,13 @@ class SelkiesActive extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        $selectableCards = $this->Pacts->getPlayerPile($activePlayerId);
-        $selectableCards = array_filter($selectableCards, function ($card): bool {
-            $cardId = (int) $card["id"];
-            $pactId = (int) $card["type_arg"];
+        $pile = $this->Pacts->getPlayerPile($activePlayerId, true);
 
-            if ($this->PACTS[$pactId]["effectId"] === 4) {
-                return false;
-            }
-
-            $abilityCard = (array) $this->globals->get(gPactCard);
-
-            return $cardId !== (int) $abilityCard["id"]
-                && $cardId !== $this->globals->get(gTargetId);
+        $selectableCards = array_filter($pile, function ($card): bool {
+            return $card["id"] !== $this->globals->get(gTargetId);
         });
 
-        $totalSteps = count($selectableCards) > 2 ? 2 : 1;
+        $totalSteps = $this->Pacts->countCardsInPile($activePlayerId, true) >= 2 ? 2 : 1;
         $stepsLeft = $this->globals->get(gSteps);
         $pileId = $this->Pacts->getPlayerPileId($activePlayerId);
 
