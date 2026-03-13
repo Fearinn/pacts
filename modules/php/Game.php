@@ -121,7 +121,7 @@ class Game extends \Bga\GameFramework\Table
         return (int) round($progression);
     }
 
-    protected function getAllDatas(int $currentPlayerId): array
+    protected function getAllDatas(int $currentPlayerId): array | string
     {
         $gamedatas = [];
 

@@ -33,6 +33,7 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
 
     public function onEnteringState(): string
     {
+        $this->globals->set(gChangelingsPassive, false);
         $players = $this->game->loadPlayersBasicInfos();
         $currentPile = (int) $this->globals->get(gPile);
 
