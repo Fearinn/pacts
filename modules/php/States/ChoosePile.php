@@ -50,11 +50,12 @@ class ChoosePile extends GameState
                 "firstOrSecond" => $pileId === 1 ? clienttranslate("first") : clienttranslate("second"),
                 "cards" => $cards,
                 "pileId" => $pileId,
+                "pilesToCourts" => $this->Pacts->getPilesToCourts(),
             ]
         );
 
         $this->notify->all(
-            "choosePile",
+            "message",
             clienttranslate('${player_name} plays ${firstOrSecond}'),
             [
                 "playerId" => $oppId,

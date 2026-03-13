@@ -25,6 +25,7 @@ export interface PactsGamedatas extends Gamedatas<PactsPlayer> {
   cubeHandCounts: Record<number, number>;
   REGIONS: Record<number, REGION>;
   hasAuction: boolean;
+  pilesToCourts: Record<1 | 2, PactsPlayer["court"]>;
 }
 
 interface PactsPlayer extends Player {

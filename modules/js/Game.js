@@ -210,6 +210,19 @@ class NotifCommon {
         });
         await Promise.all(promises);
     }
+    async notif_choosePile(args) {
+        const { pilesToCourts } = args;
+        document.querySelectorAll("[data-pile]").forEach((element) => {
+            const pileId = Number(element.dataset.pile);
+            element.dataset.court = pilesToCourts[pileId];
+        });
+    }
+    async notif_endTurn(args) {
+        const { pileId } = args;
+        document
+            .querySelector(`[data-pile="${pileId}"]`)
+            ?.removeAttribute("data-court");
+    }
 }
 
 class NotifCubes extends NotifCommon {
@@ -2027,6 +2040,7 @@ class Game {
         });
     }
     setupTemplate() {
+        const { pilesToCourts } = this.gamedatas;
         document.getElementById("gotonexttable_wrap").insertAdjacentHTML("afterend", 
         /* html */
         `<div id="pac_undoActions" class="pac_undoActions"></div>`);
@@ -2044,8 +2058,8 @@ class Game {
             <div id="pac_regions" class="pac_regions"></div>
           </div>
           <div id="pac_battleground" class="pac_battleground">
-            <div id="pac_pile-1" class="pac_pile" data-pile="1"></div>
-            <div id="pac_pile-2" class="pac_pile" data-pile="2">
+            <div id="pac_pile-1" class="pac_pile" data-pile="1" data-court=${pilesToCourts[1]}></div>
+            <div id="pac_pile-2" class="pac_pile" data-pile="2" data-court=${pilesToCourts[2]}>
               <div id="pac_pileMarker" class="pac_pileMarker pac_card"></div>
             </div>
             <div id="pac_handWrapper" class="pac_handWrapper pac_handWrapper">

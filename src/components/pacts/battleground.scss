@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background-color: #ffffff80;
+  background-color: #ffffff40;
   box-shadow: 0 0 8px black;
   border: 6px double var(--themedGreen);
   width: var(--handWidth);
@@ -25,13 +25,21 @@
 }
 
 .pac_pile {
-  background-color: #ffffff80;
+  background-color: #ffffff40;
   height: calc(var(--handHeight));
   border: 6px double var(--themedGreen);
   box-shadow: 0 0 8px black;
   height: var(--handHeight);
   width: var(--handWidth);
   padding: 8px 16px;
+
+  &[data-court="seelie"] {
+    background-color: #ffffffcc;
+  }
+
+  &[data-court="unseelie"] {
+    background-color: #00000080;
+  }
 
   &-selectable {
     border: 6px dashed black;

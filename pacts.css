@@ -88,7 +88,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background-color: rgba(255, 255, 255, 0.5019607843);
+  background-color: rgba(255, 255, 255, 0.2509803922);
   box-shadow: 0 0 8px black;
   border: 6px double var(--themedGreen);
   width: var(--handWidth);
@@ -101,13 +101,19 @@
 }
 
 .pac_pile {
-  background-color: rgba(255, 255, 255, 0.5019607843);
+  background-color: rgba(255, 255, 255, 0.2509803922);
   height: calc(var(--handHeight));
   border: 6px double var(--themedGreen);
   box-shadow: 0 0 8px black;
   height: var(--handHeight);
   width: var(--handWidth);
   padding: 8px 16px;
+}
+.pac_pile[data-court=seelie] {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+.pac_pile[data-court=unseelie] {
+  background-color: rgba(0, 0, 0, 0.5019607843);
 }
 .pac_pile-selectable {
   border: 6px dashed black;

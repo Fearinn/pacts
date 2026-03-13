@@ -68,9 +68,7 @@ class PlayerTurn extends GameState
         $this->globals->set(gPactCard, null);
 
         if ($args["_no_notify"]) {
-            $this->globals->set(gChangelingsPassive, false);
-            $this->globals->inc(gPile, 1);
-            $this->globals->set(gSavePoint, null);
+            $this->endTurn();
             return RevealCourt::class;
         }
 
@@ -282,10 +280,7 @@ class PlayerTurn extends GameState
             ],
         );
 
-        $this->globals->set(gChangelingsPassive, false);
-        $this->globals->inc(gPile, 1);
-        $this->globals->set(gSavePoint, null);
-
+        $this->endTurn();
         return RevealCourt::class;
     }
 
@@ -305,6 +300,40 @@ class PlayerTurn extends GameState
         $Changelings = new Changelings($this->game, $activePlayerId);
         $Changelings->passive($regionId);
         return PlayerTurn::class;
+    }
+
+    public function zombie(int $playerId, array $args): string
+    {
+        if ($this->globals->get(gChangelingsPassive)) {
+            return $this->actChangelingsPassive($playerId, bga_rand(1, 6));
+        }
+
+        $pileId = $args["pileId"];
+
+        $cards = $this->Pacts->getCardsInLocation("pile{$pileId}", $playerId);
+        $card = $this->getRandomZombieChoice($cards);
+        $cardId = (int) $card["id"];
+
+        $pactId = (int) $card["type_arg"];
+        $PACT = (array) $this->PACTS[$pactId];
+        $effectId = (int) $PACT["effectId"];
+
+        if ($effectId === 1) {
+            $colorId = (int) $PACT["colorId"];
+            $regionsIds = (array) $this->COLORS[$colorId]["regionsIds"];
+            $regionId = (int) $this->getRandomZombieChoice($regionsIds);
+            return $this->actPlace($playerId, $cardId, $regionId);
+        }
+
+        if ($effectId === 2) {
+            return $this->actStartMove($playerId, $cardId);
+        }
+
+        if ($effectId === 3) {
+            return $this->actPoints($playerId, $cardId);
+        }
+
+        return $this->actSkipTurn($playerId);
     }
 
     private function validateCard(int $playerId, int $cardId, int $effectId): array
@@ -342,37 +371,15 @@ class PlayerTurn extends GameState
         }
     }
 
-    public function zombie(int $playerId, array $args): string
+    private function endTurn(): void
     {
-        if ($this->globals->get(gChangelingsPassive)) {
-            return $this->actChangelingsPassive($playerId, bga_rand(1, 6));
-        }
-
-        $pileId = $args["pileId"];
-
-        $cards = $this->Pacts->getCardsInLocation("pile{$pileId}", $playerId);
-        $card = $this->getRandomZombieChoice($cards);
-        $cardId = (int) $card["id"];
-
-        $pactId = (int) $card["type_arg"];
-        $PACT = (array) $this->PACTS[$pactId];
-        $effectId = (int) $PACT["effectId"];
-
-        if ($effectId === 1) {
-            $colorId = (int) $PACT["colorId"];
-            $regionsIds = (array) $this->COLORS[$colorId]["regionsIds"];
-            $regionId = (int) $this->getRandomZombieChoice($regionsIds);
-            return $this->actPlace($playerId, $cardId, $regionId);
-        }
-
-        if ($effectId === 2) {
-            return $this->actStartMove($playerId, $cardId);
-        }
-
-        if ($effectId === 3) {
-            return $this->actPoints($playerId, $cardId);
-        }
-
-        return $this->actSkipTurn($playerId);
+        $this->notify->all(
+            "endTurn",
+            "",
+            ["pileId" => $this->globals->get(gPile)]
+        );
+        $this->globals->set(gChangelingsPassive, false);
+        $this->globals->inc(gPile, 1);
+        $this->globals->set(gSavePoint, null);
     }
 }

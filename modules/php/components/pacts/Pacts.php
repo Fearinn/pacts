@@ -93,6 +93,23 @@ class Pacts extends Cards
         return 0;
     }
 
+    public function getPilesToCourts(): array
+    {
+        $pileToCourts = [];
+
+        $players = $this->game->loadPlayersBasicInfos();
+
+        foreach ($players as $playerId => $player) {
+            foreach ([1, 2] as $pileId) {
+                if ($this->getPlayerPileId($playerId) === $pileId) {
+                    $pileToCourts[$pileId] = $this->game->getPlayerCourt($playerId);
+                }
+            }
+        }
+
+        return $pileToCourts;
+    }
+
     public function getPlayerPile(int $playerId, ?bool $excludeAbilities = false): array
     {
         $pileId = $this->getPlayerPileId($playerId);

@@ -149,6 +149,7 @@ class Game extends \Bga\GameFramework\Table
             "cubeHandCounts" => $Cubes->getHandsCounts(),
             "REGIONS" => $this->REGIONS,
             "hasAuction" => $this->tableOptions->get(oAuctionStart) === 1,
+            "pilesToCourts" => $Pacts->getPilesToCourts(),
         ];
 
         return $gamedatas;

@@ -1,4 +1,4 @@
-import type { PactsPlayer } from "./pacts.d";
+import type { PactsGamedatas, PactsPlayer } from "./pacts.d";
 import { Game } from "./pacts";
 import { PactCard } from "./components/pacts/types";
 
@@ -88,5 +88,23 @@ export class NotifCommon {
     });
 
     await Promise.all(promises);
+  }
+
+  public async notif_choosePile(args: {
+    pilesToCourts: PactsGamedatas["pilesToCourts"];
+  }): Promise<void> {
+    const { pilesToCourts } = args;
+
+    document.querySelectorAll("[data-pile]").forEach((element: HTMLElement) => {
+      const pileId = Number(element.dataset.pile);
+      element.dataset.court = pilesToCourts[pileId];
+    });
+  }
+
+  public async notif_endTurn(args: { pileId: number }): Promise<void> {
+    const { pileId } = args;
+    document
+      .querySelector(`[data-pile="${pileId}"]`)
+      ?.removeAttribute("data-court");
   }
 }

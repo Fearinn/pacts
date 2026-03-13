@@ -90,12 +90,13 @@ export class Game {
   }
 
   private setupTemplate() {
+    const { pilesToCourts } = this.gamedatas;
+
     document.getElementById("gotonexttable_wrap").insertAdjacentHTML(
       "afterend",
       /* html */
       `<div id="pac_undoActions" class="pac_undoActions"></div>`,
     );
-
     const gameAreaContainer = this.bga.gameArea.getElement();
     gameAreaContainer.insertAdjacentHTML(
       "beforeend",
@@ -111,8 +112,8 @@ export class Game {
             <div id="pac_regions" class="pac_regions"></div>
           </div>
           <div id="pac_battleground" class="pac_battleground">
-            <div id="pac_pile-1" class="pac_pile" data-pile="1"></div>
-            <div id="pac_pile-2" class="pac_pile" data-pile="2">
+            <div id="pac_pile-1" class="pac_pile" data-pile="1" data-court=${pilesToCourts[1]}></div>
+            <div id="pac_pile-2" class="pac_pile" data-pile="2" data-court=${pilesToCourts[2]}>
               <div id="pac_pileMarker" class="pac_pileMarker pac_card"></div>
             </div>
             <div id="pac_handWrapper" class="pac_handWrapper pac_handWrapper">
