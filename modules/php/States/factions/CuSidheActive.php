@@ -9,16 +9,16 @@ use Bga\GameFramework\StateType;
 use Bga\GameFramework\States\GameState;
 use Bga\GameFramework\States\PossibleAction;
 use Bga\GameFramework\VisibleSystemException;
-use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\components\factions\CuSidhe;
+use Bga\Games\Pacts\components\tiles\Tiles;
 use Bga\Games\Pacts\Game;
 use Bga\Games\Pacts\States\PlayerTurn;
 
 class CuSidheActive extends GameState
 {
     protected readonly Factions $Factions;
-    protected readonly Cubes $Cubes;
+    protected readonly Tiles $Tiles;
 
     function __construct(
         protected Game $game,
@@ -32,14 +32,14 @@ class CuSidheActive extends GameState
         );
 
         $this->Factions = new Factions($this->game);
-        $this->Cubes = new Cubes($this->game);
+        $this->Tiles = new Tiles($this->game);
     }
 
     public function getArgs(int $activePlayerId): array
     {
         return [
             "playerId" => $activePlayerId,
-            "selectableRegionsIds" => $this->Cubes->getOccupiedRegionsIds(null),
+            "selectableRegionsIds" => $this->Tiles->getOccupiedRegionsIds(),
         ];
     }
 
