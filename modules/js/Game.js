@@ -609,16 +609,19 @@ class NotifPacts extends NotifCommon {
     async notif_revealCourt(args) {
         const { playerId, card, pileId } = args;
         const { stocks } = this.game.pacts;
+        const isCurrentPlayer = playerId === this.bga.players.getCurrentPlayerId();
         const pile = stocks[`pile${pileId}`];
         pile.addCard(card, {
-            fromElement: playerId === this.bga.players.getCurrentPlayerId()
+            fromElement: isCurrentPlayer
                 ? undefined
                 : this.bga.playerPanels.getElement(playerId),
         });
-        const { hand } = stocks;
-        hand.getCards().forEach((stockCard) => {
-            hand.setCardVisible(stockCard, true);
-        });
+        if (isCurrentPlayer) {
+            const { hand } = stocks;
+            hand.getCards().forEach((stockCard) => {
+                hand.setCardVisible(stockCard, true);
+            });
+        }
     }
     async notif_revealPacts(args) {
         const { cards } = args;
