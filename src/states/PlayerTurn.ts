@@ -15,9 +15,6 @@ export class PlayerTurn extends State<Args> {
     }
 
     const { pileId, factionId } = args;
-    if (pileId === 0) {
-      return;
-    }
 
     this.restoreButtons(args);
 
@@ -131,7 +128,7 @@ export class PlayerTurn extends State<Args> {
 }
 
 interface Args {
-  pileId: 0 | 1 | 2;
+  pileId: 1 | 2;
   factionId: number;
   gChangelingsPassive: boolean;
 }

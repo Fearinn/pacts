@@ -82,7 +82,10 @@ class Pacts extends Cards
 
     public function getPlayerPileId(int $playerId): int
     {
-        if ($this->countCardsInLocation("pile1", $playerId)) {
+        if (
+            $this->countCardsInLocation("pile1", $playerId)
+            || $this->bga->globals->get(gChangelingsPassive)
+        ) {
             return 1;
         }
 

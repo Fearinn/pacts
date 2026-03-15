@@ -1852,9 +1852,6 @@ class PlayerTurn extends State {
             return;
         }
         const { pileId, factionId } = args;
-        if (pileId === 0) {
-            return;
-        }
         this.restoreButtons(args);
         const { gamedatas, pacts } = this.game;
         const { PACTS } = gamedatas;

@@ -35,9 +35,9 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
     {
         $this->globals->set(gChangelingsPassive, false);
         $players = $this->game->loadPlayersBasicInfos();
-        $currentPile = (int) $this->globals->get(gPile);
+        $currentPileId = (int) $this->globals->get(gPile);
 
-        if ($currentPile > 2) {
+        if ($currentPileId > 2) {
             return NextRound::class;
         }
 
@@ -45,35 +45,37 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
             $pileId = $this->Pacts->getPlayerPileId($playerId);
             $hasChosenCourt = $this->Pacts->countCardsInLocation("chosenCourt", $playerId) > 0;
 
-            if ($pileId === $currentPile) {
-                $this->gamestate->changeActivePlayer($playerId);
-                $factionId = $this->Factions->getPlayerFactionId($playerId);
+            if ($pileId !== $currentPileId) {
+                continue;
+            }
 
-                if ($pileId === 1 && $factionId === fChangelings) {
-                    $Changelings = new Changelings($this->game, $playerId);
-                    $Changelings->setPassive();
-                }
+            $this->gamestate->changeActivePlayer($playerId);
+            $factionId = $this->Factions->getPlayerFactionId($playerId);
 
-                if ($hasChosenCourt) {
-                    $card = $this->Pacts->moveAnyCard("chosenCourt", "pile{$pileId}", $playerId, $playerId);
-                    $pactId = (int) $card["type_arg"];
+            if ($currentPileId === 1 && $factionId === fChangelings) {
+                $Changelings = new Changelings($this->game, $playerId);
+                $Changelings->setPassive();
+            }
 
-                    $this->notify->all(
-                        "revealCourt",
-                        clienttranslate('${player_name} reveals his COURT card: ${pactLabel}'),
-                        [
-                            "playerId" => $playerId,
-                            "card" => $card,
-                            "pileId" => $pileId,
-                            "pactLabel" => $this->PACTS[$pactId]["label"],
-                            "i18n" => ["pactLabel"],
-                        ]
-                    );
+            if ($hasChosenCourt) {
+                $card = $this->Pacts->moveAnyCard("chosenCourt", "pile{$pileId}", $playerId, $playerId);
+                $pactId = (int) $card["type_arg"];
 
-                    if ($factionId === fBanshees) {
-                        $Banshees = new Banshees($this->game, $playerId);
-                        $Banshees->passive($pactId);
-                    }
+                $this->notify->all(
+                    "revealCourt",
+                    clienttranslate('${player_name} reveals his COURT card: ${pactLabel}'),
+                    [
+                        "playerId" => $playerId,
+                        "card" => $card,
+                        "pileId" => $pileId,
+                        "pactLabel" => $this->PACTS[$pactId]["label"],
+                        "i18n" => ["pactLabel"],
+                    ]
+                );
+
+                if ($factionId === fBanshees) {
+                    $Banshees = new Banshees($this->game, $playerId);
+                    $Banshees->passive($pactId);
                 }
             }
         }

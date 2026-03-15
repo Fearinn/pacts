@@ -84,7 +84,7 @@ class PlayerTurn extends GameState
         $cardCount = $this->Pacts->countCardsInPile($activePlayerId);
 
         $factionId = $this->Factions->getPlayerFactionId($activePlayerId);
-        $gChangelingsPassive = $this->globals->get(gChangelingsPassive, false);
+        $gChangelingsPassive = $this->globals->get(gChangelingsPassive);
 
         $args = [
             "pileId" => $pileId,
@@ -376,7 +376,9 @@ class PlayerTurn extends GameState
         $this->notify->all(
             "endTurn",
             "",
-            ["pileId" => $this->globals->get(gPile)]
+            [
+                "pileId" => $this->globals->get(gPile)
+            ]
         );
         $this->globals->set(gChangelingsPassive, false);
         $this->globals->inc(gPile, 1);
