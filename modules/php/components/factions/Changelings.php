@@ -34,12 +34,14 @@ class Changelings extends Faction
 
     public function active(array $regionsIds): string
     {
+        $this->notifyActive();
+
         foreach ($regionsIds as $regionId) {
             $nbr  = count($regionsIds) === 1 ? 2 : 1;
             $this->Cubes->removeOpp($this->playerId, $regionId, $nbr);
             $this->Cubes->place($this->playerId, $regionId, $nbr);
         }
-        
+
         return PlayerTurn::class;
     }
 }
