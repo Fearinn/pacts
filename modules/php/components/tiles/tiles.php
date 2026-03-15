@@ -54,8 +54,10 @@ class Tiles extends Cards
 
     public function hideCards($cards): array
     {
-        $cards = array_map(function ($card) {
-            $side = $this->bga->globals->get(gRound) <= 3 ? "back" : "front";
+        $round = $this->bga->globals->get(gRound);
+        $side = $round <= 3 ? "back" : "front";
+
+        $cards = array_map(function ($card) use ($side) {
             $card["type"] = $side;
 
             $tileId = $card["type_arg"];
@@ -73,9 +75,7 @@ class Tiles extends Cards
     public function getPublic(): array
     {
         $cards = $this->getCardsInLocation("board");
-        $cards = $this->hideCards($cards);
-
-        return $cards;
+        return $this->hideCards($cards);
     }
 
     public function getOccupiedRegionsIds(): array

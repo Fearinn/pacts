@@ -40,6 +40,7 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
     public function onEnteringState(): string
     {
         $round = $this->bga->globals->get(gRound);
+        $side = $round <= 4 ? "back" : "front";
 
         foreach ($this->REGIONS as $regionId => $REGION) {
             $playerId1 = $this->game->getPlayerIdByCourt("seelie");
@@ -54,8 +55,6 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
             }
 
             $tileId = (int) $tileCard["type_arg"];
-
-            $side = $round <= 3 ? "back" : "front";
             $points = $this->TILES[$tileId][$side];
 
             if ($cubeCount1 === $cubeCount2) {
