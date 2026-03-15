@@ -49,7 +49,7 @@ class RevealCourt extends \Bga\GameFramework\States\GameState
                 $this->gamestate->changeActivePlayer($playerId);
                 $factionId = $this->Factions->getPlayerFactionId($playerId);
 
-                if ($factionId === fChangelings) {
+                if ($pileId === 1 && $factionId === fChangelings) {
                     $Changelings = new Changelings($this->game, $playerId);
                     $Changelings->setPassive();
                 }
