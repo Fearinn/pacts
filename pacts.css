@@ -281,8 +281,8 @@
 }
 
 .pac_cubeCounter {
-  font-size: 60px;
-  font-weight: bolder;
+  font-size: 64px;
+  font-weight: bold;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -291,11 +291,11 @@
 }
 .pac_cubeCounter[data-court=seelie] {
   color: beige;
-  text-shadow: black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px;
+  text-shadow: black 0 1px 4px, black 0 1px 4px, black 0 1px 4px, black 0 1px 4px, black 0 1px 4px, black 0 1px 4px;
 }
 .pac_cubeCounter[data-court=unseelie] {
-  color: gray;
-  text-shadow: black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px, black 0 0 4px;
+  color: silver;
+  text-shadow: black 0 1px 4px, black 0 1px 4px, black 0 1px 4px, black 0 1px 4px, black 0 1px 4px, black 0 1px 4px;
 }
 
 .pac_cubeSlot {
@@ -309,6 +309,7 @@
 
 .pac_cube {
   position: absolute !important;
+  filter: drop-shadow(0 0 1px black);
 }
 
 .pac_cubeIcon {
