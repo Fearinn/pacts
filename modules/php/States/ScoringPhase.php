@@ -64,7 +64,7 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
                     $factionId = $this->Factions->getPlayerFactionId($playerId);
                     if ($factionId === fTuathDe) {
                         $TuathDe = new TuathDe($this->game, $playerId);
-                        $TuathDe->passive($points);
+                        $TuathDe->passive($points, $regionId);
                     }
                 }
                 continue;
@@ -74,12 +74,16 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
             $this->playerScore->inc(
                 $winnerId,
                 $points,
-                new NotificationMessage(
-                    '${player_name} wins a region and scores ${points} point(s)',
-                    [
-                        "points" => $points,
-                    ]
-                )
+            );
+
+            $this->notify->all(
+                "winRegion",
+                clienttranslate('${player_name} wins a region and scores ${points} point(s)'),
+                [
+                    "playerId" => $playerId,
+                    "points" => $points,
+                    "regionId" => $regionId,
+                ]
             );
         }
 

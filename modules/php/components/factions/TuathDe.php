@@ -19,19 +19,21 @@ class TuathDe extends Faction
         $this->Cubes = new Cubes($this->game);
     }
 
-    public function passive(int $points): void
+    public function passive(int $points, int $regionId): void
     {
         $this->bga->playerScore->inc(
             $this->playerId,
             $points,
-            new NotificationMessage(
-                '${player_name} wins a tied region (${factionLabel}) and scores ${points} point(s)',
-                [
-                    "points" => $points,
-                    "factionLabel" => $this->label,
-                    "i18n" => ["factionLabel"],
-                ]
-            )
+        );
+
+        $this->bga->notify->all(
+            "winRegion",
+            clienttranslate('${player_name} wins a region and scores ${points} point(s)'),
+            [
+                "playerId" => $this->playerId,
+                "points" => $points,
+                "regionId" => $regionId,
+            ]
         );
     }
 

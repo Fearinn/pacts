@@ -1,6 +1,7 @@
 import type { PactsGamedatas, PactsPlayer } from "./pacts.d";
 import { Game } from "./pacts";
 import { PactCard } from "./components/pacts/types";
+import { REGION } from "./components/regions/types";
 
 export class NotifCommon {
   protected readonly game: Game;
@@ -106,5 +107,24 @@ export class NotifCommon {
     document
       .querySelector(`[data-pile="${pileId}"]`)
       ?.removeAttribute("data-court");
+  }
+
+  public async notif_winRegion(args: {
+    playerId: number;
+    points: number;
+    regionId: REGION["id"];
+  }): Promise<void> {
+    const { playerId, points, regionId } = args;
+
+    this.bga.gameui.displayScoring(
+      `pac_region-${regionId}`,
+      this.bga.players.getPlayer(playerId).color,
+      points,
+      undefined,
+      16,
+      16,
+    );
+
+    await this.bga.gameui.wait(1000);
   }
 }

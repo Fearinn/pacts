@@ -223,6 +223,11 @@ class NotifCommon {
             .querySelector(`[data-pile="${pileId}"]`)
             ?.removeAttribute("data-court");
     }
+    async notif_winRegion(args) {
+        const { playerId, points, regionId } = args;
+        this.bga.gameui.displayScoring(`pac_region-${regionId}`, this.bga.players.getPlayer(playerId).color, points, undefined, 16, 16);
+        await this.bga.gameui.wait(1000);
+    }
 }
 
 class NotifCubes extends NotifCommon {
