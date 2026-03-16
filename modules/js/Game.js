@@ -1283,12 +1283,13 @@ class ChangelingsPassive extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
-        this.game.addUndo("actRestartTurn");
+        this.restoreButtons();
         const { board } = this.game.regions.stocks;
         board.setSelectionMode("single");
         board.onSelectionChange = (selection, { id: regionId }) => {
-            this.game.removeConfirmation();
+            this.bga.statusBar.removeActionButtons();
             if (selection.length === 0) {
+                this.restoreButtons();
                 return;
             }
             this.game.addConfirmation(_("confirm"), () => {
@@ -1302,6 +1303,12 @@ class ChangelingsPassive extends State {
         this.game.removeUndo();
         const { board } = this.game.regions.stocks;
         board.setSelectionMode("none");
+    }
+    restoreButtons() {
+        this.game.addUndo("actRestartTurn");
+        this.game.addButton("cancel", () => {
+            this.bga.states.restoreServerGameState();
+        }, { id: "pac_cancelButton", type: "alert" });
     }
 }
 
