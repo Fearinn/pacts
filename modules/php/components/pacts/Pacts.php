@@ -3,6 +3,7 @@
 namespace Bga\Games\Pacts\components\pacts;
 
 use Bga\Games\Pacts\components\Cards;
+use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\Game;
 
 class Pacts extends Cards
@@ -82,9 +83,12 @@ class Pacts extends Cards
 
     public function getPlayerPileId(int $playerId): int
     {
+        $Factions = new Factions($this->game);
+        $factionId = $Factions->getPlayerFactionId($playerId);
+
         if (
             $this->countCardsInLocation("pile1", $playerId)
-            || $this->bga->globals->get(gChangelingsPassive)
+            || $factionId === fChangelings && $this->bga->globals->get(gChangelingsPassive)
         ) {
             return 1;
         }
