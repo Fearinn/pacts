@@ -11,6 +11,7 @@ use Bga\GameFramework\States\PossibleAction;
 use Bga\Games\Pacts\components\factions\Selkies;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\ChooseMoveOrigin;
 use Bga\Games\Pacts\States\PlayerTurn;
 use Bga\Games\Pacts\States\RemoveCubes;
 
@@ -102,8 +103,7 @@ class SelkiesActive extends GameState
     ): string {
         $Selkies = new Selkies($this->game, $activePlayerId);
         $Selkies->active($cardId);
-        $this->PlayerTurn->actStartMove($activePlayerId, $cardId);
-        return SelkiesActive::class;
+        return $this->PlayerTurn->actStartMove($activePlayerId, $cardId);
     }
 
     #[PossibleAction]

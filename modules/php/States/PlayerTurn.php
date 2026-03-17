@@ -204,7 +204,7 @@ class PlayerTurn extends GameState
             $moves = $Dragons->passive();
         }
 
-        $this->globals->set(gSteps, $moves);
+        $this->globals->set(gMoves, $moves);
         return ChooseMoveOrigin::class;
     }
 
@@ -214,7 +214,7 @@ class PlayerTurn extends GameState
         #[IntParam(min: 1, max: 49)] int $cardId,
     ): string {
         $card = $this->validateCard($activePlayerId, $cardId, 4);
-        $this->globals->set(gPactCard, $card);
+        $this->globals->set(gAbilityCard, $card);
         $this->playerStats->inc(sAbilityCardsPlayed, 1, $activePlayerId);
 
         $factionId = $this->Factions->getPlayerFactionId($activePlayerId);

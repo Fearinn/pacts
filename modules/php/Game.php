@@ -29,14 +29,15 @@ use Bga\Games\Pacts\States\ChooseFaction;
 use Bga\Games\Pacts\States\ScoringPhase;
 
 define("gPactCard", "gPactCard");
+define("gAbilityCard", "gAbilityCard");
 define("gSteps", "gSteps");
+define("gMoves", "gMoves");
 define("gPile", "gPile");
 define("gRound", "gRound");
 define("gSavePoint", "gSavePoint");
 define("gTargetId", "gTargetId");
 define("gChangelingsPassive", "gChangelingsPassive");
 define("gSelkiesActive", "gSelkiesActive");
-define("gSelkiesCard", "gSelkiesCard");
 define("gTuathDeActive", "gTuathDeActive");
 define("gMissingCubes", "gMissingCubes");
 define("gRegionId", "gRegionId");
@@ -194,6 +195,7 @@ class Game extends \Bga\GameFramework\Table
         $Factions->setup();
 
         $this->globals->set(gSteps, 0);
+        $this->globals->set(gMoves, 0);
         $this->globals->set(gPile, 1);
         $this->globals->set(gRound, 1);
         $this->globals->set(gBid, 0);

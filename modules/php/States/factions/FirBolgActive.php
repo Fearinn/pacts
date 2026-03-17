@@ -49,7 +49,7 @@ class FirBolgActive extends GameState
 
     public function getArgs(int $activePlayerId): array
     {
-        $movesLeft = $this->globals->get(gSteps);
+        $movesLeft = $this->globals->get(gMoves);
         $selectableRegionsIds = $this->Cubes->getOccupiedRegionsIds(null);
 
         $selectableCourts = [];

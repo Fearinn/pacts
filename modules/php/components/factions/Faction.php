@@ -56,7 +56,7 @@ class Faction extends Factions
 
     public function discardAbilityPact(): void
     {
-        $pactCard = $this->bga->globals->get(gPactCard);
+        $pactCard = $this->bga->globals->get(gAbilityCard);
         $cardId = (int) $pactCard["id"];
         $this->Pacts->discard($this->playerId, $cardId);
     }

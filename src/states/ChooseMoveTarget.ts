@@ -12,15 +12,7 @@ export class ChooseMoveTarget extends State<Args> {
       return;
     }
 
-    this.game.addUndo("actRestartTurn");
-
-    this.game.addButton(
-      "cancel",
-      () => {
-        this.bga.states.restoreServerGameState();
-      },
-      { id: "pac_cancelButton", type: "alert" },
-    );
+    this.restoreButtons();
 
     const { originId } = args;
     const { moves, gamedatas } = this.game;
@@ -52,6 +44,18 @@ export class ChooseMoveTarget extends State<Args> {
     board.getCards().forEach((card) => {
       board.setCardVisible(card, false);
     });
+  }
+
+  private restoreButtons(): void {
+    this.game.addUndo("actRestartTurn");
+
+    this.game.addButton(
+      "cancel",
+      () => {
+        this.bga.states.restoreServerGameState();
+      },
+      { id: "pac_cancelButton", type: "alert" },
+    );
   }
 }
 

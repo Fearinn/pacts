@@ -77,8 +77,9 @@ export class SelkiesActive extends State<Args> {
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     this.game.removeUndo();
 
-    const { board } = this.game.regions.stocks;
-    board.setSelectionMode("none");
+    const { pile1, pile2 } = this.game.pacts.stocks;
+    pile1.setSelectionMode("none");
+    pile2.setSelectionMode("none");
   }
 
   private restoreButtons(args: Args): void {

@@ -12,15 +12,7 @@ export class ChooseMoveOrigin extends State<Args> {
       return;
     }
 
-    this.game.addUndo("actRestartTurn");
-
-    this.game.addButton(
-      _("finish"),
-      () => {
-        this.game.performAction("actFinishMove");
-      },
-      { id: "pac_finishButton", type: "alert" },
-    );
+    this.restoreButtons();
 
     const { selectableRegionsIds } = args;
     const { board } = this.game.regions.stocks;
@@ -33,7 +25,10 @@ export class ChooseMoveOrigin extends State<Args> {
     );
 
     board.onSelectionChange = (selection, { id: regionId }) => {
+      this.bga.statusBar.removeActionButtons();
+
       if (selection.length === 0) {
+        this.restoreButtons();
         return;
       }
 
@@ -48,10 +43,22 @@ export class ChooseMoveOrigin extends State<Args> {
 
   protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
     this.game.removeUndo();
+    const { regions, pacts } = this.game;
 
-    const { board } = this.game.regions.stocks;
+    const { board } = regions.stocks;
     board.setSelectionMode("none");
-    board.onSelectionChange = null;
+  }
+
+  private restoreButtons(): void {
+    this.game.addUndo("actRestartTurn");
+
+    this.game.addButton(
+      _("finish"),
+      () => {
+        this.game.performAction("actFinishMove");
+      },
+      { id: "pac_finishButton", type: "alert" },
+    );
   }
 }
 

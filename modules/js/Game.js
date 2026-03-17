@@ -1011,10 +1011,7 @@ class ChooseMoveOrigin extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
-        this.game.addUndo("actRestartTurn");
-        this.game.addButton(_("finish"), () => {
-            this.game.performAction("actFinishMove");
-        }, { id: "pac_finishButton", type: "alert" });
+        this.restoreButtons();
         const { selectableRegionsIds } = args;
         const { board } = this.game.regions.stocks;
         board.setSelectionMode("single");
@@ -1022,7 +1019,9 @@ class ChooseMoveOrigin extends State {
             return { id: regionId };
         }));
         board.onSelectionChange = (selection, { id: regionId }) => {
+            this.bga.statusBar.removeActionButtons();
             if (selection.length === 0) {
+                this.restoreButtons();
                 return;
             }
             this.bga.states.setClientState("ChooseMoveTarget", {
@@ -1035,9 +1034,15 @@ class ChooseMoveOrigin extends State {
     }
     onLeavingState(args, isCurrentPlayerActive) {
         this.game.removeUndo();
-        const { board } = this.game.regions.stocks;
+        const { regions, pacts } = this.game;
+        const { board } = regions.stocks;
         board.setSelectionMode("none");
-        board.onSelectionChange = null;
+    }
+    restoreButtons() {
+        this.game.addUndo("actRestartTurn");
+        this.game.addButton(_("finish"), () => {
+            this.game.performAction("actFinishMove");
+        }, { id: "pac_finishButton", type: "alert" });
     }
 }
 
@@ -1049,10 +1054,7 @@ class ChooseMoveTarget extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
-        this.game.addUndo("actRestartTurn");
-        this.game.addButton("cancel", () => {
-            this.bga.states.restoreServerGameState();
-        }, { id: "pac_cancelButton", type: "alert" });
+        this.restoreButtons();
         const { originId } = args;
         const { moves, gamedatas } = this.game;
         const { board } = moves.stocks;
@@ -1078,6 +1080,12 @@ class ChooseMoveTarget extends State {
         board.getCards().forEach((card) => {
             board.setCardVisible(card, false);
         });
+    }
+    restoreButtons() {
+        this.game.addUndo("actRestartTurn");
+        this.game.addButton("cancel", () => {
+            this.bga.states.restoreServerGameState();
+        }, { id: "pac_cancelButton", type: "alert" });
     }
 }
 
@@ -1655,8 +1663,9 @@ class SelkiesActive extends State {
     }
     onLeavingState(args, isCurrentPlayerActive) {
         this.game.removeUndo();
-        const { board } = this.game.regions.stocks;
-        board.setSelectionMode("none");
+        const { pile1, pile2 } = this.game.pacts.stocks;
+        pile1.setSelectionMode("none");
+        pile2.setSelectionMode("none");
     }
     restoreButtons(args) {
         this.game.addUndo("actRestartTurn");

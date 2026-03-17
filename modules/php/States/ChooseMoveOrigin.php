@@ -13,6 +13,7 @@ use Bga\Games\Pacts\components\factions\Dragons;
 use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\factions\SelkiesActive;
 
 class ChooseMoveOrigin extends GameState
 {
@@ -49,14 +50,14 @@ class ChooseMoveOrigin extends GameState
                 $this->Pacts->discard($activePlayerId, $pactCardId);
             }
 
-            return PlayerTurn::class;
+            return $this->actFinishMove($activePlayerId);
         }
     }
 
     public function getArgs(int $activePlayerId): array
     {
         $selectableRegionsIds = $this->Cubes->getOccupiedRegionsIds($activePlayerId);
-        $movesLeft = $this->globals->get(gSteps);
+        $movesLeft = $this->globals->get(gMoves);
         $pactCard = $this->globals->get(gPactCard);
 
         $pactId = (int) $pactCard["type_arg"];
@@ -88,7 +89,7 @@ class ChooseMoveOrigin extends GameState
         #[IntParam(min: 1, max: 6)] int $targetId,
     ): string {
         $this->Cubes->move($activePlayerId, $originId, $targetId);
-        $this->globals->inc(gSteps, -1);
+        $this->globals->inc(gMoves, -1);
         return ChooseMoveOrigin::class;
     }
 
@@ -103,8 +104,13 @@ class ChooseMoveOrigin extends GameState
             ],
         );
 
-        $this->globals->set(gSteps, 0);
-        return ChooseMoveOrigin::class;
+        $this->globals->set(gMoves, 0);
+
+        if ($this->globals->get(gSelkiesActive)) {
+            return SelkiesActive::class;
+        }
+
+        return PlayerTurn::class;
     }
 
     #[PossibleAction]

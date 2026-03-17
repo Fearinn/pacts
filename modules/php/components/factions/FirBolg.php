@@ -39,7 +39,7 @@ class FirBolg extends Faction
     public function setActive(): void
     {
         $this->notifyActive();
-        $this->bga->globals->set(gSteps, 3);
+        $this->bga->globals->set(gMoves, 3);
     }
 
     public function active(int $originId, int $targetId, string $court): string
@@ -50,7 +50,7 @@ class FirBolg extends Faction
             $this->Cubes->moveOpp($this->playerId, $originId, $targetId);
         }
 
-        $this->bga->globals->inc(gSteps, -1);
+        $this->bga->globals->inc(gMoves, -1);
         return FirBolgActive::class;
     }
 
@@ -71,6 +71,6 @@ class FirBolg extends Faction
 
     public function resetGlobals(): void
     {
-        $this->bga->globals->set(gSteps, 0);
+        $this->bga->globals->set(gMoves, 0);
     }
 }
