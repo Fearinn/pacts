@@ -80,7 +80,7 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
                 "winRegion",
                 clienttranslate('${player_name} wins a region and scores ${points} point(s)'),
                 [
-                    "playerId" => $playerId,
+                    "playerId" => $winnerId,
                     "points" => $points,
                     "regionId" => $regionId,
                 ]
