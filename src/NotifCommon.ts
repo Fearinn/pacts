@@ -15,7 +15,7 @@ export class NotifCommon {
   public async notif_incRound(args: { round: number }): Promise<void> {
     const { round } = args;
     const { board } = this.game.timeMarker.stocks;
-    board.addCard({ id: 1, location_arg: round });
+    board.addCard({ id: 1, location_arg: round <= 6 ? round : 6 });
   }
 
   public async notif_restartTurn(): Promise<void> {

@@ -2,7 +2,6 @@
 
 namespace Bga\Games\Pacts\components\cubes;
 
-use Bga\GameFramework\UserException;
 use Bga\Games\Pacts\components\Cards;
 use Bga\Games\Pacts\Game;
 

@@ -162,7 +162,7 @@ class NotifCommon {
     async notif_incRound(args) {
         const { round } = args;
         const { board } = this.game.timeMarker.stocks;
-        board.addCard({ id: 1, location_arg: round });
+        board.addCard({ id: 1, location_arg: round <= 6 ? round : 6 });
     }
     async notif_restartTurn() {
         this.bga.dialogs.showMessage(_("Undo triggered. Reload in progress..."), "info");

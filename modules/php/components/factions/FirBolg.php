@@ -2,7 +2,6 @@
 
 namespace Bga\Games\Pacts\components\factions;
 
-use Bga\GameFramework\UserException;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\Game;
 use Bga\Games\Pacts\States\factions\FirBolgActive;

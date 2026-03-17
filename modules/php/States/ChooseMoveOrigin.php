@@ -45,12 +45,10 @@ class ChooseMoveOrigin extends GameState
     public function onEnteringState(int $activePlayerId, array $args)
     {
         if ($args["_no_notify"]) {
-            if (!$this->globals->get(gSelkiesActive)) {
-                $pactCardId = (int) $args["pactCard"]["id"];
-                $this->Pacts->discard($activePlayerId, $pactCardId);
-            }
-
-            return $this->actFinishMove($activePlayerId);
+            return $this->actFinishMove(
+                $activePlayerId,
+                $args,
+            );
         }
     }
 
@@ -66,7 +64,7 @@ class ChooseMoveOrigin extends GameState
         $factionId = $this->Factions->getPlayerFactionId($activePlayerId);
         if ($factionId === fDragons) {
             $Dragons = new Dragons($this->game, $activePlayerId);
-            $totalMoves = $Dragons->passive();
+            $totalMoves = $Dragons->moves;
         }
 
         $args = [
@@ -94,8 +92,10 @@ class ChooseMoveOrigin extends GameState
     }
 
     #[PossibleAction]
-    public function actFinishMove(int $activePlayerId): string
+    public function actFinishMove(int $activePlayerId, array $args): string
     {
+        $this->globals->set(gMoves, 0);
+
         $this->notify->all(
             "message",
             clienttranslate('${player_name} finishes moving cubes'),
@@ -104,11 +104,13 @@ class ChooseMoveOrigin extends GameState
             ],
         );
 
-        $this->globals->set(gMoves, 0);
+        $pactCardId = (int) $args["pactCard"]["id"];
+        $this->Pacts->discard($activePlayerId, $pactCardId);
 
         if ($this->globals->get(gSelkiesActive)) {
             return SelkiesActive::class;
         }
+
 
         return PlayerTurn::class;
     }
