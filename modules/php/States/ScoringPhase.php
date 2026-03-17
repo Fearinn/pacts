@@ -88,6 +88,7 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
         }
 
         if ($round > 6) {
+            $this->globals->set(gRound, 6);
             return EndScore::class;
         }
 
