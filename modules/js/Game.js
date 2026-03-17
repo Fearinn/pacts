@@ -262,9 +262,8 @@ class NotifCubes extends NotifCommon {
         await Promise.all(promises);
     }
     async notif_moveCubes(args) {
-        const { playerId, targetId, cards } = args;
+        const { targetId, cards, court } = args;
         const { board } = this.cubes.stocks;
-        const { court } = this.game.gamedatas.players[playerId];
         await board[court][targetId].addCards(cards);
     }
 }
@@ -1438,36 +1437,36 @@ class FirBolgActive extends State {
                 return;
             }
             const playerId = this.bga.players.getActivePlayerId();
-            const { court } = gamedatas.players[playerId];
+            const { court: playerCourt } = gamedatas.players[playerId];
             const button1 = this.game.addButton(this.bga.gameui.format_string_recursive(_("${court} ${cubeIcon}"), {
                 playerId,
-                court: court === "seelie" ? _("Seelie") : _("Unseelie"),
+                court: playerCourt === "seelie" ? _("Seelie") : _("Unseelie"),
             }), () => {
                 this.bga.states.setClientState("FirBolgTarget", {
                     descriptionmyturn: _("${you} may move a ${cubeIcon}"),
                     args: {
                         playerId,
                         originId: regionId,
-                        court,
+                        court: playerCourt === "seelie" ? "seelie" : "unseelie",
                     },
                 });
             });
             const button2 = this.game.addButton(this.bga.gameui.format_string_recursive(_("${court} ${oppCubeIcon}"), {
                 playerId,
-                court: court === "seelie" ? _("Unseelie") : _("Seelie"),
+                court: playerCourt === "seelie" ? _("Unseelie") : _("Seelie"),
             }), () => {
                 this.bga.states.setClientState("FirBolgTarget", {
                     descriptionmyturn: _("${you} may move a ${oppCubeIcon}"),
                     args: {
                         playerId,
                         originId: regionId,
-                        court,
+                        court: playerCourt === "seelie" ? "unseelie" : "seelie",
                     },
                 });
             });
             const courts = selectableCourts[regionId];
             if (courts.length === 1) {
-                if (courts.includes(court)) {
+                if (courts.includes(playerCourt)) {
                     button1.click();
                 }
                 else {

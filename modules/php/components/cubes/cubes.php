@@ -2,6 +2,7 @@
 
 namespace Bga\Games\Pacts\components\cubes;
 
+use Bga\GameFramework\UserException;
 use Bga\Games\Pacts\components\Cards;
 use Bga\Games\Pacts\Game;
 
@@ -133,6 +134,7 @@ class Cubes extends Cards
                 "playerId" => $playerId,
                 "targetId" => $targetId,
                 "cards" => $cards,
+                "court" => $court,
                 "nbr" => count($cards),
                 "colorLabel" => $this->COLORS[$colorId]["label"],
                 "i18n" => ["colorLabel"],
@@ -146,7 +148,7 @@ class Cubes extends Cards
     public function moveOpp(int $playerId, int $originId, int $targetId): array
     {
         $oppId = $this->game->getPlayerAfter($playerId);
-        $court = $this->game->getPlayerCourt($playerId);
+        $court = $this->game->getPlayerCourt($oppId);
 
         $sql = "SELECT `card_id` FROM `{$this->dbTable}` WHERE 
         `card_type`='{$court}' AND `card_location`='board' AND `card_location_arg`={$originId} LIMIT 1";
@@ -156,12 +158,13 @@ class Cubes extends Cards
         $colorId = $this->REGIONS[$targetId]["colorId"];
 
         $this->bga->notify->all(
-            "moveCube",
+            "moveCubes",
             clienttranslate('${player_name} moves 1 ${oppCubeIcon} to a ${colorLabel} region'),
             [
                 "playerId" => $playerId,
                 "targetId" => $targetId,
-                "card" => $card,
+                "cards" => [$card],
+                "court" => $court,
                 "colorLabel" => $this->COLORS[$colorId]["label"],
                 "i18n" => ["colorLabel"],
             ]
@@ -180,7 +183,6 @@ class Cubes extends Cards
 
         $cardId = $this->game->getUniqueValueFromDB($sql);
         $card = $this->moveCard($cardId, "board", $targetId);
-
         $colorId = $this->REGIONS[$targetId]["colorId"];
 
         $this->bga->notify->all(

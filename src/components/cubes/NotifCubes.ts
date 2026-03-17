@@ -57,10 +57,10 @@ export class NotifCubes extends NotifCommon {
     playerId: number;
     targetId: number;
     cards: CubeCard[];
+    court: "seelie" | "unseelie";
   }): Promise<void> {
-    const { playerId, targetId, cards } = args;
+    const { targetId, cards, court } = args;
     const { board } = this.cubes.stocks;
-    const { court } = this.game.gamedatas.players[playerId];
     await board[court][targetId].addCards(cards);
   }
 }
