@@ -12,7 +12,7 @@ export class FirBolgActive extends State<Args> {
       return;
     }
 
-    this.restoreButtons();
+    this.restoreButtons(args);
 
     const { regions, gamedatas } = this.game;
     const { board } = regions.stocks;
@@ -88,10 +88,12 @@ export class FirBolgActive extends State<Args> {
     board.setSelectionMode("none");
   }
 
-  private restoreButtons(): void {
+  private restoreButtons(args: Args): void {
     this.game.addUndo("actRestartTurn");
+
+    const title = args.movesDone > 0 ? _("finish") : _("cancel");
     this.game.addButton(
-      _("cancel"),
+      title,
       () => {
         this.game.performAction("actCancelAbility");
       },
@@ -103,6 +105,7 @@ export class FirBolgActive extends State<Args> {
 }
 
 interface Args {
+  movesDone: number;
   selectableRegionsIds: REGION["id"][];
   selectableCourts: Record<number, ("seelie" | "unseelie")[]>;
 }

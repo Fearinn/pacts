@@ -22,6 +22,7 @@ class FirBolg extends Faction
     public function passive(): void
     {
         $notified = false;
+
         foreach ($this->REGIONS as $regionId => $REGION) {
             if ($this->Cubes->countCardsInRegion($this->playerId, $regionId) > 0) {
                 continue;
@@ -38,7 +39,7 @@ class FirBolg extends Faction
 
     public function setActive(): void
     {
-        $this->notifyActive();
+        $this->notifyActive(false);
         $this->bga->globals->set(gMoves, 3);
     }
 

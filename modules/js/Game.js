@@ -1423,7 +1423,7 @@ class FirBolgActive extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
-        this.restoreButtons();
+        this.restoreButtons(args);
         const { regions, gamedatas } = this.game;
         const { board } = regions.stocks;
         const { selectableRegionsIds, selectableCourts } = args;
@@ -1481,9 +1481,10 @@ class FirBolgActive extends State {
         const { board } = this.game.regions.stocks;
         board.setSelectionMode("none");
     }
-    restoreButtons() {
+    restoreButtons(args) {
         this.game.addUndo("actRestartTurn");
-        this.game.addButton(_("cancel"), () => {
+        const title = args.movesDone > 0 ? _("finish") : _("cancel");
+        this.game.addButton(title, () => {
             this.game.performAction("actCancelAbility");
         }, {
             type: "alert",
