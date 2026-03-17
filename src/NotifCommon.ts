@@ -115,10 +115,11 @@ export class NotifCommon {
     regionId: REGION["id"];
   }): Promise<void> {
     const { playerId, points, regionId } = args;
+    const { color } = this.bga.players.getPlayer(playerId);
 
     this.bga.gameui.displayScoring(
       `pac_region-${regionId}`,
-      this.bga.players.getPlayer(playerId).color,
+      color === "ffffff" ? "183c26" : color,
       points,
       undefined,
       16,

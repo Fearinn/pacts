@@ -225,7 +225,8 @@ class NotifCommon {
     }
     async notif_winRegion(args) {
         const { playerId, points, regionId } = args;
-        this.bga.gameui.displayScoring(`pac_region-${regionId}`, this.bga.players.getPlayer(playerId).color, points, undefined, 16, 16);
+        const { color } = this.bga.players.getPlayer(playerId);
+        this.bga.gameui.displayScoring(`pac_region-${regionId}`, color === "ffffff" ? "183c26" : color, points, undefined, 16, 16);
         await this.bga.gameui.wait(1000);
     }
 }
