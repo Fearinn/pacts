@@ -106,6 +106,7 @@ export class Game {
         <div id="pac_factionHand" class="pac_factionHand"></div>
         <div id="pac_main" class="pac_main">
           <div id="pac_mat" class="pac_mat">
+            <div id="pac_scoreTrack" class="pac_scoreTrack"></div>
             <div id="pac_timeTrack" class="pac_timeTrack"></div>
             <div id="pac_tiles" class="pac_tiles"></div>
             <div id="pac_cubes" class="pac_cubes"></div>

@@ -151,6 +151,20 @@ export class Cubes extends Cards {
 
     const stocks = {
       board,
+      scoreTrack: new BgaCards.SlotStock(
+        manager,
+        document.getElementById("pac_scoreTrack"),
+        {
+          slotsIds: Array.from({ length: 52 }, (_, i) => i),
+          mapCardToSlot: ({ location_arg: points }) => {
+            if (points > 50) {
+              return 51;
+            }
+
+            return points;
+          },
+        },
+      ),
     };
 
     this.game.cubes = {
@@ -162,9 +176,27 @@ export class Cubes extends Cards {
 
   public setup(): void {
     this.build();
-    const { cubeBoard } = this.gamedatas;
-    const { manager } = this.game.cubes;
+    const { cubeBoard, players } = this.gamedatas;
+    const { manager, stocks } = this.game.cubes;
     manager.placeCards(cubeBoard);
+
+    const { scoreTrack } = stocks;
+
+    const scoreCubes = this.game.keysToNumbers(players).map((playerId) => {
+      const score = this.bga.playerPanels.getScoreCounter(playerId).getValue();
+      const court = players[playerId].court;
+
+      const card: CubeCard = {
+        id: playerId,
+        type: court,
+        location: "scoreTrack",
+        location_arg: score,
+      };
+
+      return card;
+    });
+
+    scoreTrack.addCards(scoreCubes);
   }
 
   public async removeAllStocks(): Promise<void> {
