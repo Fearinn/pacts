@@ -37,6 +37,7 @@ import { DragonsActive } from "./states/factions/DragonsActive";
 import { FirBolgActive } from "./states/factions/FirBolgActive";
 import { FirBolgTarget } from "./states/factions/FirBolgTarget";
 import { FomoriansActive } from "./states/factions/FomoriansActive";
+import { FomoriansPassive } from "./states/factions/FomoriansPassive";
 import { KelpiesActive } from "./states/factions/KelpiesActive";
 import { SelkiesActive } from "./states/factions/SelkiesActive";
 import { SluaghActive } from "./states/factions/SluaghActive";
@@ -216,15 +217,16 @@ export class Game {
       RemoveCubes: new RemoveCubes(this),
       KelpiesActive: new KelpiesActive(this),
       ChangelingsActive: new ChangelingsActive(this),
+      ChangelingsPassive: new ChangelingsPassive(this),
       FirBolgActive: new FirBolgActive(this),
       FirBolgTarget: new FirBolgTarget(this),
-      ChangelingsPassive: new ChangelingsPassive(this),
       SluaghActive: new SluaghActive(this),
       DragonsActive: new DragonsActive(this),
       BansheesActive: new BansheesActive(this),
       CuSidheActive: new CuSidheActive(this),
       SelkiesActive: new SelkiesActive(this),
       FomoriansActive: new FomoriansActive(this),
+      FomoriansPassive: new FomoriansPassive(this),
       TuathDeActive: new TuathDeActive(this),
       TuathDeActive2: new TuathDeActive2(this),
       TuathDeTarget: new TuathDeTarget(this),
@@ -274,6 +276,7 @@ export class Game {
       | "actBansheesActive"
       | "actCuSidheActive"
       | "actFomoriansActive"
+      | "actFomoriansPassive"
       | "actTuathDeActive"
       | "actTuathDeActive2"
       | "actCancelAbility",

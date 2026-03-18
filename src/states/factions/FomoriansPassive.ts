@@ -1,0 +1,67 @@
+import { REGION } from "../../components/regions/types";
+import { Game } from "../../pacts";
+import { State } from "../State";
+
+export class FomoriansPassive extends State<Args> {
+  constructor(game: Game) {
+    super(game);
+  }
+
+  protected onEnteringState(args: Args, isCurrentPlayerActive: boolean): void {
+    if (!isCurrentPlayerActive) {
+      return;
+    }
+
+    this.restoreButtons();
+
+    const { board } = this.game.regions.stocks;
+    const { selectableRegionsIds } = args;
+
+    board.setSelectionMode("single");
+    board.setSelectableCards(
+      selectableRegionsIds.map((id) => {
+        return { id };
+      }),
+    );
+
+    board.onSelectionChange = (selection, { id: regionId }) => {
+      this.bga.statusBar.removeActionButtons();
+
+      if (selection.length === 0) {
+        this.restoreButtons();
+        return;
+      }
+
+      this.game.addConfirmation(_("confirm"), () => {
+        this.game.performAction("actFomoriansPassive", {
+          regionId,
+        });
+      });
+    };
+  }
+
+  protected onLeavingState(args: Args, isCurrentPlayerActive: boolean): void {
+    this.game.removeUndo();
+
+    const { board } = this.game.regions.stocks;
+    board.setSelectionMode("none");
+  }
+
+  private restoreButtons(): void {
+    this.game.addUndo("actRestartTurn");
+
+    this.game.addButton(
+      _("skip"),
+      () => {
+        this.game.performAction("actCancelAbility");
+      },
+      {
+        type: "alert",
+      },
+    );
+  }
+}
+
+interface Args {
+  selectableRegionsIds: REGION["id"][];
+}

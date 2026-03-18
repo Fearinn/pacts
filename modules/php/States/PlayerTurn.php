@@ -30,6 +30,7 @@ use Bga\Games\Pacts\States\factions\CuSidheActive;
 use Bga\Games\Pacts\States\factions\DragonsActive;
 use Bga\Games\Pacts\States\factions\FirBolgActive;
 use Bga\Games\Pacts\States\factions\FomoriansActive;
+use Bga\Games\Pacts\States\factions\FomoriansPassive;
 use Bga\Games\Pacts\States\factions\KelpiesActive;
 use Bga\Games\Pacts\States\factions\SelkiesActive;
 use Bga\Games\Pacts\States\factions\SluaghActive;
@@ -141,12 +142,7 @@ class PlayerTurn extends GameState
 
         if ($factionId === fFomorians) {
             $Fomorians = new Fomorians($this->game, $activePlayerId);
-            $fomorianCards = $Fomorians->passive($colorId, $regionId, $nbr);
-
-            if ($fomorianCards) {
-                $nbr *= 2;
-                $cards = array_merge($cards, $fomorianCards);
-            }
+            return $Fomorians->setPassive($colorId, $nbr);
         }
 
         $cardCount = count($cards);
@@ -380,6 +376,7 @@ class PlayerTurn extends GameState
                 "pileId" => $this->globals->get(gPile)
             ]
         );
+        
         $this->globals->set(gChangelingsPassive, false);
         $this->globals->inc(gPile, 1);
         $this->globals->set(gSavePoint, null);

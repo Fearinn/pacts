@@ -1573,6 +1573,49 @@ class FomoriansActive extends State {
     }
 }
 
+class FomoriansPassive extends State {
+    constructor(game) {
+        super(game);
+    }
+    onEnteringState(args, isCurrentPlayerActive) {
+        if (!isCurrentPlayerActive) {
+            return;
+        }
+        this.restoreButtons();
+        const { board } = this.game.regions.stocks;
+        const { selectableRegionsIds } = args;
+        board.setSelectionMode("single");
+        board.setSelectableCards(selectableRegionsIds.map((id) => {
+            return { id };
+        }));
+        board.onSelectionChange = (selection, { id: regionId }) => {
+            this.bga.statusBar.removeActionButtons();
+            if (selection.length === 0) {
+                this.restoreButtons();
+                return;
+            }
+            this.game.addConfirmation(_("confirm"), () => {
+                this.game.performAction("actFomoriansPassive", {
+                    regionId,
+                });
+            });
+        };
+    }
+    onLeavingState(args, isCurrentPlayerActive) {
+        this.game.removeUndo();
+        const { board } = this.game.regions.stocks;
+        board.setSelectionMode("none");
+    }
+    restoreButtons() {
+        this.game.addUndo("actRestartTurn");
+        this.game.addButton(_("skip"), () => {
+            this.game.performAction("actCancelAbility");
+        }, {
+            type: "alert",
+        });
+    }
+}
+
 class KelpiesActive extends State {
     constructor(game) {
         super(game);
@@ -2162,15 +2205,16 @@ class Game {
             RemoveCubes: new RemoveCubes(this),
             KelpiesActive: new KelpiesActive(this),
             ChangelingsActive: new ChangelingsActive(this),
+            ChangelingsPassive: new ChangelingsPassive(this),
             FirBolgActive: new FirBolgActive(this),
             FirBolgTarget: new FirBolgTarget(this),
-            ChangelingsPassive: new ChangelingsPassive(this),
             SluaghActive: new SluaghActive(this),
             DragonsActive: new DragonsActive(this),
             BansheesActive: new BansheesActive(this),
             CuSidheActive: new CuSidheActive(this),
             SelkiesActive: new SelkiesActive(this),
             FomoriansActive: new FomoriansActive(this),
+            FomoriansPassive: new FomoriansPassive(this),
             TuathDeActive: new TuathDeActive(this),
             TuathDeActive2: new TuathDeActive2(this),
             TuathDeTarget: new TuathDeTarget(this),

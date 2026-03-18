@@ -37,6 +37,7 @@ define("gRound", "gRound");
 define("gSavePoint", "gSavePoint");
 define("gTargetId", "gTargetId");
 define("gChangelingsPassive", "gChangelingsPassive");
+define("gFomoriansPassive", "gFomoriansPassive");
 define("gSelkiesActive", "gSelkiesActive");
 define("gTuathDeActive", "gTuathDeActive");
 define("gMissingCubes", "gMissingCubes");

@@ -5,7 +5,9 @@ namespace Bga\Games\Pacts\components\factions;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\tiles\Tiles;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\factions\FomoriansPassive;
 use Bga\Games\Pacts\States\PlayerTurn;
+use Bga\Games\Pacts\States\RemoveCubes;
 
 class Fomorians extends Faction
 {
@@ -19,14 +21,41 @@ class Fomorians extends Faction
         $this->Tiles = new Tiles($this->game);
     }
 
-    public function passive(int $colorId, int $regionId, int $nbr): array
+    public function setPassive(int $colorId, int $nbr): string
     {
         if ($colorId !== 0) {
-            return [];
+            return PlayerTurn::class;
         }
 
+        $this->bga->globals->set(gFomoriansPassive, $nbr);
+        return FomoriansPassive::class;
+    }
+
+    public function passive(int $regionId): string
+    {
         $this->notifyPassive();
-        return $this->Cubes->place($this->playerId, $regionId, $nbr);
+
+        $nbr = $this->bga->globals->get(gFomoriansPassive);
+        $this->bga->globals->set(gFomoriansPassive, null);
+
+        $cards = $this->Cubes->place($this->playerId, $regionId, $nbr);
+
+        $cardCount = count($cards);
+        if ($cardCount < $nbr) {
+            $this->bga->notify->all(
+                "message",
+                clienttranslate('${player_name} is out of ${cubeIcon}'),
+                [
+                    "playerId" => $this->playerId,
+                ]
+            );
+
+            $this->bga->globals->set(gRegionId, $regionId);
+            $this->bga->globals->set(gMissingCubes, $nbr - $cardCount);
+            return RemoveCubes::class;
+        }
+
+        return PlayerTurn::class;
     }
 
     public function active(int $regionId): string
