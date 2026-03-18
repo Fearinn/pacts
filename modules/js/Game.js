@@ -785,10 +785,10 @@ class Tiles extends Cards {
                 element.classList.add("pac_card");
             },
             setupFrontDiv: ({ value }, element) => {
-                element.style.backgroundImage = `url(${g_gamethemeurl}img/tiles/tileBack-${value}.jpg)`;
+                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`tiles/tileFront_${value}.jpg`)}`;
             },
             setupBackDiv: ({ value }, element) => {
-                element.style.backgroundImage = `url(${g_gamethemeurl}img/tiles/tileFront-${value}.jpg)`;
+                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`tiles/tileBack_${value}.jpg`)}`;
             },
         });
         const stocks = {
@@ -2124,6 +2124,7 @@ class Game {
         this.animations = new BgaAnimations.Manager({
             animationsActive: () => this.bga.gameui.bgaAnimationsActive(),
         });
+        this.preloadImages();
         this.setupTemplate();
         this.setupStocks();
         this.setupNotifications();
@@ -2138,6 +2139,31 @@ class Game {
                 new NotifTiles(this),
             ],
         });
+    }
+    preloadImages() {
+        this.bga.images.preloadImages([
+            "pacts/courtPact_0-seelie.jpg",
+            "pacts/courtPact_0-unseelie.jpg",
+            "pacts/regularPact_0.jpg",
+            "pacts/specialPact_0.jpg",
+            "cubes/seelieCube.png",
+            "cubes/unseelieCube.png",
+        ]);
+        for (let i = 1; i <= 7; i++) {
+            this.bga.images.preloadImage(`pacts/courtPact_${i}.jpg`);
+        }
+        for (let i = 8; i <= 17; i++) {
+            this.bga.images.preloadImage(`pacts/regularPact_${i}.jpg`);
+        }
+        for (let i = 18; i <= 20; i++) {
+            this.bga.images.preloadImage(`pacts/specialPact_${i}.jpg`);
+        }
+        for (let i = 1; i <= 5; i++) {
+            this.bga.images.preloadImage(`tiles/tileBack_${i}.jpg`);
+        }
+        for (let i = 3; i <= 7; i++) {
+            this.bga.images.preloadImage(`tiles/tileFront_${i}.jpg`);
+        }
     }
     setupTemplate() {
         const { pilesToCourts } = this.gamedatas;

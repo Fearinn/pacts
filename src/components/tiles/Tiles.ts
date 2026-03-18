@@ -25,10 +25,10 @@ export class Tiles extends Cards {
         element.classList.add("pac_card");
       },
       setupFrontDiv: ({ value }, element): void => {
-        element.style.backgroundImage = `url(${g_gamethemeurl}img/tiles/tileBack-${value}.jpg)`;
+        element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`tiles/tileFront_${value}.jpg`)}`;
       },
       setupBackDiv: ({ value }, element): void => {
-        element.style.backgroundImage = `url(${g_gamethemeurl}img/tiles/tileFront-${value}.jpg)`;
+        element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`tiles/tileBack_${value}.jpg`)}`;
       },
     });
 

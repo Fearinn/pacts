@@ -72,9 +72,9 @@ export class Game {
       animationsActive: () => this.bga.gameui.bgaAnimationsActive(),
     });
 
+    this.preloadImages();
     this.setupTemplate();
     this.setupStocks();
-
     this.setupNotifications();
   }
 
@@ -90,7 +90,38 @@ export class Game {
     });
   }
 
-  private setupTemplate() {
+  private preloadImages(): void {
+    this.bga.images.preloadImages([
+      "pacts/courtPact_0-seelie.jpg",
+      "pacts/courtPact_0-unseelie.jpg",
+      "pacts/regularPact_0.jpg",
+      "pacts/specialPact_0.jpg",
+      "cubes/seelieCube.png",
+      "cubes/unseelieCube.png",
+    ]);
+
+    for (let i = 1; i <= 7; i++) {
+      this.bga.images.preloadImage(`pacts/courtPact_${i}.jpg`);
+    }
+
+    for (let i = 8; i <= 17; i++) {
+      this.bga.images.preloadImage(`pacts/regularPact_${i}.jpg`);
+    }
+
+    for (let i = 18; i <= 20; i++) {
+      this.bga.images.preloadImage(`pacts/specialPact_${i}.jpg`);
+    }
+
+    for (let i = 1; i <= 5; i++) {
+      this.bga.images.preloadImage(`tiles/tileBack_${i}.jpg`);
+    }
+
+    for (let i = 3; i <= 7; i++) {
+      this.bga.images.preloadImage(`tiles/tileFront_${i}.jpg`);
+    }
+  }
+
+  private setupTemplate(): void {
     const { pilesToCourts } = this.gamedatas;
 
     document.getElementById("gotonexttable_wrap").insertAdjacentHTML(
