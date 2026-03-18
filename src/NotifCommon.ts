@@ -128,4 +128,23 @@ export class NotifCommon {
 
     await this.bga.gameui.wait(1000);
   }
+
+  public async notif_setPlayerCounter(args: {
+    playerId: number;
+    name: "player_score";
+    value: number;
+  }): Promise<void> {
+    const { playerId, name, value } = args;
+    const { cubes, gamedatas } = this.game;
+
+    if (name === "player_score") {
+      const { scoreTrack } = cubes.stocks;
+      scoreTrack.addCard({
+        id: playerId,
+        type: gamedatas.players[playerId].court,
+        location: "scoreTrack",
+        location_arg: value > 50 ? 51 : value,
+      });
+    }
+  }
 }

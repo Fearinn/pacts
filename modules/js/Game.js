@@ -251,6 +251,19 @@ class NotifCommon {
         this.bga.gameui.displayScoring(`pac_region-${regionId}`, color === "ffffff" ? "183c26" : color, points, undefined, 16, 16);
         await this.bga.gameui.wait(1000);
     }
+    async notif_setPlayerCounter(args) {
+        const { playerId, name, value } = args;
+        const { cubes, gamedatas } = this.game;
+        if (name === "player_score") {
+            const { scoreTrack } = cubes.stocks;
+            scoreTrack.addCard({
+                id: playerId,
+                type: gamedatas.players[playerId].court,
+                location: "scoreTrack",
+                location_arg: value > 50 ? 51 : value,
+            });
+        }
+    }
 }
 
 class NotifCubes extends NotifCommon {
