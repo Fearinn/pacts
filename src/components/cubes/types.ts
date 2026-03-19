@@ -3,12 +3,16 @@ import type {
   ManualPositionStock,
   SlotStock,
 } from "../../../bga-cards";
+import type { PactsPlayer } from "../../pacts.d";
 import type { Card } from "../Cards";
 
 export interface ICubes {
   manager: Manager<CubeCard>;
   stocks: {
-    board: Record<number, Record<number, ManualPositionStock<CubeCard>>>;
+    board: Record<
+      PactsPlayer["court"],
+      Record<number, ManualPositionStock<CubeCard>>
+    >;
     scoreTrack: SlotStock<CubeCard>;
   };
   counters: Record<number, Record<number | "hand", Counter>>;

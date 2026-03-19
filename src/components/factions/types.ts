@@ -13,7 +13,7 @@ export interface FactionCard extends Card {
   location: "hand" | "board";
 }
 
-export interface Faction {
+export interface FACTION {
   id: number;
   label: string;
   subtitle: string;

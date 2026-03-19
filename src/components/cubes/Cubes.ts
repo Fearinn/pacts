@@ -25,13 +25,16 @@ export class Cubes extends Cards {
       },
     });
 
-    const board: ICubes["stocks"]["board"] = {};
+    const board: ICubes["stocks"]["board"] = {
+      seelie: {},
+      unseelie: [],
+    };
     const counters: ICubes["counters"] = {};
 
-    const { players, cubeHandCounts } = this.gamedatas;
+    const { players, cubeHandCounts, factionId, oppFactionId } = this.gamedatas;
+
     this.game.keysToNumbers(players).forEach((playerId) => {
       const { court } = players[playerId];
-      board[court] = {};
 
       this.bga.playerPanels.getElement(playerId).insertAdjacentHTML(
         "beforeend",
@@ -145,6 +148,38 @@ export class Cubes extends Cards {
 
         board[court][regionId].onCardCountChange = (cardCount) => {
           counter.toValue(cardCount);
+
+          const slotElement = document.querySelector(
+            `#pac_tiles [data-slot-id="${regionId}"]`,
+          );
+
+          const oppCourt = court === "seelie" ? "unseelie" : "seelie";
+          const oppCardCount = board[oppCourt][regionId].getCardCount();
+
+          if (cardCount > oppCardCount) {
+            slotElement.classList.remove("pac_tileSlot-losing");
+            slotElement.classList.add("pac_tileSlot-winning");
+            return;
+          }
+
+          if (cardCount < oppCardCount) {
+            slotElement.classList.remove("pac_tileSlot-winning");
+            slotElement.classList.add("pac_tileSlot-losing");
+            return;
+          }
+
+          slotElement.classList.remove("pac_tileSlot-losing");
+          slotElement.classList.remove("pac_tileSlot-winning");
+
+          if (factionId === 10) {
+            slotElement.classList.add("pac_tileSlot-winning");
+            return;
+          }
+
+          if (oppFactionId === 10) {
+            slotElement.classList.add("pac_tileSlot-losing");
+            return;
+          }
         };
       });
     });
@@ -176,8 +211,11 @@ export class Cubes extends Cards {
 
   public setup(): void {
     this.build();
-    const { cubeBoard, players } = this.gamedatas;
-    const { manager, stocks } = this.game.cubes;
+
+    const { gamedatas, cubes } = this.game;
+    const { cubeBoard, players } = gamedatas;
+
+    const { manager, stocks } = cubes;
     manager.placeCards(cubeBoard);
 
     const { scoreTrack } = stocks;

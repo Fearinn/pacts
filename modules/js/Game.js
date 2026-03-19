@@ -40,12 +40,14 @@ class Cubes extends Cards {
                 element.style.backgroundImage = `url(${g_gamethemeurl}img/cubes/${court}Cube.png)`;
             },
         });
-        const board = {};
+        const board = {
+            seelie: {},
+            unseelie: [],
+        };
         const counters = {};
-        const { players, cubeHandCounts } = this.gamedatas;
+        const { players, cubeHandCounts, factionId, oppFactionId } = this.gamedatas;
         this.game.keysToNumbers(players).forEach((playerId) => {
             const { court } = players[playerId];
-            board[court] = {};
             this.bga.playerPanels.getElement(playerId).insertAdjacentHTML("beforeend", 
             /* html */
             `<div id="pac_cubeHandCounter-${playerId}" class="pac_cubeHandCounter">
@@ -123,6 +125,29 @@ class Cubes extends Cards {
                 counters[playerId][regionId] = counter;
                 board[court][regionId].onCardCountChange = (cardCount) => {
                     counter.toValue(cardCount);
+                    const slotElement = document.querySelector(`#pac_tiles [data-slot-id="${regionId}"]`);
+                    const oppCourt = court === "seelie" ? "unseelie" : "seelie";
+                    const oppCardCount = board[oppCourt][regionId].getCardCount();
+                    if (cardCount > oppCardCount) {
+                        slotElement.classList.remove("pac_tileSlot-losing");
+                        slotElement.classList.add("pac_tileSlot-winning");
+                        return;
+                    }
+                    if (cardCount < oppCardCount) {
+                        slotElement.classList.remove("pac_tileSlot-winning");
+                        slotElement.classList.add("pac_tileSlot-losing");
+                        return;
+                    }
+                    slotElement.classList.remove("pac_tileSlot-losing");
+                    slotElement.classList.remove("pac_tileSlot-winning");
+                    if (factionId === 10) {
+                        slotElement.classList.add("pac_tileSlot-winning");
+                        return;
+                    }
+                    if (oppFactionId === 10) {
+                        slotElement.classList.add("pac_tileSlot-losing");
+                        return;
+                    }
                 };
             });
         });
@@ -146,8 +171,9 @@ class Cubes extends Cards {
     }
     setup() {
         this.build();
-        const { cubeBoard, players } = this.gamedatas;
-        const { manager, stocks } = this.game.cubes;
+        const { gamedatas, cubes } = this.game;
+        const { cubeBoard, players } = gamedatas;
+        const { manager, stocks } = cubes;
         manager.placeCards(cubeBoard);
         const { scoreTrack } = stocks;
         const scoreCubes = this.game.keysToNumbers(players).map((playerId) => {
@@ -811,21 +837,8 @@ class Tiles extends Cards {
         this.build();
         const { tiles, gamedatas } = this.game;
         const { manager } = tiles;
-        const { tileCards, regionsWinnersIds } = gamedatas;
+        const { tileCards } = gamedatas;
         await manager.placeCards(tileCards);
-        if (this.bga.players.isCurrentPlayerSpectator()) {
-            return;
-        }
-        const currentPlayerId = this.bga.players.getCurrentPlayerId();
-        this.game.keysToNumbers(regionsWinnersIds).forEach((regionId) => {
-            const playerId = regionsWinnersIds[regionId];
-            const slotElement = document.querySelector(`#pac_tiles [data-slot-id="${regionId}"]`);
-            if (playerId === currentPlayerId) {
-                slotElement.classList.add("pac_tileSlot-winning");
-                return;
-            }
-            slotElement.classList.add("pac_tileSlot-losing");
-        });
     }
 }
 

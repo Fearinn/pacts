@@ -132,6 +132,8 @@ class Game extends \Bga\GameFramework\Table
         $Factions = new Factions($this);
         $Cubes = new Cubes($this);
 
+        $oppId = $this->getPlayerAfter($currentPlayerId);
+
         $gamedatas = [
             "players" => $this->getPlayersData(),
             "TILES" => $this->TILES,
@@ -147,12 +149,12 @@ class Game extends \Bga\GameFramework\Table
             "factionHand" => $Factions->getHand($currentPlayerId),
             "factionBoard" => $Factions->getBoard(),
             "factionId" => $Factions->getPlayerFactionId($currentPlayerId),
+            "oppFactionId" => $Factions->getPlayerFactionId($oppId),
             "cubeBoard" => $Cubes->getBoard(),
             "cubeHandCounts" => $Cubes->getHandsCounts(),
             "REGIONS" => $this->REGIONS,
             "hasAuction" => $this->tableOptions->get(oAuctionStart) === 1,
             "pilesToCourts" => $Pacts->getPilesToCourts(),
-            "regionsWinnersIds" => $Tiles->getRegionsWinnersIds(),
         ];
 
         return $gamedatas;
