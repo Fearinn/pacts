@@ -1,4 +1,5 @@
 import { BgaCards } from "../../libs";
+import { NotifCommon } from "../../NotifCommon";
 import { Game } from "../../pacts";
 import { PactsGamedatas } from "../../pacts.d";
 import { Cards } from "../Cards";
@@ -63,25 +64,7 @@ export class Tiles extends Cards {
     const { tileCards, regionsWinnersIds } = gamedatas;
     await manager.placeCards(tileCards);
 
-    if (this.bga.players.isCurrentPlayerSpectator()) {
-      return;
-    }
-
-    const currentPlayerId = this.bga.players.getCurrentPlayerId();
-
-    this.game.keysToNumbers(regionsWinnersIds).forEach((regionId) => {
-      const playerId = regionsWinnersIds[regionId];
-
-      const slotElement = document.querySelector(
-        `#pac_tiles [data-slot-id="${regionId}"]`,
-      );
-
-      if (playerId === currentPlayerId) {
-        slotElement.classList.add("pac_tileSlot-winning");
-        return;
-      }
-
-      slotElement.classList.add("pac_tileSlot-losing");
-    });
+    const _NotifCommon = new NotifCommon(this.game);
+    _NotifCommon.notif_updateRegionsWinners({ regionsWinnersIds });
   }
 }

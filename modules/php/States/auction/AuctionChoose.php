@@ -11,6 +11,7 @@ use Bga\GameFramework\States\PossibleAction;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\components\pacts\Pacts;
+use Bga\Games\Pacts\components\tiles\Tiles;
 use Bga\Games\Pacts\Game;
 
 class AuctionChoose extends GameState
@@ -19,6 +20,7 @@ class AuctionChoose extends GameState
     protected readonly Factions $Factions;
     protected readonly Cubes $Cubes;
     protected readonly Pacts $Pacts;
+    protected readonly Tiles $Tiles;
 
     function __construct(
         protected Game $game,
@@ -35,6 +37,7 @@ class AuctionChoose extends GameState
         $this->Factions = new Factions($this->game);
         $this->Cubes = new Cubes($this->game);
         $this->Pacts = new Pacts($this->game);
+        $this->Tiles = new Tiles($this->game);
     }
 
 
@@ -81,6 +84,14 @@ class AuctionChoose extends GameState
                 "court" => $court === "seelie" ? clienttranslate('Seelie') : clienttranslate('Unseelie'),
                 "factionLabel" => $this->FACTIONS[$factionId]["label"],
                 "i18n" => ["court", "factionLabel"],
+            ]
+        );
+
+        $this->notify->all(
+            "updateRegionsWinners",
+            "",
+            [
+                "regionsWinnersIds" => $this->Tiles->getRegionsWinnersIds()
             ]
         );
 

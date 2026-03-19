@@ -290,6 +290,24 @@ class NotifCommon {
             });
         }
     }
+    async notif_updateRegionsWinners(args) {
+        if (this.bga.players.isCurrentPlayerSpectator()) {
+            return;
+        }
+        const currentPlayerId = this.bga.players.getCurrentPlayerId();
+        const { regionsWinnersIds } = args;
+        this.game.keysToNumbers(regionsWinnersIds).forEach((regionId) => {
+            const playerId = regionsWinnersIds[regionId];
+            const slotElement = document.querySelector(`#pac_tiles [data-slot-id="${regionId}"]`);
+            if (playerId === currentPlayerId) {
+                slotElement.classList.remove("pac_tileSlot-losing");
+                slotElement.classList.add("pac_tileSlot-winning");
+                return;
+            }
+            slotElement.classList.remove("pac_tileSlot-winning");
+            slotElement.classList.add("pac_tileSlot-losing");
+        });
+    }
 }
 
 class NotifCubes extends NotifCommon {
@@ -837,8 +855,10 @@ class Tiles extends Cards {
         this.build();
         const { tiles, gamedatas } = this.game;
         const { manager } = tiles;
-        const { tileCards } = gamedatas;
+        const { tileCards, regionsWinnersIds } = gamedatas;
         await manager.placeCards(tileCards);
+        const _NotifCommon = new NotifCommon(this.game);
+        _NotifCommon.notif_updateRegionsWinners({ regionsWinnersIds });
     }
 }
 
