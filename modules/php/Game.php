@@ -152,6 +152,7 @@ class Game extends \Bga\GameFramework\Table
             "REGIONS" => $this->REGIONS,
             "hasAuction" => $this->tableOptions->get(oAuctionStart) === 1,
             "pilesToCourts" => $Pacts->getPilesToCourts(),
+            "regionsWinnersIds" => $Tiles->getRegionsWinnersIds(),
         ];
 
         return $gamedatas;

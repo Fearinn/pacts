@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Bga\Games\Pacts\States;
 
-use Bga\GameFramework\NotificationMessage;
 use Bga\GameFramework\StateType;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\factions\Factions;
@@ -42,10 +41,10 @@ class ScoringPhase extends \Bga\GameFramework\States\GameState
         $round = $this->bga->globals->get(gRound);
         $side = $round <= 4 ? "back" : "front";
 
-        foreach ($this->REGIONS as $regionId => $REGION) {
-            $playerId1 = $this->game->getPlayerIdByCourt("seelie");
-            $playerId2 = $this->game->getPlayerIdByCourt("unseelie");
+        $playerId1 = $this->game->getPlayerIdByCourt("seelie");
+        $playerId2 = $this->game->getPlayerIdByCourt("unseelie");
 
+        foreach ($this->REGIONS as $regionId => $REGION) {
             $cubeCount1 = $this->Cubes->countCardsInRegion($playerId1, $regionId);
             $cubeCount2 = $this->Cubes->countCardsInRegion($playerId2, $regionId);
 

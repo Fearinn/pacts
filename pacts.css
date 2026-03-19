@@ -1,3 +1,4 @@
+@charset "UTF-8";
 :root {
   --tileWidth: 50px;
 }
@@ -9,6 +10,20 @@
 }
 .pac_tiles .slot {
   position: absolute;
+}
+.pac_tiles .slot::after {
+  font-size: 32px;
+  position: absolute;
+  bottom: -20%;
+  right: -20%;
+}
+.pac_tiles .slot:not(:empty).pac_tileSlot-winning::after {
+  content: "✔";
+  color: yellowgreen;
+}
+.pac_tiles .slot:not(:empty).pac_tileSlot-losing::after {
+  content: "✘";
+  color: red;
 }
 .pac_tiles .slot[data-slot-id="1"] {
   left: 42.3%;
@@ -39,6 +54,12 @@
   width: var(--tileWidth);
   aspect-ratio: 1;
   box-shadow: 0 0 4px black;
+}
+.pac_tile-winning::after {
+  content: "VVVV";
+  position: absolute;
+  bottom: 0;
+  right: -5%;
 }
 
 .pac_timeTrack {

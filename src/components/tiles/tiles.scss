@@ -10,6 +10,25 @@
   .slot {
     position: absolute;
 
+    &::after {
+      font-size: 32px;
+      position: absolute;
+      bottom: -20%;
+      right: -20%;
+    }
+
+    &:not(:empty) {
+      &.pac_tileSlot-winning::after {
+        content: "\2714";
+        color: yellowgreen;
+      }
+
+      &.pac_tileSlot-losing::after {
+        content: "\2718";
+        color: red;
+      }
+    }
+
     &[data-slot-id="1"] {
       left: 42.3%;
       top: 50%;
@@ -41,4 +60,11 @@
   width: var(--tileWidth);
   aspect-ratio: 1;
   box-shadow: 0 0 4px black;
+
+  &-winning::after {
+    content: "VVVV";
+    position: absolute;
+    bottom: 0;
+    right: -5%;
+  }
 }

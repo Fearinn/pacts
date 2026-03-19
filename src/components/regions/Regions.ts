@@ -50,6 +50,7 @@ export class Regions extends Cards {
   public setup(): void {
     this.build();
     const { manager } = this.game.regions;
+
     manager.placeCards([
       { id: 1 },
       { id: 2 },

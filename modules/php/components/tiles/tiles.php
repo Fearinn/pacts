@@ -3,6 +3,8 @@
 namespace Bga\Games\Pacts\components\tiles;
 
 use Bga\Games\Pacts\components\Cards;
+use Bga\Games\Pacts\components\cubes\Cubes;
+use Bga\Games\Pacts\components\factions\Factions;
 use Bga\Games\Pacts\Game;
 
 class Tiles extends Cards
@@ -78,12 +80,17 @@ class Tiles extends Cards
         return $this->hideCards($cards);
     }
 
+    private function isRegionOccupied(int $regionId): bool
+    {
+        return $this->countCardsInLocation("board", $regionId) > 0;
+    }
+
     public function getOccupiedRegionsIds(): array
     {
         $regionsIds = [];
 
         foreach ($this->REGIONS as $regionId => $REGION) {
-            if ($this->countCardsInLocation("board", $regionId) > 0) {
+            if ($this->isRegionOccupied($regionId)) {
                 $regionsIds[] = $regionId;
             }
         }
@@ -111,5 +118,45 @@ class Tiles extends Cards
         );
 
         return $cards;
+    }
+
+    public function getRegionsWinnersIds(): array
+    {
+        $winnersIds = [];
+
+        $playerId1 = $this->game->getPlayerIdByCourt("seelie");
+        $playerId2 = $this->game->getPlayerIdByCourt("unseelie");
+
+        $Cubes = new Cubes($this->game);
+        $occupiedRegionsIds = $this->getOccupiedRegionsIds();
+        $Factions = new Factions($this->game);
+
+        foreach ($this->REGIONS as $regionId => $REGION) {
+            if (!$this->isRegionOccupied($regionId)) {
+                continue;
+            }
+
+            $playerId1 = $this->game->getPlayerIdByCourt("seelie");
+            $playerId2 = $this->game->getPlayerIdByCourt("unseelie");
+
+            $cubeCount1 = $Cubes->countCardsInRegion($playerId1, $regionId);
+            $cubeCount2 = $Cubes->countCardsInRegion($playerId2, $regionId);
+
+            if ($cubeCount1 === $cubeCount2) {
+                foreach ([$playerId1, $playerId2] as $playerId) {
+                    $factionId = $Factions->getPlayerFactionId($playerId);
+
+                    if ($factionId === fTuathDe) {
+                        $winnersIds[$regionId] = $playerId;
+                    }
+                }
+
+                continue;
+            }
+
+            $winnersIds[$regionId] = $cubeCount1 > $cubeCount2 ? $playerId1 : $playerId2;
+        }
+
+        return $winnersIds;
     }
 }
