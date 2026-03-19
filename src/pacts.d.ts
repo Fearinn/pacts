@@ -27,6 +27,7 @@ export interface PactsGamedatas extends Gamedatas<PactsPlayer> {
   REGIONS: Record<REGION["id"], REGION>;
   hasAuction: boolean;
   pilesToCourts: Record<1 | 2, PactsPlayer["court"]>;
+  regionsWinnersIds: Record<REGION["id"], number>;
 }
 
 interface PactsPlayer extends Player {
