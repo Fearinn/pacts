@@ -5,11 +5,14 @@ declare(strict_types=1);
 namespace Bga\Games\Pacts\States\auction;
 
 use Bga\GameFramework\StateType;
+use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
 use Bga\Games\Pacts\States\ChooseCourt;
 
 class AfterBid extends \Bga\GameFramework\States\GameState
 {
+    protected readonly Pacts $Pacts;
+
     function __construct(
         protected Game $game,
     ) {
@@ -19,6 +22,8 @@ class AfterBid extends \Bga\GameFramework\States\GameState
             type: StateType::GAME,
             description: "...",
         );
+
+        $this->Pacts = new Pacts($this->game);
     }
 
     public function onEnteringState(int $activePlayerId): string
@@ -28,6 +33,19 @@ class AfterBid extends \Bga\GameFramework\States\GameState
         $this->gamestate->changeActivePlayer($oppId);
 
         if ($bid === 0 && (int) $this->game->getPlayerNoById($activePlayerId) === 2) {
+            $this->Pacts->moveAllCardsInLocation("box", "hand", $activePlayerId, $activePlayerId);
+            $this->Pacts->moveAllCardsInLocation("box", "hand", $oppId, $oppId);
+
+            $this->notify->all(
+                "auctionChoose",
+                "",
+                [
+                    "playerId" => $activePlayerId,
+                    "players" => $this->game->getPlayersData(),
+                    "courtCards" => $this->Pacts->getCourtCards(),
+                ]
+            );
+
             return ChooseCourt::class;
         }
 
