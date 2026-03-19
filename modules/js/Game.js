@@ -218,7 +218,7 @@ class NotifCommon {
     }
     async notif_auctionChoose(args) {
         let oldPlayers = this.game.gamedatas.players;
-        const { players, courtCards } = args;
+        const { players, courtCards, factionCards } = args;
         this.game.keysToNumbers(oldPlayers).forEach((playerId) => {
             const player = players[playerId];
             oldPlayers[playerId] = {
@@ -244,14 +244,14 @@ class NotifCommon {
                 .firstElementChild.style.color = `#${color}`;
             document.querySelector(`#pac_cubeHandCounter-${playerId} i[data-court]`).dataset.court = court;
         });
-        const { board, hand: factionHand } = this.game.factions.stocks;
-        await board.addCards(factionHand.getCards());
+        const { board } = this.game.factions.stocks;
+        await board.addCards(factionCards);
         const promises = [];
-        const { hand: courtHand } = this.game.pacts.stocks;
+        const { hand } = this.game.pacts.stocks;
         courtCards.forEach((card) => {
             const playerId = this.bga.players.getCurrentPlayerId();
             if (card.location_arg === playerId) {
-                promises.push(courtHand.addCard(card, {
+                promises.push(hand.addCard(card, {
                     fromElement: this.bga.playerPanels.getElement(playerId),
                 }));
             }
@@ -390,15 +390,16 @@ class Factions extends Cards {
             hand: new BgaCards.LineStock(manager, document.getElementById("pac_factionHand"), {
                 gap: "16px",
                 autoPlace: ({ location }) => {
+                    const stateName = this.bga.states.getCurrentMainStateName();
                     return (location === "hand" ||
-                        (location === "board" && this.gamedatas.hasAuction));
+                        (location === "board" &&
+                            ["AuctionBid", "AuctionChoose"].includes(stateName)));
                 },
             }),
             board: new BgaCards.LineStock(manager, document.getElementById("pac_factionBoard"), {
                 gap: "16px",
                 autoPlace: ({ location }) => {
-                    const autoPlace = location === "board";
-                    return autoPlace;
+                    return location === "board";
                 },
                 sort: (a, b) => {
                     const currentPlayerId = this.bga.players.getCurrentPlayerId();

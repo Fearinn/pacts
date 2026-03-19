@@ -2,6 +2,7 @@ import type { PactsGamedatas, PactsPlayer } from "./pacts.d";
 import { Game } from "./pacts";
 import { PactCard } from "./components/pacts/types";
 import { REGION } from "./components/regions/types";
+import { FactionCard } from "./components/factions/types";
 
 export class NotifCommon {
   protected readonly game: Game;
@@ -30,9 +31,10 @@ export class NotifCommon {
   public async notif_auctionChoose(args: {
     players: Record<number, PactsPlayer>;
     courtCards: PactCard[];
+    factionCards: FactionCard[];
   }): Promise<void> {
     let oldPlayers = this.game.gamedatas.players;
-    const { players, courtCards } = args;
+    const { players, courtCards, factionCards } = args;
 
     this.game.keysToNumbers(oldPlayers).forEach((playerId) => {
       const player = players[playerId];
@@ -72,16 +74,17 @@ export class NotifCommon {
       ).dataset.court = court;
     });
 
-    const { board, hand: factionHand } = this.game.factions.stocks;
-    await board.addCards(factionHand.getCards());
+    const { board } = this.game.factions.stocks;
+    await board.addCards(factionCards);
 
     const promises = [];
-    const { hand: courtHand } = this.game.pacts.stocks;
+    const { hand } = this.game.pacts.stocks;
+
     courtCards.forEach((card) => {
       const playerId = this.bga.players.getCurrentPlayerId();
       if (card.location_arg === playerId) {
         promises.push(
-          courtHand.addCard(card, {
+          hand.addCard(card, {
             fromElement: this.bga.playerPanels.getElement(playerId),
           }),
         );

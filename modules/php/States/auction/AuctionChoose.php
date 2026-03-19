@@ -71,6 +71,10 @@ class AuctionChoose extends GameState
             $this->Cubes->moveAllCardsInLocation("hand", "hand", $oppId, $activePlayerId);
             $this->Cubes->moveAllCardsInLocation("temp", "hand", $oppId, $oppId);
 
+            $this->Factions->moveAnyCard("board", "temp", $activePlayerId, $oppId);
+            $this->Factions->moveAnyCard("board", "board", $oppId, $activePlayerId);
+            $this->Factions->moveAnyCard("temp", "board", $oppId, $oppId);
+
             $this->game->reloadPlayersBasicInfos();
         }
 
@@ -81,6 +85,7 @@ class AuctionChoose extends GameState
                 "playerId" => $activePlayerId,
                 "players" => $this->game->getPlayersData(),
                 "courtCards" => $this->Pacts->getCourtCards(),
+                "factionCards" => $this->Factions->getBoard(),
                 "court" => $court === "seelie" ? clienttranslate('Seelie') : clienttranslate('Unseelie'),
                 "factionLabel" => $this->FACTIONS[$factionId]["label"],
                 "i18n" => ["court", "factionLabel"],

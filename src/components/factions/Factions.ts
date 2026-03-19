@@ -67,9 +67,11 @@ export class Factions extends Cards {
         {
           gap: "16px",
           autoPlace: ({ location }) => {
+            const stateName = this.bga.states.getCurrentMainStateName();
             return (
               location === "hand" ||
-              (location === "board" && this.gamedatas.hasAuction)
+              (location === "board" &&
+                ["AuctionBid", "AuctionChoose"].includes(stateName))
             );
           },
         },
@@ -80,9 +82,7 @@ export class Factions extends Cards {
         {
           gap: "16px",
           autoPlace: ({ location }) => {
-            const autoPlace = location === "board";
-
-            return autoPlace;
+            return location === "board";
           },
           sort: (a, b) => {
             const currentPlayerId = this.bga.players.getCurrentPlayerId();
