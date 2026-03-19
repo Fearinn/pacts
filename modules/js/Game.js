@@ -125,27 +125,32 @@ class Cubes extends Cards {
                 counters[playerId][regionId] = counter;
                 board[court][regionId].onCardCountChange = (cardCount) => {
                     counter.toValue(cardCount);
+                    if (this.bga.players.isCurrentPlayerSpectator()) {
+                        return;
+                    }
                     const slotElement = document.querySelector(`#pac_tiles [data-slot-id="${regionId}"]`);
+                    const isCurrentPlayer = playerId === this.bga.players.getCurrentPlayerId();
                     const oppCourt = court === "seelie" ? "unseelie" : "seelie";
                     const oppCardCount = board[oppCourt][regionId].getCardCount();
+                    const winningClass = "pac_tileSlot-winning";
+                    const losingClass = "pac_tileSlot-losing";
+                    slotElement.classList.remove(losingClass);
+                    slotElement.classList.remove(winningClass);
+                    console.log(cardCount, oppCardCount, isCurrentPlayer);
                     if (cardCount > oppCardCount) {
-                        slotElement.classList.remove("pac_tileSlot-losing");
-                        slotElement.classList.add("pac_tileSlot-winning");
+                        slotElement.classList.add(isCurrentPlayer ? winningClass : losingClass);
                         return;
                     }
                     if (cardCount < oppCardCount) {
-                        slotElement.classList.remove("pac_tileSlot-winning");
-                        slotElement.classList.add("pac_tileSlot-losing");
+                        slotElement.classList.add(isCurrentPlayer ? losingClass : winningClass);
                         return;
                     }
-                    slotElement.classList.remove("pac_tileSlot-losing");
-                    slotElement.classList.remove("pac_tileSlot-winning");
                     if (factionId === 10) {
-                        slotElement.classList.add("pac_tileSlot-winning");
+                        slotElement.classList.add(isCurrentPlayer ? winningClass : losingClass);
                         return;
                     }
                     if (oppFactionId === 10) {
-                        slotElement.classList.add("pac_tileSlot-losing");
+                        slotElement.classList.add(isCurrentPlayer ? losingClass : winningClass);
                         return;
                     }
                 };
