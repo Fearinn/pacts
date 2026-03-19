@@ -60,7 +60,7 @@ class AuctionBid extends GameState
             ],
         );
 
-        return AfterBid::class;
+        return AfterAuctionBid::class;
     }
 
     #[PossibleAction]
@@ -92,7 +92,7 @@ class AuctionBid extends GameState
         }
 
         $this->globals->set(gSteps, $bid);
-        return AfterBid::class;
+        return AfterAuctionBid::class;
     }
 
     public function zombie(int $playerId): string

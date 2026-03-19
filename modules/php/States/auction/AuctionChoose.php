@@ -100,7 +100,7 @@ class AuctionChoose extends GameState
             ]
         );
 
-        return AuctionPlace::class;
+        return AfterAuctionChoose::class;
     }
 
     public function zombie(int $playerId): string

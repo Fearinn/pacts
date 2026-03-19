@@ -9,7 +9,7 @@ use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
 use Bga\Games\Pacts\States\ChooseCourt;
 
-class AfterBid extends \Bga\GameFramework\States\GameState
+class AfterAuctionBid extends \Bga\GameFramework\States\GameState
 {
     protected readonly Pacts $Pacts;
 
