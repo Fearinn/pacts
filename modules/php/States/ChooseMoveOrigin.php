@@ -104,13 +104,13 @@ class ChooseMoveOrigin extends GameState
             ],
         );
 
-        $pactCardId = (int) $args["pactCard"]["id"];
-        $this->Pacts->discard($activePlayerId, $pactCardId);
 
         if ($this->globals->get(gSelkiesActive)) {
             return SelkiesActive::class;
         }
 
+        $pactCardId = (int) $args["pactCard"]["id"];
+        $this->Pacts->discard($activePlayerId, $pactCardId);
 
         return PlayerTurn::class;
     }
