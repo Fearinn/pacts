@@ -51,10 +51,9 @@ export class BansheesActive extends State<Args> {
     this.game.addUndo("actRestartTurn");
 
     const { stepsLeft } = args;
-    const title = stepsLeft === 3 ? _("cancel") : _("finish");
 
     this.game.addButton(
-      title,
+      stepsLeft === 3 ? _("cancel") : _("finish"),
       () => {
         this.game.performAction("actCancelAbility");
       },

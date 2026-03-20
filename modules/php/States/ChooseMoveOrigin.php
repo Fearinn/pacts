@@ -94,7 +94,17 @@ class ChooseMoveOrigin extends GameState
     #[PossibleAction]
     public function actFinishMove(int $activePlayerId, array $args): string
     {
+        $gSelkiesActive = $this->globals->get(gSelkiesActive);
         $this->globals->set(gMoves, 0);
+        $this->globals->set(gPactCard, null);
+
+        if ($args["movesDone"] === 0) {
+            if ($gSelkiesActive) {
+                return SelkiesActive::class;
+            }
+
+            return PlayerTurn::class;
+        }
 
         $this->notify->all(
             "message",
@@ -105,7 +115,7 @@ class ChooseMoveOrigin extends GameState
         );
 
 
-        if ($this->globals->get(gSelkiesActive)) {
+        if ($gSelkiesActive) {
             return SelkiesActive::class;
         }
 

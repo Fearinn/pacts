@@ -1098,7 +1098,8 @@ class ChooseMoveOrigin extends State {
         if (!isCurrentPlayerActive) {
             return;
         }
-        this.restoreButtons();
+        this.restoreButtons(args);
+        console.log(args);
         const { selectableRegionsIds } = args;
         const { board } = this.game.regions.stocks;
         board.setSelectionMode("single");
@@ -1108,7 +1109,7 @@ class ChooseMoveOrigin extends State {
         board.onSelectionChange = (selection, { id: regionId }) => {
             this.bga.statusBar.removeActionButtons();
             if (selection.length === 0) {
-                this.restoreButtons();
+                this.restoreButtons(args);
                 return;
             }
             this.bga.states.setClientState("ChooseMoveTarget", {
@@ -1121,13 +1122,13 @@ class ChooseMoveOrigin extends State {
     }
     onLeavingState(args, isCurrentPlayerActive) {
         this.game.removeUndo();
-        const { regions, pacts } = this.game;
-        const { board } = regions.stocks;
+        const { board } = this.game.regions.stocks;
         board.setSelectionMode("none");
     }
-    restoreButtons() {
+    restoreButtons(args) {
         this.game.addUndo("actRestartTurn");
-        this.game.addButton(_("finish"), () => {
+        const { movesDone } = args;
+        this.game.addButton(movesDone === 0 ? _("cancel") : _("finish"), () => {
             this.game.performAction("actFinishMove");
         }, { id: "pac_finishButton", type: "alert" });
     }
@@ -1308,8 +1309,7 @@ class BansheesActive extends State {
     restoreButtons(args) {
         this.game.addUndo("actRestartTurn");
         const { stepsLeft } = args;
-        const title = stepsLeft === 3 ? _("cancel") : _("finish");
-        this.game.addButton(title, () => {
+        this.game.addButton(stepsLeft === 3 ? _("cancel") : _("finish"), () => {
             this.game.performAction("actCancelAbility");
         }, {
             type: "alert",
@@ -1801,8 +1801,7 @@ class SelkiesActive extends State {
     restoreButtons(args) {
         this.game.addUndo("actRestartTurn");
         const { stepsLeft } = args;
-        const title = stepsLeft === 2 ? _("cancel") : _("finish");
-        this.game.addButton(title, () => {
+        this.game.addButton(stepsLeft === 2 ? _("cancel") : _("finish"), () => {
             this.game.performAction("actCancelAbility");
         }, {
             type: "alert",
