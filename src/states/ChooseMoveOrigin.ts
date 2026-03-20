@@ -34,7 +34,7 @@ export class ChooseMoveOrigin extends State<Args> {
       }
 
       this.bga.states.setClientState("ChooseMoveTarget", {
-        descriptionmyturn: _("${you} may move a cube into a neighbor region"),
+        descriptionmyturn: _("${you} may move a cube"),
         args: {
           originId: regionId,
         },

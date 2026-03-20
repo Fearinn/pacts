@@ -18,7 +18,7 @@ export class Moves extends Cards {
     const manager = new BgaCards.Manager<MoveCard>({
       animationManager: this.game.animations,
       type: "pac_move",
-      cardHeight: 40,
+      cardHeight: 57.14,
       cardWidth: 100,
       selectableCardStyle: {
         outlineSize: 0,

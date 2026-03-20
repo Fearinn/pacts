@@ -466,7 +466,7 @@ class Moves extends Cards {
         const manager = new BgaCards.Manager({
             animationManager: this.game.animations,
             type: "pac_move",
-            cardHeight: 40,
+            cardHeight: 57.14,
             cardWidth: 100,
             selectableCardStyle: {
                 outlineSize: 0,
@@ -1113,7 +1113,7 @@ class ChooseMoveOrigin extends State {
                 return;
             }
             this.bga.states.setClientState("ChooseMoveTarget", {
-                descriptionmyturn: _("${you} may move a cube into a neighbor region"),
+                descriptionmyturn: _("${you} may move a cube"),
                 args: {
                     originId: regionId,
                 },
@@ -2234,8 +2234,8 @@ class Game {
           <div id="pac_mat" class="pac_mat">
             <div id="pac_scoreTrack" class="pac_scoreTrack"></div>
             <div id="pac_timeTrack" class="pac_timeTrack"></div>
-            <div id="pac_tiles" class="pac_tiles"></div>
             <div id="pac_cubes" class="pac_cubes"></div>
+            <div id="pac_tiles" class="pac_tiles"></div>
             <div id="pac_moves" class="pac_moves"></div>
             <div id="pac_regions" class="pac_regions"></div>
           </div>
