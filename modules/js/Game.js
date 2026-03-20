@@ -37,7 +37,7 @@ class Cubes extends Cards {
             setupDiv: ({ type: court }, element) => {
                 element.classList.add("pac_card");
                 element.dataset.court = court;
-                element.style.backgroundImage = `url(${g_gamethemeurl}img/cubes/${court}Cube.png)`;
+                element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`cubes/${court}Cube.png`)})`;
             },
         });
         const board = {
@@ -136,7 +136,6 @@ class Cubes extends Cards {
                     const losingClass = "pac_tileSlot-losing";
                     slotElement.classList.remove(losingClass);
                     slotElement.classList.remove(winningClass);
-                    console.log(cardCount, oppCardCount, isCurrentPlayer);
                     if (cardCount > oppCardCount) {
                         slotElement.classList.add(isCurrentPlayer ? winningClass : losingClass);
                         return;
@@ -1768,7 +1767,7 @@ class SelkiesActive extends State {
             const { effectId, value: nbr } = PACTS[pactId];
             if (effectId === 1) {
                 this.bga.states.setClientState("ChooseRegionToPlace", {
-                    descriptionmyturn: _("${you} may place ${nbr} ${cubeIcon} in a region"),
+                    descriptionmyturn: _("${you} may place ${nbr} ${cubeIcon} in 1 region"),
                     args: { pactCard, pileId, nbr, selectableCards },
                 });
                 return;
@@ -1783,7 +1782,7 @@ class SelkiesActive extends State {
                 });
                 this.game.addButton(_("PLACE 4 WILD (Selkies)"), () => {
                     this.bga.states.setClientState("ChooseRegionToPlace", {
-                        descriptionmyturn: _("Selkies: ${you} may place 4 ${cubeIcon} in a region"),
+                        descriptionmyturn: _("Selkies: ${you} may place 4 ${cubeIcon} in 1 region"),
                         args: { pactCard, pileId },
                     });
                 }, {
@@ -2020,7 +2019,7 @@ class PlayerTurn extends State {
             const { effectId, value: nbr } = PACTS[pactId];
             if (effectId === 1) {
                 this.bga.states.setClientState("ChooseRegionToPlace", {
-                    descriptionmyturn: _("${you} may place ${nbr} ${cubeIcon} in a region"),
+                    descriptionmyturn: _("${you} may place ${nbr} ${cubeIcon} in 1 region"),
                     args: { pactCard, pileId, nbr },
                 });
                 return;
@@ -2036,7 +2035,7 @@ class PlayerTurn extends State {
                 if (factionId === 8) {
                     this.game.addButton(_("PLACE 4 WILD (Selkies)"), () => {
                         this.bga.states.setClientState("ChooseRegionToPlace", {
-                            descriptionmyturn: _("Selkies: ${you} may place 4 ${cubeIcon} in a region"),
+                            descriptionmyturn: _("Selkies: ${you} may place 4 ${cubeIcon} in 1 region"),
                             args: { pactCard, pileId },
                         });
                     }, {

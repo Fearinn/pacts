@@ -1,4 +1,3 @@
-import { ManualPositionStock } from "../../../bga-cards";
 import { BgaCards } from "../../libs";
 import type { Game } from "../../pacts";
 import { Cards } from "../Cards";
@@ -21,7 +20,7 @@ export class Cubes extends Cards {
       setupDiv: ({ type: court }, element): void => {
         element.classList.add("pac_card");
         element.dataset.court = court;
-        element.style.backgroundImage = `url(${g_gamethemeurl}img/cubes/${court}Cube.png)`;
+        element.style.backgroundImage = `url(${this.bga.images.getImgUrl(`cubes/${court}Cube.png`)})`;
       },
     });
 
@@ -168,8 +167,6 @@ export class Cubes extends Cards {
 
           slotElement.classList.remove(losingClass);
           slotElement.classList.remove(winningClass);
-
-          console.log(cardCount, oppCardCount, isCurrentPlayer);
 
           if (cardCount > oppCardCount) {
             slotElement.classList.add(
