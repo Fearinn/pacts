@@ -1924,13 +1924,17 @@ class TuathDeActive2 extends State {
             }
             const { court } = gamedatas.players[playerId];
             const cubeCount = cubes.stocks.board[court][regionId].getCardCount();
-            for (let nbr = 1; nbr <= cubeCount; nbr++) {
-                this.game.addButton(`${nbr}`, () => {
+            for (let nbr = 1; nbr <= cubeCount && nbr <= 3; nbr++) {
+                const button = this.game.addButton(`${nbr}`, () => {
                     this.bga.states.setClientState("TuathDeTarget", {
                         descriptionmyturn: _("You may move up to ${nbr} ${cubeIcon}"),
                         args: { originId: regionId, nbr },
                     });
                 });
+                if (cubeCount === 1) {
+                    button.click();
+                    break;
+                }
             }
         };
     }
