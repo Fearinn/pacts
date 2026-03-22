@@ -12,6 +12,8 @@ use Bga\GameFramework\VisibleSystemException;
 use Bga\Games\Pacts\components\cubes\Cubes;
 use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
+use Bga\Games\Pacts\States\factions\SelkiesActive;
+use Bga\Games\Pacts\States\factions\TuathDeActive2;
 
 class RemoveCubes extends GameState
 {
@@ -123,6 +125,10 @@ class RemoveCubes extends GameState
 
     public function zombie(int $playerId, array $args): string
     {
+        $selectableRegionsIds = (array) $args["selectableRegionsIds"];
+        $originId = $this->getRandomZombieChoice($selectableRegionsIds);
+        $this->actRemove($playerId, $args, $originId);
+
         return RemoveCubes::class;
     }
 }
