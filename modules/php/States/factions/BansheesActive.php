@@ -57,7 +57,7 @@ class BansheesActive extends GameState
 
         return [
             "playerId" => $activePlayerId,
-            "selectableRegionsIds" => $selectableRegionsIds,
+            "selectableRegionsIds" => array_values($selectableRegionsIds),
             "stepsLeft" => $stepsLeft,
             "stepsDone" => 3 - $stepsLeft,
             "_no_notify" => $stepsLeft === 0,
