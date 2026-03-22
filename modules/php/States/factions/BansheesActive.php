@@ -19,6 +19,7 @@ class BansheesActive extends GameState
 {
     protected readonly Factions $Factions;
     protected readonly Cubes $Cubes;
+    protected readonly array $REGIONS;
 
     function __construct(
         protected Game $game,
@@ -33,6 +34,7 @@ class BansheesActive extends GameState
 
         $this->Factions = new Factions($this->game);
         $this->Cubes = new Cubes($this->game);
+        $this->REGIONS = $this->game->REGIONS;
     }
 
     public function onEnteringState(int $activePlayerId, array $args)
@@ -52,7 +54,9 @@ class BansheesActive extends GameState
 
         $selectableRegionsIds = array_filter($occupiedRegionsIds, function ($regionId) {
             $targetId = (int) $this->globals->get(gTargetId);
-            return !$targetId || $regionId === $targetId;
+            $colorId = (int) $this->REGIONS[$regionId]["colorId"];
+
+            return !$targetId || $colorId === $targetId;
         });
 
         return [
