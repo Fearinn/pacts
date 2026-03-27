@@ -112,6 +112,8 @@ class Game extends \Bga\GameFramework\Table
                 $args["player_id2"] = $playerId;
             }
 
+            $args["cubeIcon"] = clienttranslate("cube(s)");
+            $args["oppCubeIcon"] = clienttranslate("opposing cube(s)");
             return $args;
         });
     }
