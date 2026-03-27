@@ -31,8 +31,8 @@ class ChooseMoveOrigin extends GameState
             $game,
             id: 11,
             type: StateType::ACTIVE_PLAYER,
-            descriptionMyTurn: clienttranslate('${you} may move a ${cubeIcon} from a region (${movesDone}/${totalMoves})'),
-            description: clienttranslate('${actplayer} may move a ${cubeIcon} a region (${movesDone}/${totalMoves})'),
+            descriptionMyTurn: clienttranslate('${you} may move a ${cubeIcon} (${movesDone}/${totalMoves})'),
+            description: clienttranslate('${actplayer} may move a ${cubeIcon} (${movesDone}/${totalMoves})'),
         );
 
         $this->REGIONS = $this->game->REGIONS;
