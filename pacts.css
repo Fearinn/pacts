@@ -631,8 +631,9 @@
 }
 
 .pac_move {
-  pointer-events: auto;
   position: absolute !important;
+  perspective: 0;
+  pointer-events: auto;
 }
 .pac_move-front {
   background-image: url("img/move.png");
