@@ -211,10 +211,13 @@ class NotifCommon {
         this.game = game;
         this.bga = game.bga;
     }
-    async notif_incRound(args) {
+    async notif_endRound(args) {
         const { round } = args;
         const { board } = this.game.timeMarker.stocks;
         board.addCard({ id: 1, location_arg: round <= 6 ? round : 6 });
+        document.querySelectorAll("[data-pile]").forEach((element) => {
+            element.removeAttribute("data-court");
+        });
     }
     async notif_restartTurn() {
         this.bga.dialogs.showMessage(_("Undo triggered. Reload in progress..."), "info");
@@ -268,12 +271,6 @@ class NotifCommon {
             const pileId = Number(element.dataset.pile);
             element.dataset.court = pilesToCourts[pileId];
         });
-    }
-    async notif_endTurn(args) {
-        const { pileId } = args;
-        document
-            .querySelector(`[data-pile="${pileId}"]`)
-            ?.removeAttribute("data-court");
     }
     async notif_winRegion(args) {
         const { playerId, points, regionId } = args;
@@ -1926,7 +1923,7 @@ class TuathDeActive2 extends State {
             for (let nbr = 1; nbr <= cubeCount && nbr <= 3; nbr++) {
                 const button = this.game.addButton(`${nbr}`, () => {
                     this.bga.states.setClientState("TuathDeTarget", {
-                        descriptionmyturn: _("You may move up to ${nbr} ${cubeIcon}"),
+                        descriptionmyturn: _("You may move ${nbr} ${cubeIcon}"),
                         args: { originId: regionId, nbr },
                     });
                 });

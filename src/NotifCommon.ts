@@ -13,10 +13,14 @@ export class NotifCommon {
     this.bga = game.bga;
   }
 
-  public async notif_incRound(args: { round: number }): Promise<void> {
+  public async notif_endRound(args: { round: number }): Promise<void> {
     const { round } = args;
     const { board } = this.game.timeMarker.stocks;
     board.addCard({ id: 1, location_arg: round <= 6 ? round : 6 });
+
+    document.querySelectorAll("[data-pile]").forEach((element) => {
+      element.removeAttribute("data-court");
+    });
   }
 
   public async notif_restartTurn(): Promise<void> {
@@ -103,13 +107,6 @@ export class NotifCommon {
       const pileId = Number(element.dataset.pile);
       element.dataset.court = pilesToCourts[pileId];
     });
-  }
-
-  public async notif_endTurn(args: { pileId: number }): Promise<void> {
-    const { pileId } = args;
-    document
-      .querySelector(`[data-pile="${pileId}"]`)
-      ?.removeAttribute("data-court");
   }
 
   public async notif_winRegion(args: {

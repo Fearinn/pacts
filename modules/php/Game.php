@@ -41,6 +41,7 @@ define("gFomoriansPassive", "gFomoriansPassive");
 define("gSelkiesActive", "gSelkiesActive");
 define("gTuathDeActive", "gTuathDeActive");
 define("gMissingCubes", "gMissingCubes");
+define("gPlayerPilesIds", "gPlayerPilesIds");
 define("gRegionId", "gRegionId");
 define("gBid", "gBid");
 
@@ -206,6 +207,12 @@ class Game extends \Bga\GameFramework\Table
         $this->globals->set(gPile, 1);
         $this->globals->set(gRound, 1);
         $this->globals->set(gBid, 0);
+
+        $playersIds = array_keys($players);
+        $this->globals->set(
+            gPlayerPilesIds,
+            [$playersIds[0] => 0, $playersIds[1] => 0],
+        );
 
         $this->tableStats->init(sRegionsTied, 0);
         $this->playerStats->init([

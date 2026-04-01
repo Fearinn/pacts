@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace Bga\Games\Pacts\States;
 
 use Bga\GameFramework\StateType;
+use Bga\Games\Pacts\components\pacts\Pacts;
 use Bga\Games\Pacts\Game;
 
 class NextRound extends \Bga\GameFramework\States\GameState
 {
+    protected readonly Pacts $Pacts;
 
     function __construct(
         protected Game $game,
@@ -19,6 +21,8 @@ class NextRound extends \Bga\GameFramework\States\GameState
             type: StateType::GAME,
             description: clienttranslate('Ending round...'),
         );
+
+        $this->Pacts = new Pacts($this->game);
     }
 
 
@@ -28,7 +32,7 @@ class NextRound extends \Bga\GameFramework\States\GameState
         $round = $this->globals->inc(gRound, 1);
 
         $this->notify->all(
-            "incRound",
+            "endRound",
             clienttranslate('The round ends'),
             [
                 "round" => $round
@@ -37,6 +41,7 @@ class NextRound extends \Bga\GameFramework\States\GameState
 
         $players = $this->game->loadPlayersBasicInfos();
         foreach ($players as $playerId => $player) {
+            $this->Pacts->setPlayerPileId($playerId, 0);
             $this->game->giveExtraTime($playerId);
         }
 

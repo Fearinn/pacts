@@ -83,38 +83,43 @@ class Pacts extends Cards
 
     public function getPlayerPileId(int $playerId): int
     {
-        $Factions = new Factions($this->game);
-        $factionId = $Factions->getPlayerFactionId($playerId);
+        $oppId = $this->game->getPlayerAfter($playerId);
+        $pilesIds = (array) $this->game->globals->get(
+            gPlayerPilesIds,
+            [$playerId => 0, $oppId => 0]
+        );
 
-        if (
-            $this->countCardsInLocation("pile1", $playerId)
-            || $factionId === fChangelings && $this->bga->globals->get(gChangelingsPassive)
-        ) {
-            return 1;
+        if (!array_key_exists($playerId, $pilesIds)) {
+            $Factions = new Factions($this->game);
+            $factionId = $Factions->getPlayerFactionId($playerId);
+
+            if (
+                $this->countCardsInLocation("pile1", $playerId) ||
+                ($factionId === fChangelings && $this->bga->globals->get(gChangelingsPassive))
+            ) {
+                return 1;
+            }
+
+            if ($this->countCardsInLocation("pile2", $playerId)) {
+                return 2;
+            }
+
+            return 0;
         }
 
-        if ($this->countCardsInLocation("pile2", $playerId)) {
-            return 2;
-        }
-
-        return 0;
+        return $pilesIds[$playerId];
     }
 
-    public function getPilesToCourts(): array
+    public function setPlayerPileId(int $playerId, int $pileId): void
     {
-        $pileToCourts = [];
+        $oppId = $this->game->getPlayerAfter($playerId);
+        $pilesIds = (array) $this->game->globals->get(
+            gPlayerPilesIds,
+            [$playerId => 0, $oppId => 0]
+        );
 
-        $players = $this->game->loadPlayersBasicInfos();
-
-        foreach ($players as $playerId => $player) {
-            foreach ([1, 2] as $pileId) {
-                if ($this->getPlayerPileId($playerId) === $pileId) {
-                    $pileToCourts[$pileId] = $this->game->getPlayerCourt($playerId);
-                }
-            }
-        }
-
-        return $pileToCourts;
+        $pilesIds[$playerId] = $pileId;
+        $this->game->globals->set(gPlayerPilesIds, $pilesIds);
     }
 
     public function getPlayerPile(int $playerId, ?bool $excludeAbilities = false): array
@@ -136,6 +141,22 @@ class Pacts extends Cards
     {
         $pile = $this->getPlayerPile($playerId, $excludeAbilities);
         return count($pile);
+    }
+
+    public function getPilesToCourts(): array
+    {
+        $pileToCourts = [];
+        $players = $this->game->loadPlayersBasicInfos();
+
+        foreach ($players as $playerId => $player) {
+            foreach ([1, 2] as $pileId) {
+                if ($this->getPlayerPileId($playerId) === $pileId) {
+                    $pileToCourts[$pileId] = $this->game->getPlayerCourt($playerId);
+                }
+            }
+        }
+
+        return $pileToCourts;
     }
 
     public function discard(int $playerId, int $cardId): array

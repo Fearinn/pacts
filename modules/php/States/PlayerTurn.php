@@ -368,15 +368,7 @@ class PlayerTurn extends GameState
     }
 
     private function endTurn(): void
-    {
-        $this->notify->all(
-            "endTurn",
-            "",
-            [
-                "pileId" => $this->globals->get(gPile)
-            ]
-        );
-        
+    {        
         $this->globals->set(gChangelingsPassive, false);
         $this->globals->inc(gPile, 1);
         $this->globals->set(gSavePoint, null);
