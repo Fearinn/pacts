@@ -39,7 +39,7 @@ export class TuathDeActive2 extends State<Args> {
       for (let nbr = 1; nbr <= cubeCount && nbr <= 3; nbr++) {
         const button = this.game.addButton(`${nbr}`, () => {
           this.bga.states.setClientState("TuathDeTarget", {
-            descriptionmyturn: _("You may move up to ${nbr} ${cubeIcon}"),
+            descriptionmyturn: _("You may move ${nbr} ${cubeIcon}"),
             args: { originId: regionId, nbr },
           });
         });
