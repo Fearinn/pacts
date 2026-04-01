@@ -83,11 +83,7 @@ class Pacts extends Cards
 
     public function getPlayerPileId(int $playerId): int
     {
-        $oppId = $this->game->getPlayerAfter($playerId);
-        $pilesIds = (array) $this->game->globals->get(
-            gPlayerPilesIds,
-            [$playerId => 0, $oppId => 0]
-        );
+        $pilesIds = (array) $this->game->globals->get(gPlayerPilesIds, []);
 
         if (!array_key_exists($playerId, $pilesIds)) {
             $Factions = new Factions($this->game);
