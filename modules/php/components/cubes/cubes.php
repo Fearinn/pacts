@@ -78,18 +78,6 @@ class Cubes extends Cards
         return $regionsIds;
     }
 
-    public function getHandsCounts(): array
-    {
-        $handsCounts = [];
-
-        $players = $this->game->loadPlayersBasicInfos();
-        foreach ($players as $playerId => $player) {
-            $handsCounts[$playerId] = $this->countCardsInLocation("hand", $playerId);
-        }
-
-        return $handsCounts;
-    }
-
     public function place(int $playerId, int $regionId, int $nbr): array
     {
         $cards = $this->moveAnyCards($nbr, "hand", "board", $playerId, $regionId);

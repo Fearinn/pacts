@@ -182,13 +182,13 @@ export class Game {
           data-region="${regionId}" data-court="${court}">
             <div id="pac_cubeSlot-${regionId}-${court}" class="pac_cubeSlot"
             data-region="${regionId}" data-court="${court}"></div>
-            <div id="pac_cubeCounter-${regionId}-${court}" class="pac_cubeCounter" 
+            <div id="pac_cubeCount-${regionId}-${court}" class="pac_cubeCounter" 
             data-region="${regionId}" data-court="${court}"></div>
           </div>`,
         );
 
         this.bga.gameui.addTooltip(
-          `pac_cubeCounter-${regionId}-${court}`,
+          `pac_cubeCount-${regionId}-${court}`,
           this.bga.gameui.format_string(_("${court} cubes"), {
             court: court === "seelie" ? _("Seelie") : _("Unseelie"),
           }),
@@ -217,14 +217,14 @@ export class Game {
     const _TimeMarker = new TimeMarker(this);
     _TimeMarker.setup();
 
+    const _Cubes = new Cubes(this);
+    _Cubes.setup();
+
     const _Pacts = new Pacts(this);
     _Pacts.setup();
 
     const _Factions = new Factions(this);
     _Factions.setup();
-
-    const _Cubes = new Cubes(this);
-    _Cubes.setup();
 
     const _Regions = new Regions(this);
     _Regions.setup();
@@ -422,6 +422,7 @@ export class Game {
           }
 
           const backgroundImage = `url(${g_gamethemeurl}img/cubes/${court}Cube.png)`;
+
           args[key] =
             /* html */ `<span class="pac_cubeIcon pac_card" style="background-image: ${backgroundImage};"></span>`;
         }

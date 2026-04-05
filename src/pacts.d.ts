@@ -15,6 +15,7 @@ export interface PactsGamedatas extends Gamedatas<PactsPlayer> {
   PACTS: Record<number, PACT>;
   publicPacts: PactCard[];
   hand: PactCard[];
+  handCounts: Record<number, number>;
   chosenCourt: PactCard | null;
   pactBoard: PactCard[];
   FACTIONS: Record<FACTION["id"], FACTION>;

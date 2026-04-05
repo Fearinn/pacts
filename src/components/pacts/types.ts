@@ -11,6 +11,7 @@ export interface IPacts {
     pile2: LineStock<PactCard>;
     discard: DiscardDeck<PactCard>;
   };
+  counters: Record<number, { hand: Counter }>;
 }
 
 export interface PactCard extends Card {

@@ -45,8 +45,9 @@ export class NotifPacts extends NotifCommon {
     pileId: 1 | 2;
   }): Promise<void> {
     const { playerId, card, pileId } = args;
-    const { stocks } = this.game.pacts;
+    const { stocks, counters } = this.game.pacts;
 
+    counters[playerId].hand.incValue(-1);
     const isCurrentPlayer = playerId === this.bga.players.getCurrentPlayerId();
 
     const pile = stocks[`pile${pileId}`];
@@ -93,7 +94,12 @@ export class NotifPacts extends NotifCommon {
     banshees: boolean;
   }): Promise<void> {
     const { playerId, card, banshees } = args;
-    const { discard } = this.pacts.stocks;
+    const { stocks, counters } = this.pacts;
+    const { discard } = stocks;
+
+    if (banshees && card.type === "court") {
+      counters[playerId].hand.incValue(-1);
+    }
 
     await discard.addCard(card, {
       fromElement: banshees

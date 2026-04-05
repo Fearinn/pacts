@@ -1,7 +1,7 @@
 @use "./battleground";
 
 :root {
-  --pactHeight: 258px;
+  --pactHeight: 278px;
   --pactWidth: 204px;
 }
 
@@ -31,5 +31,19 @@
 
   &.pac_card .bga-cards_card-side {
     box-shadow: 0 0 4px black !important;
+  }
+}
+
+.pac_handCounter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  .pac_handIcon {
+    background-size: cover;
+    aspect-ratio: 204 / 278;
+    width: 40px;
+    box-shadow: 0 0 2px black;
   }
 }

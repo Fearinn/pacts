@@ -159,7 +159,7 @@
 }
 
 :root {
-  --pactHeight: 258px;
+  --pactHeight: 278px;
   --pactWidth: 204px;
 }
 
@@ -185,6 +185,19 @@
 }
 .pac_pact.pac_card .bga-cards_card-side {
   box-shadow: 0 0 4px black !important;
+}
+
+.pac_handCounter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.pac_handCounter .pac_handIcon {
+  background-size: cover;
+  aspect-ratio: 204/278;
+  width: 40px;
+  box-shadow: 0 0 2px black;
 }
 
 :root {
@@ -787,6 +800,13 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 16px;
+}
+
+.player-board-game-specific-content {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  padding: 4px 4px 0 4px;
 }
 
 .pac_assets {

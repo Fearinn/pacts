@@ -142,7 +142,7 @@ export class Cubes extends Cards {
         );
 
         const counter = new ebg.counter();
-        counter.create(`pac_cubeCounter-${regionId}-${court}`);
+        counter.create(`pac_cubeCount-${regionId}-${court}`);
         counters[playerId][regionId] = counter;
 
         board[court][regionId].onCardCountChange = (cardCount) => {

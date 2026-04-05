@@ -121,7 +121,7 @@ class Cubes extends Cards {
                     });
                 });
                 const counter = new ebg.counter();
-                counter.create(`pac_cubeCounter-${regionId}-${court}`);
+                counter.create(`pac_cubeCount-${regionId}-${court}`);
                 counters[playerId][regionId] = counter;
                 board[court][regionId].onCardCountChange = (cardCount) => {
                     counter.toValue(cardCount);
@@ -547,13 +547,31 @@ class Pacts extends Cards {
             setupBackDiv: ({ type, location_arg: playerId }, element) => {
                 if (type === "court") {
                     const { court } = this.gamedatas.players[playerId];
-                    element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${type}Pact_0-${court}.jpg)`;
+                    element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/courtPact_0-${court}.jpg)`;
                     return;
                 }
                 element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${type}Pact_0.jpg)`;
             },
         });
-        const { regularDeckCount, specialDeckCount } = this.gamedatas;
+        const { regularDeckCount, specialDeckCount, handCounts } = this.gamedatas;
+        const counters = {};
+        this.game.keysToNumbers(handCounts).forEach((playerId) => {
+            const { court } = this.bga.players.getPlayer(playerId);
+            this.bga.playerPanels.getElement(playerId).insertAdjacentHTML("beforeend", 
+            /* html */
+            `
+        <div id="pac_handCounter-${playerId}" class="pac_handCounter">
+          <div class="pac_handIcon" style="background-image: url(${g_gamethemeurl}img/pacts/courtPact_0-${court}.jpg);"></div>
+          <span id="pac_handCount-${playerId}">0</span>
+        </div>
+        `);
+            const counter = new ebg.counter();
+            counter.create(`pac_handCount-${playerId}`);
+            counter.setValue(handCounts[playerId]);
+            counters[playerId] = {
+                hand: counter,
+            };
+        });
         const stocks = {
             regularDeck: new BgaCards.Deck(manager, document.getElementById("pac_regularDeck"), {
                 autoPlace: (card) => {
@@ -611,6 +629,7 @@ class Pacts extends Cards {
         this.game.pacts = {
             manager,
             stocks,
+            counters,
         };
         this.bga.gameui.addTooltip("pac_regularDeck", _("regular Pact cards"), "");
         this.bga.gameui.addTooltip("pac_specialDeck", _("special Pact cards"), "");
@@ -694,7 +713,8 @@ class NotifPacts extends NotifCommon {
     }
     async notif_revealCourt(args) {
         const { playerId, card, pileId } = args;
-        const { stocks } = this.game.pacts;
+        const { stocks, counters } = this.game.pacts;
+        counters[playerId].hand.incValue(-1);
         const isCurrentPlayer = playerId === this.bga.players.getCurrentPlayerId();
         const pile = stocks[`pile${pileId}`];
         pile.addCard(card, {
@@ -727,7 +747,11 @@ class NotifPacts extends NotifCommon {
     }
     async notif_discardPact(args) {
         const { playerId, card, banshees } = args;
-        const { discard } = this.pacts.stocks;
+        const { stocks, counters } = this.pacts;
+        const { discard } = stocks;
+        if (banshees && card.type === "court") {
+            counters[playerId].hand.incValue(-1);
+        }
         await discard.addCard(card, {
             fromElement: banshees
                 ? undefined
@@ -2268,10 +2292,10 @@ class Game {
           data-region="${regionId}" data-court="${court}">
             <div id="pac_cubeSlot-${regionId}-${court}" class="pac_cubeSlot"
             data-region="${regionId}" data-court="${court}"></div>
-            <div id="pac_cubeCounter-${regionId}-${court}" class="pac_cubeCounter" 
+            <div id="pac_cubeCount-${regionId}-${court}" class="pac_cubeCounter" 
             data-region="${regionId}" data-court="${court}"></div>
           </div>`);
-                this.bga.gameui.addTooltip(`pac_cubeCounter-${regionId}-${court}`, this.bga.gameui.format_string(_("${court} cubes"), {
+                this.bga.gameui.addTooltip(`pac_cubeCount-${regionId}-${court}`, this.bga.gameui.format_string(_("${court} cubes"), {
                     court: court === "seelie" ? _("Seelie") : _("Unseelie"),
                 }), "");
             });
@@ -2292,12 +2316,12 @@ class Game {
         _Tiles.setup();
         const _TimeMarker = new TimeMarker(this);
         _TimeMarker.setup();
+        const _Cubes = new Cubes(this);
+        _Cubes.setup();
         const _Pacts = new Pacts(this);
         _Pacts.setup();
         const _Factions = new Factions(this);
         _Factions.setup();
-        const _Cubes = new Cubes(this);
-        _Cubes.setup();
         const _Regions = new Regions(this);
         _Regions.setup();
         const _Moves = new Moves(this);

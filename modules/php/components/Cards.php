@@ -173,19 +173,31 @@ class Cards
         return $cards;
     }
 
+    public function countCardsInLocation(string $location, ?int $location_arg = null): int
+    {
+        return (int) $this->deck->countCardsInLocation($location, $location_arg);
+    }
+
     public function getHand(int $playerId, ?bool $includeKeys = false): array
     {
         return $this->getCardsInLocation("hand", $playerId, $includeKeys);
     }
 
+    public function getHandsCounts(): array
+    {
+        $handsCounts = [];
+
+        $players = $this->game->loadPlayersBasicInfos();
+        foreach ($players as $playerId => $player) {
+            $handsCounts[$playerId] = $this->countCardsInLocation("hand", $playerId);
+        }
+
+        return $handsCounts;
+    }
+
     public function getBoard(?bool $includeKeys = false): array
     {
         return $this->getCardsInLocation("board", 0, $includeKeys);
-    }
-
-    public function countCardsInLocation(string $location, ?int $location_arg = null): int
-    {
-        return (int) $this->deck->countCardsInLocation($location, $location_arg);
     }
 
     public function pickCardForLocation(string $from_location, string $to_location, ?int $location_arg = 0): array

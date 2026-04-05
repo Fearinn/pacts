@@ -3,7 +3,7 @@ import { BgaCards } from "../../libs";
 import { Game } from "../../pacts";
 import type { PactsGamedatas } from "../../pacts.d";
 import { Cards } from "../Cards";
-import type { PactCard } from "./types";
+import type { IPacts, PactCard } from "./types";
 
 export class Pacts extends Cards {
   PACTS: PactsGamedatas["PACTS"];
@@ -49,7 +49,7 @@ export class Pacts extends Cards {
       setupBackDiv: ({ type, location_arg: playerId }, element): void => {
         if (type === "court") {
           const { court } = this.gamedatas.players[playerId];
-          element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${type}Pact_0-${court}.jpg)`;
+          element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/courtPact_0-${court}.jpg)`;
           return;
         }
 
@@ -57,7 +57,31 @@ export class Pacts extends Cards {
       },
     });
 
-    const { regularDeckCount, specialDeckCount } = this.gamedatas;
+    const { regularDeckCount, specialDeckCount, handCounts } = this.gamedatas;
+    const counters: IPacts["counters"] = {};
+
+    this.game.keysToNumbers(handCounts).forEach((playerId) => {
+      const { court } = this.bga.players.getPlayer(playerId);
+
+      this.bga.playerPanels.getElement(playerId).insertAdjacentHTML(
+        "beforeend",
+        /* html */
+        `
+        <div id="pac_handCounter-${playerId}" class="pac_handCounter">
+          <div class="pac_handIcon" style="background-image: url(${g_gamethemeurl}img/pacts/courtPact_0-${court}.jpg);"></div>
+          <span id="pac_handCount-${playerId}">0</span>
+        </div>
+        `,
+      );
+
+      const counter = new ebg.counter();
+      counter.create(`pac_handCount-${playerId}`);
+      counter.setValue(handCounts[playerId]);
+
+      counters[playerId] = {
+        hand: counter,
+      };
+    });
 
     const stocks = {
       regularDeck: new BgaCards.Deck(
@@ -143,6 +167,7 @@ export class Pacts extends Cards {
     this.game.pacts = {
       manager,
       stocks,
+      counters,
     };
 
     this.bga.gameui.addTooltip("pac_regularDeck", _("regular Pact cards"), "");

@@ -135,8 +135,6 @@ class Game extends \Bga\GameFramework\Table
         $Factions = new Factions($this);
         $Cubes = new Cubes($this);
 
-        $oppId = $this->getPlayerAfter($currentPlayerId);
-
         $gamedatas = [
             "players" => $this->getPlayersData(),
             "TILES" => $this->TILES,
@@ -146,13 +144,13 @@ class Game extends \Bga\GameFramework\Table
             "regularDeckCount" => $Pacts->countCardsInLocation("regularDeck"),
             "specialDeckCount" => $Pacts->countCardsInLocation("specialDeck"),
             "hand" => $Pacts->getHand($currentPlayerId),
+            "handCounts" => $Pacts->getHandsCounts(),
             "publicPacts" => $Pacts->getPublic(),
             "chosenCourt" => $Pacts->getAnyCard("chosenCourt", $currentPlayerId),
             "FACTIONS" => $this->FACTIONS,
             "factionHand" => $Factions->getHand($currentPlayerId),
             "factionBoard" => $Factions->getBoard(),
             "factionId" => $Factions->getPlayerFactionId($currentPlayerId),
-            "oppFactionId" => $Factions->getPlayerFactionId($oppId),
             "cubeBoard" => $Cubes->getBoard(),
             "cubeHandCounts" => $Cubes->getHandsCounts(),
             "REGIONS" => $this->REGIONS,
@@ -160,6 +158,11 @@ class Game extends \Bga\GameFramework\Table
             "pilesToCourts" => $Pacts->getPilesToCourts(),
             "regionsWinnersIds" => $Tiles->getRegionsWinnersIds(),
         ];
+
+        if (!$this->isSpectator()) {
+            $oppId = $this->getPlayerAfter($currentPlayerId);
+            $gamedatas["oppFactionId"] = $Factions->getPlayerFactionId($oppId);
+        }
 
         return $gamedatas;
     }
