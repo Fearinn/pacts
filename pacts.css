@@ -632,7 +632,6 @@
 
 .pac_move {
   position: absolute !important;
-  perspective: 0;
   pointer-events: auto;
 }
 .pac_move-front {
@@ -649,47 +648,47 @@
 .pac_move[data-origin="2"][data-target="1"] {
   top: 38%;
   left: 43%;
-  transform: rotate(180deg);
+  --bga-cards_card-rotation: 180.01deg !important;
 }
 .pac_move[data-origin="1"][data-target="3"] {
   top: 22%;
   left: 49%;
-  transform: rotate(-45deg);
+  --bga-cards_card-rotation: -45deg !important;
 }
 .pac_move[data-origin="3"][data-target="1"] {
   top: 22%;
   left: 49%;
-  transform: rotate(135deg);
+  --bga-cards_card-rotation: 135deg !important;
 }
 .pac_move[data-origin="1"][data-target="5"] {
   top: 58%;
   left: 34%;
-  transform: rotate(90deg);
+  --bga-cards_card-rotation: 90deg !important;
 }
 .pac_move[data-origin="5"][data-target="1"] {
   top: 58%;
   left: 34%;
-  transform: rotate(-90deg);
+  --bga-cards_card-rotation: -90deg !important;
 }
 .pac_move[data-origin="1"][data-target="6"] {
   top: 50%;
   left: 46%;
-  transform: rotate(45deg);
+  --bga-cards_card-rotation: 45deg !important;
 }
 .pac_move[data-origin="6"][data-target="1"] {
   top: 50%;
   left: 46%;
-  transform: rotate(-135deg);
+  --bga-cards_card-rotation: -135deg !important;
 }
 .pac_move[data-origin="2"][data-target="3"] {
   top: 21%;
   left: 63%;
-  transform: rotate(-50deg);
+  --bga-cards_card-rotation: -50deg !important;
 }
 .pac_move[data-origin="3"][data-target="2"] {
   top: 21%;
   left: 63%;
-  transform: rotate(130deg);
+  --bga-cards_card-rotation: 130deg !important;
 }
 .pac_move[data-origin="2"][data-target="4"] {
   top: 40%;
@@ -698,37 +697,37 @@
 .pac_move[data-origin="4"][data-target="2"] {
   top: 40%;
   left: 62%;
-  transform: rotate(180deg);
+  --bga-cards_card-rotation: 180.01deg !important;
 }
 .pac_move[data-origin="2"][data-target="6"] {
   top: 47%;
   left: 57%;
-  transform: rotate(90deg);
+  --bga-cards_card-rotation: 90deg !important;
 }
 .pac_move[data-origin="6"][data-target="2"] {
   top: 47%;
   left: 57%;
-  transform: rotate(-90deg);
+  --bga-cards_card-rotation: -90deg !important;
 }
 .pac_move[data-origin="3"][data-target="4"] {
   top: 24%;
   left: 74%;
-  transform: rotate(135deg);
+  --bga-cards_card-rotation: 135deg !important;
 }
 .pac_move[data-origin="4"][data-target="3"] {
   top: 24%;
   left: 74%;
-  transform: rotate(-45deg);
+  --bga-cards_card-rotation: -45deg !important;
 }
 .pac_move[data-origin="4"][data-target="6"] {
   top: 55%;
   left: 65%;
-  transform: rotate(130deg);
+  --bga-cards_card-rotation: 130deg !important;
 }
 .pac_move[data-origin="6"][data-target="4"] {
   top: 55%;
   left: 65%;
-  transform: rotate(-50deg);
+  --bga-cards_card-rotation: -50deg !important;
 }
 .pac_move[data-origin="5"][data-target="6"] {
   top: 62%;
@@ -737,7 +736,7 @@
 .pac_move[data-origin="6"][data-target="5"] {
   top: 62%;
   left: 46%;
-  transform: rotate(180deg);
+  --bga-cards_card-rotation: 180.01deg !important;
 }
 
 .pac_card {
