@@ -76,6 +76,10 @@ export class NotifCommon {
           `#pac_cubeHandCounter-${playerId} i[data-court]`,
         ) as HTMLElement
       ).dataset.court = court;
+
+      (
+        document.querySelector(`#pac_handIcon-${playerId}`) as HTMLElement
+      ).dataset.court = court;
     });
 
     const { board } = this.game.factions.stocks;

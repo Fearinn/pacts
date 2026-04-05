@@ -68,10 +68,16 @@ export class Pacts extends Cards {
         /* html */
         `
         <div id="pac_handCounter-${playerId}" class="pac_handCounter">
-          <div class="pac_handIcon" style="background-image: url(${g_gamethemeurl}img/pacts/courtPact_0-${court}.jpg);"></div>
+          <div class="pac_handIcon" data-court="${court}"></div>
           <span id="pac_handCount-${playerId}">0</span>
         </div>
         `,
+      );
+
+      this.bga.gameui.addTooltip(
+        `pac_handCounter-${playerId}`,
+        _("Court cards in hand"),
+        "",
       );
 
       const counter = new ebg.counter();

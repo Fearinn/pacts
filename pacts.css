@@ -199,6 +199,12 @@
   width: 40px;
   box-shadow: 0 0 2px black;
 }
+.pac_handCounter .pac_handIcon[data-court=seelie] {
+  background-image: url("img/pacts/courtPact_0-seelie.jpg");
+}
+.pac_handCounter .pac_handIcon[data-court=unseelie] {
+  background-image: url("img/pacts/courtPact_0-unseelie.jpg");
+}
 
 :root {
   --factionHeight: var(--pactHeight);

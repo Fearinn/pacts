@@ -45,5 +45,13 @@
     aspect-ratio: 204 / 278;
     width: 40px;
     box-shadow: 0 0 2px black;
+
+    &[data-court="seelie"] {
+      background-image: url("img/pacts/courtPact_0-seelie.jpg");
+    }
+
+    &[data-court="unseelie"] {
+      background-image: url("img/pacts/courtPact_0-unseelie.jpg");
+    }
   }
 }

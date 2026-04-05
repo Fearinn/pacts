@@ -250,6 +250,7 @@ class NotifCommon {
             document.getElementById(`player_name_${playerId}`)
                 .firstElementChild.style.color = `#${color}`;
             document.querySelector(`#pac_cubeHandCounter-${playerId} i[data-court]`).dataset.court = court;
+            document.querySelector(`#pac_handIcon-${playerId}`).dataset.court = court;
         });
         const { board } = this.game.factions.stocks;
         await board.addCards(factionCards);
@@ -561,10 +562,11 @@ class Pacts extends Cards {
             /* html */
             `
         <div id="pac_handCounter-${playerId}" class="pac_handCounter">
-          <div class="pac_handIcon" style="background-image: url(${g_gamethemeurl}img/pacts/courtPact_0-${court}.jpg);"></div>
+          <div class="pac_handIcon" data-court="${court}"></div>
           <span id="pac_handCount-${playerId}">0</span>
         </div>
         `);
+            this.bga.gameui.addTooltip(`pac_handCounter-${playerId}`, _("Court cards in hand"), "");
             const counter = new ebg.counter();
             counter.create(`pac_handCount-${playerId}`);
             counter.setValue(handCounts[playerId]);
