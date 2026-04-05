@@ -81,6 +81,19 @@ class Pacts extends Cards
         return $cards;
     }
 
+    public function getHandsCounts(): array
+    {
+        $handsCounts = [];
+
+        $players = $this->game->loadPlayersBasicInfos();
+        foreach ($players as $playerId => $player) {
+            $handsCounts[$playerId] = $this->countCardsInLocation("hand", $playerId)
+                + $this->countCardsInLocation("chosenCourt", $playerId);
+        }
+
+        return $handsCounts;
+    }
+
     public function getPlayerPileId(int $playerId): int
     {
         $pilesIds = (array) $this->game->globals->get(gPlayerPilesIds, []);
