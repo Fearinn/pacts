@@ -19,7 +19,13 @@ class Factions extends Cards
     public function setup(): void
     {
         $factionCards = [];
+        $promoEnabled = $this->bga->tableOptions->get(102) === 1;
+
         foreach ($this->FACTIONS as $factionId => $faction) {
+            if (!$promoEnabled && $factionId > 8) {
+                continue;
+            }
+
             $factionCards[] = [
                 "type" => $faction["difficult"],
                 "type_arg" => $factionId,

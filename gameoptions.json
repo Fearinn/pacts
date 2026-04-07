@@ -10,13 +10,13 @@
       "1": {
         "name": "On",
         "tmdisplay": "On",
-        "description": "Random Point tiles"
+        "description": "Random Point tiles",
+        "nobegginer": true
       }
     }
   },
   "101": {
     "name": "Auction Start",
-    "nobegginer": true,
     "values": {
       "0": {
         "name": "Off",
@@ -25,7 +25,24 @@
       "1": {
         "name": "On",
         "tmdisplay": "On",
-        "description": "Players may bid cubes to swap Factions"
+        "description": "Players may bid cubes to swap Factions",
+        "nobegginer": true
+      }
+    }
+  },
+  "102": {
+    "name": "Promo Factions",
+    "values": {
+      "0": {
+        "name": "Off",
+        "tmdisplay": "Off",
+        "description": "8 Factions available"
+      },
+      "1": {
+        "name": "On",
+        "tmdisplay": "On",
+        "description": "10 Factions available (includes Fomorians and Tuath Dé)",
+        "nobegginer": true
       }
     }
   }
