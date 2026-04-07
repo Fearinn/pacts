@@ -10,6 +10,7 @@ export interface IPacts {
     pile1: LineStock<PactCard>;
     pile2: LineStock<PactCard>;
     discard: DiscardDeck<PactCard>;
+    courtDiscards: Record<number, DiscardDeck<PactCard>>;
   };
   counters: Record<number, { hand: Counter }>;
 }

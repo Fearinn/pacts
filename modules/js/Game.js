@@ -554,7 +554,7 @@ class Pacts extends Cards {
                 element.style.backgroundImage = `url(${g_gamethemeurl}img/pacts/${type}Pact_0.jpg)`;
             },
         });
-        const { regularDeckCount, specialDeckCount, handCounts } = this.gamedatas;
+        const { regularDeckCount, specialDeckCount, handCounts, players } = this.gamedatas;
         const counters = {};
         this.game.keysToNumbers(handCounts).forEach((playerId) => {
             const { court } = this.bga.players.getPlayer(playerId);
@@ -623,11 +623,21 @@ class Pacts extends Cards {
                 sort: BgaCards.sort("type", "type_arg"),
             }),
             discard: new BgaCards.DiscardDeck(manager, document.getElementById("pac_discard"), {
-                autoPlace: ({ location }) => {
-                    return location === "discard";
+                autoPlace: ({ type, location }) => {
+                    return type !== "court" && location === "discard";
                 },
             }),
+            courtDiscards: {},
         };
+        this.game.keysToNumbers(players).forEach((playerId) => {
+            stocks.courtDiscards[playerId] = new BgaCards.DiscardDeck(manager, document.getElementById(`pac_courtDiscard-${playerId}`), {
+                autoPlace: ({ type, location, location_arg }) => {
+                    return (type === "court" &&
+                        location === "discard" &&
+                        location_arg === playerId);
+                },
+            });
+        });
         this.game.pacts = {
             manager,
             stocks,
@@ -635,6 +645,7 @@ class Pacts extends Cards {
         };
         this.bga.gameui.addTooltip("pac_regularDeck", _("regular Pact cards"), "");
         this.bga.gameui.addTooltip("pac_specialDeck", _("special Pact cards"), "");
+        this.bga.gameui.addTooltip("pac_discard", _("Pact cards played"), "");
     }
     setup() {
         this.build();
@@ -696,7 +707,6 @@ class NotifPacts extends NotifCommon {
     }
     async notif_chooseCourt(args) {
         const { card: chosenCourt } = args;
-        const { hand } = this.pacts.stocks;
         const _Pacts = new Pacts(this.game);
         _Pacts.setupChosenCourt(chosenCourt);
         await this.bga.gameui.wait(500);
@@ -748,17 +758,21 @@ class NotifPacts extends NotifCommon {
         await this.bga.gameui.wait(1000);
     }
     async notif_discardPact(args) {
-        const { playerId, card, banshees } = args;
+        const { playerId, card, isBanshees } = args;
         const { stocks, counters } = this.pacts;
-        const { discard } = stocks;
-        if (banshees && card.type === "court") {
-            counters[playerId].hand.incValue(-1);
+        const { discard, courtDiscards } = stocks;
+        if (card.type === "court") {
+            if (isBanshees) {
+                counters[playerId].hand.incValue(-1);
+            }
+            await courtDiscards[playerId].addCard(card, {
+                fromElement: isBanshees
+                    ? this.bga.playerPanels.getElement(playerId)
+                    : undefined,
+            });
+            return;
         }
-        await discard.addCard(card, {
-            fromElement: banshees
-                ? undefined
-                : this.bga.playerPanels.getElement(playerId),
-        });
+        await discard.addCard(card);
     }
 }
 
@@ -2289,6 +2303,12 @@ class Game {
         const { players } = this.gamedatas;
         this.keysToNumbers(players).forEach((playerId) => {
             const { court } = players[playerId];
+            document.getElementById("pac_decks").insertAdjacentHTML("beforeend", 
+            /* html */
+            `<div id="pac_courtDiscard-${playerId}" class="pac_discard"></div>`);
+            this.bga.gameui.addTooltip(`pac_courtDiscard-${playerId}`, this.bga.gameui.format_string_recursive("${court} Court cards", {
+                court: court === "seelie" ? _("Seelie") : _("Unseelie"),
+            }), "");
             [1, 2, 3, 4, 5, 6].forEach((regionId) => {
                 document.getElementById("pac_cubes").insertAdjacentHTML("beforeend", `<div id="pac_cubeWrapper-${regionId}-${court}" class="pac_cubeWrapper"
           data-region="${regionId}" data-court="${court}">

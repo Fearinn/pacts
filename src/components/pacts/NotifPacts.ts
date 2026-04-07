@@ -13,7 +13,6 @@ export class NotifPacts extends NotifCommon {
 
   public async notif_chooseCourt(args: { card: PactCard }): Promise<void> {
     const { card: chosenCourt } = args;
-    const { hand } = this.pacts.stocks;
 
     const _Pacts = new Pacts(this.game);
     _Pacts.setupChosenCourt(chosenCourt);
@@ -91,20 +90,25 @@ export class NotifPacts extends NotifCommon {
   public async notif_discardPact(args: {
     playerId: number;
     card: PactCard;
-    banshees: boolean;
+    isBanshees: boolean;
   }): Promise<void> {
-    const { playerId, card, banshees } = args;
+    const { playerId, card, isBanshees } = args;
     const { stocks, counters } = this.pacts;
-    const { discard } = stocks;
+    const { discard, courtDiscards } = stocks;
 
-    if (banshees && card.type === "court") {
-      counters[playerId].hand.incValue(-1);
+    if (card.type === "court") {
+      if (isBanshees) {
+        counters[playerId].hand.incValue(-1);
+      }
+
+      await courtDiscards[playerId].addCard(card, {
+        fromElement: isBanshees
+          ? this.bga.playerPanels.getElement(playerId)
+          : undefined,
+      });
+      return;
     }
 
-    await discard.addCard(card, {
-      fromElement: banshees
-        ? undefined
-        : this.bga.playerPanels.getElement(playerId),
-    });
+    await discard.addCard(card);
   }
 }

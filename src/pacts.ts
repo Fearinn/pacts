@@ -171,10 +171,25 @@ export class Game {
     }
 
     this.bga.gameui.addTooltip("pac_pileMarker", _("2nd Player marker"), "");
-
     const { players } = this.gamedatas;
+
     this.keysToNumbers(players).forEach((playerId) => {
       const { court } = players[playerId];
+
+      document.getElementById("pac_decks").insertAdjacentHTML(
+        "beforeend",
+        /* html */
+        `<div id="pac_courtDiscard-${playerId}" class="pac_discard"></div>`,
+      );
+
+      this.bga.gameui.addTooltip(
+        `pac_courtDiscard-${playerId}`,
+        this.bga.gameui.format_string_recursive("${court} Court cards", {
+          court: court === "seelie" ? _("Seelie") : _("Unseelie"),
+        }),
+        "",
+      );
+
       [1, 2, 3, 4, 5, 6].forEach((regionId) => {
         document.getElementById("pac_cubes").insertAdjacentHTML(
           "beforeend",

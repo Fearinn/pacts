@@ -43,7 +43,7 @@ class Banshees extends Faction
             [
                 "playerId" => $oppId,
                 "card" => $pactCard,
-                "banshee" => true,
+                "isBanshees" => true,
                 "pactLabel" => $this->PACTS[$pactId]["label"],
                 "i18n" => ["pactLabel"],
             ]

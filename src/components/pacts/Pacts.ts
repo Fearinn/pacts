@@ -57,7 +57,8 @@ export class Pacts extends Cards {
       },
     });
 
-    const { regularDeckCount, specialDeckCount, handCounts } = this.gamedatas;
+    const { regularDeckCount, specialDeckCount, handCounts, players } =
+      this.gamedatas;
     const counters: IPacts["counters"] = {};
 
     this.game.keysToNumbers(handCounts).forEach((playerId) => {
@@ -163,12 +164,29 @@ export class Pacts extends Cards {
         manager,
         document.getElementById("pac_discard"),
         {
-          autoPlace: ({ location }) => {
-            return location === "discard";
+          autoPlace: ({ type, location }) => {
+            return type !== "court" && location === "discard";
           },
         },
       ),
+      courtDiscards: {},
     };
+
+    this.game.keysToNumbers(players).forEach((playerId) => {
+      stocks.courtDiscards[playerId] = new BgaCards.DiscardDeck(
+        manager,
+        document.getElementById(`pac_courtDiscard-${playerId}`),
+        {
+          autoPlace: ({ type, location, location_arg }) => {
+            return (
+              type === "court" &&
+              location === "discard" &&
+              location_arg === playerId
+            );
+          },
+        },
+      );
+    });
 
     this.game.pacts = {
       manager,
@@ -178,6 +196,11 @@ export class Pacts extends Cards {
 
     this.bga.gameui.addTooltip("pac_regularDeck", _("regular Pact cards"), "");
     this.bga.gameui.addTooltip("pac_specialDeck", _("special Pact cards"), "");
+    this.bga.gameui.addTooltip(
+      "pac_discard",
+      _("Pact cards played"),
+      "",
+    );
   }
 
   public setup(): void {
