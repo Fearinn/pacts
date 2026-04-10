@@ -786,14 +786,15 @@ class Regions extends Cards {
             type: "pac_region",
             cardHeight: 70,
             cardWidth: 70,
+            cardBorderRadius: "10%",
             isCardVisible: (card) => {
                 return true;
             },
             selectableCardStyle: {
-                outlineColor: "black",
+                class: "pac_region-selectable",
             },
             selectedCardStyle: {
-                outlineColor: "black",
+                class: "pac_region-selected",
             },
             setupDiv: ({ id: regionId }, element) => {
                 element.classList.add("pac_card");
