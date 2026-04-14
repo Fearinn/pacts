@@ -86,14 +86,14 @@ class Cubes extends Cards
 
         $this->bga->notify->all(
             "placeCubes",
-            clienttranslate('${player_name} places ${nbr} ${cubeIcon} in a ${colorLabel} region'),
+            clienttranslate('${player_name} places ${nbr} ${cubeIcon} in the ${regionLabel} region'),
             [
                 "playerId" => $playerId,
                 "nbr" => count($cards),
                 "cards" => $cards,
                 "regionId" => $regionId,
-                "colorLabel" => $this->COLORS[$colorId]["label"],
-                "i18n" => ["colorLabel"],
+                "regionLabel" => $this->REGIONS[$regionId]["label"],
+                "i18n" => ["regionLabel"],
             ]
         );
 
@@ -116,15 +116,15 @@ class Cubes extends Cards
 
         $this->bga->notify->all(
             "moveCubes",
-            clienttranslate('${player_name} moves ${nbr} ${cubeIcon} to a ${colorLabel} region'),
+            clienttranslate('${player_name} moves ${nbr} ${cubeIcon} to the ${regionLabel} region'),
             [
                 "playerId" => $playerId,
                 "targetId" => $targetId,
                 "cards" => $cards,
                 "court" => $court,
                 "nbr" => count($cards),
-                "colorLabel" => $this->COLORS[$colorId]["label"],
-                "i18n" => ["colorLabel"],
+                "regionLabel" => $this->REGIONS[$targetId]["label"],
+                "i18n" => ["regionLabel"],
             ]
         );
 
@@ -146,14 +146,14 @@ class Cubes extends Cards
 
         $this->bga->notify->all(
             "moveCubes",
-            clienttranslate('${player_name} moves 1 ${oppCubeIcon} to a ${colorLabel} region'),
+            clienttranslate('${player_name} moves 1 ${oppCubeIcon} to the ${regionLabel} region'),
             [
                 "playerId" => $playerId,
                 "targetId" => $targetId,
                 "cards" => [$card],
                 "court" => $court,
-                "colorLabel" => $this->COLORS[$colorId]["label"],
-                "i18n" => ["colorLabel"],
+                "regionLabel" => $this->REGIONS[$targetId]["label"],
+                "i18n" => ["regionLabel"],
             ]
         );
 
@@ -174,13 +174,13 @@ class Cubes extends Cards
 
         $this->bga->notify->all(
             "moveCubes",
-            clienttranslate('${player_name} places 1 ${cubeIcon} in a ${colorLabel} region'),
+            clienttranslate('${player_name} places 1 ${cubeIcon} in the ${regionLabel} region'),
             [
                 "playerId" => $playerId,
                 "targetId" => $targetId,
                 "cards" => [$card],
-                "colorLabel" => $this->COLORS[$colorId]["label"],
-                "i18n" => ["colorLabel"],
+                "regionLabel" => $this->REGIONS[$targetId]["label"],
+                "i18n" => ["regionLabel"],
             ]
         );
 
@@ -213,15 +213,15 @@ class Cubes extends Cards
 
         $this->bga->notify->all(
             "removeCubes",
-            clienttranslate('${player_name} removes ${nbr} ${cubeIcon} from a ${colorLabel} region'),
+            clienttranslate('${player_name} removes ${nbr} ${cubeIcon} from the ${regionLabel} region'),
             [
                 "playerId" => $playerId,
                 "playerId2" => $playerId,
                 "cards" => $cards,
                 "nbr" => $cardCount,
                 "regionId" => $regionId,
-                "colorLabel" => $this->COLORS[$colorId]["label"],
-                "i18n" => ["colorLabel"],
+                "regionLabel" => $this->REGIONS[$regionId]["label"],
+                "i18n" => ["regionLabel"],
             ]
         );
 
@@ -255,15 +255,15 @@ class Cubes extends Cards
 
         $this->bga->notify->all(
             "removeCubes",
-            clienttranslate('${player_name} removes ${nbr} ${oppCubeIcon} from a ${colorLabel} region'),
+            clienttranslate('${player_name} removes ${nbr} ${oppCubeIcon} from the ${regionLabel} region'),
             [
                 "playerId" => $playerId,
                 "playerId2" => $oppId,
                 "nbr" => $cardCount,
                 "cards" => $cards,
                 "regionId" => $regionId,
-                "colorLabel" => $this->COLORS[$colorId]["label"],
-                "i18n" => ["colorLabel"],
+                "regionLabel" => $this->REGIONS[$regionId]["label"],
+                "i18n" => ["regionLabel"],
             ]
         );
 
