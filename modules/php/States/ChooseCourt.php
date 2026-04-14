@@ -89,7 +89,7 @@ class ChooseCourt extends GameState
         $this->notify->player(
             $currentPlayerId,
             "chooseCourt",
-            clienttranslate('You secretely choose a COURT card: ${pactLabel}'),
+            clienttranslate('You secretly choose a COURT card: ${pactLabel}'),
             [
                 "playerId" => $currentPlayerId,
                 "card" => $card,

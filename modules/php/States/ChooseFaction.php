@@ -60,7 +60,7 @@ class ChooseFaction extends GameState
         $this->notify->player(
             $currentPlayerId,
             "chooseFaction",
-            clienttranslate('You secretely choose ${factionLabel} as your Faction'),
+            clienttranslate('You secretly choose ${factionLabel} as your Faction'),
             [
                 "playerId" => $currentPlayerId,
                 "factionLabel" => $FACTION["label"],
