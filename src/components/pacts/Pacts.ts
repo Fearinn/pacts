@@ -17,8 +17,8 @@ export class Pacts extends Cards {
     const manager = new BgaCards.Manager<PactCard>({
       animationManager: this.game.animations,
       type: "pac_pact",
-      cardHeight: 278,
-      cardWidth: 204,
+      cardHeight: 236.3,
+      cardWidth: 173.4,
       cardClickEventFilter: "all",
       selectableCardStyle: {
         outlineColor: "black",

@@ -519,8 +519,8 @@ class Pacts extends Cards {
         const manager = new BgaCards.Manager({
             animationManager: this.game.animations,
             type: "pac_pact",
-            cardHeight: 278,
-            cardWidth: 204,
+            cardHeight: 236.3,
+            cardWidth: 173.4,
             cardClickEventFilter: "all",
             selectableCardStyle: {
                 outlineColor: "black",
@@ -2328,8 +2328,7 @@ class Game {
             element: gameArea,
             localStorageZoomKey: "bga-zoom_pacts",
             zoomLevels: [
-                0.25, 0.275, 0.3, 0.35, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25,
-                1.5,
+                0.3, 0.35, 0.375, 0.5, 0.625, 0.75, 0.875, 1, 1.125, 1.25, 1.5,
             ],
             defaultZoom: window.innerWidth <= 400 ? 0.3 : 1,
         });

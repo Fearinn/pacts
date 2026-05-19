@@ -1,19 +1,13 @@
 @use "./battleground";
 
 :root {
-  --pactHeight: 278px;
-  --pactWidth: 204px;
-}
-
-.pac_decks {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  --pactHeight: 236.3px;
+  --pactWidth: 173.4px;
 }
 
 .line-stock {
   .pac_pact:not(:first-child) {
-    margin-left: -4.5%;
+    margin-left: -5%;
   }
 }
 
@@ -54,4 +48,15 @@
       background-image: url("img/pacts/courtPact_0-unseelie.jpg");
     }
   }
+}
+
+.pac_decks {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pac_discard {
+  visibility: hidden;
 }

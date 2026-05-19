@@ -1,5 +1,5 @@
 .pac_battleground {
-  --handWidth: calc(var(--matWidth) * 1.2);
+  --handWidth: var(--matWidth);
   --handHeight: calc(var(--pactHeight) + (6px + 8px) * 1.5);
 
   display: flex;
@@ -16,7 +16,7 @@
   box-shadow: 0 0 8px black;
   border: 6px double var(--themedGreen);
   width: var(--handWidth);
-  padding: 8px 16px 16px 16px;
+  padding: 4px 8px 8px 8px;
 }
 
 .gamestate_ChooseCourt .pac_handWrapper {

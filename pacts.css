@@ -97,7 +97,7 @@
 }
 
 .pac_battleground {
-  --handWidth: calc(var(--matWidth) * 1.2);
+  --handWidth: var(--matWidth);
   --handHeight: calc(var(--pactHeight) + (6px + 8px) * 1.5);
   display: flex;
   flex-direction: column;
@@ -113,7 +113,7 @@
   box-shadow: 0 0 8px black;
   border: 6px double var(--themedGreen);
   width: var(--handWidth);
-  padding: 8px 16px 16px 16px;
+  padding: 4px 8px 8px 8px;
 }
 
 .gamestate_ChooseCourt .pac_handWrapper {
@@ -159,18 +159,12 @@
 }
 
 :root {
-  --pactHeight: 278px;
-  --pactWidth: 204px;
-}
-
-.pac_decks {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  --pactHeight: 236.3px;
+  --pactWidth: 173.4px;
 }
 
 .line-stock .pac_pact:not(:first-child) {
-  margin-left: -4.5%;
+  margin-left: -5%;
 }
 
 .pac_pact {
@@ -204,6 +198,17 @@
 }
 .pac_handCounter .pac_handIcon[data-court=unseelie] {
   background-image: url("img/pacts/courtPact_0-unseelie.jpg");
+}
+
+.pac_decks {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.pac_discard {
+  visibility: hidden;
 }
 
 :root {
