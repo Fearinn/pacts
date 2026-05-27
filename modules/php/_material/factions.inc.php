@@ -45,7 +45,7 @@ $this->FACTIONS = [
     ],
     7 => [
         "label" => clienttranslate('Cu Sidhe'),
-        "subtitle" => clienttranslate('bounds of the dark moor'),
+        "subtitle" => clienttranslate('hounds of the dark moor'),
         "passiveAbility" => clienttranslate('When you place a ${cubeIcon} in a region with no ${cubeIcon}, place 2 more ${cubeIcon} in that region.'),
         "activeAbility" => clienttranslate('Swap point tiles between any 2 regions'),
         "difficult" => 2,
