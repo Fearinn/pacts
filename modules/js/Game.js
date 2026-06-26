@@ -219,10 +219,6 @@ class NotifCommon {
             element.removeAttribute("data-court");
         });
     }
-    async notif_restartTurn() {
-        this.bga.dialogs.showMessage(_("Undo triggered. Reload in progress..."), "info");
-        window.location.reload();
-    }
     async notif_auctionChoose(args) {
         let oldPlayers = this.game.gamedatas.players;
         const { players, courtCards, factionCards } = args;

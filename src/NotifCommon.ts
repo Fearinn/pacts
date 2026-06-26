@@ -23,15 +23,6 @@ export class NotifCommon {
     });
   }
 
-  public async notif_restartTurn(): Promise<void> {
-    this.bga.dialogs.showMessage(
-      _("Undo triggered. Reload in progress..."),
-      "info",
-    );
-
-    window.location.reload();
-  }
-
   public async notif_auctionChoose(args: {
     players: Record<number, PactsPlayer>;
     courtCards: PactCard[];
