@@ -1,1 +1,17 @@
-{}
+{
+  "100": {
+    "name": "Cube counts",
+    "values": {
+      "1": { "name": "Cubes and numbers" },
+      "2": {
+        "name": "Cubes only",
+        "cssPref": "pac_pref-cubesOnly"
+      },
+      "3": {
+        "name": "Numbers only",
+        "cssPref": "pac_pref-numbersOnly"
+      }
+    },
+    "default": 1
+  }
+}

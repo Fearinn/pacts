@@ -543,6 +543,11 @@
   --cubeWidth: 30px;
 }
 
+.pac_cube {
+  position: absolute !important;
+  filter: drop-shadow(0 0 1px black);
+}
+
 .pac_cubes {
   position: absolute;
   height: 100%;
@@ -580,9 +585,12 @@
   width: 100%;
 }
 
-.pac_cube {
-  position: absolute !important;
-  filter: drop-shadow(0 0 1px black);
+.pac_pref-cubesOnly .pac_cubeCounter {
+  display: none;
+}
+
+.pac_pref-numbersOnly .pac_cubeSlot .pac_cube {
+  display: none;
 }
 
 .pac_cubeIcon {
