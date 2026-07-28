@@ -49,6 +49,7 @@ class ChoosePile extends GameState
             "choosePile",
             clienttranslate('${player_name} chooses to play ${firstOrSecond}'),
             [
+                "i18n" => ["firstOrSecond"],
                 "playerId" => $activePlayerId,
                 "firstOrSecond" => $pileId === 1 ? clienttranslate("first") : clienttranslate("second"),
                 "cards" => $cards,
@@ -61,6 +62,7 @@ class ChoosePile extends GameState
             "message",
             clienttranslate('${player_name} plays ${firstOrSecond}'),
             [
+                "i18n" => ["firstOrSecond"],
                 "playerId" => $oppId,
                 "firstOrSecond" => $oppPileId === 1 ? clienttranslate("first") : clienttranslate("second"),
                 "cards" => $oppCards,
