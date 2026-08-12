@@ -308,7 +308,7 @@ export class Game {
       | "actStartMove"
       | "actMove"
       | "actFinishMove"
-      | "actSkipTurn"
+      | "actFinishTurn"
       | "actRestartTurn"
       | "actRemove"
       | "actSkipRemoval"

@@ -2037,11 +2037,11 @@ class PlayerTurn extends State {
         super(game);
     }
     onEnteringState(args, isCurrentPlayerActive) {
+        this.restoreButtons(args, isCurrentPlayerActive);
         if (!isCurrentPlayerActive) {
             return;
         }
         const { pileId, factionId } = args;
-        this.restoreButtons(args);
         const { gamedatas, pacts } = this.game;
         const { PACTS } = gamedatas;
         const pile = pacts.stocks[`pile${pileId}`];
@@ -2050,7 +2050,7 @@ class PlayerTurn extends State {
             this.bga.statusBar.removeActionButtons();
             const { id: cardId, type_arg: pactId } = pactCard;
             if (selection.length === 0) {
-                this.restoreButtons(args);
+                this.restoreButtons(args, isCurrentPlayerActive);
                 return;
             }
             const { effectId, value: nbr } = PACTS[pactId];
@@ -2093,8 +2093,16 @@ class PlayerTurn extends State {
         pile.setSelectionMode("none");
         pile.onSelectionChange = null;
     }
-    restoreButtons(args) {
-        const { pileId, gChangelingsPassive } = args;
+    restoreButtons(args, isCurrentPlayerActive) {
+        const { pileId, gChangelingsPassive, mustFinish } = args;
+        if (mustFinish) {
+            this.bga.statusBar.setTitle(isCurrentPlayerActive
+                ? _("${you} may finish or restart your turn")
+                : _("${actplayer} may finish or restart his turn"));
+        }
+        if (!isCurrentPlayerActive) {
+            return;
+        }
         if (gChangelingsPassive) {
             this.game.addButton(_("PLACE 1 WILD (Changelings)"), () => {
                 this.bga.states.setClientState("ChangelingsPassive", {
@@ -2106,11 +2114,13 @@ class PlayerTurn extends State {
             });
         }
         this.game.addButton(_("finish"), () => {
-            this.game.performAction("actSkipTurn");
+            this.game.performAction("actFinishTurn");
         }, {
-            type: "alert",
+            color: mustFinish ? "secondary" : "alert",
             confirm: () => {
-                return _("Your remaining cards will be discarded");
+                if (!mustFinish) {
+                    return _("Your remaining cards will be discarded");
+                }
             },
         });
         this.game.addUndo("actRestartTurn");

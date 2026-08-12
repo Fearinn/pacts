@@ -10,26 +10,26 @@ export class PlayerTurn extends State<Args> {
   }
 
   protected onEnteringState(args: Args, isCurrentPlayerActive: boolean): void {
+    this.restoreButtons(args, isCurrentPlayerActive);
+
     if (!isCurrentPlayerActive) {
       return;
     }
 
     const { pileId, factionId } = args;
-
-    this.restoreButtons(args);
-
     const { gamedatas, pacts } = this.game;
     const { PACTS } = gamedatas;
-    const pile = pacts.stocks[`pile${pileId}`];
 
+    const pile = pacts.stocks[`pile${pileId}`];
     pile.setSelectionMode("single");
+
     pile.onSelectionChange = (selection, pactCard) => {
       this.bga.statusBar.removeActionButtons();
 
       const { id: cardId, type_arg: pactId } = pactCard;
 
       if (selection.length === 0) {
-        this.restoreButtons(args);
+        this.restoreButtons(args, isCurrentPlayerActive);
         return;
       }
 
@@ -90,8 +90,20 @@ export class PlayerTurn extends State<Args> {
     pile.onSelectionChange = null;
   }
 
-  private restoreButtons(args: Args): void {
-    const { pileId, gChangelingsPassive } = args;
+  private restoreButtons(args: Args, isCurrentPlayerActive: boolean): void {
+    const { pileId, gChangelingsPassive, mustFinish } = args;
+
+    if (mustFinish) {
+      this.bga.statusBar.setTitle(
+        isCurrentPlayerActive
+          ? _("${you} may finish or restart your turn")
+          : _("${actplayer} may finish or restart his turn"),
+      );
+    }
+
+    if (!isCurrentPlayerActive) {
+      return;
+    }
 
     if (gChangelingsPassive) {
       this.game.addButton(
@@ -113,12 +125,14 @@ export class PlayerTurn extends State<Args> {
     this.game.addButton(
       _("finish"),
       () => {
-        this.game.performAction("actSkipTurn");
+        this.game.performAction("actFinishTurn");
       },
       {
-        type: "alert",
+        color: mustFinish ? "secondary" : "alert",
         confirm: () => {
-          return _("Your remaining cards will be discarded");
+          if (!mustFinish) {
+            return _("Your remaining cards will be discarded");
+          }
         },
       },
     );
@@ -131,4 +145,5 @@ interface Args {
   pileId: 1 | 2;
   factionId: number;
   gChangelingsPassive: boolean;
+  mustFinish: boolean;
 }

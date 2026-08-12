@@ -68,11 +68,6 @@ class PlayerTurn extends GameState
     {
         $this->globals->set(gPactCard, null);
 
-        if ($args["_no_notify"]) {
-            $this->endTurn();
-            return RevealCourt::class;
-        }
-
         if (!$this->globals->get(gSavePoint)) {
             $this->game->undoSavepoint();
             $this->globals->set(gSavePoint, $activePlayerId);
@@ -91,7 +86,7 @@ class PlayerTurn extends GameState
             "pileId" => $pileId,
             "factionId" => $factionId,
             "gChangelingsPassive" => $gChangelingsPassive,
-            "_no_notify" => $cardCount === 0 && !$gChangelingsPassive,
+            "mustFinish" => $cardCount === 0 && !$gChangelingsPassive,
         ];
 
         return $args;
@@ -252,10 +247,11 @@ class PlayerTurn extends GameState
     }
 
     #[PossibleAction]
-    public function actSkipTurn(
+    public function actFinishTurn(
         int $activePlayerId,
     ): string {
         $pileId = $this->Pacts->getPlayerPileId($activePlayerId);
+
         $cards = $this->Pacts->moveAllCardsInLocation(
             "pile{$pileId}",
             "discard",
@@ -263,20 +259,25 @@ class PlayerTurn extends GameState
             $activePlayerId
         );
 
-        foreach ($cards as $card) {
-            $cardId = (int) $card["id"];
-            $this->Pacts->discard($activePlayerId, $cardId);
+        if (count($cards) > 0) {
+            foreach ($cards as $card) {
+                $cardId = (int) $card["id"];
+                $this->Pacts->discard($activePlayerId, $cardId);
+            }
+
+            $this->notify->all(
+                "message",
+                clienttranslate('${player_name} discards all his other Pacts'),
+                [
+                    "playerId" => $activePlayerId,
+                ],
+            );
         }
 
-        $this->notify->all(
-            "message",
-            clienttranslate('${player_name} discards all his other Pacts'),
-            [
-                "playerId" => $activePlayerId,
-            ],
-        );
+        $this->globals->set(gChangelingsPassive, false);
+        $this->globals->inc(gPile, 1);
+        $this->globals->set(gSavePoint, null);
 
-        $this->endTurn();
         return RevealCourt::class;
     }
 
@@ -329,7 +330,7 @@ class PlayerTurn extends GameState
             return $this->actPoints($playerId, $cardId);
         }
 
-        return $this->actSkipTurn($playerId);
+        return $this->actFinishTurn($playerId);
     }
 
     private function validateCard(int $playerId, int $cardId, int $effectId): array
@@ -365,12 +366,5 @@ class PlayerTurn extends GameState
         if ($PACT["effectId"] !== $effectId) {
             throw new VisibleSystemException(cErrorMessage . "(code 6)");
         }
-    }
-
-    private function endTurn(): void
-    {        
-        $this->globals->set(gChangelingsPassive, false);
-        $this->globals->inc(gPile, 1);
-        $this->globals->set(gSavePoint, null);
     }
 }
