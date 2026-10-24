@@ -43,13 +43,13 @@ export class Factions extends Cards {
           `<div class="pac_factionTooltip">
             <h4>${_(label)}</h4>
             <h5>~ ${_(subtitle)} ~</h5>
-            <p><span>Passive:</span> ${this.bga.gameui.format_string_recursive(
+            <p><span>${_("Passive:")}</span> ${this.bga.gameui.format_string_recursive(
               _(passiveAbility),
               {
                 playerId,
               },
             )}</p>
-            <p><span>Active:</span> ${this.bga.gameui.format_string_recursive(
+            <p><span>${_("Active:")}</span> ${this.bga.gameui.format_string_recursive(
               _(activeAbility),
               {
                 playerId,
