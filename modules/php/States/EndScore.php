@@ -31,7 +31,7 @@ class EndScore extends \Bga\GameFramework\States\GameState
         $seelieId = $this->game->getPlayerIdByCourt("seelie");
         $this->playerScoreAux->set($seelieId, 1);
 
-        $scores = $this->playerScoreAux->getAll();
+        $scores = $this->playerScore->getAll();
         $maxScore = max($scores);
         $winnersIds = array_keys($scores, $maxScore);
 
