@@ -306,8 +306,12 @@ class PlayerTurn extends GameState
         }
 
         $pileId = $args["pileId"];
-
         $cards = $this->Pacts->getCardsInLocation("pile{$pileId}", $playerId);
+
+        if (!$cards) {
+            return $this->actFinishTurn($playerId);
+        }
+
         $card = $this->getRandomZombieChoice($cards);
         $cardId = (int) $card["id"];
 
