@@ -42,12 +42,16 @@ class EndScore extends \Bga\GameFramework\States\GameState
         }
 
         $players = $this->game->loadPlayersBasicInfos();
+
         foreach ($players as $playerId => $player) {
             $factionId = $this->Factions->getPlayerFactionId($playerId);
             $court = $this->game->getPlayerCourt($playerId);
             $winRate = $playerId === $winnerId ? 100 : 0;
 
-            $this->tableStats->init("sFactionWinRate{$factionId}_{$court}", $winRate);
+            $this->tableStats->set(
+                "sFactionWinRate{$factionId}_{$court}",
+                $winRate
+            );
         }
 
         return ST_END_GAME;

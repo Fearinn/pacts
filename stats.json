@@ -6,104 +6,104 @@
       "type": "int"
     },
     "sFactionWinRate1_seelie": {
-      "id": 20,
+      "id": 40,
       "name": "Win% of Kelpies (Seelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate2_seelie": {
-      "id": 21,
+      "id": 41,
       "name": "Win% of Changelings (Seelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate3_seelie": {
-      "id": 22,
+      "id": 42,
       "name": "Win% of Fir Bolg (Seelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate4_seelie": {
-      "id": 23,
+      "id": 43,
       "name": "Win% of Sluagh (Seelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate5_seelie": {
-      "id": 24,
+      "id": 44,
       "name": "Win% of Dragons (Seelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate6_seelie": {
-      "id": 25,
+      "id": 45,
       "name": "Win% of Banshees (Seelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate7_seelie": {
-      "id": 26,
+      "id": 46,
       "name": "Win% of Cu Sidhe (Seelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate8_seelie": {
-      "id": 27,
+      "id": 47,
       "name": "Win% of Selkies (Seelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate9_seelie": {
-      "id": 28,
+      "id": 48,
       "name": "Win% of Fomorians (Seelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate10_seelie": {
-      "id": 29,
+      "id": 49,
       "name": "Win% of Tuath Dé (Seelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate1_unseelie": {
-      "id": 30,
+      "id": 50,
       "name": "Win% of Kelpies (Unseelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate2_unseelie": {
-      "id": 31,
+      "id": 51,
       "name": "Win% of Changelings (Unseelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate3_unseelie": {
-      "id": 32,
+      "id": 52,
       "name": "Win% of Fir Bolg (Unseelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate4_unseelie": {
-      "id": 33,
+      "id": 53,
       "name": "Win% of Sluagh (Unseelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate5_unseelie": {
-      "id": 34,
+      "id": 54,
       "name": "Win% of Dragons (Unseelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate6_unseelie": {
-      "id": 35,
+      "id": 55,
       "name": "Win% of Banshees (Unseelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate7_unseelie": {
-      "id": 36,
+      "id": 56,
       "name": "Win% of Cu Sidhe (Unseelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate8_unseelie": {
-      "id": 37,
+      "id": 57,
       "name": "Win% of Selkies (Unseelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate9_unseelie": {
-      "id": 38,
+      "id": 58,
       "name": "Win% of Fomorians (Unseelie)",
-      "type": "float"
+      "type": "int"
     },
     "sFactionWinRate10_unseelie": {
-      "id": 39,
+      "id": 59,
       "name": "Win% of Tuath Dé (Unseelie)",
-      "type": "float"
+      "type": "int"
     }
   },
   "player": {
